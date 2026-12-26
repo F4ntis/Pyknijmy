@@ -105,6 +105,106 @@
   {
    "word": "Pikachu",
    "pair": "Eevee"
+  },
+  {
+   "word": "Jujutsu Kaisen",
+   "pair": "Demon Slayer"
+  },
+  {
+   "word": "Tokyo Ghoul",
+   "pair": "Chainsaw Man"
+  },
+  {
+   "word": "Fairy Tail",
+   "pair": "One Piece"
+  },
+  {
+   "word": "Black Clover",
+   "pair": "Naruto"
+  },
+  {
+   "word": "Sailor Moon",
+   "pair": "Czarodziejki Witch"
+  },
+  {
+   "word": "Yu-Gi-Oh!",
+   "pair": "Pokémon"
+  },
+  {
+   "word": "Beyblade",
+   "pair": "Bakugan"
+  },
+  {
+   "word": "Doraemon",
+   "pair": "Hello Kitty"
+  },
+  {
+   "word": "Muminki",
+   "pair": "Pszczółka Maja"
+  },
+  {
+   "word": "Luffy",
+   "pair": "Zoro"
+  },
+  {
+   "word": "Sasuke",
+   "pair": "Itachi"
+  },
+  {
+   "word": "Vegeta",
+   "pair": "Freezer"
+  },
+  {
+   "word": "Kakashi",
+   "pair": "Jiraiya"
+  },
+  {
+   "word": "Levi",
+   "pair": "Eren"
+  },
+  {
+   "word": "L",
+   "pair": "Light Yagami"
+  },
+  {
+   "word": "Totoro",
+   "pair": "Pikachu"
+  },
+  {
+   "word": "Vinland Saga",
+   "pair": "Berserk"
+  },
+  {
+   "word": "Frieren",
+   "pair": "Re:Zero"
+  },
+  {
+   "word": "Blue Lock",
+   "pair": "Haikyu!!"
+  },
+  {
+   "word": "Solo Leveling",
+   "pair": "Jujutsu Kaisen"
+  },
+  {
+   "word": "Cosplay",
+   "pair": "Konwent"
+  },
+  {
+   "word": "Manga",
+   "pair": "Komiks"
+  },
+  {
+   "word": "Waifu",
+   "pair": "Husbando"
+  },
+  {
+   "word": "Opening",
+   "pair": "Ending"
+  },
+  {
+   "word": "Filler",
+   "pair": "Retrospekcja"
   }
  ]
 }

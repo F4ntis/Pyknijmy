@@ -121,6 +121,9 @@ const BRANDS = [
   '2 opel Opel;2 skoda Škoda;2 hyundai Hyundai;2 mazda Mazda;2 nissan Nissan;2 subaru Subaru;2 volvo Volvo;2 tesla Tesla;2 mitsubishi Mitsubishi;2 suzuki Suzuki;2 chevrolet Chevrolet;2 honda Honda;2 huawei Huawei;2 valorant Valorant;2 riotgames Riot Games;2 ubisoft Ubisoft;2 rockstargames Rockstar Games,Rockstar;2 unity Unity;2 github GitHub;2 duolingo Duolingo;2 kick Kick;2 vinted Vinted;2 nvidia Nvidia;2 razer Razer',
   '3 seat Seat;3 figma Figma;3 blender Blender;3 unrealengine Unreal Engine,Unreal;3 signal Signal;3 viber Viber;3 corsair Corsair;3 anthropic Anthropic;3 auchan Auchan;3 carrefour Carrefour;3 python Python;3 javascript JavaScript,JS;3 epicgames Epic Games'
 ].join(';').split(';');
+// Loga bez nazwy w znaku; te, które są już wyżej, pomijamy.
+const MORE_BRANDS = '1 bluesky Bluesky;1 threads Threads;1 github GitHub;1 googlemaps Google Maps,Mapy Google;1 googleplay Google Play,Sklep Play;1 appstore App Store;1 googledrive Google Drive,Dysk Google;1 tinder Tinder;1 bitcoin Bitcoin;1 ryanair Ryanair;1 vodafone Vodafone;2 mastodon Mastodon;2 wechat WeChat;2 trello Trello;2 patreon Patreon;2 deezer Deezer;2 tidal Tidal;2 audible Audible;2 vimeo Vimeo;2 obsstudio OBS,OBS Studio;2 gimp GIMP;2 googlephotos Google Photos,Zdjęcia Google;2 googlemeet Google Meet,Meet;2 waze Waze;2 glovo Glovo;2 tripadvisor Tripadvisor;2 lufthansa Lufthansa;2 revolut Revolut;2 wise Wise;2 ethereum Ethereum;2 dogecoin Dogecoin;2 binance Binance;2 brave Brave;2 ubuntu Ubuntu;2 raspberrypi Raspberry Pi;2 vlcmediaplayer VLC;2 paramountplus Paramount+,Paramount;2 evernote Evernote;2 battledotnet Battle.net,Battlenet;2 sega Sega;2 chessdotcom Chess.com,Chess;2 strava Strava;2 fitbit Fitbit;2 tumblr Tumblr;2 deviantart DeviantArt;2 wattpad Wattpad;2 kickstarter Kickstarter;2 etsy Etsy;2 shopee Shopee;2 tacobell Taco Bell;2 monster Monster,Monster Energy;2 bosch Bosch;2 rollsroyce Rolls-Royce,Rolls Royce;2 cadillac Cadillac;2 boeing Boeing;2 spacex SpaceX;2 shopify Shopify;2 letterboxd Letterboxd;2 deliveroo Deliveroo;2 doordash DoorDash;3 asana Asana;3 gitlab GitLab;3 stackoverflow Stack Overflow;3 applepodcasts Apple Podcasts,Podcasty Apple;3 bandcamp Bandcamp;3 kodi Kodi;3 audacity Audacity;3 inkscape Inkscape;3 miro Miro;3 todoist Todoist;3 justeat Just Eat;3 debian Debian;3 fedora Fedora;3 archlinux Arch,Arch Linux;3 arduino Arduino;3 react React;3 vuedotjs Vue,Vue.js;3 angular Angular;3 swift Swift;3 rust Rust;3 postgresql PostgreSQL,Postgres;3 mongodb MongoDB;3 cloudflare Cloudflare;3 googlegemini Gemini,Google Gemini;3 itchdotio itch.io,itch;3 humblebundle Humble Bundle;3 lichess Lichess;3 badoo Badoo;3 goodreads Goodreads;3 quora Quora;3 flickr Flickr;3 behance Behance;3 dribbble Dribbble;3 sennheiser Sennheiser;3 seagate Seagate;3 tplink TP-Link;3 verizon Verizon;3 smart Smart;3 infiniti Infiniti;3 acura Acura;3 polestar Polestar;3 scania Scania;3 koenigsegg Koenigsegg;3 vivaldi Vivaldi'.split(';');
+for (const e of MORE_BRANDS) if (!BRANDS.some((b) => b.split(' ')[1] === e.split(' ')[1])) BRANDS.push(e);
 const WORDMARKS = new Set(['samsung', 'sony', 'intel', 'amd', 'ikea', 'lg', 'asus', 'acer', 'lenovo', 'dell', 'hp', 'kfc', 'ford', 'fiat', 'kia', 'jeep', 'zara', 'ebay', 'uber', 'javascript', 'epicgames', 'auchan', 'bmw', 'peugeot', 'porsche', 'nissan', 'volvo']); // znak zawiera nazwę — zdradzałby odpowiedź
 const icons = new Map(Object.values(simpleIcons).map((i) => [i.slug, i]));
 function logo(icon) {
@@ -147,6 +150,12 @@ const POKE = [
   [10, 19, 21, 27, 35, 41, 43, 56, 58, 60, 66, 72, 77, 79, 81, 95, 104, 109, 113, 123, 127, 132, 134, 135, 136, 147, 149, 11, 13, 14, 15, 17, 18, 20, 22, 24, 26, 28, 29, 30, 31, 32, 33, 34, 36, 38, 40, 42, 44, 45, 46, 47, 48, 49, 51, 53, 55, 57, 59, 61, 62, 64, 65, 67, 68, 69, 70, 71, 73, 75, 76, 78, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 93, 96, 97, 98, 99, 100, 101, 102, 103, 105, 106, 107, 108, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122, 124, 125, 126, 128, 137, 138, 139, 140, 141, 142, 144, 145, 146, 148],
   [152, 155, 158, 172, 183, 196, 197, 212, 248, 249, 250, 257, 282, 384, 445, 153, 154, 156, 157, 159, 160, 161, 163, 169, 176, 179, 185, 194, 200, 202, 208, 214, 215, 229, 245, 251, 252, 255, 258, 280, 302, 303, 306, 330, 334, 350, 359, 373, 376, 380, 381, 383, 385, 387, 390, 393, 403, 417, 425, 443, 447, 470, 471, 483, 484, 487, 493, 494, 495, 498, 501, 570, 571, 609, 635, 643, 644, 650, 653, 656, 658, 700, 722, 725, 728, 744, 778, 810, 813, 816, 906, 909, 912]
 ];
+// Pozostałe Pokémony z pierwszych czterech generacji (poziom trudny).
+{
+  const used = new Set(POKE.flat());
+  for (let id = 1; id <= 493; id++) if (!used.has(id)) POKE[3].push(id);
+}
+
 pack('pokemony', 'Pokémony', POKE.flatMap((ids, level) => ids.map((id) => item(pokemon.getName(id, 'en'), [], level, {
   type: 'image', pokemon: id, question: 'Jaki to Pokémon?',
   license: '© Nintendo / Game Freak', author: 'PokeAPI sprites', sourceUrl: 'https://github.com/PokeAPI/sprites'
@@ -180,7 +189,7 @@ function picture(id, answer, aliases, src) {
   }
   return src ? { remote: src, ...SOURCES[src.split(':')[0]] } : {};
 }
-const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'internet_memy', 'sport', 'owoce_warzywa', 'mammonologia'];
+const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'internet_memy', 'sport', 'owoce_warzywa', 'mammonologia', 'idiomy', 'ciekawostki'];
 for (const id of ORDER) {
   const [head, ...lines] = readFileSync(`${root}scripts/popsauce/${id}.txt`, 'utf8').trim().split('\n');
   const [name, question] = head.slice(1).split('|');

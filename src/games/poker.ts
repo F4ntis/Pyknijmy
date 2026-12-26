@@ -1,5 +1,6 @@
+import { vibrate } from '../core/profile';
 import type { RoomSettings } from '../core/contracts';
-import { chip, h, keyed } from '../ui/dom';
+import { chip, dot, h, keyed } from '../ui/dom';
 import { BasePlugin, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
 import { PokerHand, type HandResult, type Legal, type Move } from './pokerEngine';
 
@@ -216,7 +217,7 @@ function view(): GameView {
       const pub = ctx.state.gamePublic as Pub;
       const priv = ctx.priv as Priv;
       const myTurn = pub.toAct === ctx.me;
-      if (myTurn && !wasMyTurn) navigator.vibrate?.(200);
+      if (myTurn && !wasMyTurn) vibrate();
       wasMyTurn = myTurn;
       const names = ctx.state.players.map((p) => [p.nick, p.connected]);
 
@@ -233,7 +234,7 @@ function view(): GameView {
             class: `pseat${s.id === pub.toAct ? ' turn' : ''}${s.folded || !s.inHand ? ' out' : ''}${won ? ' won' : ''}`,
             style: `left:${50 + 42 * Math.cos(angle)}%;top:${50 + 43 * Math.sin(angle)}%`
           },
-            h('span', { class: `dot c${p?.colorIndex ?? 0}` }, p?.slot ?? '?'),
+            p ? dot(p) : null,
             h('span', { class: 'pname' }, p?.nick ?? '—'),
             h('strong', {}, money(s.stack)),
             s.id === pub.dealerId && h('span', { class: 'dealer', title: 'Rozdający' }, 'D'),

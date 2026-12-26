@@ -1,5 +1,6 @@
 import { PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type PrivatePlayerState, type PublicRoomState, type ServerMessage } from './contracts';
 import { ConnectError, type ConnectFailure, type ConnectionHandlers, type Link } from './network';
+import { getLook } from './profile';
 import { identity, load, save } from './storage';
 import { ClockSync, Deadline } from './timer';
 
@@ -15,6 +16,7 @@ export class Session {
   privateState: PrivatePlayerState | null = null;
   readonly playerId: string;
   onChange: () => void = () => {};
+  onReaction: (playerId: string, emoji: number) => void = () => {};
 
   private link: Link | null = null;
   private clock = new ClockSync();
@@ -53,7 +55,8 @@ export class Session {
         ...identity(),
         nick: load('partyhub_nick') ?? 'Gracz',
         preferredColorIndex: color === null ? undefined : Number(color),
-        password: this.password || undefined
+        password: this.password || undefined,
+        look: getLook()
       });
       for (let i = 0; i < 5; i++) setTimeout(() => this.ping(), i * 120);
       clearInterval(this.heartbeat);
@@ -183,6 +186,9 @@ export class Session {
         this.drawListener?.(msg.ops, !!msg.reset);
         return;
       }
+      case 'REACTION':
+        this.onReaction(msg.playerId, msg.emoji);
+        return;
       case 'PONG':
         this.clock.sample(msg.clientSentAt, msg.hostNow);
         return;

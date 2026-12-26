@@ -22,13 +22,13 @@
    "id": "marki",
    "name": "Marki",
    "file": "popsauce/marki.json",
-   "count": 103
+   "count": 206
   },
   {
    "id": "pokemony",
    "name": "Pokémony",
    "file": "popsauce/pokemony.json",
-   "count": 246
+   "count": 519
   },
   {
    "id": "filmy_animowane",
@@ -95,6 +95,18 @@
    "name": "Mammonologia",
    "file": "popsauce/mammonologia.json",
    "count": 38
+  },
+  {
+   "id": "idiomy",
+   "name": "Rebusy: powiedzenia",
+   "file": "popsauce/idiomy.json",
+   "count": 35
+  },
+  {
+   "id": "ciekawostki",
+   "name": "Ciekawostki",
+   "file": "popsauce/ciekawostki.json",
+   "count": 59
   },
   {
    "id": "cytaty",

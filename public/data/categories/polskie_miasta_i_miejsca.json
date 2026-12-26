@@ -113,6 +113,106 @@
   {
    "word": "Energylandia",
    "pair": "Suntago"
+  },
+  {
+   "word": "Łódź",
+   "pair": "Manufaktura"
+  },
+  {
+   "word": "Bydgoszcz",
+   "pair": "Toruń"
+  },
+  {
+   "word": "Rzeszów",
+   "pair": "Lublin"
+  },
+  {
+   "word": "Kielce",
+   "pair": "Radom"
+  },
+  {
+   "word": "Olsztyn",
+   "pair": "Elbląg"
+  },
+  {
+   "word": "Opole",
+   "pair": "Zielona Góra"
+  },
+  {
+   "word": "Gdynia",
+   "pair": "Sopot"
+  },
+  {
+   "word": "Kołobrzeg",
+   "pair": "Międzyzdroje"
+  },
+  {
+   "word": "Świnoujście",
+   "pair": "Ustka"
+  },
+  {
+   "word": "Malbork",
+   "pair": "Zamek w Książu"
+  },
+  {
+   "word": "Zamość",
+   "pair": "Sandomierz"
+  },
+  {
+   "word": "Kazimierz Dolny",
+   "pair": "Sandomierz"
+  },
+  {
+   "word": "Ojców",
+   "pair": "Pieskowa Skała"
+  },
+  {
+   "word": "Tatry",
+   "pair": "Pieniny"
+  },
+  {
+   "word": "Karkonosze",
+   "pair": "Beskidy"
+  },
+  {
+   "word": "Śnieżka",
+   "pair": "Babia Góra"
+  },
+  {
+   "word": "Solina",
+   "pair": "Niedzica"
+  },
+  {
+   "word": "Łeba",
+   "pair": "Wydmy"
+  },
+  {
+   "word": "Jasna Góra",
+   "pair": "Licheń"
+  },
+  {
+   "word": "Żelazowa Wola",
+   "pair": "Wadowice"
+  },
+  {
+   "word": "Spodek",
+   "pair": "Hala Stulecia"
+  },
+  {
+   "word": "Piotrkowska",
+   "pair": "Długi Targ"
+  },
+  {
+   "word": "Stadion Narodowy",
+   "pair": "Torwar"
+  },
+  {
+   "word": "Jezioro Śniardwy",
+   "pair": "Mamry"
+  },
+  {
+   "word": "Puszcza Notecka",
+   "pair": "Bory Tucholskie"
   }
  ]
 }

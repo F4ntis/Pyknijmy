@@ -1,4 +1,5 @@
 /** Proste dźwięki generowane w kodzie (WebAudio), bez plików. */
+import { getPrefs } from './profile';
 import { load, save } from './storage';
 
 export type Sound = 'tick' | 'good' | 'bad' | 'boom' | 'turn';
@@ -26,6 +27,14 @@ export function toggleMuted(): boolean {
   return muted;
 }
 
+/** Wspólne wyjście z głośnością z ustawień. */
+function output(): AudioNode {
+  const gain = audio!.createGain();
+  gain.gain.value = [0, 0.4, 1, 1.8][getPrefs().volume];
+  gain.connect(audio!.destination);
+  return gain;
+}
+
 function tone(freq: number, at: number, length: number, type: OscillatorType = 'sine', volume = 0.15, to = freq): void {
   const ctx = audio!;
   const osc = ctx.createOscillator();
@@ -36,7 +45,7 @@ function tone(freq: number, at: number, length: number, type: OscillatorType = '
   osc.frequency.exponentialRampToValueAtTime(Math.max(1, to), start + length);
   gain.gain.setValueAtTime(volume, start);
   gain.gain.exponentialRampToValueAtTime(0.001, start + length);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(output());
   osc.start(start);
   osc.stop(start + length);
 }
@@ -53,12 +62,12 @@ function noise(length: number, volume: number): void {
   filter.frequency.value = 900;
   gain.gain.value = volume;
   source.buffer = buffer;
-  source.connect(filter).connect(gain).connect(ctx.destination);
+  source.connect(filter).connect(gain).connect(output());
   source.start();
 }
 
 export function play(sound: Sound): void {
-  if (muted || !audio || audio.state !== 'running') return;
+  if (muted || !getPrefs().volume || !audio || audio.state !== 'running') return;
   if (sound === 'tick') tone(1100, 0, 0.04, 'square', 0.05);
   else if (sound === 'good') [660, 880].forEach((f, i) => tone(f, i * 0.09, 0.15));
   else if (sound === 'bad') tone(220, 0, 0.25, 'sawtooth', 0.1, 110);

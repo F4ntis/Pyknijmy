@@ -113,6 +113,106 @@
   {
    "word": "Kubuś",
    "pair": "Frugo"
+  },
+  {
+   "word": "Lidl",
+   "pair": "Biedronka"
+  },
+  {
+   "word": "Kaufland",
+   "pair": "Auchan"
+  },
+  {
+   "word": "Carrefour",
+   "pair": "Tesco"
+  },
+  {
+   "word": "Hebe",
+   "pair": "Rossmann"
+  },
+  {
+   "word": "Smyk",
+   "pair": "Toys R Us"
+  },
+  {
+   "word": "Leroy Merlin",
+   "pair": "Castorama"
+  },
+  {
+   "word": "RTV Euro AGD",
+   "pair": "Media Expert"
+  },
+  {
+   "word": "Zara",
+   "pair": "H&M"
+  },
+  {
+   "word": "Sinsay",
+   "pair": "House"
+  },
+  {
+   "word": "Deichmann",
+   "pair": "CCC"
+  },
+  {
+   "word": "Sephora",
+   "pair": "Douglas"
+  },
+  {
+   "word": "Action",
+   "pair": "Pepco"
+  },
+  {
+   "word": "Netto",
+   "pair": "Dino"
+  },
+  {
+   "word": "Circle K",
+   "pair": "Orlen"
+  },
+  {
+   "word": "BP",
+   "pair": "Shell"
+  },
+  {
+   "word": "Pyszne.pl",
+   "pair": "Glovo"
+  },
+  {
+   "word": "OLX",
+   "pair": "Allegro"
+  },
+  {
+   "word": "Vinted",
+   "pair": "OLX"
+  },
+  {
+   "word": "Temu",
+   "pair": "AliExpress"
+  },
+  {
+   "word": "Santander",
+   "pair": "ING"
+  },
+  {
+   "word": "Plus",
+   "pair": "T-Mobile"
+  },
+  {
+   "word": "Costa",
+   "pair": "Starbucks"
+  },
+  {
+   "word": "Hortex",
+   "pair": "Tymbark"
+  },
+  {
+   "word": "Milka",
+   "pair": "Wedel"
+  },
+  {
+   "word": "Lajkonik",
+   "pair": "Lay's"
   }
  ]
 }

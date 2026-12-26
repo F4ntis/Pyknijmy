@@ -1,4 +1,5 @@
 import type { PlayerPublic } from '../core/contracts';
+import { AVATARS } from '../core/profile';
 import { isMuted, toggleMuted } from '../core/sound';
 
 type Child = Node | string | number | null | undefined | false;
@@ -44,7 +45,8 @@ export function textInput(attrs: Attrs = {}): HTMLInputElement {
 }
 
 export function dot(p: PlayerPublic): HTMLElement {
-  return h('span', { class: `dot c${p.colorIndex}`, 'aria-hidden': 'true' }, p.slot);
+  const emoji = AVATARS[p.avatar];
+  return h('span', { class: `dot shape${p.shape} c${p.colorIndex}${emoji ? ' avatar' : ''}`, 'aria-hidden': 'true' }, h('b', {}, emoji ?? p.slot));
 }
 
 export function chip(p: PlayerPublic | undefined, extra?: Child): HTMLElement {

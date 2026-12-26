@@ -137,6 +137,102 @@
   {
    "word": "This War of Mine",
    "pair": "Frostpunk"
+  },
+  {
+   "word": "Terraria",
+   "pair": "Minecraft"
+  },
+  {
+   "word": "Valorant",
+   "pair": "Counter-Strike"
+  },
+  {
+   "word": "Dota 2",
+   "pair": "League of Legends"
+  },
+  {
+   "word": "Apex Legends",
+   "pair": "PUBG"
+  },
+  {
+   "word": "Red Dead Redemption",
+   "pair": "GTA"
+  },
+  {
+   "word": "God of War",
+   "pair": "Assassin's Creed"
+  },
+  {
+   "word": "The Last of Us",
+   "pair": "Uncharted"
+  },
+  {
+   "word": "Skyrim",
+   "pair": "Wiedźmin"
+  },
+  {
+   "word": "Dark Souls",
+   "pair": "Elden Ring"
+  },
+  {
+   "word": "Hollow Knight",
+   "pair": "Cuphead"
+  },
+  {
+   "word": "Fall Guys",
+   "pair": "Stumble Guys"
+  },
+  {
+   "word": "Phasmophobia",
+   "pair": "Lethal Company"
+  },
+  {
+   "word": "Euro Truck Simulator",
+   "pair": "Farming Simulator"
+  },
+  {
+   "word": "Forza",
+   "pair": "Need for Speed"
+  },
+  {
+   "word": "Call of Duty",
+   "pair": "Battlefield"
+  },
+  {
+   "word": "Half-Life",
+   "pair": "Portal"
+  },
+  {
+   "word": "Gothic",
+   "pair": "Risen"
+  },
+  {
+   "word": "Pac-Man",
+   "pair": "Snake"
+  },
+  {
+   "word": "Mario Kart",
+   "pair": "Crash Team Racing"
+  },
+  {
+   "word": "Sonic",
+   "pair": "Mario"
+  },
+  {
+   "word": "Geometry Dash",
+   "pair": "Flappy Bird"
+  },
+  {
+   "word": "Brawl Stars",
+   "pair": "Clash Royale"
+  },
+  {
+   "word": "Mortal Kombat",
+   "pair": "Street Fighter"
+  },
+  {
+   "word": "Balatro",
+   "pair": "Poker"
   }
  ]
 }

@@ -1,3 +1,4 @@
+import { vibrate } from '../core/profile';
 import { levenshtein, normalizePL } from '../core/normalize';
 import { chip, h, keyed, textInput } from '../ui/dom';
 import { BasePlugin, loadWords, playerOf, shuffle, type GameDef, type GameView, type ViewContext, type Word } from './common';
@@ -200,7 +201,7 @@ function view(): GameView {
       notebook.hidden = !(mine && pub.stage === 'playing');
       if (mine && pub.stage === 'preload' && buzzed !== ctx.state.roundIndex) {
         buzzed = ctx.state.roundIndex;
-        navigator.vibrate?.(200);
+        vibrate();
       }
       keyed(body, [pub, priv, ctx.isHost], () => {
         const who = h('div', { class: 'center' }, 'Zgaduje: ', chip(playerOf(ctx.state, pub.guesserId)));

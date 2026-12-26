@@ -1,0 +1,60 @@
+#Ciekawostki|Pytanie z wiedzy
+0|Wisła|Najdłuższa rzeka w Polsce
+0|Rysy|Najwyższy szczyt Polski
+0|Mars|Czerwona Planeta
+0|Jowisz|Największa planeta Układu Słonecznego
+0|Żyrafa|Najwyższe zwierzę lądowe
+0|Płetwal błękitny;wieloryb|Największe zwierzę żyjące na Ziemi
+0|Kopernik;Mikołaj Kopernik|Wstrzymał Słońce, ruszył Ziemię
+0|Chopin;Fryderyk Chopin|Kompozytor urodzony w Żelazowej Woli
+1|Nil|Rzeka płynąca przez Kair
+1|Sahara|Największa gorąca pustynia świata
+1|Everest;Mount Everest|Najwyższy szczyt nad poziomem morza
+1|Watykan|Najmniejsze państwo świata
+1|Tlen|Pierwiastek o symbolu O
+1|Złoto|Pierwiastek o symbolu Au
+1|Żelazo|Pierwiastek o symbolu Fe
+1|Diament|Najtwardszy naturalny minerał w skali Mohsa
+1|Gepard|Najszybsze zwierzę lądowe na krótkim dystansie
+1|Struś|Największy żyjący ptak
+1|Nietoperz|Jedyny ssak zdolny do aktywnego lotu
+1|Sienkiewicz;Henryk Sienkiewicz|Autor „Quo vadis”
+1|Mickiewicz;Adam Mickiewicz|Autor „Dziadów”
+1|Matejko;Jan Matejko|Malarz „Bitwy pod Grunwaldem”
+1|Gniezno|Pierwsza stolica Polski
+1|Wenus|Najgorętsza planeta Układu Słonecznego
+1|Bajkał|Najgłębsze jezioro świata
+2|Śniardwy|Największe jezioro w Polsce
+2|Hańcza|Najgłębsze jezioro w Polsce
+2|Merkury|Planeta najbliższa Słońcu
+2|Azot|Gaz, którego w powietrzu jest najwięcej
+2|Wodór|Pierwiastek o liczbie atomowej 1
+2|Hel|Drugi pierwiastek układu okresowego
+2|Rtęć|Metal ciekły w temperaturze pokojowej
+2|Insulina|Hormon obniżający poziom cukru we krwi
+2|Skóra|Największy narząd człowieka
+2|Strzemiączko|Najmniejsza kość człowieka
+2|Dziobak|Ssak z dziobem, który składa jaja
+2|Modrzew|Krajowe drzewo iglaste gubiące igły na zimę
+2|Kilimandżaro|Najwyższa góra Afryki
+2|Aconcagua|Najwyższa góra Ameryki Południowej
+2|Grenlandia|Największa wyspa świata
+2|Kanał Sueski;Sueski|Łączy Morze Śródziemne z Czerwonym
+2|Gutenberg;Johannes Gutenberg|Wynalazca europejskiej ruchomej czcionki
+2|Fleming;Alexander Fleming|Odkrywca penicyliny
+2|Gagarin;Jurij Gagarin|Pierwszy człowiek w kosmosie
+2|Armstrong;Neil Armstrong|Pierwszy człowiek na Księżycu
+2|Tim Berners-Lee;Berners-Lee|Twórca World Wide Web
+2|Szafran|Przyprawa ze znamion krokusa
+2|Ciecierzyca|Podstawa hummusu
+3|Mitochondrium|„Elektrownia” komórki
+3|Ozyrys|Egipski bóg zmarłych i odrodzenia
+3|Hannibal|Przeprawił słonie przez Alpy
+3|Spartakus|Przywódca powstania niewolników w Rzymie
+3|Rubikon|Rzeka, którą Cezar przekroczył ze słowami o kościach
+3|Wolfram|Metal o najwyższej temperaturze topnienia
+3|Antarktyda|Największa pustynia Ziemi (licząc też zimne)
+3|Andy|Najdłuższe lądowe pasmo górskie
+3|Sublimacja|Przejście ciała stałego prosto w gaz
+3|Oksford;Uniwersytet Oksfordzki|Najstarszy uniwersytet w Anglii
+3|Reymont;Władysław Reymont|Nobel literacki dla autora „Chłopów”

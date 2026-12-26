@@ -113,6 +113,106 @@
   {
    "word": "Kibic",
    "pair": "Komentator"
+  },
+  {
+   "word": "Kamil Stoch",
+   "pair": "Dawid Kubacki"
+  },
+  {
+   "word": "Piotr Żyła",
+   "pair": "Maciej Kot"
+  },
+  {
+   "word": "Justyna Kowalczyk",
+   "pair": "Marit Bjørgen"
+  },
+  {
+   "word": "Anita Włodarczyk",
+   "pair": "Paweł Fajdek"
+  },
+  {
+   "word": "Bartosz Zmarzlik",
+   "pair": "Tomasz Gollob"
+  },
+  {
+   "word": "Hubert Hurkacz",
+   "pair": "Jerzy Janowicz"
+  },
+  {
+   "word": "Cristiano Ronaldo",
+   "pair": "Neymar"
+  },
+  {
+   "word": "Kylian Mbappé",
+   "pair": "Erling Haaland"
+  },
+  {
+   "word": "Real Madryt",
+   "pair": "Atlético"
+  },
+  {
+   "word": "Bayern Monachium",
+   "pair": "Borussia Dortmund"
+  },
+  {
+   "word": "Lech Poznań",
+   "pair": "Raków"
+  },
+  {
+   "word": "Usain Bolt",
+   "pair": "Carl Lewis"
+  },
+  {
+   "word": "Michael Jordan",
+   "pair": "LeBron James"
+  },
+  {
+   "word": "Mike Tyson",
+   "pair": "Muhammad Ali"
+  },
+  {
+   "word": "Michael Schumacher",
+   "pair": "Lewis Hamilton"
+  },
+  {
+   "word": "Spalona karta",
+   "pair": "Żółta kartka"
+  },
+  {
+   "word": "Rzut rożny",
+   "pair": "Aut"
+  },
+  {
+   "word": "Dogrywka",
+   "pair": "Karne"
+  },
+  {
+   "word": "Tie-break",
+   "pair": "Set"
+  },
+  {
+   "word": "Skocznia w Zakopanem",
+   "pair": "Planica"
+  },
+  {
+   "word": "Formuła 1",
+   "pair": "Rajd Dakar"
+  },
+  {
+   "word": "Igrzyska olimpijskie",
+   "pair": "Mistrzostwa świata"
+  },
+  {
+   "word": "Tour de Pologne",
+   "pair": "Tour de France"
+  },
+  {
+   "word": "Bramkarz",
+   "pair": "Obrońca"
+  },
+  {
+   "word": "Sędzia",
+   "pair": "Trener"
   }
  ]
 }

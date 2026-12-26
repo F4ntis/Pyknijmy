@@ -113,6 +113,106 @@
   {
    "word": "Kompot",
    "pair": "Oranżada"
+  },
+  {
+   "word": "Kotlet mielony",
+   "pair": "Pulpety"
+  },
+  {
+   "word": "Zrazy",
+   "pair": "Rolada"
+  },
+  {
+   "word": "Golonka",
+   "pair": "Żeberka"
+  },
+  {
+   "word": "Kaszanka",
+   "pair": "Salceson"
+  },
+  {
+   "word": "Kabanos",
+   "pair": "Parówka"
+  },
+  {
+   "word": "Pierogi z jagodami",
+   "pair": "Knedle"
+  },
+  {
+   "word": "Naleśniki",
+   "pair": "Racuchy"
+  },
+  {
+   "word": "Łazanki",
+   "pair": "Makaron"
+  },
+  {
+   "word": "Fasolka po bretońsku",
+   "pair": "Leczo"
+  },
+  {
+   "word": "Kapuśniak",
+   "pair": "Bigos"
+  },
+  {
+   "word": "Grochówka",
+   "pair": "Fasolowa"
+  },
+  {
+   "word": "Chłodnik",
+   "pair": "Mizeria"
+  },
+  {
+   "word": "Tatar",
+   "pair": "Carpaccio"
+  },
+  {
+   "word": "Ryba po grecku",
+   "pair": "Śledź pod pierzynką"
+  },
+  {
+   "word": "Sałatka jarzynowa",
+   "pair": "Śledzik"
+  },
+  {
+   "word": "Faworki",
+   "pair": "Pączki"
+  },
+  {
+   "word": "Szarlotka",
+   "pair": "Jabłecznik"
+  },
+  {
+   "word": "Karpatka",
+   "pair": "Kremówka"
+  },
+  {
+   "word": "Krówka",
+   "pair": "Toffi"
+  },
+  {
+   "word": "Bryndza",
+   "pair": "Twaróg"
+  },
+  {
+   "word": "Oranżada",
+   "pair": "Kompot"
+  },
+  {
+   "word": "Żubrówka",
+   "pair": "Nalewka"
+  },
+  {
+   "word": "Kasza gryczana",
+   "pair": "Kasza jaglana"
+  },
+  {
+   "word": "Proziaki",
+   "pair": "Podpłomyk"
+  },
+  {
+   "word": "Cebularz",
+   "pair": "Zapiekanka"
   }
  ]
 }

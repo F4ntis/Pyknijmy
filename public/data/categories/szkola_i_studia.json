@@ -121,6 +121,106 @@
   {
    "word": "Kapcie",
    "pair": "Klapki"
+  },
+  {
+   "word": "Kartkówka",
+   "pair": "Klasówka"
+  },
+  {
+   "word": "Wywiadówka",
+   "pair": "Zebranie"
+  },
+  {
+   "word": "Świadectwo",
+   "pair": "Dyplom"
+  },
+  {
+   "word": "Ściąga",
+   "pair": "Notatki"
+  },
+  {
+   "word": "Tablica",
+   "pair": "Rzutnik"
+  },
+  {
+   "word": "Piórnik",
+   "pair": "Teczka"
+  },
+  {
+   "word": "Kolokwium",
+   "pair": "Egzamin"
+  },
+  {
+   "word": "Poprawka",
+   "pair": "Warunek"
+  },
+  {
+   "word": "Dziekanat",
+   "pair": "Sekretariat"
+  },
+  {
+   "word": "Legitymacja",
+   "pair": "Dowód"
+  },
+  {
+   "word": "Stołówka",
+   "pair": "Bufet"
+  },
+  {
+   "word": "Korepetycje",
+   "pair": "Kurs"
+  },
+  {
+   "word": "Obrona",
+   "pair": "Sesja"
+  },
+  {
+   "word": "Kadry",
+   "pair": "Księgowość"
+  },
+  {
+   "word": "Urlop",
+   "pair": "Zwolnienie"
+  },
+  {
+   "word": "Spotkanie online",
+   "pair": "Telefon od szefa"
+  },
+  {
+   "word": "Deadline",
+   "pair": "Projekt"
+  },
+  {
+   "word": "Open space",
+   "pair": "Home office"
+  },
+  {
+   "word": "Ekspres do kawy",
+   "pair": "Czajnik"
+  },
+  {
+   "word": "Zakupy",
+   "pair": "Sprzątanie"
+  },
+  {
+   "word": "Pralka",
+   "pair": "Zmywarka"
+  },
+  {
+   "word": "Pilot",
+   "pair": "Telefon"
+  },
+  {
+   "word": "Rachunki",
+   "pair": "Paragon"
+  },
+  {
+   "word": "Korek na drodze",
+   "pair": "Spóźniony autobus"
+  },
+  {
+   "word": "Drzemka",
+   "pair": "Alarm"
   }
  ]
 }

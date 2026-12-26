@@ -129,6 +129,126 @@
   {
    "word": "Bóbr",
    "pair": "Wydra"
+  },
+  {
+   "word": "Tygrys",
+   "pair": "Lampart"
+  },
+  {
+   "word": "Wilk",
+   "pair": "Kojot"
+  },
+  {
+   "word": "Hipopotam",
+   "pair": "Nosorożec"
+  },
+  {
+   "word": "Kangur",
+   "pair": "Koala"
+  },
+  {
+   "word": "Panda",
+   "pair": "Koala"
+  },
+  {
+   "word": "Foka",
+   "pair": "Mors"
+  },
+  {
+   "word": "Wieloryb",
+   "pair": "Kaszalot"
+  },
+  {
+   "word": "Ośmiornica",
+   "pair": "Kalmar"
+  },
+  {
+   "word": "Żółw",
+   "pair": "Ślimak"
+  },
+  {
+   "word": "Jaszczurka",
+   "pair": "Kameleon"
+  },
+  {
+   "word": "Jastrząb",
+   "pair": "Sokół"
+  },
+  {
+   "word": "Gołąb",
+   "pair": "Wróbel"
+  },
+  {
+   "word": "Kura",
+   "pair": "Indyk"
+  },
+  {
+   "word": "Kaczka",
+   "pair": "Gęś"
+  },
+  {
+   "word": "Krowa",
+   "pair": "Byk"
+  },
+  {
+   "word": "Koza",
+   "pair": "Owca"
+  },
+  {
+   "word": "Wielbłąd",
+   "pair": "Lama"
+  },
+  {
+   "word": "Goryl",
+   "pair": "Szympans"
+  },
+  {
+   "word": "Leniwiec",
+   "pair": "Koala"
+  },
+  {
+   "word": "Szop pracz",
+   "pair": "Borsuk"
+  },
+  {
+   "word": "Wydra",
+   "pair": "Bóbr"
+  },
+  {
+   "word": "Kret",
+   "pair": "Ryjówka"
+  },
+  {
+   "word": "Nietoperz",
+   "pair": "Wiewiórka"
+  },
+  {
+   "word": "Chomik",
+   "pair": "Świnka morska"
+  },
+  {
+   "word": "Flaming",
+   "pair": "Czapla"
+  },
+  {
+   "word": "Meduza",
+   "pair": "Ukwiał"
+  },
+  {
+   "word": "Biedronka",
+   "pair": "Żuk"
+  },
+  {
+   "word": "Komar",
+   "pair": "Mucha"
+  },
+  {
+   "word": "Dzik",
+   "pair": "Świnia"
+  },
+  {
+   "word": "Jeleń",
+   "pair": "Sarna"
   }
  ]
 }

@@ -5,7 +5,9 @@ import { GAMES } from '../games';
 import type { PackIndex } from '../games/popsauce';
 import { TEAM_NAMES, teamsOf } from '../games/teams';
 import { ALPHABET, type PmSets } from '../games/panstwaMiasta';
+import { getLook, saveLook, TITLES } from '../core/profile';
 import { chip, h, keyed, textInput } from './dom';
+import { lookEditor, settingsButton } from './profile';
 
 interface Catalog {
   categories: { id: string; name: string; isSpecial?: boolean }[];
@@ -67,15 +69,28 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   });
   const start = h('div', { class: 'stack' });
 
-  const el = h('main', { class: 'page stack' },
-    h('section', { class: 'card stack center' },
-      h('div', { class: 'muted' }, 'Kod pokoju'), h('div', { class: 'code' }, session.roomCode), h('div', { class: 'wrap middle' }, share, copy)),
-    h('section', { class: 'card stack' }, heading, players, nickForm, h('div', { class: 'muted' }, 'Twój kolor'), colors),
-    h('section', { class: 'card stack' }, h('h2', {}, isHost ? 'Wybierz grę' : 'Gra wybrana przez Hosta'), games, rules, options, customForm),
-    start,
-    h('button', { type: 'button', class: 'exit', onClick: () => {
-      if (!isHost || confirm('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.')) exit();
-    } }, '🚪 Wyjdź do strony głównej'));
+  const profile = h('details', { class: 'card profile' },
+    h('summary', {}, '🎨 Mój wygląd'),
+    h('div', { class: 'stack' }, nickForm, h('div', { class: 'muted' }, 'Kolor'), colors,
+      lookEditor(getLook(), (look) => {
+        saveLook(look);
+        const me = state.players.find((p) => p.id === session.playerId);
+        if (me) session.send({ type: 'SET_PROFILE', nick: me.nick, look });
+      })));
+
+  const el = h('main', { class: 'page lobby' },
+    h('div', { class: 'stack side' },
+      h('section', { class: 'card stack center' },
+        h('div', { class: 'muted' }, 'Kod pokoju'), h('div', { class: 'code' }, session.roomCode), h('div', { class: 'wrap middle' }, share, copy)),
+      h('section', { class: 'card stack' }, heading, players),
+      profile,
+      h('div', { class: 'row middle' }, settingsButton(),
+        h('button', { type: 'button', class: 'exit', onClick: () => {
+          if (!isHost || confirm('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.')) exit();
+        } }, '🚪 Wyjdź'))),
+    h('div', { class: 'stack main' },
+      h('section', { class: 'card stack' }, h('h2', {}, isHost ? 'Wybierz grę' : 'Gra wybrana przez Hosta'), games, rules, options, customForm),
+      start));
   start.className = 'startbar';
 
   const set = (settings: Partial<RoomSettings>) => session.send({ type: 'UPDATE_SETTINGS', settings });
@@ -178,7 +193,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
     const me = state.players.find((p) => p.id === session.playerId);
     if (me && document.activeElement !== nick) nick.value = me.nick;
     keyed(players, state.players, () => state.players.map((p) =>
-      h('div', { class: 'row between' }, chip(p, p.isHost ? h('span', { title: 'Host' }, '👑') : null),
+      h('div', { class: 'member-card' }, h('div', { class: 'who' }, chip(p, p.isHost ? h('span', { title: 'Host' }, '👑') : null),
+          TITLES[p.title] ? h('small', { class: 'muted' }, TITLES[p.title]) : null),
         isHost && !p.isHost && h('button', { class: 'small', 'aria-label': `Usuń gracza ${p.nick}`, onClick: () => session.send({ type: 'KICK_PLAYER', targetPlayerId: p.id }) }, '✕'))));
     const taken = state.players.filter((p) => p.id !== session.playerId).map((p) => p.colorIndex);
     keyed(colors, [taken, me?.colorIndex], () => Array.from({ length: 15 }, (_, i) =>
@@ -198,7 +214,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
     keyed(options, [s, catalog, s.gameId === 'szyfranci' ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
     customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];
-    el.className = `page stack ${def.theme}`;
+    el.className = `page lobby ${def.theme}`;
     const count = state.players.filter((p) => p.connected).length;
     keyed(start, [s.gameId, count], () => [
       isHost

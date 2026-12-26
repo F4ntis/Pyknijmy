@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 2;
+export const PROTOCOL_VERSION = 3;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -43,6 +43,9 @@ export interface PlayerPublic {
   id: string;              // crypto.randomUUID()
   slot: number;            // 1..15 (dla daltonistów i stałej kolejności)
   nick: string;            // 2..18 znaków
+  avatar: number;          // indeks w AVATARS, -1 = numer
+  shape: number;
+  title: number;
   colorIndex: number;      // 0..14 (indeks z palety WCAG AA)
   stat: GameStat;          // wynik w aktualnie wybranej grze
   connected: boolean;
@@ -114,8 +117,10 @@ export type ClientMessage =
       nick: string;
       preferredColorIndex?: number;
       password?: string;
+      look?: unknown;
     }
-  | { type: 'SET_PROFILE'; nick: string }
+  | { type: 'SET_PROFILE'; nick: string; look?: unknown }
+  | { type: 'REACT'; emoji: number }
   | { type: 'PICK_COLOR'; colorIndex: number }
   | { type: 'UPDATE_SETTINGS'; settings: Partial<RoomSettings> }
   | { type: 'START_GAME' }
@@ -151,6 +156,7 @@ export type ServerMessage =
       publicState: PublicRoomState;
     }
   | { type: 'PRIVATE_STATE'; privateState: PrivatePlayerState }
+  | { type: 'REACTION'; playerId: string; emoji: number }
   | { type: 'ERROR'; code: ErrorCode; message: string }
   | { type: 'PONG'; clientSentAt: number; hostNow: number }
   | { type: 'ROOM_CLOSED'; reason: string }

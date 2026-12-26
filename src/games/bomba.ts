@@ -1,3 +1,4 @@
+import { vibrate } from '../core/profile';
 import { normalizePL } from '../core/normalize';
 import { play } from '../core/sound';
 import { captureTyping, chip, flash, h, keyed, muteButton, textInput } from '../ui/dom';
@@ -242,7 +243,7 @@ function view(): GameView {
         input.value = '';
         if (myTurn) {
           input.focus();
-          navigator.vibrate?.(200);
+          vibrate();
         }
       }
       const now = { explosions: pub.explosions, word: pub.lastWord, reject: pub.reject?.n ?? 0, mine: myTurn };

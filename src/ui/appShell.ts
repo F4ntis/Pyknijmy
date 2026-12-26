@@ -7,6 +7,9 @@ import type { GameView, ViewContext } from '../games/common';
 import { GAMES } from '../games';
 import { h, keyed, textInput } from './dom';
 import { errorScreen } from './errors';
+import { getLook, saveLook } from '../core/profile';
+import { lookEditor, settingsButton } from './profile';
+import { reactions } from './reactions';
 import { lobbyView } from './lobby';
 import { confetti, podium, rankingList, scoreboard } from './scoreboard';
 
@@ -21,7 +24,8 @@ export function startApp(root: HTMLElement): void {
 
   const toast = h('div', { class: 'toast', role: 'status', hidden: true });
   const stage = h('div');
-  root.append(stage, toast);
+  const react = reactions((emoji) => session?.send({ type: 'REACT', emoji }));
+  root.append(stage, react.el, toast);
   let toastTimer = 0;
   const notify = (text: string) => {
     toast.textContent = text;
@@ -33,6 +37,7 @@ export function startApp(root: HTMLElement): void {
   function show(name: string, el: () => Node): void {
     if (screen === name) return;
     screen = name;
+    react.el.hidden = !(name === 'lobby' || name === 'final' || name.startsWith('play:'));
     document.getElementById('about')?.toggleAttribute('hidden', name !== 'home');
     cancelAnimationFrame(frame);
     game?.view.destroy?.();
@@ -62,7 +67,7 @@ export function startApp(root: HTMLElement): void {
   function homeScreen(prefill: string): HTMLElement {
     const nick = textInput({ maxlength: 18, value: load('partyhub_nick') ?? '', placeholder: 'np. Kuba', enterkeyhint: 'next' });
     const code = textInput({ maxlength: 5, value: prefill, placeholder: 'ABCDE', class: 'codeinput', autocapitalize: 'characters' });
-    const password = textInput({ type: 'password', maxlength: 30, placeholder: 'opcjonalne' });
+    const password = textInput({ type: 'password', maxlength: 30, placeholder: 'opcjonalne', 'aria-label': 'Hasło do nowego pokoju' });
     const needNick = () => {
       if (nick.value.trim().length >= 2) {
         save('partyhub_nick', nick.value.trim());
@@ -97,8 +102,11 @@ export function startApp(root: HTMLElement): void {
         h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 }))),
       h('div', { class: 'game-strip' }, Object.values(GAMES).map((g) =>
         h('span', { class: `tag ${g.theme}` }, h('span', { class: 'emoji', 'aria-hidden': 'true' }, g.icon), g.name))),
-      h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick), joinForm),
-      h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Hasło do nowego pokoju'), password), create),
+      h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick),
+        h('details', { class: 'profile' }, h('summary', {}, '🎨 Mój wygląd'), lookEditor(getLook(), saveLook)), joinForm),
+      h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, 'albo załóż własny pokój'), create,
+        h('details', {}, h('summary', {}, '🔒 Pokój z hasłem'), password)),
+      h('div', { class: 'row middle' }, settingsButton()),
       h('footer', { class: 'muted center' }, 'Słownik: ',
         h('a', { href: 'https://sjp.pl/sl/growy/', target: '_blank', rel: 'noopener' }, 'SJP.PL'),
         ' (CC BY 4.0) · Font: Nunito (OFL)'));
@@ -143,6 +151,7 @@ export function startApp(root: HTMLElement): void {
   function attach(s: Session): void {
     if (!s.isHost) save('partyhub_last_room', s.roomCode);
     s.onChange = () => s === session && render(s);
+    s.onReaction = (id, emoji) => s === session && react.show(s.state?.players.find((p) => p.id === id), emoji);
     void s.start();
   }
 
@@ -243,7 +252,8 @@ export function startApp(root: HTMLElement): void {
     const g = game!;
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
       h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
-      s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ')
+      h('div', { class: 'top-actions' }, settingsButton(),
+        s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ'))
     ]);
     g.board.update(state.players, s.playerId, id);
     // Stan prywatny musi pochodzić z tej samej rundy co publiczny.

@@ -1,4 +1,5 @@
 import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type GameId, type GameStat, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
+import { cleanLook, REACTIONS } from './profile';
 import { MAX_PACKET_BYTES, type ConnectionHandlers, type Link } from './network';
 import { GAMES } from '../games';
 import { shuffle, type BasePlugin } from '../games/common';
@@ -64,6 +65,7 @@ export class RoomHost {
   private starting = false;
   private impostorCountTouched = false;
   private tickTimer: number;
+  private nextReaction = new Map<string, number>();
   notice: (text: string) => void = () => {};
 
   constructor(
@@ -150,6 +152,7 @@ export class RoomHost {
       seat.link = link;
       seat.lastSeen = performance.now();
       existing.connected = true;
+      Object.assign(existing, cleanLook(msg.look));
       this.plugin?.onPlayerRejoin(id);
     } else {
       if (!isHost && this.password && msg.password !== this.password) return reject('WRONG_PASSWORD', 'Złe hasło.');
@@ -161,6 +164,7 @@ export class RoomHost {
         slot,
         nick: this.uniqueNick(cleanNick(msg.nick), id),
         colorIndex: this.pickColor(msg.preferredColorIndex, id),
+        ...cleanLook(msg.look),
         stat: {},
         connected: true,
         isHost,
@@ -217,7 +221,16 @@ export class RoomHost {
         return;
       case 'SET_PROFILE':
         me.nick = this.uniqueNick(cleanNick(msg.nick), id);
+        if (msg.look) Object.assign(me, cleanLook(msg.look));
         break;
+      case 'REACT': {
+        // Tylko przekazujemy dalej; stan gry się nie zmienia.
+        const now = performance.now();
+        if (!Number.isInteger(msg.emoji) || !REACTIONS[msg.emoji] || now < (this.nextReaction.get(id) ?? 0)) return;
+        this.nextReaction.set(id, now + 1500);
+        for (const seat of this.seats.values()) seat.link?.send({ type: 'REACTION', playerId: id, emoji: msg.emoji } satisfies ServerMessage);
+        return;
+      }
       case 'PICK_COLOR':
         if (this.pickColor(msg.colorIndex, id) !== msg.colorIndex) return;
         me.colorIndex = msg.colorIndex;
