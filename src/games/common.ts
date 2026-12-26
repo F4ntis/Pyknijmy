@@ -18,6 +18,7 @@ export abstract class BasePlugin<TPublic extends { stage: string } = BaseView, T
   protected rounds = 1;
   private deadline = new Deadline();
   private delta: ScoreDelta = {};
+  private waiting: string[] = [];
 
   init(players: PlayerPublic[], settings: RoomSettings, pool: unknown): void {
     this.settings = settings;
@@ -32,6 +33,19 @@ export abstract class BasePlugin<TPublic extends { stage: string } = BaseView, T
   abstract getPublicView(): TPublic;
   abstract getPrivateView(playerId: string): TPrivate;
 
+  onPlayerJoin(playerId: string): void {
+    if (!this.ids.includes(playerId)) this.waiting.push(playerId);
+  }
+  spectators(): string[] {
+    return this.waiting;
+  }
+  /** Gra woła to na początku rundy; zwraca właśnie dopisanych. */
+  protected admit(): string[] {
+    const added = this.waiting.filter((id) => !this.away.has(id));
+    this.waiting = this.waiting.filter((id) => !added.includes(id));
+    this.ids.push(...added);
+    return added;
+  }
   onPlayerLeave(playerId: string): void {
     this.away.add(playerId);
   }

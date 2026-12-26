@@ -24,6 +24,8 @@ export class Session {
   private heartbeat = 0;
   private closed = false;
   private retries = 0;
+  private unanswered = 0;
+  private connecting = false;
   private syncRequested = false;
   private drawing: { roundId: string; ops: DrawOp[] } = { roundId: '', ops: [] };
   private drawListener: ((ops: DrawOp[], reset: boolean) => void) | null = null;
@@ -38,6 +40,27 @@ export class Session {
   }
 
   async start(): Promise<void> {
+    if (this.connecting) return;
+    this.connecting = true;
+    try {
+      await this.open();
+    } finally {
+      this.connecting = false;
+    }
+  }
+
+  /** Po odblokowaniu telefonu lub powrocie do karty. */
+  resume(): void {
+    if (this.closed || this.connecting) return;
+    this.unanswered = 0;
+    if (this.status === 'error') {
+      if (this.error !== 'HOST_CLOSED' && this.error !== 'NETWORK' && this.error !== 'NAT_TIMEOUT') return;
+      this.retries = 0;
+      void this.start();
+    } else this.ping();
+  }
+
+  private async open(): Promise<void> {
     this.status = this.state ? 'reconnecting' : 'connecting';
     this.error = null;
     this.onChange();
@@ -60,10 +83,19 @@ export class Session {
       });
       for (let i = 0; i < 5; i++) setTimeout(() => this.ping(), i * 120);
       clearInterval(this.heartbeat);
-      this.heartbeat = window.setInterval(() => this.ping(), 5000);
+      this.unanswered = 0;
+      // Host może zniknąć po cichu; liczymy pingi bez odpowiedzi (uśpiony telefon ich nie nalicza).
+      this.heartbeat = window.setInterval(() => {
+        if (!this.isHost && ++this.unanswered > 3) {
+          this.link?.close();
+          return this.lost();
+        }
+        this.ping();
+      }, 5000);
     } catch (e) {
       if (this.closed) return;
       const reason = e instanceof ConnectError ? e.reason : 'NETWORK';
+      // Ponawiamy po tej funkcji, żeby `connecting` było już zwolnione (retry ma opóźnienie).
       if (this.state) this.retry();
       else this.fail(reason);
     }
@@ -131,9 +163,9 @@ export class Session {
     else this.fail('NAT_TIMEOUT');
   }
 
-  /** 3 próby co 2 s. */
+  /** 10 prób co 2 s — tyle wystarcza Hostowi na odświeżenie karty. */
   private retry(): void {
-    if (this.retries >= 3) return this.fail('HOST_CLOSED');
+    if (this.retries >= 10) return this.fail('HOST_CLOSED');
     this.retries++;
     this.status = 'reconnecting';
     this.onChange();
@@ -190,6 +222,7 @@ export class Session {
         this.onReaction(msg.playerId, msg.emoji);
         return;
       case 'PONG':
+        this.unanswered = 0;
         this.clock.sample(msg.clientSentAt, msg.hostNow);
         return;
       case 'ERROR':

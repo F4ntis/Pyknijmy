@@ -52,6 +52,7 @@ class Bomba extends BasePlugin<Pub, null> {
   }
 
   private startMatch(round: number): void {
+    this.admit();
     const playing = this.present();
     if (round > this.rounds || playing.length < 2) return this.setPhase('scoreboard');
     this.roundNo = round;

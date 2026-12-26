@@ -239,5 +239,17 @@ if (existsSync(screens)) {
     })));
 }
 
+// --- Wolne gry: screeny z Wikimedia Commons (patrz scripts/commons_screeny.mjs) ---
+const free = `${root}scripts/popsauce/wolne.json`;
+if (existsSync(free)) {
+  pack('wolne_gry', 'Wolne gry', JSON.parse(readFileSync(free, 'utf8')).map((s) => {
+    const data = readFileSync(`${root}scripts/popsauce/wolne/${s.file}`);
+    return item(s.answer, s.aliases, 2, {
+      type: 'image', question: 'Z jakiej gry to scena?', file: image('wolne', s.file, data, s.file.split('.').pop()),
+      license: s.license, author: s.author, sourceUrl: s.sourceUrl
+    });
+  }));
+}
+
 writeFileSync(`${root}public/data/popsauce/index.json`, JSON.stringify({ packs }, null, 1));
 console.log(packs.map((p) => `${p.id}: ${p.count}`).join(', '), '| razem', packs.reduce((s, p) => s + p.count, 0));

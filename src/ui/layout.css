@@ -495,3 +495,6 @@ button { overflow-wrap: break-word; }
   .topbar .timer { font-size: 1.6rem; min-width: 2.2em; }
 }
 @media (min-width: 1024px) { .play .topbar > div:first-child { justify-content: start; grid-template-columns: auto auto; flex: 0 1 auto; } }
+
+/* Widz: dołączył w trakcie gry. */
+.spectating::before { content: '👀 Oglądasz — dołączysz od następnej rundy'; display: block; text-align: center; font-weight: 800; padding: 8px; }

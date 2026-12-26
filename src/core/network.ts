@@ -68,8 +68,9 @@ export interface HostPeer {
   destroy(): void;
 }
 
-export function createHostPeer(accept: (link: Link) => ConnectionHandlers, attempts = 3): Promise<HostPeer> {
-  const code = randomRoomCode();
+/** `wanted` = przywracamy pokój pod starym kodem; serwer może go jeszcze chwilę trzymać. */
+export function createHostPeer(accept: (link: Link) => ConnectionHandlers, wanted?: string, attempts = wanted ? 15 : 3): Promise<HostPeer> {
+  const code = wanted ?? randomRoomCode();
   return new Promise((resolve, reject) => {
     const peer = new Peer(ROOM_PREFIX + code, peerOptions());
     const timer = setTimeout(() => {
@@ -102,7 +103,7 @@ export function createHostPeer(accept: (link: Link) => ConnectionHandlers, attem
       if (err.type === 'unavailable-id' && attempts > 1) {
         clearTimeout(timer);
         peer.destroy();
-        createHostPeer(accept, attempts - 1).then(resolve, reject);
+        setTimeout(() => createHostPeer(accept, wanted, attempts - 1).then(resolve, reject), wanted ? 2000 : 0);
       } else if (!peer.open) {
         clearTimeout(timer);
         peer.destroy();

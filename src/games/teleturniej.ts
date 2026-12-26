@@ -1,89 +1,139 @@
 import { play } from '../core/sound';
-import { h, keyed, muteButton } from '../ui/dom';
+import { h, keyed, muteButton, textInput } from '../ui/dom';
 import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { isCorrect, pickQuiz, rankCloser, speedPoints, streakFactor, type NumberQuestion, type Question, type Quiz } from './quiz';
 
-const TIMES = { intro: 4000, abcd: 15_000, buzz: 15_000, answer: 8000, bet: 12_000, wager: 20_000, reveal: 4500 };
-const ROUNDS = [
-  { name: 'Runda 1: ABCD', rule: 'Odpowiadają wszyscy. Szybsi dostają więcej.' },
-  { name: 'Runda 2: Kto pierwszy', rule: 'Wciśnij przycisk i odpowiedz. Błąd kosztuje 100 pkt.' },
-  { name: 'Runda 3: Stawka', rule: 'Znasz kategorię — obstaw punkty przed pytaniem.' }
+const TIMES = { intro: 4000, abcd: 15_000, closer: 25_000, answer: 12_000, bet: 12_000, wager: 20_000, reveal: 6500, podium: 6000, after: 8000 };
+/** Co tyle odsłania się kolejne słowo pytania. */
+const WORD_MS = 420;
+/** Tyle Host czeka na inne zgłoszenia, zanim wybierze najszybsze. */
+const BUZZ_WINDOW_MS = 300;
+const MIN_REACTION_MS = 150;
+
+export const ROUNDS = [
+  { name: 'ABCD na czas', rule: 'Odpowiadają wszyscy. Trudniejsze i szybsze odpowiedzi dają więcej.' },
+  { name: 'Odsłaniane pytanie', rule: 'Zgłoś się i wpisz odpowiedź. Im wcześniej, tym więcej; błąd to -100.' },
+  { name: 'Bliżej wygrywa', rule: 'Podaj liczbę. Punktują najbliżsi: 200, 120 i 60.' },
+  { name: 'Finał: stawka', rule: 'Znasz kategorię — obstaw punkty przed trudnym pytaniem.' }
 ];
 
-interface Question {
-  c: string;
-  q: string;
-  /** Pierwsza odpowiedź jest poprawna. */
-  a: string[];
-}
 type Lamp = 'idle' | 'ready' | 'good' | 'bad' | 'buzz';
 interface Pub {
-  stage: 'intro' | 'bet' | 'playing' | 'answer' | 'reveal' | 'scoreboard';
+  stage: 'intro' | 'bet' | 'playing' | 'answer' | 'reveal' | 'podium' | 'scoreboard';
   round: number;
   no: number;
   of: number;
   category: string;
+  level: number;
   question: string | null;
   options: string[] | null;
-  correct: number | null;
+  /** Po odsłonięciu: poprawna odpowiedź i wyjaśnienie. */
+  answer: string | null;
+  note: string | null;
+  unit: string | null;
+  guesses: [string, number][];
   buzzer: string | null;
-  desks: { id: string; score: number; lamp: Lamp; delta: number }[];
+  desks: { id: string; score: number; lamp: Lamp; delta: number; streak: number }[];
 }
 interface Priv {
   choice: number | null;
+  guess: number | null;
   locked: boolean;
   stake: number | null;
   stakes: number[];
 }
 
-class Teleturniej extends BasePlugin<Pub, Priv> {
+/** Pytania już zadane w tej karcie (u Hosta), żeby kolejne gry ich nie powtarzały. */
+const used = new Set<string>();
+
+export class Teleturniej extends BasePlugin<Pub, Priv> {
   id = 'teleturniej' as const;
-  private queue: Question[] = [];
-  private current!: Question;
-  private options: string[] = [];
-  private stage: Pub['stage'] = 'intro';
-  private index = 0;
+  private quiz!: Quiz;
+  private plan: { kind: number; n: number }[] = [];
+  private step = 0;
   private per = 5;
+  private stage: Pub['stage'] = 'intro';
+  private options: string[] = [];
+  private words: string[] = [];
+  private shown = 0;
+  private nextWordAt = 0;
+  private claims: { id: string; t: number }[] = [];
+  private claimsUntil = 0;
+  private askedAt = 0;
+  private buzzer: string | null = null;
   private scores = new Map<string, number>();
   private deltas = new Map<string, number>();
   private choices = new Map<string, number>();
+  private guesses = new Map<string, number>();
   private stakes = new Map<string, number>();
+  private streaks = new Map<string, number>();
   private locked = new Set<string>();
-  private buzzer: string | null = null;
 
   protected setup(pool: unknown): void {
     this.per = [3, 5, 8].includes(this.settings.roundsCount) ? this.settings.roundsCount : 5;
-    this.queue = shuffle(pool as Question[]).slice(0, this.per * 3);
-    this.rounds = this.queue.length;
+    this.quiz = pickQuiz(pool as { questions: Question[]; numbers: NumberQuestion[] }, this.settings, this.per, used);
+    this.plan = this.settings.ttRounds.flatMap((kind) => Array.from({ length: this.per }, (_, n) => ({ kind, n })));
+    this.rounds = this.plan.length;
     this.prepare(0);
   }
 
   private get kind(): number {
-    return Math.floor(this.index / this.per);
+    return this.plan[this.step].kind;
+  }
+
+  private get current(): Question & NumberQuestion {
+    const { kind, n } = this.plan[this.step];
+    return this.quiz[kind][n] as Question & NumberQuestion;
   }
 
   private go(stage: Pub['stage'], ms: number): void {
     this.stage = stage;
-    this.setPhase(stage === 'intro' ? 'preload' : stage === 'reveal' ? 'reveal' : stage === 'scoreboard' ? 'scoreboard' : 'playing', ms);
+    this.setPhase(stage === 'intro' ? 'preload' : stage === 'reveal' || stage === 'podium' ? 'reveal' : stage === 'scoreboard' ? 'scoreboard' : 'playing', ms);
   }
 
-  private prepare(index: number): void {
-    if (index >= this.queue.length) return this.go('scoreboard', 0);
-    this.index = index;
-    this.roundNo = index + 1;
-    this.current = this.queue[index];
-    this.options = shuffle(this.current.a);
+  private prepare(step: number): void {
+    if (step >= this.plan.length) return this.go('scoreboard', 0);
+    this.admit();
+    this.step = step;
+    this.roundNo = step + 1;
+    this.options = this.current.a ? shuffle(this.current.a) : [];
+    this.words = this.current.q.split(' ');
+    this.shown = 0;
     this.choices.clear();
+    this.guesses.clear();
     this.stakes.clear();
     this.deltas.clear();
     this.locked.clear();
+    this.claims = [];
     this.buzzer = null;
-    if (index % this.per === 0) this.go('intro', TIMES.intro);
-    else this.ask();
+    if (this.plan[step].n === 0) this.go('intro', TIMES.intro);
+    else this.begin();
   }
 
-  private ask(): void {
-    if (this.kind === 2) this.go('bet', TIMES.bet);
-    else this.go('playing', this.kind === 0 ? TIMES.abcd : TIMES.buzz);
+  private begin(): void {
+    if (this.kind === 3) return this.go('bet', TIMES.bet);
+    this.askedAt = performance.now();
+    if (this.kind === 1) {
+      this.shown = 1;
+      this.nextWordAt = this.askedAt + WORD_MS;
+    }
+    this.go('playing', this.kind === 0 ? TIMES.abcd : this.kind === 2 ? TIMES.closer : this.words.length * WORD_MS + TIMES.after);
+  }
+
+  override tick(): boolean {
+    if (this.kind !== 1 || this.stage !== 'playing') return false;
+    const now = performance.now();
+    if (this.claims.length && now >= this.claimsUntil) {
+      // Wygrywa najkrótszy czas reakcji zmierzony na ekranie gracza, nie najszybsze łącze.
+      this.buzzer = this.claims.sort((a, b) => a.t - b.t)[0].id;
+      this.claims = [];
+      this.go('answer', TIMES.answer);
+      return true;
+    }
+    if (this.claims.length || this.shown >= this.words.length || now < this.nextWordAt) return false;
+    this.shown++;
+    this.nextWordAt = now + WORD_MS;
+    return true;
   }
 
   private stakesFor(id: string): number[] {
@@ -97,42 +147,63 @@ class Teleturniej extends BasePlugin<Pub, Priv> {
     this.award(id, { points: delta });
   }
 
+  /** Dobra odpowiedź przedłuża serię i korzysta z jej mnożnika. */
+  private correct(id: string, base: number): void {
+    const streak = (this.streaks.get(id) ?? 0) + 1;
+    this.streaks.set(id, streak);
+    this.change(id, Math.round(base * streakFactor(streak)));
+  }
+
   private reveal(): void {
-    if (this.kind === 2) {
-      for (const [id, stake] of this.stakes) {
-        this.change(id, this.options[this.choices.get(id) ?? -1] === this.current.a[0] ? stake : -stake);
-      }
+    if (this.kind === 0) {
+      for (const id of this.ids) if (this.choices.has(id) && this.options[this.choices.get(id)!] !== this.current.a[0]) this.streaks.set(id, 0);
+    } else if (this.kind === 2) {
+      for (const [id, pts] of rankCloser(this.guesses, this.current.n)) this.change(id, pts);
+    } else if (this.kind === 3) {
+      for (const [id, stake] of this.stakes) this.change(id, this.options[this.choices.get(id) ?? -1] === this.current.a[0] ? stake : -stake);
     }
     this.go('reveal', TIMES.reveal);
   }
 
   onTimerEnd(): void {
-    if (this.stage === 'intro') this.ask();
-    else if (this.stage === 'bet') this.go('playing', TIMES.wager);
-    else if (this.stage === 'playing') this.reveal();
+    if (this.stage === 'intro') this.begin();
+    else if (this.stage === 'bet') {
+      this.askedAt = performance.now();
+      this.go('playing', TIMES.wager);
+    } else if (this.stage === 'playing') this.reveal();
     else if (this.stage === 'answer') this.miss(this.buzzer!);
-    else if (this.stage === 'reveal') this.prepare(this.index + 1);
+    else if (this.stage === 'reveal') {
+      const last = this.plan[this.step].n === this.per - 1;
+      if (last && this.step + 1 < this.plan.length) this.go('podium', TIMES.podium);
+      else this.prepare(this.step + 1);
+    } else if (this.stage === 'podium') this.prepare(this.step + 1);
   }
 
-  /** Błąd w „Kto pierwszy”: minus punkty i pytanie wraca do pozostałych. */
+  /** Błąd przy odsłanianym pytaniu: minus punkty i pytanie wraca do pozostałych. */
   private miss(id: string): void {
     this.change(id, -100);
+    this.streaks.set(id, 0);
     this.locked.add(id);
     this.buzzer = null;
-    if (this.present().every((p) => this.locked.has(p))) this.reveal();
-    else this.go('playing', 10_000);
+    if (this.present().every((p) => this.locked.has(p))) return this.reveal();
+    this.nextWordAt = performance.now() + WORD_MS;
+    this.go('playing', (this.words.length - this.shown) * WORD_MS + TIMES.after);
   }
 
   private checkAll(): void {
     const all = this.present();
-    if (this.stage === 'bet' && all.every((id) => this.stakes.has(id))) this.go('playing', TIMES.wager);
-    else if (this.stage === 'playing' && this.kind !== 1 && all.every((id) => this.choices.has(id))) this.reveal();
+    const answered = this.kind === 2 ? this.guesses : this.choices;
+    if (this.stage === 'bet' && all.every((id) => this.stakes.has(id))) {
+      this.askedAt = performance.now();
+      this.go('playing', TIMES.wager);
+    } else if (this.stage === 'playing' && this.kind !== 1 && all.every((id) => answered.has(id))) this.reveal();
     else if (this.stage === 'playing' && this.kind === 1 && all.every((id) => this.locked.has(id))) this.reveal();
   }
 
   onPlayerAction(playerId: string, action: string, payload: unknown): boolean {
     if (!this.ids.includes(playerId)) return false;
-    const v = Number((payload as { v?: unknown } | null)?.v);
+    const data = (payload ?? {}) as { v?: unknown; t?: unknown; text?: unknown };
+    const v = Number(data.v);
     if (action === 'stake' && this.stage === 'bet' && !this.stakes.has(playerId)) {
       const stake = this.stakesFor(playerId)[v];
       if (stake === undefined) return false;
@@ -141,23 +212,33 @@ class Teleturniej extends BasePlugin<Pub, Priv> {
       return true;
     }
     if (action === 'buzz' && this.kind === 1 && this.stage === 'playing' && !this.locked.has(playerId)) {
-      this.buzzer = playerId;
-      this.go('answer', TIMES.answer);
-      return true;
+      const t = Number(data.t);
+      const now = performance.now();
+      // Czas z telefonu nie może być ujemny, „natychmiastowy” ani dłuższy niż u Hosta.
+      if (!(t >= MIN_REACTION_MS && t <= now - this.askedAt + 500) || this.claims.some((c) => c.id === playerId)) return false;
+      if (!this.claims.length) this.claimsUntil = now + BUZZ_WINDOW_MS;
+      this.claims.push({ id: playerId, t });
+      return false;
     }
-    if (action !== 'answer' || !Number.isInteger(v) || v < 0 || v > 3) return false;
-    if (this.stage === 'answer' && playerId === this.buzzer) {
-      this.choices.set(playerId, v);
-      if (this.options[v] === this.current.a[0]) {
-        this.change(playerId, 200);
+    if (action === 'type' && this.stage === 'answer' && playerId === this.buzzer) {
+      if (!isCorrect(String(data.text ?? '').slice(0, 60), this.current)) this.miss(playerId);
+      else {
+        this.correct(playerId, 100 + Math.round(200 * (1 - this.shown / this.words.length)));
         this.go('reveal', TIMES.reveal);
-      } else this.miss(playerId);
+      }
       return true;
     }
-    if (this.stage !== 'playing' || this.kind === 1 || this.choices.has(playerId)) return false;
+    if (this.stage !== 'playing') return false;
+    if (action === 'guess' && this.kind === 2 && !this.guesses.has(playerId)) {
+      if (!Number.isFinite(v) || data.v === '' || Math.abs(v) > 1e12) return false;
+      this.guesses.set(playerId, v);
+      this.checkAll();
+      return true;
+    }
+    if (action !== 'answer' || (this.kind !== 0 && this.kind !== 3) || !Number.isInteger(v) || v < 0 || v > 3 || this.choices.has(playerId)) return false;
     this.choices.set(playerId, v);
     if (this.kind === 0 && this.options[v] === this.current.a[0]) {
-      this.change(playerId, 100 + Math.round((100 * this.getRemainingMs()) / TIMES.abcd));
+      this.correct(playerId, speedPoints(this.current.d, this.getRemainingMs() / TIMES.abcd));
     }
     this.checkAll();
     return true;
@@ -176,28 +257,35 @@ class Teleturniej extends BasePlugin<Pub, Priv> {
     }
     if (this.buzzer === id) return 'buzz';
     if (this.locked.has(id)) return 'bad';
-    return this.choices.has(id) || (this.stage === 'bet' && this.stakes.has(id)) ? 'ready' : 'idle';
+    return this.choices.has(id) || this.guesses.has(id) || (this.stage === 'bet' && this.stakes.has(id)) ? 'ready' : 'idle';
   }
 
   getPublicView(): Pub {
+    const q = this.current;
     const asked = this.stage === 'playing' || this.stage === 'answer' || this.stage === 'reveal';
     const reveal = this.stage === 'reveal';
+    // W trakcie ABCD wyniki i serie są „sprzed pytania”, żeby nie zdradzały odpowiedzi.
+    const hide = this.kind === 0 && !reveal;
     return {
       stage: this.stage,
       round: this.kind,
-      no: (this.index % this.per) + 1,
+      no: this.plan[this.step].n + 1,
       of: this.per,
-      category: this.current.c,
-      question: asked ? this.current.q : null,
-      options: asked ? this.options : null,
-      correct: reveal ? this.options.indexOf(this.current.a[0]) : null,
+      category: q.c,
+      level: q.d,
+      question: !asked ? null : this.kind === 1 && !reveal ? this.words.slice(0, this.shown).join(' ') : q.q,
+      options: asked && (this.kind === 0 || this.kind === 3) ? this.options : null,
+      answer: !reveal ? null : this.kind === 2 ? `${q.n.toLocaleString('pl-PL', { useGrouping: Math.abs(q.n) >= 10_000 })}${q.u ? ` ${q.u}` : ''}` : q.a[0],
+      note: reveal ? (q.e ?? null) : null,
+      unit: this.kind === 2 ? (q.u ?? null) : null,
+      guesses: reveal ? [...this.guesses] : [],
       buzzer: this.buzzer,
-      // W trakcie pytania wyniki rundy 1 są ukryte, żeby lampka nie zdradzała odpowiedzi.
       desks: this.ids.map((id) => ({
         id,
-        score: (this.scores.get(id) ?? 0) - (this.kind === 0 && !reveal ? (this.deltas.get(id) ?? 0) : 0),
+        score: (this.scores.get(id) ?? 0) - (hide ? (this.deltas.get(id) ?? 0) : 0),
         lamp: this.lamp(id),
-        delta: reveal ? (this.deltas.get(id) ?? 0) : 0
+        delta: reveal ? (this.deltas.get(id) ?? 0) : 0,
+        streak: hide ? 0 : (this.streaks.get(id) ?? 0)
       }))
     };
   }
@@ -205,6 +293,7 @@ class Teleturniej extends BasePlugin<Pub, Priv> {
   getPrivateView(playerId: string): Priv {
     return {
       choice: this.choices.get(playerId) ?? null,
+      guess: this.guesses.get(playerId) ?? null,
       locked: this.locked.has(playerId),
       stake: this.stakes.get(playerId) ?? null,
       stakes: this.stakesFor(playerId)
@@ -212,12 +301,17 @@ class Teleturniej extends BasePlugin<Pub, Priv> {
   }
 }
 
+
+
 function view(): GameView {
   const desks = h('div', { class: 'desks' });
+  const head = h('p', { class: 'center muted' });
+  const question = h('div', { class: 'card question', 'aria-live': 'polite' });
   const body = h('div', { class: 'stack' });
-  const el = h('div', { class: 'stack studio' }, desks, body, muteButton());
+  const el = h('div', { class: 'stack studio' }, desks, head, question, body, muteButton());
   let ctx: ViewContext;
   let last = '';
+  let seen = { round: '', at: 0 };
 
   return {
     el,
@@ -225,12 +319,14 @@ function view(): GameView {
       ctx = next;
       const pub = ctx.state.gamePublic as Pub;
       const priv = ctx.priv as Priv;
-      const now = `${ctx.state.roundId}:${pub.stage}:${pub.buzzer}`;
+      const id = ctx.state.roundId;
+      // Czas reakcji liczymy od chwili, gdy pytanie pojawiło się na TYM ekranie.
+      if (pub.question && seen.round !== id) seen = { round: id, at: performance.now() };
+      const now = `${id}:${pub.stage}:${pub.buzzer}`;
       if (now !== last) {
         last = now;
         const me = pub.desks.find((d) => d.id === ctx.me);
-        if (pub.stage === 'intro') play('turn');
-        else if (pub.stage === 'answer') play('turn');
+        if (pub.stage === 'intro' || pub.stage === 'answer') play('turn');
         else if (pub.stage === 'reveal' && me) play(me.delta > 0 ? 'good' : me.delta < 0 ? 'bad' : 'tick');
       }
       const names = ctx.state.players.map((p) => [p.nick, p.colorIndex]);
@@ -241,33 +337,67 @@ function view(): GameView {
         return h('div', { class: `desk ${d.lamp}${d.id === ctx.me ? ' me' : ''}` },
           h('span', { class: 'lamp', 'aria-hidden': 'true' }),
           d.delta !== 0 && h('span', { class: 'delta' }, d.delta > 0 ? `+${d.delta}` : d.delta),
-          h('div', { class: `front c${p?.colorIndex ?? 0}` }, h('strong', { class: 'score' }, d.score), h('span', {}, p?.nick ?? '—')));
+          h('div', { class: `front c${p?.colorIndex ?? 0}` }, h('strong', { class: 'score' }, d.score), h('span', {}, `${d.streak > 1 ? `🔥${d.streak} ` : ''}${p?.nick ?? '—'}`)));
       }));
 
-      keyed(body, [ctx.state.roundId, pub.stage, pub.buzzer, priv, pub.correct, names], () => {
-        const round = ROUNDS[pub.round];
-        const head = h('p', { class: 'center muted' }, `${round.name} · pytanie ${pub.no}/${pub.of} · ${pub.category}`);
+      const round = ROUNDS[pub.round];
+      head.textContent = `${round.name} · pytanie ${pub.no}/${pub.of} · ${pub.category} · ${'★'.repeat(pub.level)}`;
+      question.hidden = !pub.question;
+      question.textContent = pub.question ?? '';
+
+      keyed(body, [id, pub.stage, pub.buzzer, priv, pub.answer, names], () => {
         if (pub.stage === 'intro') return [h('div', { class: 'card stack center' }, h('p', { class: 'big' }, round.name), h('p', {}, round.rule))];
+        if (pub.stage === 'podium') {
+          return [h('div', { class: 'card stack center' }, h('p', { class: 'big' }, 'Po rundzie prowadzą:'),
+            [...pub.desks].sort((a, b) => b.score - a.score).slice(0, 3).map((d, i) =>
+              h('p', {}, `${'🥇🥈🥉'.slice(i * 2, i * 2 + 2)} ${nameOf(ctx.state, d.id)} — ${d.score} pkt`)))];
+        }
         if (pub.stage === 'bet') {
-          return [head, h('p', { class: 'big' }, `Kategoria: ${pub.category}`),
+          return [h('p', { class: 'big' }, `Kategoria: ${pub.category}`),
             h('div', { class: 'row' }, priv.stakes.map((s, v) =>
               h('button', { type: 'button', class: priv.stake === s ? 'selected' : '', disabled: priv.stake !== null, onClick: () => ctx.action('stake', { v }) }, `${s} pkt`)))];
         }
-        const buzzRound = pub.round === 1;
-        const answering = buzzRound ? pub.stage === 'answer' && pub.buzzer === ctx.me : pub.stage === 'playing' && priv.choice === null;
-        return [
-          head,
-          h('div', { class: 'card question' }, pub.question ?? ''),
-          buzzRound && pub.stage === 'playing' && h('button', { type: 'button', class: 'primary buzz', disabled: priv.locked, onClick: () => ctx.action('buzz') }, priv.locked ? 'Już próbowałeś' : '🔔 ZGŁASZAM SIĘ'),
-          buzzRound && pub.stage === 'answer' && h('p', { class: 'center' }, pub.buzzer === ctx.me ? 'Twoja odpowiedź!' : `Odpowiada ${nameOf(ctx.state, pub.buzzer!)}…`),
-          h('div', { class: 'quizopts' }, (pub.options ?? []).map((o, v) =>
+        const out: (Node | false)[] = [];
+        if (pub.answer !== null) {
+          out.push(h('p', { class: 'big' }, `✔ ${pub.answer}`));
+          if (pub.note) out.push(h('p', { class: 'center muted' }, pub.note));
+        }
+        if (pub.round === 1 && pub.stage === 'playing') {
+          out.push(h('button', { type: 'button', class: 'primary buzz', disabled: priv.locked, onClick: (e: Event) => {
+            (e.target as HTMLButtonElement).disabled = true;
+            ctx.action('buzz', { t: Math.round(performance.now() - seen.at) });
+          } }, priv.locked ? 'Już próbowałeś' : '🔔 ZGŁASZAM SIĘ'));
+        }
+        if (pub.round === 1 && pub.stage === 'answer') {
+          if (pub.buzzer !== ctx.me) out.push(h('p', { class: 'center' }, `Odpowiada ${nameOf(ctx.state, pub.buzzer!)}…`));
+          else {
+            const input = textInput({ maxlength: 60, placeholder: 'Twoja odpowiedź…', 'aria-label': 'Odpowiedź', enterkeyhint: 'send' });
+            out.push(h('form', { class: 'row answer', onSubmit: (e: Event) => { e.preventDefault(); if (input.value.trim()) ctx.action('type', { text: input.value }); } },
+              input, h('button', { class: 'primary', type: 'submit' }, 'Odpowiadam')));
+            queueMicrotask(() => input.focus());
+          }
+        }
+        if (pub.round === 2 && pub.stage === 'playing') {
+          if (priv.guess !== null) out.push(h('p', { class: 'center' }, `Twój typ: ${priv.guess}. Czekamy na resztę…`));
+          else {
+            const input = textInput({ type: 'number', step: 'any', inputmode: 'decimal', placeholder: pub.unit ?? 'Liczba', 'aria-label': 'Twoja liczba' });
+            out.push(h('form', { class: 'row answer', onSubmit: (e: Event) => { e.preventDefault(); if (input.value !== '') ctx.action('guess', { v: Number(input.value) }); } },
+              input, h('button', { class: 'primary', type: 'submit' }, 'Typuję')));
+          }
+        }
+        if (pub.round === 2 && pub.stage === 'reveal') {
+          out.push(h('ul', { class: 'list' }, pub.guesses.map(([pid, n]) => h('li', {}, `${nameOf(ctx.state, pid)}: ${n}`))));
+        }
+        if (pub.options) {
+          out.push(h('div', { class: 'quizopts' }, pub.options.map((o, v) =>
             h('button', {
               type: 'button',
-              class: pub.correct === v ? 'right' : priv.choice === v ? (pub.correct === null ? 'selected' : 'wrong') : '',
-              disabled: !answering,
+              class: pub.answer === o ? 'right' : priv.choice === v ? (pub.answer === null ? 'selected' : 'wrong') : '',
+              disabled: pub.stage !== 'playing' || priv.choice !== null,
               onClick: () => ctx.action('answer', { v })
-            }, `${'ABCD'[v]}. ${o}`)))
-        ];
+            }, `${'ABCD'[v]}. ${o}`))));
+        }
+        return out.filter(Boolean) as Node[];
       });
     }
   };
@@ -276,7 +406,7 @@ function view(): GameView {
 export const teleturniej: GameDef = {
   id: 'teleturniej',
   name: 'Teleturniej',
-  blurb: 'Pulpity, przycisk i stawki jak w telewizji.',
+  blurb: 'ABCD, odsłaniane pytania, „bliżej wygrywa” i finał na stawkę.',
   score: points,
   icon: '📺',
   theme: 'g-teleturniej',
@@ -284,7 +414,7 @@ export const teleturniej: GameDef = {
   minPlayers: 2,
   defaultRounds: 5,
   defaultCategories: [],
-  load: async () => (await fetchJson<{ questions: Question[] }>('teleturniej/pytania.json')).questions,
+  load: () => fetchJson<{ questions: Question[]; numbers: NumberQuestion[] }>('teleturniej/pytania.json'),
   create: () => new Teleturniej(),
   view
 };

@@ -73,6 +73,7 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
       this.letters = shuffle(ALPHABET.filter((l) => !excluded.has(l)));
       if (!this.letters.length) this.letters = ['A'];
     }
+    this.admit();
     this.roundNo = round;
     this.letter = this.letters.pop()!;
     this.answers.clear();

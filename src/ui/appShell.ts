@@ -1,5 +1,5 @@
 import { createHostPeer, connectToRoom, type HostPeer, type Link } from '../core/network';
-import { RoomHost } from '../core/roomState';
+import { RoomHost, type RoomSnapshot } from '../core/roomState';
 import { onRouteChange, parseRoute, replaceRoute } from '../core/router';
 import { Session } from '../core/session';
 import { load, save } from '../core/storage';
@@ -48,6 +48,7 @@ export function startApp(root: HTMLElement): void {
   }
 
   function leave(): void {
+    if (host) saveSnapshot('');
     host?.room.close();
     session?.close();
     const old = host;
@@ -58,15 +59,15 @@ export function startApp(root: HTMLElement): void {
     screen = '';
   }
 
-  function home(prefill = ''): void {
+  function home(): void {
     leave();
-    replaceRoute(prefill ? `#/lobby?code=${prefill}` : '#/');
-    show('home', () => homeScreen(prefill));
+    replaceRoute('#/');
+    show('home', homeScreen);
   }
 
-  function homeScreen(prefill: string): HTMLElement {
+  function homeScreen(): HTMLElement {
     const nick = textInput({ maxlength: 18, value: load('partyhub_nick') ?? '', placeholder: 'np. Kuba', enterkeyhint: 'next' });
-    const code = textInput({ maxlength: 5, value: prefill, placeholder: 'ABCDE', class: 'codeinput', autocapitalize: 'characters' });
+    const code = textInput({ maxlength: 5, placeholder: 'ABCDE', class: 'codeinput', autocapitalize: 'characters' });
     const password = textInput({ type: 'password', maxlength: 30, placeholder: 'opcjonalne', 'aria-label': 'Hasło do nowego pokoju' });
     const needNick = () => {
       if (nick.value.trim().length >= 2) {
@@ -77,7 +78,7 @@ export function startApp(root: HTMLElement): void {
       nick.focus();
       return false;
     };
-    const create = h('button', { class: prefill ? '' : 'primary', type: 'button' }, 'Załóż pokój');
+    const create = h('button', { class: 'primary', type: 'button' }, 'Załóż pokój');
     create.addEventListener('click', () => {
       if (!needNick()) return;
       create.disabled = true;
@@ -90,7 +91,7 @@ export function startApp(root: HTMLElement): void {
     });
     const joinForm = h('form', { class: 'stack' },
       h('label', { class: 'field' }, h('span', {}, 'Kod pokoju'), code),
-      h('button', { class: prefill ? 'primary' : '', type: 'submit' }, 'Dołącz'));
+      h('button', { type: 'submit' }, 'Dołącz'));
     joinForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const c = code.value.trim().toUpperCase();
@@ -112,10 +113,11 @@ export function startApp(root: HTMLElement): void {
         ' (CC BY 4.0) · Font: Nunito (OFL)'));
   }
 
-  async function createRoom(password: string): Promise<void> {
+  async function createRoom(password: string, snapshot?: RoomSnapshot): Promise<void> {
     let room: RoomHost | null = null;
-    const peer = await createHostPeer((l) => room!.accept(l));
+    const peer = await createHostPeer((l) => room!.accept(l), snapshot?.roomCode);
     room = new RoomHost(peer.code, password);
+    if (snapshot) room.restore(snapshot);
     room.notice = notify;
     host = { room, peer };
     const local = room;
@@ -143,7 +145,7 @@ export function startApp(root: HTMLElement): void {
 
   function join(code: string, password = ''): void {
     leave();
-    replaceRoute(`#/lobby?code=${code}`);
+    replaceRoute('#/lobby');
     session = new Session(code, (handlers) => connectToRoom(code, handlers), false, password);
     attach(session);
   }
@@ -175,7 +177,7 @@ export function startApp(root: HTMLElement): void {
     if (s.status === 'reconnecting') notify('Utracono połączenie. Próba powrotu...');
 
     if (state.phase === 'lobby') {
-      replaceRoute(`#/lobby?code=${s.roomCode}`);
+      replaceRoute('#/lobby');
       const joined = state.players.filter((p) => screen === 'lobby' && !known.has(p.id));
       if (joined.length) notify(`${joined.map((p) => p.nick).join(', ')} dołącza do pokoju 👋`);
       known = new Set(state.players.map((p) => p.id));
@@ -192,7 +194,7 @@ export function startApp(root: HTMLElement): void {
     }
 
     const id = state.settings.gameId;
-    replaceRoute(`#/play/${id}?code=${s.roomCode}`);
+    replaceRoute(`#/play/${id}`);
     if (state.phase === 'scoreboard') {
       screen = '';
       show('final', () => h('main', { class: 'page narrow stack' },
@@ -250,6 +252,7 @@ export function startApp(root: HTMLElement): void {
     });
 
     const g = game!;
+    g.view.el.classList.toggle('spectating', !!state.spectators?.includes(s.playerId));
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
       h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       h('div', { class: 'top-actions' }, settingsButton(),
@@ -287,21 +290,65 @@ export function startApp(root: HTMLElement): void {
     await request();
   }
 
-  window.addEventListener('pagehide', () => host?.room.close());
+  /** Odświeżenie karty Hosta: pokój, gracze i wyniki wracają pod tym samym kodem. */
+  function saveHost(): void {
+    if (host) saveSnapshot(JSON.stringify(host.room.snapshot()));
+  }
+  window.addEventListener('pagehide', () => {
+    if (!host) return;
+    saveHost();
+    host.peer.destroy();
+  });
   window.addEventListener('beforeunload', (e) => {
     if (host) e.preventDefault();
   });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveHost();
+    else if (!host) session?.resume();
+  });
 
+  // Kod nigdy nie jest częścią adresu; stare linki z `?code=` otwierają stronę główną.
   function route(): void {
     const { path, params } = parseRoute();
-    const code = (params.get('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
-    if (session && code === session.roomCode) return;
-    if (path === '/' || !code) return home();
-    // Odświeżenie karty gracza: wracamy automatycznie, jeśli znamy nick.
-    if (load('partyhub_last_room') === code && load('partyhub_nick')) return join(code);
-    home(code);
+    const inRoomPath = path !== '/' && !params.has('code');
+    if (session && inRoomPath) return;
+    if (!inRoomPath) {
+      saveSnapshot('');
+      return home();
+    }
+    const snapshot = readSnapshot();
+    if (snapshot) {
+      show('restoring', () => h('main', { class: 'page narrow' }, h('div', { class: 'card stack center' },
+        h('div', { class: 'spinner' }), h('p', {}, 'Przywracam pokój…'))));
+      return void createRoom(snapshot.password, snapshot).catch(() => {
+        saveSnapshot('');
+        notify('Nie udało się przywrócić pokoju.');
+        home();
+      });
+    }
+    // Odświeżenie karty gracza: wracamy do ostatnio zapamiętanego pokoju.
+    const last = load('partyhub_last_room');
+    if (last && load('partyhub_nick')) return join(last);
+    home();
   }
 
   onRouteChange(route);
   route();
+}
+
+const HOST_KEY = 'pyknijmy_host';
+function saveSnapshot(value: string): void {
+  try {
+    if (value) sessionStorage.setItem(HOST_KEY, value);
+    else sessionStorage.removeItem(HOST_KEY);
+  } catch {
+    /* tryb prywatny */
+  }
+}
+function readSnapshot(): RoomSnapshot | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(HOST_KEY) ?? 'null') as RoomSnapshot | null;
+  } catch {
+    return null;
+  }
 }

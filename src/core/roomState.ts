@@ -8,6 +8,18 @@ const RECONNECT_GRACE_MS = 90_000;
 const SILENCE_LIMIT_MS = 20_000;
 const RATE_LIMIT_PER_S = 12;
 
+/** To, co przeżywa odświeżenie karty Hosta (bez trwającej gry). */
+export interface RoomSnapshot {
+  roomCode: string;
+  password: string;
+  players: PlayerPublic[];
+  tokens: [string, string][];
+  settings: RoomSettings;
+  stats: [GameId, [string, GameStat][]][];
+  kicked: string[];
+  stateVersion: number;
+}
+
 interface Seat {
   link: Link | null;
   token: string;
@@ -26,6 +38,9 @@ export const defaultSettings = (): RoomSettings => ({
   szTurnSec: 90,
   impostorCount: 1,
   impostorPairMode: false,
+  impostorPhoneVote: false,
+  ttRounds: [0, 1, 2, 3],
+  ttLevel: 'mixed',
   pmExcludedLetters: ['Ą', 'Ć', 'Ę', 'Ń', 'Ó', 'Q', 'V', 'X', 'Y', 'Ź', 'Ż'],
   pmTieRule: 'host',
   bombLives: 3,
@@ -74,6 +89,30 @@ export class RoomHost {
   ) {
     this.settings.passwordRequired = password.length > 0;
     this.tickTimer = window.setInterval(() => this.tick(), 100);
+  }
+
+  snapshot(): RoomSnapshot {
+    return {
+      roomCode: this.roomCode,
+      password: this.password,
+      players: this.players,
+      tokens: [...this.seats].map(([id, seat]) => [id, seat.token]),
+      settings: this.settings,
+      stats: [...this.stats].map(([game, table]) => [game, [...table]]),
+      kicked: [...this.kicked],
+      stateVersion: this.stateVersion
+    };
+  }
+
+  /** Gracze wracają jako rozłączeni i mają zwykły czas na powrót. */
+  restore(data: RoomSnapshot): void {
+    this.players = data.players.map((p) => ({ ...p, connected: false, ready: false }));
+    const now = performance.now();
+    this.seats = new Map(data.tokens.map(([id, token]) => [id, { link: null, token, lastSeen: now, disconnectedAt: now }]));
+    this.settings = { ...defaultSettings(), ...data.settings };
+    this.stats = new Map(data.stats.map(([game, table]) => [game, new Map(table)]));
+    this.kicked = new Set(data.kicked);
+    this.stateVersion = data.stateVersion;
   }
 
   /** Podłącza nowe łącze; `isHost` = lokalny gracz w tej samej karcie. */
@@ -157,7 +196,6 @@ export class RoomHost {
     } else {
       if (!isHost && this.password && msg.password !== this.password) return reject('WRONG_PASSWORD', 'Złe hasło.');
       if (this.players.length >= MAX_PLAYERS) return reject('ROOM_FULL', 'Pokój pełny.');
-      if (this.plugin) return reject('GAME_IN_PROGRESS', 'Gra trwa.');
       const slot = this.firstFree(this.players.map((p) => p.slot), 1);
       this.players.push({
         id,
@@ -173,6 +211,8 @@ export class RoomHost {
       this.players.sort((a, b) => a.slot - b.slot);
       this.seats.set(id, { link, token, lastSeen: performance.now(), disconnectedAt: 0 });
       this.autoImpostors();
+      // W trakcie gry wchodzi jako widz; gra dopisze go od następnej rundy.
+      this.plugin?.onPlayerJoin(id);
     }
 
     this.stateVersion++;
@@ -326,6 +366,12 @@ export class RoomHost {
       this.impostorCountTouched = true;
     }
     if (typeof patch.impostorPairMode === 'boolean') s.impostorPairMode = patch.impostorPairMode;
+    if (typeof patch.impostorPhoneVote === 'boolean') s.impostorPhoneVote = patch.impostorPhoneVote;
+    if (patch.ttLevel === 'mixed' || patch.ttLevel === 'easy' || patch.ttLevel === 'hard') s.ttLevel = patch.ttLevel;
+    if (Array.isArray(patch.ttRounds)) {
+      const rounds = [0, 1, 2, 3].filter((r) => patch.ttRounds!.includes(r));
+      if (rounds.length) s.ttRounds = rounds;
+    }
     if (Array.isArray(patch.pmExcludedLetters)) s.pmExcludedLetters = patch.pmExcludedLetters.map(String).slice(0, 34);
     if (patch.pmTieRule === 'host' || patch.pmTieRule === 'majority-yes') s.pmTieRule = patch.pmTieRule;
     if ([2, 3, 4].includes(patch.bombLives!)) s.bombLives = patch.bombLives!;
@@ -433,6 +479,7 @@ export class RoomHost {
       remainingMs: plugin && !plugin.hidesTimer() ? Math.round(plugin.getRemainingMs()) : 0,
       players: this.players.map((p) => ({ ...p, stat: this.statsFor(plugin ? this.activeGame : this.settings.gameId).get(p.id) ?? {} })),
       settings: this.settings,
+      spectators: plugin?.spectators() ?? [],
       gamePublic: plugin?.getPublicView() ?? null
     };
   }

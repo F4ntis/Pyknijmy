@@ -55,6 +55,8 @@ class Poker extends BasePlugin<Pub, Priv> {
   }
 
   private startHand(): void {
+    for (const id of this.admit()) this.stacks.set(id, this.settings.pokerStack);
+    this.report();
     const playing = this.ids.filter((id) => this.stacks.get(id)! > 0 && !this.away.has(id));
     if (this.ending || playing.length < 2) return this.setPhase('scoreboard');
     // Rozdający przesuwa się na kolejne zajęte miejsce.
@@ -82,7 +84,8 @@ class Poker extends BasePlugin<Pub, Priv> {
     if (hand.turn >= 0) return this.setPhase('playing', TURN_MS);
     for (const s of hand.seats) this.stacks.set(s.id, s.stack);
     this.report();
-    this.setPhase('reveal', 8000);
+    // Ktoś został bez żetonów: więcej czasu, żeby zdążył dokupić.
+    this.setPhase('reveal', hand.seats.some((s) => !s.stack) ? 15_000 : 8000);
   }
 
   onTimerEnd(): void {
@@ -98,6 +101,13 @@ class Poker extends BasePlugin<Pub, Priv> {
   onPlayerAction(playerId: string, action: string, payload: unknown): boolean {
     if (action === 'end' && playerId === this.hostId) {
       this.ending = !this.ending;
+      return true;
+    }
+    if (action === 'rebuy') {
+      const inHand = this.phase !== 'reveal' && this.hand?.seats.some((s) => s.id === playerId);
+      if (this.phase === 'scoreboard' || inHand || this.stacks.get(playerId) !== 0) return false;
+      this.stacks.set(playerId, this.settings.pokerStack);
+      this.report();
       return true;
     }
     if (this.phase !== 'playing' || !['fold', 'check', 'call', 'raise'].includes(action)) return false;
@@ -265,7 +275,10 @@ function view(): GameView {
         ];
       });
 
-      keyed(actions, [priv.legal, pub.ending, ctx.isHost], () => [
+      const seat = pub.seats.find((s) => s.id === ctx.me);
+      const broke = seat?.stack === 0 && (!seat.inHand || pub.stage === 'reveal');
+      keyed(actions, [priv.legal, pub.ending, ctx.isHost, broke], () => [
+        broke ? h('button', { type: 'button', class: 'primary', onClick: () => ctx.action('rebuy') }, 'Dokup żetony') : null,
         priv.legal ? controls(priv.legal, pub.pot) : null,
         ctx.isHost && h('button', { type: 'button', class: `small${pub.ending ? ' selected' : ''}`, onClick: () => ctx.action('end') },
           pub.ending ? 'Koniec po tym rozdaniu ✔' : 'Zakończ po tym rozdaniu')

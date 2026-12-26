@@ -7,14 +7,14 @@
 0|Boks|🥊
 0|Pływanie|🏊
 0|Kolarstwo|🚴
-0|Żużel|🏍️🏁 Motocykle bez hamulców w lewo
+0|Żużel|🏍️🏁 Motocykle bez hamulców, jazda tylko w lewo
 1|Piłka ręczna;Szczypiorniak|🤾
 1|Hokej na lodzie;Hokej|🏒🧊
 1|Golf|⛳🏌️
 1|Formuła 1;F1|🏎️🍾
 1|Łucznictwo|🏹🎯
 1|Szermierka|🤺
-1|Rzut młotem|⛓️⚫ Kula na lince z koła
+1|Rzut młotem|⛓️⚫ Kula na stalowej lince, rzucana z koła
 1|Skok o tyczce|🤸📏 Długi kij i poprzeczka
 1|Bilard|🎱
 1|Dart;Rzutki|🎯 180 punktów w trzech rzutach

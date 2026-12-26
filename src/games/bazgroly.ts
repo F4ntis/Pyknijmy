@@ -54,6 +54,10 @@ class Bazgroly extends BasePlugin<Pub, Priv> {
   }
 
   private startTurn(turn: number): void {
+    for (const id of this.admit()) {
+      this.order.push(id);
+      this.rounds++;
+    }
     while (turn <= this.order.length && this.away.has(this.order[turn - 1])) turn++;
     if (turn > this.order.length || this.present().length < 2) return this.setPhase('scoreboard');
     this.roundNo = turn;
@@ -378,7 +382,7 @@ export const bazgroly: GameDef = {
   theme: 'g-bazgroly',
   rules: ['Rysujący wybiera 1 z 3 haseł i ma 80 s. Bez liter i cyfr na rysunku.', 'Zgadujcie w polu pod tablicą; z czasem odsłaniają się litery.', 'Im szybciej, tym więcej punktów. Rysujący dostaje 30 pkt za każdego, kto zgadł.'],
   minPlayers: 2,
-  defaultRounds: 2,
+  defaultRounds: 1,
   defaultCategories: [],
   load: async () => (await fetchJson<{ words: string[] }>('bazgroly/hasla.json')).words,
   create: () => new Bazgroly(),

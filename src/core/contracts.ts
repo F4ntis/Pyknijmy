@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 3;
+export const PROTOCOL_VERSION = 4;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -66,6 +66,10 @@ export interface RoomSettings {
   szTurnSec: 0 | 60 | 90 | 120;
   impostorCount: 1 | 2 | 3;
   impostorPairMode: boolean;
+  impostorPhoneVote: boolean;
+  /** Teleturniej: które rundy (0–3) i jak trudne pytania. */
+  ttRounds: number[];
+  ttLevel: 'mixed' | 'easy' | 'hard';
   pmExcludedLetters: string[];
   pmTieRule: 'host' | 'majority-yes';
   bombLives: 2 | 3 | 4;
@@ -92,6 +96,8 @@ export interface PublicRoomState {
   remainingMs: number;
   players: PlayerPublic[];
   settings: RoomSettings;
+  /** Dołączyli w trakcie gry i czekają na swoją rundę. */
+  spectators?: string[];
   gamePublic: unknown;     // typowane per plugin gry
 }
 

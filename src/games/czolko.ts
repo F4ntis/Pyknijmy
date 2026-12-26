@@ -55,6 +55,10 @@ class Czolko extends BasePlugin<Pub, Priv> {
   }
 
   private startTurn(round: number): void {
+    for (const id of this.admit()) {
+      this.order.push(id);
+      this.rounds++;
+    }
     // Gracze nieobecni są pomijani.
     while (round <= this.rounds && this.away.has(this.order[round - 1])) round++;
     if (round > this.rounds) return this.setPhase('scoreboard');
@@ -116,7 +120,7 @@ class Czolko extends BasePlugin<Pub, Priv> {
     if ((payload as { n?: number } | null)?.n !== this.n) return false;
     const isHost = playerId === this.hostId;
     if (!isHost) {
-      if (playerId === this.guesser) return false;
+      if (playerId === this.guesser || !this.ids.includes(playerId)) return false;
       this.votes.correct.delete(playerId);
       this.votes.skip.delete(playerId);
       this.votes[action].add(playerId);

@@ -2,10 +2,12 @@ import type { GameId, PublicRoomState, RoomSettings } from '../core/contracts';
 import type { Session } from '../core/session';
 import { dataUrl } from '../games/common';
 import { GAMES } from '../games';
+import { ROUNDS as TT_ROUNDS } from '../games/teleturniej';
 import type { PackIndex } from '../games/popsauce';
 import { TEAM_NAMES, teamsOf } from '../games/teams';
 import { ALPHABET, type PmSets } from '../games/panstwaMiasta';
 import { getLook, saveLook, TITLES } from '../core/profile';
+import { load, save } from '../core/storage';
 import { chip, h, keyed, textInput } from './dom';
 import { lookEditor, settingsButton } from './profile';
 
@@ -13,6 +15,8 @@ interface Catalog {
   categories: { id: string; name: string; isSpecial?: boolean }[];
   packs: PackIndex['packs'];
   pm: PmSets['sets'];
+  /** Kategorie pytań Teleturnieju. */
+  tt: string[];
 }
 
 async function loadCatalog(): Promise<Catalog> {
@@ -24,26 +28,38 @@ async function loadCatalog(): Promise<Catalog> {
       return fallback;
     }
   };
-  const [a, b, c] = await Promise.all([
+  const [a, b, c, d] = await Promise.all([
     get<{ categories: Catalog['categories'] }>('index.json', { categories: [] }),
     get<PackIndex>('popsauce/index.json', { packs: [] }),
-    get<PmSets>('kategorie_pm.json', { sets: [] })
+    get<PmSets>('kategorie_pm.json', { sets: [] }),
+    get<{ questions: { c: string }[] }>('teleturniej/pytania.json', { questions: [] })
   ]);
-  return { categories: a.categories, packs: b.packs, pm: c.sets };
+  return { categories: a.categories, packs: b.packs, pm: c.sets, tt: [...new Set(d.questions.map((q) => q.c))] };
 }
 
 export function lobbyView(session: Session, exit: () => void): { el: HTMLElement; update(state: PublicRoomState): void } {
-  let catalog: Catalog = { categories: [], packs: [], pm: [] };
+  let catalog: Catalog = { categories: [], packs: [], pm: [], tt: [] };
   let state: PublicRoomState;
   const isHost = session.isHost;
 
-  const link = `${location.origin}${location.pathname}#/lobby?code=${session.roomCode}`;
-  const copy = h('button', { type: 'button' }, '🔗 Kopiuj link');
-  copy.addEventListener('click', () => {
-    void navigator.clipboard?.writeText(link).then(() => (copy.textContent = 'Skopiowano ✔'));
+  // Kod domyślnie ukryty, żeby nie było go widać np. na streamie.
+  let shown = load('pyknijmy_showcode') === '1';
+  const codeText = h('div', { class: 'code' });
+  const toggle = h('button', { type: 'button' });
+  const showCode = () => {
+    codeText.textContent = shown ? session.roomCode : '•••••';
+    toggle.textContent = shown ? '🙈 Ukryj kod' : '👁 Pokaż kod';
+  };
+  toggle.addEventListener('click', () => {
+    shown = !shown;
+    save('pyknijmy_showcode', shown ? '1' : '0');
+    showCode();
   });
-  const share = typeof navigator.share === 'function' &&
-    h('button', { class: 'primary', type: 'button', onClick: () => void navigator.share({ title: 'Pyknijmy', text: `Dołącz do gry! Kod: ${session.roomCode}`, url: link }).catch(() => {}) }, '📤 Zaproś znajomych');
+  showCode();
+  const copy = h('button', { type: 'button' }, '📋 Kopiuj kod');
+  copy.addEventListener('click', () => {
+    void navigator.clipboard?.writeText(session.roomCode).then(() => (copy.textContent = 'Skopiowano ✔'));
+  });
   const heading = h('h2', {}, 'Gracze');
   const rules = h('div', { class: 'rules-box' });
 
@@ -81,7 +97,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const el = h('main', { class: 'page lobby' },
     h('div', { class: 'stack side' },
       h('section', { class: 'card stack center' },
-        h('div', { class: 'muted' }, 'Kod pokoju'), h('div', { class: 'code' }, session.roomCode), h('div', { class: 'wrap middle' }, share, copy)),
+        h('div', { class: 'muted' }, 'Kod pokoju'), codeText, h('div', { class: 'wrap middle' }, toggle, copy)),
       h('section', { class: 'card stack' }, heading, players),
       profile,
       h('div', { class: 'row middle' }, settingsButton(),
@@ -117,7 +133,9 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           rounds([1, 3, 5, 10]),
           group('Impostorzy', ...([1, 2, 3] as const).map((n) => choice(String(n), s.impostorCount === n, () => set({ impostorCount: n })))),
           group('Tryb hasła', choice('Klasyczny', !s.impostorPairMode, () => set({ impostorPairMode: false })),
-            choice('Podobne słowo', s.impostorPairMode, () => set({ impostorPairMode: true })))
+            choice('Podobne słowo', s.impostorPairMode, () => set({ impostorPairMode: true }))),
+          group('Głosowanie', choice('Przy stole', !s.impostorPhoneVote, () => set({ impostorPhoneVote: false })),
+            choice('Na telefonach', s.impostorPhoneVote, () => set({ impostorPhoneVote: true })))
         ];
       case 'panstwa-miasta': {
         const custom = s.selectedCategories.filter((c) => !catalog.pm.some((x) => x.categories.includes(c)));
@@ -176,8 +194,17 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
       }
       case 'bazgroly':
         return [group('Ile razy każdy rysuje', ...[1, 2, 3].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
-      case 'teleturniej':
-        return [group('Pytań w każdej z 3 rund', ...[3, 5, 8].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
+      case 'teleturniej': {
+        const all = catalog.tt;
+        const on = s.selectedCategories.length ? s.selectedCategories : all;
+        return [
+          group('Rundy', ...TT_ROUNDS.map((r, i) => choice(r.name, s.ttRounds.includes(i), () => set({ ttRounds: s.ttRounds.includes(i) ? s.ttRounds.filter((x) => x !== i) : [...s.ttRounds, i] })))),
+          group('Pytań w rundzie', ...[3, 5, 8].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n })))),
+          group('Trudność', ...([['easy', 'Lżejsza'], ['mixed', 'Mieszana'], ['hard', 'Trudna']] as const).map(([v, l]) =>
+            choice(l, s.ttLevel === v, () => set({ ttLevel: v })))),
+          group('Kategorie', ...all.map((c) => choice(c, on.includes(c), () => set({ selectedCategories: toggleIn(on, c) }))))
+        ];
+      }
       case 'poker-holdem':
         return [
           group('Żetony na start', ...([500, 1000, 2000] as const).map((n) => choice(n.toLocaleString('pl-PL'), s.pokerStack === n, () => set({ pokerStack: n })))),

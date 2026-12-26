@@ -11,7 +11,10 @@
     "data:images": "node scripts/build-images-pack.mjs",
     "data:popsauce": "node scripts/build_popsauce.mjs",
     "data:pm": "node scripts/build_pm.mjs",
-    "data:rawg": "node scripts/rawg_screeny.mjs"
+    "data:rawg": "node scripts/rawg_screeny.mjs",
+    "data:quiz": "node scripts/build_quiz.mjs",
+    "data:commons": "node scripts/commons_screeny.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fontsource/nunito": "^6.0.0",
@@ -22,12 +25,14 @@
     "all-the-cities": "^3.1.0",
     "d3-geo": "^3.1.2",
     "flag-icons": "^7.10.0",
+    "happy-dom": "^21.0.4",
     "pokemon": "^3.3.1",
     "sharp": "^0.35.6",
     "simple-icons": "^16.41.0",
     "topojson-client": "^3.1.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
+    "vitest": "^5.1.2",
     "world-atlas": "^2.0.2",
     "world-countries": "^5.1.0"
   }

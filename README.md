@@ -25,11 +25,11 @@
 | Poker Texas Hold'em | 2–15 | Wirtualne żetony, bez prawdziwych pieniędzy. |
 | Szyfranci | 4–15 | Dwie drużyny, jednowyrazowe podpowiedzi i jeden zabójca. |
 | Bazgroły | 2–15 | Jeden rysuje, reszta zgaduje. |
-| Teleturniej | 2–8 (więcej też wejdzie) | ABCD, kto pierwszy i obstawianie punktów. |
+| Teleturniej | 2–8 (więcej też wejdzie) | ABCD na czas, odsłaniane pytanie, „Bliżej wygrywa” i finał ze stawką. |
 
 ## Jak zacząć
 1. Wejdź na stronę, wpisz nick i kliknij **Załóż pokój**.
-2. Wyślij znajomym kod albo link.
+2. Podaj znajomym kod pokoju (w lobby jest ukryty, dopóki go nie pokażesz). Linków z kodem nie ma.
 3. Wybierz grę i kliknij **Start**.
 
 Pokój prowadzi przeglądarka osoby, która go założyła (WebRTC przez PeerJS, bez własnego serwera).
@@ -38,6 +38,7 @@ Pokój prowadzi przeglądarka osoby, która go założyła (WebRTC przez PeerJS,
 ```
 npm ci
 npm run dev
+npm test
 npm run build
 ```
 W trybie dev każda karta to osobny gracz. Push na `main` publikuje stronę przez GitHub Actions.
@@ -51,7 +52,8 @@ W trybie dev każda karta to osobny gracz. Push na `main` publikuje stronę prze
 | PopSauce | `scripts/popsauce/`, potem `npm run data:popsauce` |
 | Szyfranci | `public/data/szyfranci/slowa.json` |
 | Bazgroły | `public/data/bazgroly/hasla.json` |
-| Teleturniej | `public/data/teleturniej/pytania.json` (pierwsza odpowiedź jest poprawna) |
+| Teleturniej | `public/data/teleturniej/pytania.json` (pierwsza odpowiedź jest poprawna, `d` to trudność 1–3); `npm run data:quiz` odtwarza pytania ze zbiorów (`g: 1`) |
+| Wolne gry (screeny) | `scripts/popsauce/wolne_gry.config.json`, potem `npm run data:commons && npm run data:popsauce` |
 | Słownik Bomby | `slowa.txt` z sjp.pl do `raw/`, potem `npm run data:bomb` |
 
 ### Screeny z gier (opcjonalnie)

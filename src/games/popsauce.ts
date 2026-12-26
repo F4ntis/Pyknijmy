@@ -67,6 +67,7 @@ class PopSauce extends BasePlugin<Pub, Priv> {
 
   private startRound(round: number): void {
     if ([...this.totals.values()].some((v) => v >= this.settings.popsauceTarget)) return this.setPhase('scoreboard');
+    this.admit();
     this.roundNo = round;
     if (!this.deck.length) this.deck = shuffle(this.items);
     this.item = this.deck.pop()!;
@@ -189,7 +190,7 @@ async function getJson(url: string): Promise<unknown> {
 /** Zamienia opis obrazka na adresy do wypróbowania. Tylko znane źródła; pusta lista = pokaż sam opis. */
 async function imageUrls(file: string): Promise<string[]> {
   const [, kind, value] = /^(\w+):(.+)$/.exec(file) ?? [];
-  if (!kind) return /^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? [dataUrl(file)] : [];
+  if (!kind) return /^images\/[\w-]+\/[\w-]+\.(webp|svg|png|jpg)$/.test(file) ? [dataUrl(file)] : [];
   // Miniatury z Mammonopedii (CC BY-SA 4.0).
   if (kind === 'wiki' && /^[0-9a-f]\/[0-9a-f]{2}\/[\w.%()-]+\/\d+px-[\w.%()-]+$/.test(value) && !value.includes('..')) return [`https://mammonopedia.pl/images/thumb/${value}`];
   if (kind === 'rawg' && /^[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp)$/.test(value)) return [`https://media.rawg.io/media/${value}`];
