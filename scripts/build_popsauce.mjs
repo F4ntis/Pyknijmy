@@ -101,15 +101,22 @@ pack('panstwa', 'Kontury państw', real.filter((c) => c.area > 9000 && c.ccn3 &&
   });
 }));
 
+/** Zdjęcie z artykułu Wikipedii — przeglądarka pobiera je w trakcie gry. */
+function article(title) {
+  return { remote: `wp:${title}`, license: 'licencja przy zdjęciu w artykule', author: 'Wikipedia / Wikimedia Commons', sourceUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}` };
+}
+
 // --- Stolice ---
 const CAPITALS = 'PL Warszawa;DE Berlin;FR Paryż;IT Rzym;ES Madryt;GB Londyn;US Waszyngton;RU Moskwa;CN Pekin;JP Tokio;UA Kijów;CZ Praga;GR Ateny;BR Brasília,Brazylia;CA Ottawa;AU Canberra;SE Sztokholm;NO Oslo;SK Bratysława;LT Wilno;CH Berno;AT Wiedeń;NL Amsterdam;BE Bruksela;PT Lizbona;DK Kopenhaga;FI Helsinki;IE Dublin;HR Zagrzeb;HU Budapeszt;TR Ankara;EG Kair;IN Nowe Delhi,Delhi;MX Meksyk;AR Buenos Aires;KR Seul;IS Reykjavík;RO Bukareszt;BG Sofia;BY Mińsk;LV Ryga;EE Tallinn,Tallin;SI Lublana;RS Belgrad;BA Sarajewo;AL Tirana;ME Podgorica;MK Skopje;MD Kiszyniów;CY Nikozja;MT Valletta;CU Hawana;CL Santiago;CO Bogota;PE Lima;VE Caracas;JM Kingston;NZ Wellington;TH Bangkok;VN Hanoi;PH Manila;PK Islamabad;IR Teheran;IQ Bagdad;SA Rijad;AE Abu Zabi;QA Doha,Ad-Dauha;MA Rabat;TN Tunis;DZ Algier;NG Abudża;KE Nairobi;ET Addis Abeba;KP Pjongjang;AF Kabul;KZ Astana;GE Tbilisi;AM Erywań;NP Katmandu;MN Ułan Bator;SY Damaszek;LB Bejrut;JO Amman';
-pack('stolice', 'Stolice', CAPITALS.split(';').map((entry) => {
+// Tytuły artykułów (zdjęcia miast) w tej samej kolejności co CAPITALS.
+const CAPITAL_ARTICLES = 'Warsaw Berlin Paris Rome Madrid London Washington,_D.C. Moscow Beijing Tokyo Kyiv Prague Athens Brasília Ottawa Canberra Stockholm Oslo Bratislava Vilnius Bern Vienna Amsterdam Brussels Lisbon Copenhagen Helsinki Dublin Zagreb Budapest Ankara Cairo New_Delhi Mexico_City Buenos_Aires Seoul Reykjavík Bucharest Sofia Minsk Riga Tallinn Ljubljana Belgrade Sarajevo Tirana Podgorica Skopje Chișinău Nicosia Valletta Havana Santiago Bogotá Lima Caracas Kingston,_Jamaica Wellington Bangkok Hanoi Manila Islamabad Tehran Baghdad Riyadh Abu_Dhabi Doha Rabat Tunis Algiers Abuja Nairobi Addis_Ababa Pyongyang Kabul Astana Tbilisi Yerevan Kathmandu Ulaanbaatar Damascus Beirut Amman'.split(' ');
+pack('stolice', 'Stolice', CAPITALS.split(';').map((entry, i) => {
   const code = entry.slice(0, 2);
   const [answer, ...aliases] = entry.slice(3).split(',');
   const c = countries.find((x) => x.cca2 === code);
   return item(answer, aliases, levelOf(code), {
-    type: 'quote', question: 'Jaka to stolica?', text: `${c.flag} ${names(c)[0]}`,
-    license: 'CC0', author: 'Pyknijmy', sourceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
+    type: 'quote', question: `Stolica państwa ${c.flag} ${names(c)[0]} — jakie to miasto?`, text: `${c.flag} ${names(c)[0]}`,
+    ...article(CAPITAL_ARTICLES[i].replaceAll('_', ' '))
   });
 }));
 
@@ -178,10 +185,14 @@ const SOURCES = {
   snap: { license: '© twórcy gry', author: 'libretro-thumbnails', sourceUrl: 'https://github.com/libretro-thumbnails' },
   hero: { license: '© Marvel / DC / Dark Horse', author: 'superhero-api', sourceUrl: 'https://github.com/akabab/superhero-api' },
   amiibo: { license: '© Nintendo i właściciele marek', author: 'AmiiboAPI', sourceUrl: 'https://github.com/N3evin/AmiiboAPI' },
+  itunes: { license: '© wykonawca i wydawca', author: 'Fragment z iTunes', sourceUrl: 'https://music.apple.com/' },
   meme: { license: '© autorzy zdjęć', author: 'memegen', sourceUrl: 'https://github.com/jacebrowning/memegen' }
 };
 /** Obrazek pobierany przez przeglądarkę w trakcie gry; dopisany w liście albo wyszukiwany po tytule. */
-function picture(id, answer, aliases, src) {
+function picture(id, answer, aliases, src, text) {
+  if (src?.startsWith('wp:')) return article(src.slice(3));
+  // Muzyka: 30-sekundowy fragment wyszukiwany po wykonawcy i tytule.
+  if (id.startsWith('muzyka')) src = `itunes:${id === 'muzyka_pl' ? 'PL' : 'US'}/${answer}/${text.replace(/[„”]/g, '')}`;
   if (!src) {
     const found = TV[id]?.map((e) => e.split('=')).find(([pl]) => pl === answer);
     if (found) src = `tv:${found[1] ?? found[0]}`;
@@ -190,7 +201,7 @@ function picture(id, answer, aliases, src) {
   }
   return src ? { remote: src, ...SOURCES[src.split(':')[0]] } : {};
 }
-const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'postacie_z_gier', 'muzyka_pl', 'muzyka_en', 'internet_memy', 'sport', 'owoce_warzywa', 'mammonologia', 'idiomy', 'ciekawostki'];
+const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'postacie_z_gier', 'muzyka_pl', 'muzyka_en', 'internet_memy', 'sport', 'zabytki', 'zwierzeta', 'owoce_warzywa', 'mammonologia', 'idiomy', 'ciekawostki'];
 for (const id of ORDER) {
   const [head, ...lines] = readFileSync(`${root}scripts/popsauce/${id}.txt`, 'utf8').trim().split('\n');
   const [name, question] = head.slice(1).split('|');
@@ -220,7 +231,7 @@ for (const id of ORDER) {
         ...(src ? { remote: src, ...SOURCES.wiki } : { ...SOURCES.wiki })
       });
     }
-    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer, aliases, src) });
+    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer, aliases, src, text) });
   });
   pack(id, name, PICTURES_ONLY.has(id) ? items.filter((i) => i.remote || i.file) : items);
 }

@@ -693,3 +693,5 @@ input[type='text'], input[type='password'] { border-radius: 999px; padding-inlin
 /* Większe i czytelniejsze numery oraz ikony przy nickach. */
 .chip .dot { width: 30px; height: 30px; font-size: .95rem; }
 .chip .dot.avatar { font-size: 1.15rem; }
+/* Muzyka: nie ma obrazka, więc bez rezerwowania miejsca. */
+.media.short { height: auto; }

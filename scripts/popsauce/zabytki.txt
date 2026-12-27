@@ -1,0 +1,30 @@
+#Zabytki (zdjęcia)|Jaki to zabytek lub budowla?
+0|Wieża Eiffla;Eiffel|🇫🇷🗼|wp:Eiffel Tower
+0|Koloseum;Colosseum|🇮🇹🏟️|wp:Colosseum
+0|Krzywa Wieża w Pizie;Krzywa Wieża;Piza|🇮🇹📐|wp:Leaning Tower of Pisa
+0|Statua Wolności|🇺🇸🗽|wp:Statue of Liberty
+0|Big Ben|🇬🇧🕰️|wp:Big Ben
+0|Piramidy w Gizie;Piramidy|🇪🇬🔺|wp:Giza pyramid complex
+0|Wielki Mur Chiński;Mur Chiński|🇨🇳🧱|wp:Great Wall of China
+0|Tadż Mahal;Taj Mahal|🇮🇳🕌|wp:Taj Mahal
+1|Sagrada Família;Sagrada Familia|🇪🇸⛪|wp:Sagrada Família
+1|Machu Picchu|🇵🇪⛰️|wp:Machu Picchu
+1|Chrystus Odkupiciel;Pomnik Chrystusa w Rio|🇧🇷✝️|wp:Christ the Redeemer (statue)
+1|Opera w Sydney;Sydney Opera House|🇦🇺🎭|wp:Sydney Opera House
+1|Petra|🇯🇴🏜️|wp:Petra
+1|Stonehenge|🇬🇧🪨|wp:Stonehenge
+1|Akropol;Partenon|🇬🇷🏛️|wp:Acropolis of Athens
+1|Brama Brandenburska|🇩🇪🚪|wp:Brandenburg Gate
+1|Most Golden Gate;Golden Gate|🇺🇸🌉|wp:Golden Gate Bridge
+1|Burdż Chalifa;Burj Khalifa|🇦🇪🏙️|wp:Burj Khalifa
+1|Mount Rushmore;Rushmore|🇺🇸🗿|wp:Mount Rushmore
+0|Wawel;Zamek na Wawelu;Zamek Królewski na Wawelu|🇵🇱🐉|wp:Wawel Castle
+0|Pałac Kultury i Nauki;Pałac Kultury;PKiN|🇵🇱🏢|wp:Palace of Culture and Science
+1|Zamek w Malborku;Malbork|🇵🇱🏰|wp:Malbork Castle
+1|Kopalnia soli w Wieliczce;Wieliczka|🇵🇱🧂|wp:Wieliczka Salt Mine
+2|Neuschwanstein;Zamek Neuschwanstein|🇩🇪👑|wp:Neuschwanstein Castle
+2|Hagia Sophia;Hagia Sofia|🇹🇷🕌|wp:Hagia Sophia
+2|Angkor Wat|🇰🇭🛕|wp:Angkor Wat
+2|Alhambra|🇪🇸🏯|wp:Alhambra
+2|Atomium|🇧🇪⚛️|wp:Atomium
+2|Mont Saint-Michel|🇫🇷🌊|wp:Mont-Saint-Michel

@@ -1,5 +1,5 @@
 #Mammonologia|Mammonologia
-0|Air Fryer;airfryer;frytkownica beztłuszczowa|Sprzęt kupiony w Amsterdamie w czasie wątku diety. Co to jest?|wiki:5/50/AirFryer1.png/300px-AirFryer1.png
+0|Air Fryer;airfryer;frytkownica beztłuszczowa|Sprzęt kuchenny z wątku o diecie. Co to jest?|wiki:5/50/AirFryer1.png/300px-AirFryer1.png
 0|Tosty;Mammońskie Tosty;Mamm0ńskie Tosty|Trzecie danie serii „Mamm0ńskie Gotowanko”|wiki:3/36/Mammonskie_tosty.jpeg/300px-Mammonskie_tosty.jpeg
 0|Kanapki gamingowe;kanapki|Posiłek pracoholika: chleb ziarnisty, ser i ketchup|wiki:3/39/Kanapki_gamingowe.png/300px-Kanapki_gamingowe.png
 1|Bidon Mario;bidon|Metalowe naczynie na płyny, znane z tego, że przypomina gaśnicę|wiki:e/e0/Bidon_Mario.png/300px-Bidon_Mario.png
@@ -7,35 +7,10 @@
 1|Cougar Terminator;Fotel Cougar Terminator;Cougar Terminator Elite|Jak nazywa się „futurystyczny” fotel z maja 2026?|wiki:b/bb/Krzes%C5%82o_Terminator.png/300px-Krzes%C5%82o_Terminator.png
 1|Kula grypsu;kula plazmowa|Jak nazywa się ten artefakt, który kiedyś stał na półce?|wiki:5/5a/Kula_grypsu.png/300px-Kula_grypsu.png
 1|Pokémony;pokemon;pokemony|Dres za około 200 zł — w co jest ten wzór?|wiki:d/d3/Pokemony1.jpg/300px-Pokemony1.jpg
-2|Czerwona pomarańcza;pomarańcza czerwona|Obok limonki i cytryny: trzeci owoc w „zdrowym soku z cytrusów”|wiki:d/d6/Sok1.jpg/300px-Sok1.jpg
+2|Czerwona pomarańcza;pomarańcza czerwona|Jaki czerwony owoc cytrusowy widać na zdjęciu?|wiki:d/d6/Sok1.jpg/300px-Sok1.jpg
 1|Palantír;palantir|Według teorii Tubsona kula grypsu trafiła do Sarumana i służyła jako…
 2|Saruman|Do kogo według teorii Tubsona trafiła zaginiona kula grypsu?
 1|Amsterdam|W jakim mieście kupiono słynny Air Fryer?
-2|X-kom;xkom|Do którego sklepu prowadzi przypis przy artykule o fotelu Cougar Terminator?
-0|Gaudentego;ojca Gaudentego;Gaudenty|Dokończ nazwę artefaktu: „Sandały ojca…”
-0|Gamingowy;gamingowego|Dokończ nazwę artefaktu: „Śliniak…”
-1|Thora;Młot Thora|Dokończ nazwę artefaktu: „Młot…”
-1|Lego|Z czego jest niedźwiedź na liście artefaktów?
-1|Temu|Skąd są „małpki” na liście artefaktów?
-2|Avatara;Avatar|Obok Bidonu Mario na liście artefaktów jest jeszcze Bidon…
-2|Koniczyną;z koniczyną;koniczyna|Dokończ: „Mammoneta z…”
-2|Lake Brothers|Dokończ nazwę artefaktu: „Całun z…”
-1|Wikingów;wikingów szlafrok;wikingowie|Dokończ element garderoby: „Szlafrok…”
-1|Jokera;Joker|Dokończ: obok Sikora Gwiezdnego jest Sikor…
-0|Prawdziwego Polaka;Polaka|Dokończ element garderoby: „Polo…”
-1|Antosi;z Antosi|Dokończ element garderoby: „Garnitur z…”
-1|Amsterdamu;z Amsterdamu;Amsterdam|Dokończ element garderoby: „Kurtka z…”
-0|Śnieżką;ze śnieżką;śnieżka|Dokończ przepis: „Banany ze…”
-0|Kurczaka;z kurczaka|Dokończ przepis: „Bolognese z…”
-1|Ciotki;od ciotki|Dokończ przepis: „Tortilla od…”
-1|Premium|Jaka szynka ma w kuchni Mammona osobny artykuł?
-1|Palonego;pieca palonego|Dokończ przepis: „Pizza z pieca…”
-2|Cytrusów;z cytrusów|Dokończ przepis: „Zdrowy sok z…”
-1|Ogórkowa;Afera ogórkowa|Obok afery krzakowej i ukraińskiej mem o aferze…
-2|Sołtysa;sołtys|Dokończ mem: „Łoś zjadł…”
-1|Ozonowa;warstwa ozonowa|Dokończ nazwę mema: „Warstwa…”
-2|Kulisty;piorun kulisty|Jaki piorun ma swój artykuł wśród memów?
-2|Doby;Paradoks Doby Mammońskiej;doba|Dokończ: „Paradoks … Mammońskiej”
 0|Płock;z Płocka|Z jakiego miasta pochodzi Mammon?
 1|TikTok;tik tok|Na jakiej platformie Mammon zrobił pierwszego live’a w październiku 2026?
 1|World of Warcraft;wow|W jaką grę Mammon miał „arc” w listopadzie 2026, gdy wszyscy grali w GTA 6?
@@ -48,3 +23,10 @@
 1|Kick;kicku|Na jakiej platformie Mammon wrócił do GTA RP w kwietniu 2026?
 0|Bieżnia;bieżnię|Jaki sprzęt do ćwiczeń Mammon zapowiedział kupić w kwietniu 2026?
 1|Arc Raiders;ARC|W której grze Mammon spędzał najwięcej streamów jesienią 2026?
+0|Twitch;twitchu|Na jakiej platformie Mammon ma status partnera?
+1|New World;New World Aeternum;New World: Aeternum|W jakie MMO od Amazonu grał Mammon?
+1|FACEIT;Faceit|Na jakiej platformie Mammon grał rankingowo w Counter-Strike’a?
+2|Lipiec;w lipcu;lipiec 2025|W którym miesiącu 2025 roku Mammon pobił rekord ponad 27 tysięcy widzów?
+1|Koks;Płocki Koks|Dokończ tytuł utworu Mammona: „Płocki…”
+0|GTA RP;GTA;gta rp|W jakiej grze Mammon odgrywa postać na serwerach fabularnych?
+1|League of Legends;LoL|W którą grę MOBA od Riotu gra Mammon?

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { pickTrack } from '../src/games/popsauce';
 import { describe, expect, it } from 'vitest';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { inviteCode, inviteHash } from '../src/core/invite';
@@ -154,5 +155,15 @@ describe('link z zaproszeniem', () => {
     }
     expect(inviteCode('/j/%%%', new URLSearchParams())).toBe('');
     expect(inviteCode('/', new URLSearchParams('code=abcde'))).toBe('ABCDE');
+  });
+});
+
+describe('muzyka w PopSauce', () => {
+  const track = (artistName: string, trackName: string, host = 'audio-ssl.itunes.apple.com') => ({ artistName, trackName, previewUrl: `https://${host}/a.m4a` });
+
+  it('bierze tylko nagranie z właściwym wykonawcą i tytułem z domeny Apple', () => {
+    const good = track('Lady Pank', 'Mniej niż zero (Remastered)');
+    expect(pickTrack([track('Inny zespół', 'Mniej niż zero'), track('Lady Pank', 'Kryzysowa narzeczona'), good], 'Lady Pank', 'Mniej niż zero')).toBe(good);
+    expect(pickTrack([track('Lady Pank', 'Mniej niż zero', 'zla.example.com')], 'Lady Pank', 'Mniej niż zero')).toBeNull();
   });
 });

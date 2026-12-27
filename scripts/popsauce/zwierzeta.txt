@@ -1,0 +1,35 @@
+#Zwierzęta (zdjęcia)|Jakie to zwierzę?
+0|Słoń|🐘|wp:African bush elephant
+0|Żyrafa|🦒|wp:Giraffe
+0|Lew|🦁|wp:Lion
+0|Tygrys|🐅|wp:Tiger
+0|Zebra|🦓|wp:Plains zebra
+0|Panda;Panda wielka|🐼|wp:Giant panda
+0|Pingwin|🐧|wp:Emperor penguin
+0|Delfin|🐬|wp:Common bottlenose dolphin
+0|Kangur|🦘|wp:Red kangaroo
+0|Wilk|🐺|wp:Wolf
+0|Lis|🦊|wp:Red fox
+0|Jeż|🦔|wp:European hedgehog
+0|Wiewiórka|🐿️|wp:Red squirrel
+0|Żubr;Bizon europejski|🦬|wp:European bison
+0|Niedźwiedź brunatny;Niedźwiedź|🐻|wp:Brown bear
+1|Koala|🐨|wp:Koala
+1|Leniwiec|🦥|wp:Sloth
+1|Kameleon|🦎|wp:Chameleon
+1|Flaming|🦩|wp:Greater flamingo
+1|Hipopotam|🦛|wp:Hippopotamus
+1|Nosorożec|🦏|wp:White rhinoceros
+1|Krokodyl|🐊|wp:Nile crocodile
+1|Ośmiornica|🐙|wp:Common octopus
+1|Sowa;Puchacz|🦉|wp:Eurasian eagle-owl
+1|Bóbr|🦫|wp:Eurasian beaver
+1|Łoś|🫎|wp:Moose
+2|Surykatka|🐾|wp:Meerkat
+2|Szop pracz;Szop|🦝|wp:Raccoon
+2|Dziobak|🦆|wp:Platypus
+2|Aksolotl|🦎|wp:Axolotl
+2|Kapibara|🐹|wp:Capybara
+2|Okapi|🦓|wp:Okapi
+2|Tapir|🐽|wp:Tapir
+2|Lemur;Lemur katta|🐒|wp:Ring-tailed lemur

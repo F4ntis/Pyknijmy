@@ -125,11 +125,13 @@
   "brainrot": [
    {
     "name": "Tung Tung Tung Sahur",
-    "emoji": "🪵🏏"
+    "emoji": "🪵🏏",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Full%20image%20of%20Tung%20Tung%20Tung%20Sahur.png?width=300"
    },
    {
     "name": "Tralalero Tralala",
-    "emoji": "🦈👟"
+    "emoji": "🦈👟",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tralalero%20Tralala.webp?width=300"
    },
    {
     "name": "Bombardiro Crocodilo",
@@ -145,11 +147,13 @@
    },
    {
     "name": "Brr Brr Patapim",
-    "emoji": "🐒🌳"
+    "emoji": "🐒🌳",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Patapimos.png?width=300"
    },
    {
     "name": "Lirilì Larilà",
-    "emoji": "🐘🌵"
+    "emoji": "🐘🌵",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Liril%C3%AC%20Laril%C3%A0.webp?width=300"
    },
    {
     "name": "Chimpanzini Bananini",
@@ -223,99 +227,123 @@
   "zwierzaki": [
    {
     "name": "Pies",
-    "emoji": "🐶"
+    "emoji": "🐶",
+    "img": "wp:Dog"
    },
    {
     "name": "Kot",
-    "emoji": "🐱"
+    "emoji": "🐱",
+    "img": "wp:Cat"
    },
    {
     "name": "Lew",
-    "emoji": "🦁"
+    "emoji": "🦁",
+    "img": "wp:Lion"
    },
    {
     "name": "Słoń",
-    "emoji": "🐘"
+    "emoji": "🐘",
+    "img": "wp:African bush elephant"
    },
    {
     "name": "Żyrafa",
-    "emoji": "🦒"
+    "emoji": "🦒",
+    "img": "wp:Giraffe"
    },
    {
     "name": "Pingwin",
-    "emoji": "🐧"
+    "emoji": "🐧",
+    "img": "wp:Emperor penguin"
    },
    {
     "name": "Żaba",
-    "emoji": "🐸"
+    "emoji": "🐸",
+    "img": "wp:Common frog"
    },
    {
     "name": "Małpa",
-    "emoji": "🐵"
+    "emoji": "🐵",
+    "img": "wp:Rhesus macaque"
    },
    {
     "name": "Panda",
-    "emoji": "🐼"
+    "emoji": "🐼",
+    "img": "wp:Giant panda"
    },
    {
     "name": "Lis",
-    "emoji": "🦊"
+    "emoji": "🦊",
+    "img": "wp:Red fox"
    },
    {
     "name": "Niedźwiedź",
-    "emoji": "🐻"
+    "emoji": "🐻",
+    "img": "wp:Brown bear"
    },
    {
     "name": "Koń",
-    "emoji": "🐴"
+    "emoji": "🐴",
+    "img": "wp:Horse"
    },
    {
     "name": "Świnia",
-    "emoji": "🐷"
+    "emoji": "🐷",
+    "img": "wp:Pig"
    },
    {
     "name": "Krowa",
-    "emoji": "🐮"
+    "emoji": "🐮",
+    "img": "wp:Cattle"
    },
    {
     "name": "Królik",
-    "emoji": "🐰"
+    "emoji": "🐰",
+    "img": "wp:European rabbit"
    },
    {
     "name": "Sowa",
-    "emoji": "🦉"
+    "emoji": "🦉",
+    "img": "wp:Eurasian eagle-owl"
    },
    {
     "name": "Rekin",
-    "emoji": "🦈"
+    "emoji": "🦈",
+    "img": "wp:Great white shark"
    },
    {
     "name": "Ośmiornica",
-    "emoji": "🐙"
+    "emoji": "🐙",
+    "img": "wp:Common octopus"
    },
    {
     "name": "Krokodyl",
-    "emoji": "🐊"
+    "emoji": "🐊",
+    "img": "wp:Nile crocodile"
    },
    {
     "name": "Żółw",
-    "emoji": "🐢"
+    "emoji": "🐢",
+    "img": "wp:Turtle"
    },
    {
     "name": "Wąż",
-    "emoji": "🐍"
+    "emoji": "🐍",
+    "img": "wp:Snake"
    },
    {
     "name": "Jeż",
-    "emoji": "🦔"
+    "emoji": "🦔",
+    "img": "wp:European hedgehog"
    },
    {
     "name": "Motyl",
-    "emoji": "🦋"
+    "emoji": "🦋",
+    "img": "wp:Monarch butterfly"
    },
    {
     "name": "Pszczoła",
-    "emoji": "🐝"
+    "emoji": "🐝",
+    "img": "wp:Western honey bee"
    }
   ]
  }

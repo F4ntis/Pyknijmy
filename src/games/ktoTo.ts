@@ -1,5 +1,6 @@
 import { chip, h, keyed, textInput } from '../ui/dom';
 import { BasePlugin, dataUrl, fetchJson, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { imageUrls } from './popsauce';
 import { TEAM_NAMES, teamsOf } from './teams';
 
 /** Gra toczy się przy stole lub przez rozmowę — bez zegara. */
@@ -129,10 +130,16 @@ export class KtoTo extends BasePlugin<Pub, Priv> {
 function picture(card: Card): HTMLElement {
   const fallback = () => h('span', { class: 'kto-emoji emoji', 'aria-hidden': 'true' }, card.emoji ?? '❓');
   if (!card.img) return fallback();
-  const src = card.img.startsWith('https://') ? card.img : dataUrl(card.img);
-  const img = h('img', { class: 'kto-img', src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
-  img.addEventListener('error', () => img.replaceWith(fallback()));
-  return img;
+  const src = card.img.startsWith('https://') || card.img.startsWith('wp:') ? card.img : dataUrl(card.img);
+  const image = (url: string) => {
+    const img = h('img', { class: 'kto-img', src: url, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
+    img.addEventListener('error', () => img.replaceWith(fallback()));
+    return img;
+  };
+  if (!card.img.startsWith('wp:')) return image(src);
+  const placeholder = fallback();
+  void imageUrls(card.img).then(([url]) => url && placeholder.replaceWith(image(url)));
+  return placeholder;
 }
 
 function view(): GameView {

@@ -103,6 +103,18 @@
    "count": 38
   },
   {
+   "id": "zabytki",
+   "name": "Zabytki (zdjęcia)",
+   "file": "popsauce/zabytki.json",
+   "count": 29
+  },
+  {
+   "id": "zwierzeta",
+   "name": "Zwierzęta (zdjęcia)",
+   "file": "popsauce/zwierzeta.json",
+   "count": 34
+  },
+  {
    "id": "owoce_warzywa",
    "name": "Owoce i warzywa",
    "file": "popsauce/owoce_warzywa.json",
@@ -112,7 +124,7 @@
    "id": "mammonologia",
    "name": "Mammonologia",
    "file": "popsauce/mammonologia.json",
-   "count": 49
+   "count": 31
   },
   {
    "id": "idiomy",
