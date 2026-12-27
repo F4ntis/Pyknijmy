@@ -1,4 +1,4 @@
-#Muzyka: polska|Kto to śpiewa?
+#Muzyka: polska|Kto to śpiewa? (tytuł piosenki)
 0|Dawid Podsiadło;Podsiadło|„Małomiasteczkowy”
 1|Dawid Podsiadło;Podsiadło|„Nieznajomy”
 1|Dawid Podsiadło;Podsiadło|„Trójkąty i kwadraty”

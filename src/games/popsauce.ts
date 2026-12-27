@@ -6,6 +6,11 @@ const TIMES = { preload: 4000, playing: 20_000, reveal: 4000 };
 const HINT_AT_MS = 10_000;
 const COOLDOWN_MS = 700;
 
+/** Im szybciej, tym więcej: od 15 punktów na starcie do 6 w ostatniej chwili. */
+export function timePoints(remainingMs: number, totalMs: number): number {
+  return 5 + Math.min(10, Math.max(1, Math.ceil((10 * remainingMs) / totalMs)));
+}
+
 export interface PackIndex {
   packs: { id: string; name: string; file: string; count: number }[];
 }
@@ -125,7 +130,7 @@ class PopSauce extends BasePlugin<Pub, Priv> {
     const text = String((payload as { text?: unknown } | null)?.text ?? '').slice(0, 60);
     if (!text.trim()) return false;
     if (this.options ? text === this.item.answer : this.matches(text)) {
-      const value = [15, 10, 7][this.solved.length] ?? 4;
+      const value = this.settings.popsauceScoring === 'first-only' ? 15 : timePoints(this.getRemainingMs(), TIMES.playing);
       this.solved.push([playerId, value]);
       this.award(playerId, { points: value });
       this.totals.set(playerId, (this.totals.get(playerId) ?? 0) + value);
@@ -205,58 +210,6 @@ function articlePhoto(title: string): Promise<string[]> {
   return found;
 }
 
-/** JSONP, bo tak Apple udostępnia wyszukiwarkę stronom z innej domeny. */
-let jsonpNo = 0;
-function jsonp(url: string): Promise<unknown> {
-  return new Promise((resolve, reject) => {
-    const name = `pkItunes${++jsonpNo}`;
-    const script = document.createElement('script');
-    const done = () => {
-      clearTimeout(timer);
-      script.remove();
-      // Spóźniona odpowiedź ma trafić w pustą funkcję, nie w błąd.
-      (window as unknown as Record<string, unknown>)[name] = () => {};
-    };
-    const fail = () => {
-      done();
-      reject(new Error('itunes'));
-    };
-    const timer = setTimeout(fail, 6000);
-    (window as unknown as Record<string, unknown>)[name] = (data: unknown) => {
-      done();
-      resolve(data);
-    };
-    script.onerror = fail;
-    script.src = `${url}&callback=${name}`;
-    document.head.append(script);
-  });
-}
-
-export interface Track {
-  artistName?: string;
-  trackName?: string;
-  previewUrl?: string;
-  trackViewUrl?: string;
-}
-const APPLE = /^https:\/\/[\w.-]+\.apple\.com\//;
-
-/** Wybiera nagranie, w którym zgadzają się i wykonawca, i tytuł. */
-export function pickTrack(results: Track[], artist: string, title: string): Track | null {
-  const norm = (text = '') => normalizePL(text, true);
-  return results.find((t) => APPLE.test(t.previewUrl ?? '') && norm(t.artistName).includes(norm(artist)) && norm(t.trackName).includes(norm(title))) ?? null;
-}
-
-async function findTrack(value: string): Promise<Track | null> {
-  const [country, artist, title] = value.split('/');
-  if (!/^(PL|US)$/.test(country) || !artist || !title) return null;
-  try {
-    const data = (await jsonp(`https://itunes.apple.com/search?media=music&entity=song&limit=10&country=${country}&term=${encodeURIComponent(`${artist} ${title}`)}`)) as { results?: Track[] };
-    return pickTrack(data.results ?? [], artist, title);
-  } catch {
-    return null;
-  }
-}
-
 /** Zamienia opis obrazka na adresy do wypróbowania. Tylko znane źródła; pusta lista = pokaż sam opis. */
 export async function imageUrls(file: string): Promise<string[]> {
   const [, kind, value] = /^(\w+):(.+)$/.exec(file) ?? [];
@@ -315,21 +268,12 @@ function view(): GameView {
   const media = h('div', { class: 'media' }, quote, img);
   // Regulamin RAWG wymaga aktywnego linku tam, gdzie pokazujemy ich dane.
   const source = h('a', { class: 'source', href: 'https://rawg.io/', target: '_blank', rel: 'noopener' }, 'Źródło: RAWG');
-  const audio = h('audio', { preload: 'auto' });
-  const play = h('button', { type: 'button', class: 'clip' }, '▶ Posłuchaj fragmentu');
-  // Apple wymaga linku do sklepu obok fragmentu.
-  const store = h('a', { class: 'source', target: '_blank', rel: 'noopener noreferrer' }, 'Ten utwór w Apple Music');
-  play.addEventListener('click', () => {
-    audio.currentTime = 0;
-    void audio.play().catch(() => {});
-  });
-  const el = h('div', { class: 'stack' }, media, audio, play, store, source, form, choices, hint, status, skip, extra);
+  const el = h('div', { class: 'stack' }, media, source, form, choices, hint, status, skip, extra);
   const release = captureTyping(input);
   skip.addEventListener('click', () => ctx.action('skip'));
   let ctx: ViewContext;
   let loaded = '';
   let lockedUntil = 0;
-  let autoplayed = false;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -356,32 +300,7 @@ function view(): GameView {
         quote.replaceChildren(...(pub.question ? [h('figcaption', { class: 'muted' }, pub.question)] : []), ...(text ? [text] : []));
         img.hidden = true;
         img.removeAttribute('src');
-        audio.pause();
-        audio.removeAttribute('src');
-        autoplayed = false;
-        media.classList.toggle('short', !!pub.file?.startsWith('itunes:'));
-        play.hidden = true;
-        store.hidden = true;
         if (!pub.file) ctx.imageReady(round);
-        else if (pub.file.startsWith('itunes:')) {
-          // Tytuł pokazujemy dopiero, gdy fragmentu nie da się pobrać.
-          if (text) text.hidden = true;
-          void findTrack(pub.file.slice(7)).then((track) => {
-            if (loaded !== round) return;
-            if (track) {
-              audio.src = track.previewUrl!;
-              play.hidden = false;
-              store.hidden = !APPLE.test(track.trackViewUrl ?? '');
-              if (!store.hidden) store.href = track.trackViewUrl!;
-              // Jeśli runda już trwa, fragment rusza od razu.
-              if ((ctx.state.gamePublic as Pub).stage === 'playing') {
-                autoplayed = true;
-                void audio.play().catch(() => {});
-              }
-            } else if (text) text.hidden = false;
-            ctx.imageReady(round);
-          });
-        }
         else {
           // Dopóki obrazek się ładuje, nie pokazujemy opisu; wraca tylko, gdy obrazka brak.
           if (text) text.hidden = true;
@@ -411,13 +330,6 @@ function view(): GameView {
         }
       }
       source.hidden = !pub.file?.startsWith('rawg:');
-      if (pub.stage === 'playing' && !autoplayed && audio.getAttribute('src')) {
-        autoplayed = true;
-        void audio.play().catch(() => {}); // przeglądarka może blokować — zostaje przycisk
-      }
-      // Po rundzie pokazujemy tytuł.
-      if (pub.stage === 'reveal' && pub.file?.startsWith('itunes:')) quote.querySelector('blockquote')?.removeAttribute('hidden');
-      if (pub.stage === 'scoreboard') audio.pause();
       img.classList.toggle('veiled', pub.stage === 'preload');
       quote.classList.toggle('veiled', pub.stage === 'preload');
       const typing = pub.stage === 'playing' && !pub.options && !priv.solved;
@@ -450,10 +362,7 @@ function view(): GameView {
           /^https:\/\//.test(pub.credit.sourceUrl) && h('a', { href: pub.credit.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, 'źródło'))
       ]);
     },
-    destroy: () => {
-      audio.pause();
-      release();
-    }
+    destroy: release
   };
 }
 
@@ -464,7 +373,7 @@ export const popsauce: GameDef = {
   score: points,
   icon: '⚡',
   theme: 'g-popsauce',
-  rules: ['Zgadnij, co jest na obrazku, rozwiąż rebus lub dokończ cytat.', 'Punkty za szybkość: 15, 10, 7, 4 — albo tylko pierwszy (+15).', 'Podpowiedź w połowie czasu (Host może ją wyłączyć). Gdy wszyscy klikną „Pomiń”, leci następne.', 'Wygrywa się po dojściu do ustalonej liczby punktów.'],
+  rules: ['Zgadnij, co jest na obrazku, rozwiąż rebus lub dokończ cytat.', 'Im szybciej odpowiesz, tym więcej punktów (od 15 do 6) — albo punktuje tylko pierwszy (+15).', 'Podpowiedź w połowie czasu (Host może ją wyłączyć). Gdy wszyscy klikną „Pomiń”, leci następne.', 'Wygrywa się po dojściu do ustalonej liczby punktów.'],
   minPlayers: 1,
   defaultRounds: 10,
   defaultCategories: ['flagi', 'panstwa', 'zabytki', 'zwierzeta', 'marki', 'pokemony', 'owoce_warzywa', 'seriale', 'kreskowki', 'gry_komputerowe'],

@@ -195,6 +195,7 @@ function marked(text: string, sub: string): (Node | string)[] {
   return at < 0 ? [text] : [text.slice(0, at), h('mark', {}, text.slice(at, at + sub.length)), text.slice(at + sub.length)];
 }
 
+const NOTICE = 'Słownik SJP.PL: odmiany się liczą. Imion, nazwisk, państw i miast nie ma, chyba że to też zwykłe słowo (np. „róża”).';
 function view(): GameView {
   const top = h('div', { class: 'stack' });
   const input = textInput({ maxlength: 40, placeholder: 'Wpisz słowo…', 'aria-label': 'Słowo' });
@@ -202,7 +203,7 @@ function view(): GameView {
   const form = h('form', { class: 'row answer' }, input, send);
   const release = captureTyping(input);
   const boom = h('div', { class: 'boom', 'aria-hidden': 'true' }, '💥');
-  const el = h('div', { class: 'stack bombgame' }, top, form, muteButton(), boom);
+  const el = h('div', { class: 'stack bombgame' }, top, form, h('p', { class: 'center muted note' }, NOTICE), muteButton(), boom);
   let seen: { explosions: number; word: string | null; reject: number; mine: boolean } | null = null;
   // Tykanie w stałym rytmie — nie zdradza, ile zostało czasu.
   const ticker = window.setInterval(() => {
@@ -322,7 +323,7 @@ export const bomba: GameDef = {
   loadingText: 'Wczytuję słownik…',
   icon: '💣',
   theme: 'g-bomba',
-  rules: ['Wpisz słowo zawierające podane litery.', 'Pełny słownik SJP.PL: odmiany też się liczą.', 'Nie zdążysz — tracisz serce. Wygrywa ostatni.'],
+  rules: ['Wpisz słowo zawierające podane litery.', NOTICE, 'Nie zdążysz — tracisz serce. Wygrywa ostatni.'],
   minPlayers: 2,
   defaultRounds: 1,
   defaultCategories: [],

@@ -185,14 +185,11 @@ const SOURCES = {
   snap: { license: '© twórcy gry', author: 'libretro-thumbnails', sourceUrl: 'https://github.com/libretro-thumbnails' },
   hero: { license: '© Marvel / DC / Dark Horse', author: 'superhero-api', sourceUrl: 'https://github.com/akabab/superhero-api' },
   amiibo: { license: '© Nintendo i właściciele marek', author: 'AmiiboAPI', sourceUrl: 'https://github.com/N3evin/AmiiboAPI' },
-  itunes: { license: '© wykonawca i wydawca', author: 'Fragment z iTunes', sourceUrl: 'https://music.apple.com/' },
   meme: { license: '© autorzy zdjęć', author: 'memegen', sourceUrl: 'https://github.com/jacebrowning/memegen' }
 };
 /** Obrazek pobierany przez przeglądarkę w trakcie gry; dopisany w liście albo wyszukiwany po tytule. */
-function picture(id, answer, aliases, src, text) {
+function picture(id, answer, aliases, src) {
   if (src?.startsWith('wp:')) return article(src.slice(3));
-  // Muzyka: 30-sekundowy fragment wyszukiwany po wykonawcy i tytule.
-  if (id.startsWith('muzyka')) src = `itunes:${id === 'muzyka_pl' ? 'PL' : 'US'}/${answer}/${text.replace(/[„”]/g, '')}`;
   if (!src) {
     const found = TV[id]?.map((e) => e.split('=')).find(([pl]) => pl === answer);
     if (found) src = `tv:${found[1] ?? found[0]}`;
@@ -231,7 +228,7 @@ for (const id of ORDER) {
         ...(src ? { remote: src, ...SOURCES.wiki } : { ...SOURCES.wiki })
       });
     }
-    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer, aliases, src, text) });
+    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer, aliases, src) });
   });
   pack(id, name, PICTURES_ONLY.has(id) ? items.filter((i) => i.remote || i.file) : items);
 }

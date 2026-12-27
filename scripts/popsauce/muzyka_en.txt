@@ -1,4 +1,4 @@
-#Muzyka: zagraniczna|Kto to śpiewa?
+#Muzyka: zagraniczna|Kto to śpiewa? (tytuł piosenki)
 0|Queen|„Bohemian Rhapsody”
 1|Queen|„Don't Stop Me Now”
 0|Michael Jackson;Jackson|„Billie Jean”
