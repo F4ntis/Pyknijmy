@@ -48,6 +48,7 @@ export function startApp(root: HTMLElement): void {
   }
 
   function leave(): void {
+    root.classList.remove('reconnecting');
     if (host) saveSnapshot('');
     host?.room.close();
     session?.close();
@@ -158,6 +159,8 @@ export function startApp(root: HTMLElement): void {
   }
 
   function render(s: Session): void {
+    // Przed każdym wyjściem z funkcji: inaczej ekran błędu zostaje nieklikalny.
+    root.classList.toggle('reconnecting', s.status === 'reconnecting');
     if (s.status === 'error') {
       screen = '';
       show('error', () => errorScreen(s.error ?? 'NETWORK', {
@@ -173,7 +176,6 @@ export function startApp(root: HTMLElement): void {
         h('div', { class: 'spinner' }), h('p', {}, 'Łączenie z pokojem...'), h('button', { onClick: () => home() }, 'Anuluj'))));
       return;
     }
-    root.classList.toggle('reconnecting', s.status === 'reconnecting');
     if (s.status === 'reconnecting') notify('Utracono połączenie. Próba powrotu...');
 
     if (state.phase === 'lobby') {
@@ -299,6 +301,10 @@ export function startApp(root: HTMLElement): void {
     saveHost();
     host.peer.destroy();
   });
+  // Powrót z pamięci „wstecz/dalej”: peer już nie istnieje, więc ładujemy stronę od nowa.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) location.reload();
+  });
   window.addEventListener('beforeunload', (e) => {
     if (host) e.preventDefault();
   });
@@ -320,11 +326,12 @@ export function startApp(root: HTMLElement): void {
     if (snapshot) {
       show('restoring', () => h('main', { class: 'page narrow' }, h('div', { class: 'card stack center' },
         h('div', { class: 'spinner' }), h('p', {}, 'Przywracam pokój…'))));
-      return void createRoom(snapshot.password, snapshot).catch(() => {
-        saveSnapshot('');
-        notify('Nie udało się przywrócić pokoju.');
-        home();
-      });
+      // Nieudana próba nie kasuje zapisu — Host sam decyduje, czy porzucić pokój.
+      return void createRoom(snapshot.password, snapshot).catch(() => show('restore-failed', () =>
+        h('main', { class: 'page narrow' }, h('div', { class: 'card stack center', role: 'alert' },
+          h('p', { class: 'big' }, 'Nie udało się przywrócić pokoju.'),
+          h('button', { class: 'primary', onClick: () => { screen = ''; route(); } }, 'Spróbuj ponownie'),
+          h('button', { onClick: () => { saveSnapshot(''); home(); } }, 'Porzuć pokój')))));
     }
     // Odświeżenie karty gracza: wracamy do ostatnio zapamiętanego pokoju.
     const last = load('partyhub_last_room');

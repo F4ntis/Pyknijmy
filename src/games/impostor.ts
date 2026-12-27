@@ -106,6 +106,13 @@ class Impostor extends BasePlugin<Pub, Priv> {
     return true;
   }
 
+  override onPlayerLeave(playerId: string): void {
+    super.onPlayerLeave(playerId);
+    // Wyszedł ostatni niegłosujący — nie ma na co czekać.
+    const left = this.present().filter((id) => this.participants.includes(id));
+    if (this.stage === 'live' && this.votes.size && left.every((id) => this.votes.has(id))) this.judge(tally([...this.votes.values()], this.impostors.size));
+  }
+
   private judge(accused: string[]): void {
     // Załoga wygrywa tylko, gdy wskazała dokładnie wszystkich impostorów.
     const crewWon = accused.length === this.impostors.size && accused.every((id) => this.impostors.has(id));

@@ -51,6 +51,8 @@ export abstract class BasePlugin<TPublic extends { stage: string } = BaseView, T
   }
   onPlayerRejoin(playerId: string): void {
     this.away.delete(playerId);
+    // Ktoś rozłączony w chwili startu gry nie jest ani graczem, ani widzem.
+    if (!this.waiting.includes(playerId)) this.onPlayerJoin(playerId);
   }
   /** Zdarzenia zależne od czasu wewnątrz fazy; `true` = stan się zmienił. */
   tick(): boolean {

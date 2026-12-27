@@ -107,6 +107,8 @@ class Poker extends BasePlugin<Pub, Priv> {
       const inHand = this.phase !== 'reveal' && this.hand?.seats.some((s) => s.id === playerId);
       if (this.phase === 'scoreboard' || inHand || this.stacks.get(playerId) !== 0) return false;
       this.stacks.set(playerId, this.settings.pokerStack);
+      const seat = this.hand?.seats.find((s) => s.id === playerId);
+      if (seat) seat.stack = this.settings.pokerStack;
       this.report();
       return true;
     }

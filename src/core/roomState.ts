@@ -18,6 +18,7 @@ export interface RoomSnapshot {
   stats: [GameId, [string, GameStat][]][];
   kicked: string[];
   stateVersion: number;
+  impostorCountTouched: boolean;
 }
 
 interface Seat {
@@ -100,7 +101,8 @@ export class RoomHost {
       settings: this.settings,
       stats: [...this.stats].map(([game, table]) => [game, [...table]]),
       kicked: [...this.kicked],
-      stateVersion: this.stateVersion
+      stateVersion: this.stateVersion,
+      impostorCountTouched: this.impostorCountTouched
     };
   }
 
@@ -113,6 +115,7 @@ export class RoomHost {
     this.stats = new Map(data.stats.map(([game, table]) => [game, new Map(table)]));
     this.kicked = new Set(data.kicked);
     this.stateVersion = data.stateVersion;
+    this.impostorCountTouched = data.impostorCountTouched;
   }
 
   /** Podłącza nowe łącze; `isHost` = lokalny gracz w tej samej karcie. */

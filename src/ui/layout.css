@@ -220,7 +220,7 @@ input[type='range'] { padding: 0; border: 0; accent-color: var(--primary); }
 .pseat.out { opacity: .5; }
 .pseat.won { background: #fef3c7; outline: 3px solid #f59e0b; }
 .pseat .dot { width: 20px; height: 20px; font-size: .7rem; }
-.dealer { position: absolute; right: -3px; top: -6px; background: #facc15; border-radius: 50%; width: 18px; height: 18px; font-weight: 800; text-align: center; line-height: 18px; }
+.dealer { position: absolute; right: 0; top: -6px; background: #facc15; border-radius: 50%; width: 18px; height: 18px; font-weight: 800; text-align: center; line-height: 18px; }
 .pbet { font-weight: 800; color: #6d28d9; min-height: 1em; white-space: nowrap; }
 .pcards { display: flex; gap: 2px; }
 .pcards .pcard { width: 26px; height: 36px; font-size: .75rem; border: 1px solid var(--line); }

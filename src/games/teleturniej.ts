@@ -62,6 +62,7 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
   private askedAt = 0;
   private buzzer: string | null = null;
   private scores = new Map<string, number>();
+  private pending = new Map<string, number>();
   private deltas = new Map<string, number>();
   private choices = new Map<string, number>();
   private guesses = new Map<string, number>();
@@ -103,6 +104,7 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
     this.guesses.clear();
     this.stakes.clear();
     this.deltas.clear();
+    this.pending.clear();
     this.locked.clear();
     this.claims = [];
     this.buzzer = null;
@@ -124,16 +126,20 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
     if (this.kind !== 1 || this.stage !== 'playing') return false;
     const now = performance.now();
     if (this.claims.length && now >= this.claimsUntil) {
-      // Wygrywa najkrótszy czas reakcji zmierzony na ekranie gracza, nie najszybsze łącze.
-      this.buzzer = this.claims.sort((a, b) => a.t - b.t)[0].id;
-      this.claims = [];
-      this.go('answer', TIMES.answer);
+      this.takeBuzz();
       return true;
     }
     if (this.claims.length || this.shown >= this.words.length || now < this.nextWordAt) return false;
     this.shown++;
     this.nextWordAt = now + WORD_MS;
     return true;
+  }
+
+  /** Wygrywa najkrótszy czas reakcji zmierzony na ekranie gracza, nie najszybsze łącze. */
+  private takeBuzz(): void {
+    this.buzzer = this.claims.sort((a, b) => a.t - b.t)[0].id;
+    this.claims = [];
+    this.go('answer', TIMES.answer);
   }
 
   private stakesFor(id: string): number[] {
@@ -156,7 +162,12 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
 
   private reveal(): void {
     if (this.kind === 0) {
-      for (const id of this.ids) if (this.choices.has(id) && this.options[this.choices.get(id)!] !== this.current.a[0]) this.streaks.set(id, 0);
+      // Punkty dopiero teraz: wcześniej tabela wyników zdradzałaby poprawną odpowiedź.
+      for (const id of this.ids) {
+        const points = this.pending.get(id);
+        if (points === undefined) this.streaks.set(id, 0);
+        else this.correct(id, points);
+      }
     } else if (this.kind === 2) {
       for (const [id, pts] of rankCloser(this.guesses, this.current.n)) this.change(id, pts);
     } else if (this.kind === 3) {
@@ -170,7 +181,11 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
     else if (this.stage === 'bet') {
       this.askedAt = performance.now();
       this.go('playing', TIMES.wager);
-    } else if (this.stage === 'playing') this.reveal();
+    } else if (this.stage === 'playing') {
+      // Dzwonek w ostatnich 300 ms też się liczy.
+      if (this.claims.length) this.takeBuzz();
+      else this.reveal();
+    }
     else if (this.stage === 'answer') this.miss(this.buzzer!);
     else if (this.stage === 'reveal') {
       const last = this.plan[this.step].n === this.per - 1;
@@ -238,14 +253,21 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
     if (action !== 'answer' || (this.kind !== 0 && this.kind !== 3) || !Number.isInteger(v) || v < 0 || v > 3 || this.choices.has(playerId)) return false;
     this.choices.set(playerId, v);
     if (this.kind === 0 && this.options[v] === this.current.a[0]) {
-      this.correct(playerId, speedPoints(this.current.d, this.getRemainingMs() / TIMES.abcd));
+      this.pending.set(playerId, speedPoints(this.current.d, this.getRemainingMs() / TIMES.abcd));
     }
     this.checkAll();
     return true;
   }
 
+  override onPlayerRejoin(playerId: string): void {
+    super.onPlayerRejoin(playerId);
+    // Po odświeżeniu licznik reakcji startuje od nowa, więc w tym pytaniu bez dzwonka.
+    if (this.kind === 1 && (this.stage === 'playing' || this.stage === 'answer')) this.locked.add(playerId);
+  }
+
   override onPlayerLeave(playerId: string): void {
     super.onPlayerLeave(playerId);
+    this.claims = this.claims.filter((c) => c.id !== playerId);
     if (this.stage === 'answer' && playerId === this.buzzer) this.miss(playerId);
     else this.checkAll();
   }
@@ -264,8 +286,6 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
     const q = this.current;
     const asked = this.stage === 'playing' || this.stage === 'answer' || this.stage === 'reveal';
     const reveal = this.stage === 'reveal';
-    // W trakcie ABCD wyniki i serie są „sprzed pytania”, żeby nie zdradzały odpowiedzi.
-    const hide = this.kind === 0 && !reveal;
     return {
       stage: this.stage,
       round: this.kind,
@@ -282,10 +302,10 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
       buzzer: this.buzzer,
       desks: this.ids.map((id) => ({
         id,
-        score: (this.scores.get(id) ?? 0) - (hide ? (this.deltas.get(id) ?? 0) : 0),
+        score: this.scores.get(id) ?? 0,
         lamp: this.lamp(id),
         delta: reveal ? (this.deltas.get(id) ?? 0) : 0,
-        streak: hide ? 0 : (this.streaks.get(id) ?? 0)
+        streak: this.streaks.get(id) ?? 0
       }))
     };
   }
@@ -345,7 +365,9 @@ function view(): GameView {
       question.hidden = !pub.question;
       question.textContent = pub.question ?? '';
 
-      keyed(body, [id, pub.stage, pub.buzzer, priv, pub.answer, names], () => {
+      // Nicki poza kluczem w trakcie pytania: inaczej czyjaś zmiana czyści wpisywaną odpowiedź.
+      const typing = pub.stage === 'playing' || pub.stage === 'answer';
+      keyed(body, [id, pub.stage, pub.buzzer, priv, pub.answer, typing ? null : names], () => {
         if (pub.stage === 'intro') return [h('div', { class: 'card stack center' }, h('p', { class: 'big' }, round.name), h('p', {}, round.rule))];
         if (pub.stage === 'podium') {
           return [h('div', { class: 'card stack center' }, h('p', { class: 'big' }, 'Po rundzie prowadzą:'),
