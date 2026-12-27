@@ -225,6 +225,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           group('Czas na dyskusję', ...([60, 120, 180] as const).map((n) => choice(`${n / 60} min`, s.mafiaTalkSec === n, () => set({ mafiaTalkSec: n })))),
           rounds([1, 3, 5])
         ];
+      case 'prawda-falsz':
+        return [rounds([10, 15, 20])];
       case 'jedno-slowo':
         return [rounds([5, 10, 15])];
       case 'bazgroly':

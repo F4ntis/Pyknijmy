@@ -10,6 +10,7 @@ import { mafia } from './mafia';
 import { panstwaMiasta } from './panstwaMiasta';
 import { poker } from './poker';
 import { popsauce } from './popsauce';
+import { prawdaFalsz } from './prawdaFalsz';
 import { szyfranci } from './szyfranci';
 import { teleturniej } from './teleturniej';
 
@@ -25,5 +26,6 @@ export const GAMES: Record<GameId, GameDef> = {
   teleturniej,
   mafia,
   'kto-to': ktoTo,
-  'jedno-slowo': jednoSlowo
+  'jedno-slowo': jednoSlowo,
+  'prawda-falsz': prawdaFalsz
 };

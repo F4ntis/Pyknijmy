@@ -1,0 +1,280 @@
+{
+ "items": [
+  {
+   "s": "Ośmiornica ma trzy serca.",
+   "t": true,
+   "e": "Dwa tłoczą krew przez skrzela, trzecie przez resztę ciała.",
+   "w": "Ośmiornice"
+  },
+  {
+   "s": "Wielki Mur Chiński widać gołym okiem z Księżyca.",
+   "t": false,
+   "e": "Jest o wiele za wąski, żeby dało się go dostrzec z takiej odległości.",
+   "w": "Wielki Mur Chiński"
+  },
+  {
+   "s": "Banan jest w sensie botanicznym jagodą.",
+   "t": true,
+   "e": "Powstaje z jednego słupka i ma nasiona w miękkim miąższu.",
+   "w": "Banan"
+  },
+  {
+   "s": "Truskawka jest w sensie botanicznym jagodą.",
+   "t": false,
+   "e": "To owoc pozorny: mięsiste dno kwiatowe z orzeszkami na wierzchu.",
+   "w": "Truskawka"
+  },
+  {
+   "s": "Najdłuższą rzeką płynącą w całości w Polsce jest Warta.",
+   "t": false,
+   "e": "Wisła też płynie w całości w Polsce i jest dłuższa od Warty.",
+   "w": "Wisła"
+  },
+  {
+   "s": "Nietoperze są ślepe.",
+   "t": false,
+   "e": "Widzą, a w ciemności pomagają sobie echolokacją.",
+   "w": "Nietoperze"
+  },
+  {
+   "s": "Na Wenus doba trwa dłużej niż rok.",
+   "t": true,
+   "e": "Obrót wokół osi zajmuje około 243 dni ziemskich, a okrążenie Słońca około 225.",
+   "w": "Wenus"
+  },
+  {
+   "s": "Mount Everest to najwyższa góra, licząc od podstawy do szczytu.",
+   "t": false,
+   "e": "Od podstawy na dnie oceanu wyższa jest Mauna Kea na Hawajach.",
+   "w": "Mauna Kea"
+  },
+  {
+   "s": "Rekiny istnieją na Ziemi dłużej niż drzewa.",
+   "t": true,
+   "e": "Pierwsze rekiny pojawiły się przed pierwszymi lasami z prawdziwymi drzewami.",
+   "w": "Rekiny"
+  },
+  {
+   "s": "Wikingowie nosili hełmy z rogami.",
+   "t": false,
+   "e": "Znaleziska tego nie potwierdzają; obraz spopularyzował XIX wiek.",
+   "w": "Wikingowie"
+  },
+  {
+   "s": "Maria Skłodowska-Curie dostała dwie Nagrody Nobla.",
+   "t": true,
+   "e": "Z fizyki w 1903 i z chemii w 1911 roku.",
+   "w": "Maria Skłodowska-Curie"
+  },
+  {
+   "s": "Napoleon był wyjątkowo niski jak na swoje czasy.",
+   "t": false,
+   "e": "Miał wzrost zbliżony do przeciętnego Francuza z tamtej epoki.",
+   "w": "Napoleon Bonaparte"
+  },
+  {
+   "s": "Australia jest szersza niż średnica Księżyca.",
+   "t": true,
+   "e": "Ma około 4000 km ze wschodu na zachód, a Księżyc około 3474 km średnicy.",
+   "w": "Księżyc"
+  },
+  {
+   "s": "Ludzie używają tylko 10 procent mózgu.",
+   "t": false,
+   "e": "To mit: badania obrazowe pokazują aktywność w całym mózgu.",
+   "w": "Mózg człowieka"
+  },
+  {
+   "s": "Miód potrafi nie psuć się przez bardzo długi czas.",
+   "t": true,
+   "e": "Ma mało wody i kwaśny odczyn, więc drobnoustroje mają w nim trudno.",
+   "w": "Miód"
+  },
+  {
+   "s": "Kameleon zmienia kolor głównie po to, żeby dopasować się do tła.",
+   "t": false,
+   "e": "Kolor służy przede wszystkim komunikacji i regulacji temperatury.",
+   "w": "Kameleonowate"
+  },
+  {
+   "s": "Stolicą Australii jest Canberra.",
+   "t": true,
+   "e": "Ani Sydney, ani Melbourne nie są stolicą.",
+   "w": "Canberra"
+  },
+  {
+   "s": "Stolicą Kanady jest Toronto.",
+   "t": false,
+   "e": "Stolicą jest Ottawa.",
+   "w": "Ottawa"
+  },
+  {
+   "s": "Watykan jest najmniejszym państwem świata.",
+   "t": true,
+   "e": "Zajmuje mniej niż pół kilometra kwadratowego.",
+   "w": "Watykan"
+  },
+  {
+   "s": "Złota rybka pamięta tylko trzy sekundy.",
+   "t": false,
+   "e": "Ryby te potrafią uczyć się i pamiętać przez miesiące.",
+   "w": "Karaś ozdobny"
+  },
+  {
+   "s": "Kleopatra żyła bliżej lądowania na Księżycu niż budowy Wielkiej Piramidy.",
+   "t": true,
+   "e": "Piramida powstała około 2500 lat przed Kleopatrą, a lądowanie około 2000 lat po niej.",
+   "w": "Kleopatra VII"
+  },
+  {
+   "s": "Diament to najtwardsza substancja, więc nie da się go rozbić młotkiem.",
+   "t": false,
+   "e": "Twardy nie znaczy odporny na uderzenie: diament jest kruchy wzdłuż płaszczyzn łupliwości.",
+   "w": "Diament"
+  },
+  {
+   "s": "Słońce zawiera ponad 99 procent masy Układu Słonecznego.",
+   "t": true,
+   "e": "Wszystkie planety razem to ułamek procenta.",
+   "w": "Układ Słoneczny"
+  },
+  {
+   "s": "Błyskawica nigdy nie uderza dwa razy w to samo miejsce.",
+   "t": false,
+   "e": "Wysokie budynki bywają trafiane wiele razy w roku.",
+   "w": "Piorun"
+  },
+  {
+   "s": "Koala ma odciski palców podobne do ludzkich.",
+   "t": true,
+   "e": "Są na tyle podobne, że trudno je odróżnić nawet pod mikroskopem.",
+   "w": "Koala"
+  },
+  {
+   "s": "Pingwiny żyją na biegunie północnym.",
+   "t": false,
+   "e": "Żyją na półkuli południowej, a jeden gatunek sięga okolic równika.",
+   "w": "Pingwiny"
+  },
+  {
+   "s": "Szkocja ma jednorożca jako zwierzę narodowe.",
+   "t": true,
+   "e": "Jednorożec od wieków występuje w szkockiej heraldyce.",
+   "w": "Jednorożec"
+  },
+  {
+   "s": "Chopin urodził się w Warszawie.",
+   "t": false,
+   "e": "Urodził się w Żelazowej Woli.",
+   "w": "Fryderyk Chopin"
+  },
+  {
+   "s": "Mikołaj Kopernik urodził się w Toruniu.",
+   "t": true,
+   "e": "Przyszedł na świat w 1473 roku.",
+   "w": "Mikołaj Kopernik"
+  },
+  {
+   "s": "Bitwa pod Grunwaldem odbyła się w 1466 roku.",
+   "t": false,
+   "e": "Stoczono ją w 1410 roku; 1466 to drugi pokój toruński.",
+   "w": "Bitwa pod Grunwaldem"
+  },
+  {
+   "s": "Polska przystąpiła do Unii Europejskiej w 2004 roku.",
+   "t": true,
+   "e": "Stało się to 1 maja 2004.",
+   "w": "Akcesja Polski do Unii Europejskiej"
+  },
+  {
+   "s": "Rysy to najwyższy szczyt Tatr.",
+   "t": false,
+   "e": "Najwyższy jest Gerlach na Słowacji; Rysy są najwyższe w Polsce.",
+   "w": "Gerlach"
+  },
+  {
+   "s": "Śniardwy to największe jezioro w Polsce.",
+   "t": true,
+   "e": "Mają ponad 100 kilometrów kwadratowych.",
+   "w": "Śniardwy"
+  },
+  {
+   "s": "Delfiny to ryby.",
+   "t": false,
+   "e": "To ssaki: oddychają płucami i karmią młode mlekiem.",
+   "w": "Delfinowate"
+  },
+  {
+   "s": "Żyrafa ma tyle samo kręgów szyjnych co człowiek.",
+   "t": true,
+   "e": "Siedem, tylko bardzo długich.",
+   "w": "Żyrafa"
+  },
+  {
+   "s": "Woda przewodzi prąd dobrze nawet wtedy, gdy jest idealnie czysta.",
+   "t": false,
+   "e": "Czysta woda przewodzi bardzo słabo; prąd niosą rozpuszczone jony.",
+   "w": "Woda"
+  },
+  {
+   "s": "Dźwięk w wodzie rozchodzi się szybciej niż w powietrzu.",
+   "t": true,
+   "e": "W wodzie ponad cztery razy szybciej.",
+   "w": "Prędkość dźwięku"
+  },
+  {
+   "s": "Pustynia to zawsze gorące miejsce.",
+   "t": false,
+   "e": "Antarktyda to także pustynia, bo prawie nie ma tam opadów.",
+   "w": "Pustynia"
+  },
+  {
+   "s": "Orzeszek ziemny należy do roślin strączkowych.",
+   "t": true,
+   "e": "Jest krewnym grochu i fasoli, nie orzecha laskowego.",
+   "w": "Orzacha podziemna"
+  },
+  {
+   "s": "Włosy i paznokcie rosną po śmierci.",
+   "t": false,
+   "e": "To złudzenie: skóra wysycha i się cofa.",
+   "w": "Paznokieć"
+  },
+  {
+   "s": "Pierwszy Wiedźmin od CD Projekt Red ukazał się w 2007 roku.",
+   "t": true,
+   "e": "Gra wyszła na komputery w październiku 2007.",
+   "w": "Wiedźmin (gra komputerowa)"
+  },
+  {
+   "s": "Tetris powstał w Japonii.",
+   "t": false,
+   "e": "Stworzył go Aleksiej Pażytnow w Moskwie.",
+   "w": "Tetris"
+  },
+  {
+   "s": "Mario pojawił się w grze Donkey Kong.",
+   "t": true,
+   "e": "Występował tam jeszcze pod nazwą Jumpman.",
+   "w": "Donkey Kong (gra komputerowa)"
+  },
+  {
+   "s": "Minecraft od początku był grą firmy Microsoft.",
+   "t": false,
+   "e": "Stworzył go Markus Persson; Microsoft kupił studio Mojang w 2014 roku.",
+   "w": "Minecraft"
+  },
+  {
+   "s": "W szachach konik może przeskakiwać nad innymi figurami.",
+   "t": true,
+   "e": "Skoczek jako jedyna figura może przeskakiwać nad innymi przy zwykłym ruchu.",
+   "w": "Skoczek (szachy)"
+  },
+  {
+   "s": "Na fladze olimpijskiej jest sześć kół.",
+   "t": false,
+   "e": "Kółek na fladze olimpijskiej jest pięć.",
+   "w": "Flaga olimpijska"
+  }
+ ]
+}

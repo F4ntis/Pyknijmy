@@ -13,7 +13,8 @@ export type GameId =
   | 'teleturniej'
   | 'mafia'
   | 'kto-to'
-  | 'jedno-slowo';
+  | 'jedno-slowo'
+  | 'prawda-falsz';
 
 /** Osobna metryka na każdą grę (spec 2.1). */
 export interface GameStat {

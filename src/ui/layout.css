@@ -708,3 +708,10 @@ button.what { padding: 4px 8px; min-height: 40px; }
 .seat .word { font-size: 1.2rem; }
 .seat .kto-img { width: 100%; max-height: 110px; object-fit: contain; }
 .seat.solved { opacity: .7; }
+/* Prawda czy fałsz */
+.g-pf { --accent: #0f766e; --primary: #0f766e; }
+.tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+button.tf { min-height: 76px; font-size: 1.3rem; font-weight: 800; }
+button.tf.yes { border: 2px solid #15803d; }
+button.tf.no { border: 2px solid #b91c1c; }
+button.tf.selected { outline: 4px solid var(--primary); outline-offset: 2px; }

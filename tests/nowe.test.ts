@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { PrawdaFalsz } from '../src/games/prawdaFalsz';
 import { Czolko } from '../src/games/czolko';
 import { describe as describeWord } from '../src/games/sprawdzacz';
 import { timePoints } from '../src/games/popsauce';
@@ -206,5 +207,19 @@ describe('Czółko: wszyscy naraz', () => {
     g.onPlayerAction('b', 'correct', { n, id: 'h' });
     expect(g.getPublicView().stage).toBe('reveal');
     expect(Object.keys(g.consumeScoreDelta()).sort()).toEqual(['a', 'b', 'h']);
+  });
+});
+
+describe('Prawda czy fałsz', () => {
+  it('punkty tylko za dobrą odpowiedź, jedna próba, wynik dopiero po rundzie', () => {
+    const g = new PrawdaFalsz();
+    g.init([{ id: 'h', isHost: true }, { id: 'a', isHost: false }] as never, { roundsCount: 1 } as never, [{ s: 'x', t: true, e: 'e', w: 'w' }]);
+    g.onTimerEnd();
+    expect(g.getPublicView().result).toBeNull();
+    expect(g.onPlayerAction('h', 'pick', { pick: true })).toBe(true);
+    expect(g.onPlayerAction('h', 'pick', { pick: false })).toBe(false);
+    g.onPlayerAction('a', 'pick', { pick: false });
+    expect(g.getPublicView().stage).toBe('reveal');
+    expect(Object.keys(g.consumeScoreDelta())).toEqual(['h']);
   });
 });
