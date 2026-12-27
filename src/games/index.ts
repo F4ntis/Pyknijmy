@@ -4,6 +4,9 @@ import { bomba } from './bomba';
 import type { GameDef } from './common';
 import { czolko } from './czolko';
 import { impostor } from './impostor';
+import { jednoSlowo } from './jednoSlowo';
+import { ktoTo } from './ktoTo';
+import { mafia } from './mafia';
 import { panstwaMiasta } from './panstwaMiasta';
 import { poker } from './poker';
 import { popsauce } from './popsauce';
@@ -19,5 +22,8 @@ export const GAMES: Record<GameId, GameDef> = {
   'poker-holdem': poker,
   szyfranci,
   bazgroly,
-  teleturniej
+  teleturniej,
+  mafia,
+  'kto-to': ktoTo,
+  'jedno-slowo': jednoSlowo
 };

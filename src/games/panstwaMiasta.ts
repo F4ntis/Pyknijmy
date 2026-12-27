@@ -5,6 +5,8 @@ import type { Dictionary } from './slownik';
 import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from './common';
 
 const TIMES = { preload: 3000, playing: 90_000, stop: 10_000, voting: 45_000, reveal: 8000 };
+/** Im więcej graczy, tym więcej odpowiedzi do oceny. */
+export const votingMs = (players: number): number => Math.min(150_000, TIMES.voting + Math.max(0, players - 4) * 8000);
 export const ALPHABET = 'AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ'.split('');
 
 interface Entry {
@@ -86,7 +88,7 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
 
   onTimerEnd(): void {
     if (this.phase === 'preload') this.setPhase('playing', TIMES.playing);
-    else if (this.phase === 'playing') this.setPhase('voting', TIMES.voting);
+    else if (this.phase === 'playing') this.setPhase('voting', votingMs(this.present().length));
     else if (this.phase === 'voting') this.score();
     else if (this.phase === 'reveal') this.startRound(this.roundNo + 1);
   }

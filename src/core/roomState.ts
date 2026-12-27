@@ -1,4 +1,5 @@
 import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type GameId, type GameStat, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
+import { KTO_SETS } from '../games/ktoTo';
 import { cleanLook, REACTIONS } from './profile';
 import { MAX_PACKET_BYTES, type ConnectionHandlers, type Link } from './network';
 import { GAMES } from '../games';
@@ -54,7 +55,11 @@ export const defaultSettings = (): RoomSettings => ({
   bombMode: 'normal',
   pokerStack: 1000,
   pokerBlind: 10,
-  pokerTheme: 'green'
+  pokerTheme: 'green',
+  bzDrawSec: 80,
+  bzMaxTurns: 0,
+  mafiaTalkSec: 120,
+  ktoSet: 'minecraft'
 });
 
 const impostorsFor = (players: number): 1 | 2 | 3 => (players >= 12 ? 3 : players >= 7 ? 2 : 1);
@@ -388,6 +393,10 @@ export class RoomHost {
     if ([500, 1000, 2000].includes(patch.pokerStack!)) s.pokerStack = patch.pokerStack!;
     if ([5, 10, 25].includes(patch.pokerBlind!)) s.pokerBlind = patch.pokerBlind!;
     if (patch.pokerTheme === 'green' || patch.pokerTheme === 'blue' || patch.pokerTheme === 'red') s.pokerTheme = patch.pokerTheme;
+    if ([45, 60, 80].includes(patch.bzDrawSec!)) s.bzDrawSec = patch.bzDrawSec!;
+    if ([0, 6, 10].includes(patch.bzMaxTurns!)) s.bzMaxTurns = patch.bzMaxTurns!;
+    if ([60, 120, 180].includes(patch.mafiaTalkSec!)) s.mafiaTalkSec = patch.mafiaTalkSec!;
+    if (KTO_SETS.some(([id]) => id === patch.ktoSet)) s.ktoSet = patch.ktoSet!;
   }
 
   private autoImpostors(): void {

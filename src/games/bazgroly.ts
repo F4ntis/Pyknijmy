@@ -3,7 +3,7 @@ import { play } from '../core/sound';
 import { captureTyping, chip, h, keyed, muteButton, textInput } from '../ui/dom';
 import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type DrawOp, type GameDef, type GameView, type ViewContext } from './common';
 
-const TIMES = { choose: 12_000, draw: 80_000, reveal: 6000 };
+const TIMES = { choose: 12_000, reveal: 6000 };
 /** Co tyle zostało, gdy odsłaniamy kolejną literę. */
 const REVEAL_AT = [50_000, 35_000, 20_000, 10_000];
 const COLORS = ['#111827', '#ffffff', '#dc2626', '#f97316', '#facc15', '#16a34a', '#0ea5e9', '#1d4ed8', '#7c3aed', '#92400e'];
@@ -45,6 +45,7 @@ class Bazgroly extends BasePlugin<Pub, Priv> {
     this.all = pool as string[];
     const players = shuffle(this.ids);
     this.order = Array.from({ length: Math.min(3, this.settings.roundsCount) }, () => players).flat();
+    if (this.settings.bzMaxTurns) this.order = this.order.slice(0, this.settings.bzMaxTurns);
     this.rounds = this.order.length;
     this.startTurn(1);
   }
@@ -55,6 +56,7 @@ class Bazgroly extends BasePlugin<Pub, Priv> {
 
   private startTurn(turn: number): void {
     for (const id of this.admit()) {
+      if (this.settings.bzMaxTurns && this.order.length >= this.settings.bzMaxTurns) continue;
       this.order.push(id);
       this.rounds++;
     }
@@ -75,7 +77,7 @@ class Bazgroly extends BasePlugin<Pub, Priv> {
 
   private begin(word: string): void {
     this.word = word;
-    this.setPhase('playing', TIMES.draw);
+    this.setPhase('playing', this.settings.bzDrawSec * 1000);
   }
 
   private end(): void {
@@ -121,7 +123,7 @@ class Bazgroly extends BasePlugin<Pub, Priv> {
     this.close.delete(playerId);
     if (guess === target) {
       this.solved.push(playerId);
-      this.award(playerId, { points: 50 + Math.round((150 * this.getRemainingMs()) / TIMES.draw) });
+      this.award(playerId, { points: 50 + Math.round((150 * this.getRemainingMs()) / (this.settings.bzDrawSec * 1000)) });
       this.award(this.drawer, { points: 30 });
       this.chat.push({ id: playerId, text: 'zgaduje hasło!', ok: true });
       this.checkAll();
@@ -380,7 +382,7 @@ export const bazgroly: GameDef = {
   score: points,
   icon: '🎨',
   theme: 'g-bazgroly',
-  rules: ['Rysujący wybiera 1 z 3 haseł i ma 80 s. Bez liter i cyfr na rysunku.', 'Zgadujcie w polu pod tablicą; z czasem odsłaniają się litery.', 'Im szybciej, tym więcej punktów. Rysujący dostaje 30 pkt za każdego, kto zgadł.'],
+  rules: ['Rysujący wybiera 1 z 3 haseł i ma 45–80 s. Bez liter i cyfr na rysunku.', 'Zgadujcie w polu pod tablicą; z czasem odsłaniają się litery.', 'Im szybciej, tym więcej punktów. Rysujący dostaje 30 pkt za każdego, kto zgadł.'],
   minPlayers: 2,
   defaultRounds: 1,
   defaultCategories: [],

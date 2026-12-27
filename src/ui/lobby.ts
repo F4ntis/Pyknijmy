@@ -1,3 +1,4 @@
+import { KTO_SETS } from '../games/ktoTo';
 import type { GameId, PublicRoomState, RoomSettings } from '../core/contracts';
 import type { Session } from '../core/session';
 import { dataUrl } from '../games/common';
@@ -127,6 +128,25 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const group = (title: string, ...items: HTMLElement[]) => h('div', {}, h('div', { class: 'muted' }, title), h('div', { class: 'wrap' }, items));
   const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
+  /** Skład dwóch drużyn; `withBoss` — Szyfranci mają szefów. */
+  function teamPicker(s: RoomSettings, withBoss: boolean): HTMLElement[] {
+    const { teams, bosses } = teamsOf(state.players.map((p) => p.id), s);
+    const mine = teams[1].includes(session.playerId) ? 1 : 0;
+    const join = (team: 0 | 1, boss: boolean, target = session.playerId) => session.send({ type: 'SET_TEAM', targetPlayerId: target, team, boss });
+    return [
+      h('div', { class: 'teams' }, ([0, 1] as const).map((t) =>
+        h('div', { class: 'card stack center' },
+          h('strong', {}, TEAM_NAMES[t]),
+          teams[t].map((id) => h('div', { class: 'row member' },
+            chip(state.players.find((p) => p.id === id), withBoss && id === bosses[t] ? '🔑' : null),
+            isHost && h('button', { type: 'button', class: 'small', title: 'Przenieś do drugiej drużyny', 'aria-label': 'Przenieś', onClick: () => join((1 - t) as 0 | 1, false, id) }, '⇄'))),
+          h('button', { type: 'button', class: 'small', disabled: teams[t].includes(session.playerId), onClick: () => join(t, false) }, 'Dołączam')))),
+      h('div', { class: 'wrap middle' },
+        withBoss && h('button', { type: 'button', disabled: bosses[mine] === session.playerId, onClick: () => join(mine, true) }, '🔑 Zostaję szefem'),
+        isHost && h('button', { type: 'button', onClick: () => session.send({ type: 'SHUFFLE_TEAMS' }) }, '🎲 Losuj drużyny'))
+    ];
+  }
+
   function settingsControls(s: RoomSettings): HTMLElement[] {
     const rounds = (values: number[]) => group('Liczba rund', ...values.map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))));
     const cats = (title: string, items: { id: string; name: string }[]) =>
@@ -184,27 +204,30 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           group('Odpowiedzi', choice('Wpisywanie', s.imageMode === 'text', () => set({ imageMode: 'text' })),
             choice('ABCD', s.imageMode === 'abcd', () => set({ imageMode: 'abcd' })))
         ];
-      case 'szyfranci': {
-        const ids = state.players.map((p) => p.id);
-        const { teams, bosses } = teamsOf(ids, s);
-        const mine = teams[1].includes(session.playerId) ? 1 : 0;
-        const join = (team: 0 | 1, boss: boolean, target = session.playerId) => session.send({ type: 'SET_TEAM', targetPlayerId: target, team, boss });
+      case 'szyfranci':
         return [
-          h('div', { class: 'teams' }, ([0, 1] as const).map((t) =>
-            h('div', { class: 'card stack center' },
-              h('strong', {}, TEAM_NAMES[t]),
-              teams[t].map((id) => h('div', { class: 'row member' },
-                chip(state.players.find((p) => p.id === id), id === bosses[t] ? '🔑' : null),
-                isHost && h('button', { type: 'button', class: 'small', title: 'Przenieś do drugiej drużyny', 'aria-label': 'Przenieś', onClick: () => join((1 - t) as 0 | 1, false, id) }, '⇄'))),
-              h('button', { type: 'button', class: 'small', disabled: teams[t].includes(session.playerId), onClick: () => join(t, false) }, 'Dołączam')))),
-          h('div', { class: 'wrap middle' },
-            h('button', { type: 'button', disabled: bosses[mine] === session.playerId, onClick: () => join(mine, true) }, '🔑 Zostaję szefem'),
-            isHost && h('button', { type: 'button', onClick: () => session.send({ type: 'SHUFFLE_TEAMS' }) }, '🎲 Losuj drużyny')),
+          ...teamPicker(s, true),
           group('Czas na ruch', ...([60, 90, 120, 0] as const).map((n) => choice(n ? `${n} s` : 'Bez limitu', s.szTurnSec === n, () => set({ szTurnSec: n }))))
         ];
-      }
+      case 'kto-to':
+        return [
+          group('Zestaw kart', ...KTO_SETS.map(([id, label]) => choice(label, s.ktoSet === id, () => set({ ktoSet: id })))),
+          rounds([1, 3, 5]),
+          ...teamPicker(s, false)
+        ];
+      case 'mafia':
+        return [
+          group('Czas na dyskusję', ...([60, 120, 180] as const).map((n) => choice(`${n / 60} min`, s.mafiaTalkSec === n, () => set({ mafiaTalkSec: n })))),
+          rounds([1, 3, 5])
+        ];
+      case 'jedno-slowo':
+        return [rounds([5, 10, 15])];
       case 'bazgroly':
-        return [group('Ile razy każdy rysuje', ...[1, 2, 3].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
+        return [
+          group('Ile razy każdy rysuje', ...[1, 2, 3].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n })))),
+          group('Czas na rysunek', ...([45, 60, 80] as const).map((n) => choice(`${n} s`, s.bzDrawSec === n, () => set({ bzDrawSec: n })))),
+          group('Limit tur w grze', ...([0, 6, 10] as const).map((n) => choice(n ? String(n) : 'Bez limitu', s.bzMaxTurns === n, () => set({ bzMaxTurns: n }))))
+        ];
       case 'teleturniej': {
         const all = catalog.tt;
         const on = s.selectedCategories.length ? s.selectedCategories : all;
@@ -249,7 +272,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
     keyed(rules, s.gameId, () => [h('details', {}, h('summary', {}, `Zasady: ${GAMES[s.gameId].name}`), h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r))))]);
-    keyed(options, [s, catalog, s.gameId === 'szyfranci' ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
+    keyed(options, [s, catalog, s.gameId === 'szyfranci' || s.gameId === 'kto-to' ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
     customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];
     el.className = `page lobby ${def.theme}`;

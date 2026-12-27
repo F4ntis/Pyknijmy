@@ -26,6 +26,9 @@
 | Szyfranci | 4–15 | Dwie drużyny, jednowyrazowe podpowiedzi i jeden zabójca. |
 | Bazgroły | 2–15 | Jeden rysuje, reszta zgaduje. |
 | Teleturniej | 2–8 (więcej też wejdzie) | ABCD na czas, odsłaniane pytanie, „Bliżej wygrywa” i finał ze stawką. |
+| Mafia | 5–15 | Noc, dzień i głosowanie; telefon zastępuje prowadzącego. |
+| Zgadnij kto to? | 2–15 | Dwie drużyny, 24 karty i pytania na tak/nie. |
+| Jedno słowo | 3–15 | Podpowiedzi po jednym słowie; powtórki znikają. |
 
 ## Jak zacząć
 1. Wejdź na stronę, wpisz nick i kliknij **Załóż pokój**.
@@ -53,6 +56,7 @@ W trybie dev każda karta to osobny gracz. Push na `main` publikuje stronę prze
 | Szyfranci | `public/data/szyfranci/slowa.json` |
 | Bazgroły | `public/data/bazgroly/hasla.json` |
 | Teleturniej | `public/data/teleturniej/pytania.json` (pierwsza odpowiedź jest poprawna, `d` to trudność 1–3); `npm run data:quiz` odtwarza pytania ze zbiorów (`g: 1`) |
+| Zgadnij kto to? | `public/data/kto-to.json` (karta: `name`, `emoji`, opcjonalnie `img` — adres https albo plik w `public/data/`) |
 | Wolne gry (screeny) | `scripts/popsauce/wolne_gry.config.json`, potem `npm run data:commons && npm run data:popsauce` |
 | Słownik Bomby | `slowa.txt` z sjp.pl do `raw/`, potem `npm run data:bomb` |
 

@@ -7,6 +7,8 @@ import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type G
 
 // Spec podaje 100 ms, ale 10 pakietów/s + wysłanie słowa przekracza limit 12/s. 120 ms zostawia zapas.
 const TYPING_THROTTLE_MS = 120;
+/** Tyle czasu co najmniej dostaje kolejna osoba po przejęciu bomby. */
+const MIN_TURN_MS = 5000;
 
 type Level = 'easy' | 'medium' | 'hard';
 type Pools = Record<Level, { sub: string; count: number }[]>;
@@ -27,7 +29,7 @@ interface Pub {
   ranking: string[];
 }
 
-class Bomba extends BasePlugin<Pub, null> {
+export class Bomba extends BasePlugin<Pub, null> {
   id = 'bomba-jklm' as const;
   private dict!: Dictionary;
   private pools!: Pools;
@@ -85,7 +87,7 @@ class Bomba extends BasePlugin<Pub, null> {
   }
 
   private fuse(): void {
-    this.setPhase('playing', 8000 + Math.random() * 8000);
+    this.setPhase('playing', 10_000 + Math.random() * 15_000);
   }
 
   private get active(): string {
@@ -96,14 +98,16 @@ class Bomba extends BasePlugin<Pub, null> {
     return this.order.filter((id) => this.lives.get(id)! > 0 && !this.away.has(id));
   }
 
-  private advance(): void {
+  /** `fresh` = nowa bomba (start albo po wybuchu); inaczej lont pali się dalej. */
+  private advance(fresh = false): void {
     this.typing = '';
     this.reject = null;
     if (this.contenders().length <= 1) return this.finishMatch();
     do this.turn = (this.turn + 1) % this.order.length;
     while (!this.contenders().includes(this.active));
     this.newSub();
-    this.fuse();
+    if (fresh) this.fuse();
+    else this.setPhase('playing', Math.max(MIN_TURN_MS, this.getRemainingMs()));
   }
 
   private finishMatch(): void {
@@ -118,13 +122,13 @@ class Bomba extends BasePlugin<Pub, null> {
   onTimerEnd(): void {
     if (this.phase === 'preload') {
       if (this.contenders().includes(this.active)) this.fuse();
-      else this.advance();
+      else this.advance(true);
     } else if (this.phase === 'playing') {
       this.explosions++;
       const left = this.lives.get(this.active)! - 1;
       this.lives.set(this.active, left);
       if (left <= 0) this.eliminated.push(this.active);
-      this.advance();
+      this.advance(true);
     } else if (this.phase === 'reveal') this.startMatch(this.roundNo + 1);
   }
 

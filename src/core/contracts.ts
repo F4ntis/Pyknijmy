@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 4;
+export const PROTOCOL_VERSION = 5;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -10,7 +10,10 @@ export type GameId =
   | 'poker-holdem'
   | 'szyfranci'
   | 'bazgroly'
-  | 'teleturniej';
+  | 'teleturniej'
+  | 'mafia'
+  | 'kto-to'
+  | 'jedno-slowo';
 
 /** Osobna metryka na każdą grę (spec 2.1). */
 export interface GameStat {
@@ -83,6 +86,11 @@ export interface RoomSettings {
   pokerStack: 500 | 1000 | 2000;
   pokerBlind: 5 | 10 | 25;
   pokerTheme: 'green' | 'blue' | 'red';
+  bzDrawSec: 45 | 60 | 80;
+  /** 0 = każdy rysuje tyle razy, ile ustawiono. */
+  bzMaxTurns: 0 | 6 | 10;
+  mafiaTalkSec: 60 | 120 | 180;
+  ktoSet: string;
 }
 
 export interface PublicRoomState {

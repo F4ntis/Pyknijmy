@@ -1,0 +1,322 @@
+{
+ "sets": {
+  "minecraft": [
+   {
+    "name": "Alex",
+    "emoji": "👩‍🌾",
+    "img": "https://crafthead.net/helm/MHF_Alex/128"
+   },
+   {
+    "name": "Steve",
+    "emoji": "🧑",
+    "img": "https://crafthead.net/helm/MHF_Steve/128"
+   },
+   {
+    "name": "Creeper",
+    "emoji": "💣",
+    "img": "https://crafthead.net/helm/MHF_Creeper/128"
+   },
+   {
+    "name": "Enderman",
+    "emoji": "👁️",
+    "img": "https://crafthead.net/helm/MHF_Enderman/128"
+   },
+   {
+    "name": "Zombie",
+    "emoji": "🧟",
+    "img": "https://crafthead.net/helm/MHF_Zombie/128"
+   },
+   {
+    "name": "Szkielet",
+    "emoji": "💀",
+    "img": "https://crafthead.net/helm/MHF_Skeleton/128"
+   },
+   {
+    "name": "Wither szkielet",
+    "emoji": "☠️",
+    "img": "https://crafthead.net/helm/MHF_WSkeleton/128"
+   },
+   {
+    "name": "Pająk",
+    "emoji": "🕷️",
+    "img": "https://crafthead.net/helm/MHF_Spider/128"
+   },
+   {
+    "name": "Pająk jaskiniowy",
+    "emoji": "🕸️",
+    "img": "https://crafthead.net/helm/MHF_CaveSpider/128"
+   },
+   {
+    "name": "Blaze",
+    "emoji": "🔥",
+    "img": "https://crafthead.net/helm/MHF_Blaze/128"
+   },
+   {
+    "name": "Ghast",
+    "emoji": "👻",
+    "img": "https://crafthead.net/helm/MHF_Ghast/128"
+   },
+   {
+    "name": "Slime",
+    "emoji": "🟩",
+    "img": "https://crafthead.net/helm/MHF_Slime/128"
+   },
+   {
+    "name": "Kostka magmy",
+    "emoji": "🌋",
+    "img": "https://crafthead.net/helm/MHF_LavaSlime/128"
+   },
+   {
+    "name": "Świnia",
+    "emoji": "🐷",
+    "img": "https://crafthead.net/helm/MHF_Pig/128"
+   },
+   {
+    "name": "Zombie piglin",
+    "emoji": "🐽",
+    "img": "https://crafthead.net/helm/MHF_PigZombie/128"
+   },
+   {
+    "name": "Krowa",
+    "emoji": "🐮",
+    "img": "https://crafthead.net/helm/MHF_Cow/128"
+   },
+   {
+    "name": "Grzybowa krowa",
+    "emoji": "🍄",
+    "img": "https://crafthead.net/helm/MHF_MushroomCow/128"
+   },
+   {
+    "name": "Owca",
+    "emoji": "🐑",
+    "img": "https://crafthead.net/helm/MHF_Sheep/128"
+   },
+   {
+    "name": "Kurczak",
+    "emoji": "🐔",
+    "img": "https://crafthead.net/helm/MHF_Chicken/128"
+   },
+   {
+    "name": "Kałamarnica",
+    "emoji": "🦑",
+    "img": "https://crafthead.net/helm/MHF_Squid/128"
+   },
+   {
+    "name": "Ocelot",
+    "emoji": "🐆",
+    "img": "https://crafthead.net/helm/MHF_Ocelot/128"
+   },
+   {
+    "name": "Osadnik",
+    "emoji": "👃",
+    "img": "https://crafthead.net/helm/MHF_Villager/128"
+   },
+   {
+    "name": "Żelazny golem",
+    "emoji": "🤖",
+    "img": "https://crafthead.net/helm/MHF_Golem/128"
+   },
+   {
+    "name": "Herobrine",
+    "emoji": "👀",
+    "img": "https://crafthead.net/helm/MHF_Herobrine/128"
+   }
+  ],
+  "brainrot": [
+   {
+    "name": "Tung Tung Tung Sahur",
+    "emoji": "🪵🏏"
+   },
+   {
+    "name": "Tralalero Tralala",
+    "emoji": "🦈👟"
+   },
+   {
+    "name": "Bombardiro Crocodilo",
+    "emoji": "🐊✈️"
+   },
+   {
+    "name": "Ballerina Cappuccina",
+    "emoji": "🩰☕"
+   },
+   {
+    "name": "Cappuccino Assassino",
+    "emoji": "☕🗡️"
+   },
+   {
+    "name": "Brr Brr Patapim",
+    "emoji": "🐒🌳"
+   },
+   {
+    "name": "Lirilì Larilà",
+    "emoji": "🐘🌵"
+   },
+   {
+    "name": "Chimpanzini Bananini",
+    "emoji": "🐵🍌"
+   },
+   {
+    "name": "Trippi Troppi",
+    "emoji": "🦐🐱"
+   },
+   {
+    "name": "Boneca Ambalabu",
+    "emoji": "🐸🛞"
+   },
+   {
+    "name": "La Vaca Saturno Saturnita",
+    "emoji": "🐮🪐"
+   },
+   {
+    "name": "Frigo Camelo",
+    "emoji": "🐫🧊"
+   },
+   {
+    "name": "Bombombini Gusini",
+    "emoji": "🪿💣"
+   },
+   {
+    "name": "Glorbo Fruttodrillo",
+    "emoji": "🐊🍉"
+   },
+   {
+    "name": "Trulimero Trulicina",
+    "emoji": "🐟🐈"
+   },
+   {
+    "name": "Orangutini Ananassini",
+    "emoji": "🦧🍍"
+   },
+   {
+    "name": "Giraffa Celeste",
+    "emoji": "🦒🌌"
+   },
+   {
+    "name": "Bobrito Bandito",
+    "emoji": "🦫🔫"
+   },
+   {
+    "name": "Rhino Toasterino",
+    "emoji": "🦏🍞"
+   },
+   {
+    "name": "Cocofanto Elefanto",
+    "emoji": "🐘🥥"
+   },
+   {
+    "name": "Burbaloni Luliloli",
+    "emoji": "🦫🥥"
+   },
+   {
+    "name": "Ta Ta Ta Sahur",
+    "emoji": "🫖👣"
+   },
+   {
+    "name": "Trenostruzzo Turbo 3000",
+    "emoji": "🚂🐦"
+   },
+   {
+    "name": "Girafa Meloni",
+    "emoji": "🦒🍈"
+   }
+  ],
+  "zwierzaki": [
+   {
+    "name": "Pies",
+    "emoji": "🐶"
+   },
+   {
+    "name": "Kot",
+    "emoji": "🐱"
+   },
+   {
+    "name": "Lew",
+    "emoji": "🦁"
+   },
+   {
+    "name": "Słoń",
+    "emoji": "🐘"
+   },
+   {
+    "name": "Żyrafa",
+    "emoji": "🦒"
+   },
+   {
+    "name": "Pingwin",
+    "emoji": "🐧"
+   },
+   {
+    "name": "Żaba",
+    "emoji": "🐸"
+   },
+   {
+    "name": "Małpa",
+    "emoji": "🐵"
+   },
+   {
+    "name": "Panda",
+    "emoji": "🐼"
+   },
+   {
+    "name": "Lis",
+    "emoji": "🦊"
+   },
+   {
+    "name": "Niedźwiedź",
+    "emoji": "🐻"
+   },
+   {
+    "name": "Koń",
+    "emoji": "🐴"
+   },
+   {
+    "name": "Świnia",
+    "emoji": "🐷"
+   },
+   {
+    "name": "Krowa",
+    "emoji": "🐮"
+   },
+   {
+    "name": "Królik",
+    "emoji": "🐰"
+   },
+   {
+    "name": "Sowa",
+    "emoji": "🦉"
+   },
+   {
+    "name": "Rekin",
+    "emoji": "🦈"
+   },
+   {
+    "name": "Ośmiornica",
+    "emoji": "🐙"
+   },
+   {
+    "name": "Krokodyl",
+    "emoji": "🐊"
+   },
+   {
+    "name": "Żółw",
+    "emoji": "🐢"
+   },
+   {
+    "name": "Wąż",
+    "emoji": "🐍"
+   },
+   {
+    "name": "Jeż",
+    "emoji": "🦔"
+   },
+   {
+    "name": "Motyl",
+    "emoji": "🦋"
+   },
+   {
+    "name": "Pszczoła",
+    "emoji": "🐝"
+   }
+  ]
+ }
+}
