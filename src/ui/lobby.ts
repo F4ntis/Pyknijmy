@@ -96,16 +96,16 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
 
   const el = h('main', { class: 'page lobby' },
     h('div', { class: 'stack side' },
-      h('section', { class: 'card stack center' },
+      h('section', { class: 'card stack center roomcode' },
         h('div', { class: 'muted' }, 'Kod pokoju'), codeText, h('div', { class: 'wrap middle' }, toggle, copy)),
-      h('section', { class: 'card stack' }, heading, players),
+      h('section', { class: 'card stack people' }, heading, players),
       profile,
-      h('div', { class: 'row middle' }, settingsButton(),
+      h('div', { class: 'row middle tools' }, settingsButton(),
         h('button', { type: 'button', class: 'exit', onClick: () => {
           if (!isHost || confirm('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.')) exit();
         } }, '🚪 Wyjdź'))),
     h('div', { class: 'stack main' },
-      h('section', { class: 'card stack' }, h('h2', {}, isHost ? 'Wybierz grę' : 'Gra wybrana przez Hosta'), games, rules, options, customForm),
+      h('section', { class: 'card stack pick' }, h('h2', {}, isHost ? 'Wybierz grę' : 'Gra wybrana przez Hosta'), games, rules, options, customForm),
       start));
   start.className = 'startbar';
 
@@ -237,7 +237,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
       h('button', { type: 'button', class: `game ${GAMES[id].theme}${s.gameId === id ? ' selected' : ''}`, 'aria-pressed': String(s.gameId === id), disabled: !isHost, onClick: () => set({ gameId: id }) },
         h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
-    keyed(rules, s.gameId, () => [h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r)))]);
+    keyed(rules, s.gameId, () => [h('details', {}, h('summary', {}, `Zasady: ${GAMES[s.gameId].name}`), h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r))))]);
     keyed(options, [s, catalog, s.gameId === 'szyfranci' ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
     customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];

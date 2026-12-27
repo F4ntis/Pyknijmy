@@ -92,23 +92,29 @@ export function startApp(root: HTMLElement): void {
     });
     const joinForm = h('form', { class: 'stack' },
       h('label', { class: 'field' }, h('span', {}, 'Kod pokoju'), code),
-      h('button', { type: 'submit' }, 'Dołącz'));
+      h('button', { type: 'submit', class: 'primary' }, 'Dołącz do pokoju'));
     joinForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const c = code.value.trim().toUpperCase();
       if (c.length < 4) return notify('Wpisz kod pokoju.');
       if (needNick()) join(c);
     });
-    return h('main', { class: 'page narrow stack' },
+    // Telefon: logo, dołączanie, lista gier. Komputer: gry po lewej, dołączanie zawsze pod ręką po prawej.
+    return h('main', { class: 'page home' },
       h('header', { class: 'hero' },
-        h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 }))),
-      h('div', { class: 'game-strip' }, Object.values(GAMES).map((g) =>
-        h('span', { class: `tag ${g.theme}` }, h('span', { class: 'emoji', 'aria-hidden': 'true' }, g.icon), g.name))),
-      h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick),
-        h('details', { class: 'profile' }, h('summary', {}, '🎨 Mój wygląd'), lookEditor(getLook(), saveLook)), joinForm),
-      h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, 'albo załóż własny pokój'), create,
-        h('details', {}, h('summary', {}, '🔒 Pokój z hasłem'), password)),
-      h('div', { class: 'row middle' }, settingsButton()),
+        h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 })),
+        h('p', {}, 'Gry imprezowe na telefony i komputery, do 15 osób. Bez kont i instalacji.')),
+      h('div', { class: 'stack enter' },
+        h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick),
+          joinForm,
+          h('details', { class: 'profile' }, h('summary', {}, '🎨 Mój wygląd'), lookEditor(getLook(), saveLook))),
+        h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, 'albo załóż własny pokój'), create,
+          h('details', {}, h('summary', {}, '🔒 Pokój z hasłem'), password)),
+        h('div', { class: 'row middle' }, settingsButton())),
+      h('ul', { class: 'catalog', 'aria-label': 'Gry' }, Object.values(GAMES).map((g) =>
+        h('li', { class: g.theme },
+          h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, g.icon),
+          h('strong', {}, g.name), h('span', {}, g.blurb), h('small', {}, `od ${g.minPlayers} graczy`)))),
       h('footer', { class: 'muted center' }, 'Słownik: ',
         h('a', { href: 'https://sjp.pl/sl/growy/', target: '_blank', rel: 'noopener' }, 'SJP.PL'),
         ' (CC BY 4.0) · Font: Nunito (OFL)'));

@@ -332,6 +332,17 @@ function view(): GameView {
   let ctx: ViewContext;
   let last = '';
   let seen = { round: '', at: 0 };
+  // Komputer: odpowiedzi 1–4 lub A–D, spacja zgłasza.
+  const onKey = (e: KeyboardEvent) => {
+    if (!el.isConnected) return document.removeEventListener('keydown', onKey);
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('input, textarea, select, dialog')) return;
+    const at = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+    const target = e.key === ' ' ? body.querySelector<HTMLButtonElement>('.buzz') : at >= 0 ? body.querySelectorAll<HTMLButtonElement>('.quizopts button')[at] : null;
+    if (!target || target.disabled) return;
+    e.preventDefault();
+    target.click();
+  };
+  document.addEventListener('keydown', onKey);
 
   return {
     el,
