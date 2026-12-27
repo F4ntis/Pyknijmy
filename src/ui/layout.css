@@ -645,3 +645,32 @@ button { overflow-wrap: break-word; }
 }
 .home .hero, .home .hero p { text-align: center; margin-inline: auto; }
 .home .hero h1 { margin-inline: auto; }
+
+/* Układ 4.2: miękkie kształty i ruch w odpowiedzi na dotyk. Gwiazdki pochodzą z logo. */
+:root { --radius: 26px; --spring: cubic-bezier(.34, 1.56, .64, 1); }
+:root[data-bg='plain'][data-theme='light'] body::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cpath%20opacity%3D%270.55%27%20fill%3D%27%237c3aed%27%20d%3D%27M48%2047Q51.3%2058.7%2063%2062Q51.3%2065.3%2048%2077Q44.7%2065.3%2033%2062Q44.7%2058.7%2048%2047Z%27/%3E%3Ccircle%20cx%3D%27122%27%20cy%3D%2738%27%20r%3D%275%27%20fill%3D%27%23f59e0b%27%20opacity%3D%27.45%27/%3E%3Cpath%20opacity%3D%270.55%27%20fill%3D%27%23f59e0b%27%20d%3D%27M356%20108Q358.2%20115.8%20366%20118Q358.2%20120.2%20356%20128Q353.8%20120.2%20346%20118Q353.8%20115.8%20356%20108Z%27/%3E%3Ccircle%20cx%3D%27302%27%20cy%3D%2744%27%20r%3D%274%27%20fill%3D%27%23dc2626%27%20opacity%3D%27.45%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27238%27%20r%3D%276%27%20fill%3D%27%230ea5e9%27%20opacity%3D%27.45%27/%3E%3Cpath%20opacity%3D%270.35%27%20fill%3D%27%2316a34a%27%20d%3D%27M228%20205Q229.54%20210.46%20235%20212Q229.54%20213.54%20228%20219Q226.46%20213.54%20221%20212Q226.46%20210.46%20228%20205Z%27/%3E%3Cpath%20opacity%3D%270.45%27%20fill%3D%27%23be185d%27%20d%3D%27M384%20296Q387.08%20306.92%20398%20310Q387.08%20313.08%20384%20324Q380.92%20313.08%20370%20310Q380.92%20306.92%20384%20296Z%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27352%27%20r%3D%275%27%20fill%3D%27%2316a34a%27%20opacity%3D%27.45%27/%3E%3Cpath%20opacity%3D%270.55%27%20fill%3D%27%230ea5e9%27%20d%3D%27M92%20379Q93.98%20386.02%20101%20388Q93.98%20389.98%2092%20397Q90.02%20389.98%2083%20388Q90.02%20386.02%2092%20379Z%27/%3E%3Ccircle%20cx%3D%27276%27%20cy%3D%27372%27%20r%3D%274%27%20fill%3D%27%237c3aed%27%20opacity%3D%27.45%27/%3E%3C/svg%3E") var(--bg); }
+.card { box-shadow: 0 2px 0 var(--line), 0 14px 32px rgb(76 29 149 / .08); }
+button { border-radius: 999px; transition: transform .22s var(--spring), box-shadow .15s, border-color .15s; }
+button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
+button.primary { box-shadow: 0 4px 0 color-mix(in srgb, var(--primary) 65%, #000), 0 10px 20px rgb(76 29 149 / .18); }
+button.primary:active:not(:disabled) { transform: translateY(4px) scale(.98); box-shadow: 0 0 0 transparent; }
+input[type='text'], input[type='password'] { border-radius: 999px; padding-inline: 18px; }
+.topbar { border-radius: 0 0 28px 28px; }
+.home .hero h1 { background: none; box-shadow: none; transform: rotate(-2deg); transition: transform .5s var(--spring); }
+/* Kafelki gier jak karty rzucone na stół: nierówne rogi i lekki przechył. */
+.catalog { gap: 12px; }
+.catalog li, .games .game { position: relative; border-radius: 30px 22px 32px 20px; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 65%, #000), 0 12px 22px rgb(76 29 149 / .14); transform: rotate(-1deg); transition: transform .3s var(--spring); }
+.catalog li:nth-child(even), .games .game:nth-child(even) { border-radius: 20px 32px 22px 30px; transform: rotate(1.1deg); }
+.catalog li:nth-child(3n) { transform: rotate(.5deg); }
+.catalog .game-icon, .games .game .game-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border-radius: 50% 46% 52% 48%; background: #fff; transform: rotate(-8deg); transition: transform .35s var(--spring); }
+.games .game.selected { transform: rotate(0) scale(1.03); box-shadow: 0 0 0 3px var(--accent), 0 14px 26px rgb(76 29 149 / .28); }
+.games .game.selected .game-icon { transform: rotate(8deg) scale(1.1); }
+.play .quizopts button, .grid.choices button { border-radius: 24px; }
+@media (hover: hover) {
+  .home .hero h1:hover { transform: rotate(1.5deg) scale(1.03); }
+  .catalog li:hover, .games .game:hover:not(:disabled) { transform: rotate(0) translateY(-5px); }
+  .catalog li:hover .game-icon, .games .game:hover:not(:disabled) .game-icon { transform: rotate(10deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .home .hero h1, .catalog li, .games .game, .game-icon { transition: none !important; }
+}
