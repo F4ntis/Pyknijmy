@@ -2,9 +2,10 @@ import { normalizePL } from '../core/normalize';
 import { chip, h, keyed, textInput } from '../ui/dom';
 import { loadPool } from './bomba';
 import type { Dictionary } from './slownik';
+import { describe } from './sprawdzacz';
 import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from './common';
 
-const TIMES = { preload: 3000, playing: 90_000, stop: 10_000, voting: 45_000, reveal: 8000 };
+const TIMES = { preload: 3000, playing: 90_000, stop: 10_000, voting: 45_000, reveal: 20_000 };
 /** Im więcej graczy, tym więcej odpowiedzi do oceny. */
 export const votingMs = (players: number): number => Math.min(150_000, TIMES.voting + Math.max(0, players - 4) * 8000);
 export const ALPHABET = 'AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ'.split('');
@@ -17,6 +18,8 @@ interface Entry {
   check: 'found' | 'missing' | 'word' | null;
   yes: number;
   no: number;
+  /** Punkty za tę odpowiedź — tylko w wynikach rundy. */
+  pts?: number;
 }
 interface Pub {
   stage: 'preload' | 'playing' | 'voting' | 'reveal' | 'scoreboard';
@@ -60,6 +63,7 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
   private done = new Set<string>();
   private stopperId: string | null = null;
   private points = new Map<string, number>();
+  private scored = new Map<string, number>(); // "kategoria:gracz" -> punkty
   private pool: Pool = { lists: {}, dict: null };
 
   protected setup(pool: unknown): void {
@@ -82,6 +86,7 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
     this.votes.clear();
     this.done.clear();
     this.points.clear();
+    this.scored.clear();
     this.stopperId = null;
     this.setPhase('preload', TIMES.preload);
   }
@@ -182,6 +187,7 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
       for (const e of valid) {
         const pts = valid.length === 1 ? 15 : seen.get(normalizePL(e.text, true))! > 1 ? 5 : 10;
         this.points.set(e.id, (this.points.get(e.id) ?? 0) + pts);
+        this.scored.set(`${cat}:${e.id}`, pts);
       }
     });
     for (const [id, pts] of this.points) this.award(id, { points: pts });
@@ -195,7 +201,7 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
       letter: this.letter,
       categories: this.categories,
       stopperId: this.stopperId,
-      entries: show ? this.entries() : [],
+      entries: show ? this.entries().map((list, cat) => (this.phase === 'reveal' ? list.map((e) => ({ ...e, pts: this.scored.get(`${cat}:${e.id}`) ?? 0 })) : list)) : [],
       done: [...this.done],
       points: [...this.points].sort((a, b) => b[1] - a[1])
     };
@@ -218,6 +224,8 @@ function view(): GameView {
   let tab = 0;
   let dirty = false;
   let flusher = 0;
+  let roller = 0;
+  const notes = new Map<string, string>(); // hasło -> opis z Wikipedii
   let last: Parameters<GameView['update']>[0];
 
   const values = () => inputs.map((i) => i.value);
@@ -276,8 +284,23 @@ function view(): GameView {
 
       clearInterval(flusher);
       writingRound = '';
-      keyed(el, [pub, priv.votes, tab], () => {
-        if (pub.stage === 'preload') return [h('p', { class: 'center muted' }, 'Wylosowana litera:'), letter];
+      keyed(el, [pub, priv.votes, tab, [...notes]], () => {
+        clearInterval(roller);
+        if (pub.stage === 'preload') {
+          // Litery przewijają się przez chwilę i zatrzymują na wylosowanej.
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            let left = 18;
+            letter.classList.add('rolling');
+            roller = window.setInterval(() => {
+              if (--left <= 0) {
+                clearInterval(roller);
+                letter.classList.remove('rolling');
+              }
+              letter.textContent = left <= 0 ? pub.letter : ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+            }, 110);
+          }
+          return [h('p', { class: 'center muted' }, 'Losujemy literę…'), letter];
+        }
         if (pub.stage === 'voting') {
           const draw = () => {
             el.dataset.key = '';
@@ -294,7 +317,16 @@ function view(): GameView {
                   chip(playerOf(ctx.state, e.id)),
                   h('strong', { class: 'grow' }, e.text || '—',
                     e.check && h('small', { class: `verdict ${e.check === 'missing' ? 'muted' : 'ok'}` },
-                      e.check === 'found' ? '✔ znalezione' : e.check === 'word' ? '✔ słowo istnieje' : '? nie znaleziono')),
+                      e.check === 'found' ? '✔ znalezione' : e.check === 'word' ? '✔ słowo istnieje' : '? nie znaleziono'),
+                    notes.has(e.text) && h('small', { class: 'verdict muted' }, notes.get(e.text)!)),
+                  !e.auto && !notes.has(e.text) && h('button', { type: 'button', class: 'what', 'aria-label': `Co to jest ${e.text}?`, onClick: () => {
+                    notes.set(e.text, 'Sprawdzam…');
+                    draw();
+                    void describe(e.text).then((note) => {
+                      notes.set(e.text, note ?? 'Nie udało się sprawdzić.');
+                      draw();
+                    });
+                  } }, '❔'),
                   e.auto
                     ? h('span', { class: 'muted' }, '0 pkt')
                     : h('span', { class: 'votes' },
@@ -312,11 +344,20 @@ function view(): GameView {
         tab = 0;
         return [
           h('p', { class: 'big' }, `Wyniki rundy — litera ${pub.letter}`),
-          h('ul', { class: 'list' }, pub.points.map(([id, n]) => h('li', {}, chip(playerOf(ctx.state, id)), ` +${n} pkt`)))
+          h('ul', { class: 'list' }, pub.points.map(([id, n]) => h('li', {}, chip(playerOf(ctx.state, id)), ` +${n} pkt`))),
+          h('div', { class: 'pm-grid results' }, pub.categories.map((category, cat) =>
+            h('div', { class: 'card stack' }, h('h3', {}, category), h('table', {}, h('tbody', {}, pub.entries[cat].map((e) =>
+              h('tr', { class: e.pts ? '' : 'rejected' },
+                h('th', { scope: 'row' }, playerOf(ctx.state, e.id)?.nick ?? '?'),
+                h('td', {}, e.text || '—'),
+                h('td', { class: 'pts' }, String(e.pts ?? 0)))))))))
         ];
       });
     },
-    destroy: () => clearInterval(flusher)
+    destroy: () => {
+      clearInterval(flusher);
+      clearInterval(roller);
+    }
   };
 }
 

@@ -35,6 +35,7 @@ export const defaultSettings = (): RoomSettings => ({
   roundsCount: GAMES.czolko.defaultRounds,
   passwordRequired: false,
   czolkoMode: 'live',
+  czolkoImages: false,
   szTeams: {},
   szBosses: ['', ''],
   szTurnSec: 90,
@@ -369,6 +370,7 @@ export class RoomHost {
     if (Number.isInteger(patch.roundsCount)) s.roundsCount = Math.min(15, Math.max(1, patch.roundsCount!));
     if ([0, 60, 90, 120].includes(patch.szTurnSec!)) s.szTurnSec = patch.szTurnSec!;
     if (patch.czolkoMode === 'live' || patch.czolkoMode === 'online') s.czolkoMode = patch.czolkoMode;
+    if (typeof patch.czolkoImages === 'boolean') s.czolkoImages = patch.czolkoImages;
     if ([1, 2, 3].includes(patch.impostorCount!)) {
       s.impostorCount = patch.impostorCount!;
       this.impostorCountTouched = true;

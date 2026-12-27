@@ -127,7 +127,7 @@ export class KtoTo extends BasePlugin<Pub, Priv> {
   }
 }
 
-function picture(card: Card): HTMLElement {
+export function picture(card: Card): HTMLElement {
   const fallback = () => h('span', { class: 'kto-emoji emoji', 'aria-hidden': 'true' }, card.emoji ?? '❓');
   if (!card.img) return fallback();
   const src = card.img.startsWith('https://') || card.img.startsWith('wp:') ? card.img : dataUrl(card.img);
@@ -241,11 +241,11 @@ function view(): GameView {
   };
 }
 
-async function loadCards(set: string): Promise<Card[]> {
+export async function loadCards(set: string, limit = BOARD_SIZE): Promise<Card[]> {
   if (set === 'pokemony' || set === 'superbohaterowie' || set === 'postacie_z_gier') {
     const file = await fetchJson<{ items: { answer: string; pokemon?: number; remote?: string }[] }>(`popsauce/${set}.json`);
     const raw = 'https://raw.githubusercontent.com/';
-    return shuffle(file.items).slice(0, BOARD_SIZE).map((it) => ({
+    return shuffle(file.items).slice(0, limit).map((it) => ({
       name: it.answer,
       emoji: set === 'pokemony' ? '⚡' : set === 'superbohaterowie' ? '🦸' : '🎮',
       img: it.pokemon

@@ -157,7 +157,11 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         return [
           group('Tryb', choice('Na żywo', s.czolkoMode === 'live', () => set({ czolkoMode: 'live' })),
             choice('Online (pytania na ekranie)', s.czolkoMode === 'online', () => set({ czolkoMode: 'online' }))),
-          cats('Kategorie', catalog.categories)
+          rounds([1, 3, 5]),
+          group('Karty', choice('Hasła', !s.czolkoImages, () => set({ czolkoImages: false })), choice('Obrazki', s.czolkoImages, () => set({ czolkoImages: true }))),
+          s.czolkoImages
+            ? group('Zestaw obrazków', ...KTO_SETS.map(([id, label]) => choice(label, s.ktoSet === id, () => set({ ktoSet: id }))))
+            : cats('Kategorie', catalog.categories)
         ];
       case 'impostor':
         return [

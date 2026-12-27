@@ -1,7 +1,7 @@
 {
  "defaultExcludedLetters": [
   "Ą",
-    "Ć",
+  "Ć",
   "Ę",
   "Ń",
   "Ó",
@@ -10,7 +10,7 @@
   "X",
   "Y",
   "Ź",
-    "Ż"
+  "Ż"
  ],
  "sets": [
   {
@@ -59,6 +59,66 @@
     "Książka / komiks",
     "Superbohater / postać",
     "Kraj / miejsce"
+   ]
+  },
+  {
+   "id": "popkultura",
+   "name": "Popkultura",
+   "categories": [
+    "Film",
+    "Serial",
+    "Zespół / wykonawca",
+    "Bajka",
+    "Aktor / aktorka",
+    "Postać fikcyjna"
+   ]
+  },
+  {
+   "id": "kuchnia",
+   "name": "Kuchnia",
+   "categories": [
+    "Potrawa",
+    "Owoc / warzywo",
+    "Napój",
+    "Słodycz",
+    "Przyprawa",
+    "Coś z lodówki"
+   ]
+  },
+  {
+   "id": "szkola",
+   "name": "Szkoła i praca",
+   "categories": [
+    "Zawód",
+    "Przedmiot szkolny",
+    "Coś z biura",
+    "Wymówka",
+    "Narzędzie",
+    "Aplikacja"
+   ]
+  },
+  {
+   "id": "podroze",
+   "name": "Podróże",
+   "categories": [
+    "Państwo",
+    "Miasto",
+    "Rzeka / góra",
+    "Coś do walizki",
+    "Środek transportu",
+    "Zabytek"
+   ]
+  },
+  {
+   "id": "na_wesolo",
+   "name": "Na wesoło",
+   "categories": [
+    "Powód spóźnienia",
+    "Coś, czego nie mówi się szefowi",
+    "Imię dla kota",
+    "Rzecz w torebce",
+    "Supermoc",
+    "Najgorszy prezent"
    ]
   }
  ]

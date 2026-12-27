@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 5;
+export const PROTOCOL_VERSION = 6;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -63,6 +63,8 @@ export interface RoomSettings {
   passwordRequired: boolean;
   // Opcje specyficzne dla gier:
   czolkoMode: 'live' | 'online';
+  /** Obrazki zamiast haseł; zestaw wybiera `ktoSet`. */
+  czolkoImages: boolean;
   /** Szyfranci: kto w której drużynie i kto jest szefem. */
   szTeams: Record<string, 0 | 1>;
   szBosses: [string, string];

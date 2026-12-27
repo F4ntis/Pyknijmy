@@ -1,4 +1,6 @@
 // @vitest-environment happy-dom
+import { Czolko } from '../src/games/czolko';
+import { describe as describeWord } from '../src/games/sprawdzacz';
 import { timePoints } from '../src/games/popsauce';
 import { describe, expect, it } from 'vitest';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
@@ -164,5 +166,45 @@ describe('PopSauce: punkty za czas', () => {
     expect(timePoints(10_000, 20_000)).toBe(10);
     expect(timePoints(1, 20_000)).toBe(6);
     expect(timePoints(-50, 20_000)).toBe(6);
+  });
+});
+
+describe('Państwa-Miasta: opis hasła', () => {
+  it('błąd sieci i podejrzane znaki dają null', async () => {
+    const real = globalThis.fetch;
+    globalThis.fetch = () => Promise.reject(new Error('offline'));
+    expect(await describeWord('Wisła')).toBeNull();
+    expect(await describeWord('a/b')).toBeNull();
+    globalThis.fetch = real;
+  });
+});
+
+describe('Czółko: wszyscy naraz', () => {
+  const start = () => {
+    const g = new Czolko();
+    const players = ['h', 'a', 'b'].map((id) => ({ id, isHost: id === 'h' }));
+    const words = ['Zamek', 'Krowa', 'Rower', 'Banan'].map((word) => ({ word, category: 'Test' }));
+    g.init(players as never, { roundsCount: 1, czolkoMode: 'online' } as never, words);
+    g.onTimerEnd();
+    return g;
+  };
+
+  it('własnego hasła nie ma w żadnym widoku gracza', () => {
+    const g = start();
+    const own = g.getPrivateView('h').heads.a.word;
+    expect(Object.keys(g.getPrivateView('a').heads).sort()).toEqual(['b', 'h']);
+    expect(JSON.stringify([g.getPublicView(), g.getPrivateView('a')])).not.toContain(own);
+  });
+
+  it('trafny strzał i decyzja Hosta dają punkt, komplet kończy rundę', () => {
+    const g = start();
+    const n = g.getPublicView().n;
+    g.onPlayerAction('a', 'ask', { n, text: `czy jestem ${g.getPrivateView('h').heads.a.word}?` });
+    g.onPlayerAction('h', 'correct', { n, id: 'b' });
+    expect(g.onPlayerAction('h', 'correct', { n, id: 'h' })).toBe(false);
+    g.onPlayerAction('a', 'correct', { n, id: 'h' });
+    g.onPlayerAction('b', 'correct', { n, id: 'h' });
+    expect(g.getPublicView().stage).toBe('reveal');
+    expect(Object.keys(g.consumeScoreDelta()).sort()).toEqual(['a', 'b', 'h']);
   });
 });

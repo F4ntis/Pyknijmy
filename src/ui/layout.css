@@ -694,3 +694,17 @@ input[type='text'], input[type='password'] { border-radius: 999px; padding-inlin
 .chip .dot { width: 30px; height: 30px; font-size: .95rem; }
 .chip .dot.avatar { font-size: 1.15rem; }
 .note { font-size: .85rem; }
+/* Państwa-Miasta: losowanie i tabela wyników */
+.letter.rolling { opacity: .6; transform: scale(.92); }
+.pm-grid.results .card { display: flex; }
+.pm-grid.results table { width: 100%; border-collapse: collapse; }
+.pm-grid.results th, .pm-grid.results td { padding: 6px 4px; text-align: left; border-bottom: 1px solid rgb(49 46 129 / .12); overflow-wrap: anywhere; vertical-align: top; }
+.pm-grid.results .pts { text-align: right; font-weight: 800; }
+.pm-grid.results tr.rejected td { opacity: .55; }
+button.what { padding: 4px 8px; min-height: 40px; }
+/* Czółko: hasła wszystkich graczy obok siebie */
+.seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.seat { min-width: 0; overflow-wrap: anywhere; }
+.seat .word { font-size: 1.2rem; }
+.seat .kto-img { width: 100%; max-height: 110px; object-fit: contain; }
+.seat.solved { opacity: .7; }
