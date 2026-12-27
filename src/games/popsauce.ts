@@ -196,6 +196,7 @@ async function imageUrls(file: string): Promise<string[]> {
   if (kind === 'rawg' && /^[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp)$/.test(value)) return [`https://media.rawg.io/media/${value}`];
   if (kind === 'pokemon' && /^\d{1,4}$/.test(value)) return [`${RAW}/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${value}.png`];
   if (kind === 'hero' && /^[\w-]+\.jpg$/.test(value)) return [`${RAW}/akabab/superhero-api/master/api/images/md/${value}`];
+  if (kind === 'amiibo' && /^[0-9a-f]{8}-[0-9a-f]{8}$/.test(value)) return [`${RAW}/N3evin/AmiiboAPI/master/images/icon_${value}.png`];
   if (kind === 'meme' && /^[\w-]+\/default\.(jpg|png)$/.test(value)) return [`${RAW}/jacebrowning/memegen/main/templates/${value}`];
   if (kind === 'snap') {
     const [system, name] = value.split('/');
@@ -268,7 +269,7 @@ function view(): GameView {
       if (loaded !== round) {
         loaded = round;
         input.value = '';
-        quote.hidden = !pub.question;
+        quote.hidden = !pub.question && !pub.quote;
         // Krótkie rebusy z emoji pokazujemy duże.
         const big = pub.quote && Array.from(pub.quote.text).length <= 14 ? 'huge' : '';
         const text = pub.quote ? h('blockquote', { class: big }, pub.quote.text) : null;

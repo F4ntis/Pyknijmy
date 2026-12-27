@@ -1,0 +1,52 @@
+#Muzyka: polska|Kto to śpiewa? (tytuł piosenki)
+0|Dawid Podsiadło;Podsiadło|„Małomiasteczkowy”
+1|Dawid Podsiadło;Podsiadło|„Nieznajomy”
+1|Dawid Podsiadło;Podsiadło|„Trójkąty i kwadraty”
+1|Dawid Podsiadło;Podsiadło|„Nie ma fal”
+0|sanah|„Szampan”
+1|sanah|„Ale jazz!”
+0|Lady Pank|„Mniej niż zero”
+1|Lady Pank|„Zawsze tam gdzie ty”
+1|Lady Pank|„Kryzysowa narzeczona”
+0|Perfect|„Autobiografia”
+1|Perfect|„Chcemy być sobą”
+1|Perfect|„Nie płacz Ewka”
+0|Dżem|„Whisky”
+1|Dżem|„Wehikuł czasu”
+1|Dżem|„Sen o Victorii”
+0|Budka Suflera|„Jolka, Jolka pamiętasz”
+1|Budka Suflera|„Takie tango”
+1|Budka Suflera|„Bal wszystkich świętych”
+0|Maanam;Kora|„Cykady na Cykladach”
+1|Maanam;Kora|„Kocham cię, kochanie moje”
+0|T.Love;TLove|„King”
+1|T.Love;TLove|„Chłopaki nie płaczą”
+0|Kult;Kazik|„Arahja”
+1|Kult;Kazik|„Baranek”
+1|Kult;Kazik|„Gdy nie ma dzieci”
+0|Czesław Niemen;Niemen|„Dziwny jest ten świat”
+0|Marek Grechuta;Grechuta|„Dni, których nie znamy”
+0|Maryla Rodowicz;Rodowicz;Maryla|„Małgośka”
+0|Zbigniew Wodecki;Wodecki|„Chałupy welcome to”
+1|Zbigniew Wodecki;Wodecki|„Zacznij od Bacha”
+0|Krzysztof Krawczyk;Krawczyk|„Parostatek”
+1|Krzysztof Krawczyk;Krawczyk|„Mój przyjacielu”
+0|Akcent;Zenek Martyniuk|„Przez twe oczy zielone”
+0|Weekend|„Ona tańczy dla mnie”
+0|Myslovitz|„Długość dźwięku samotności”
+0|Happysad|„Zanim pójdę”
+0|Wilki|„Baśka”
+1|Wilki|„Son of the Blue Sky”
+0|Golec uOrkiestra;Golce|„Ściernisco”
+0|Mrozu|„Jak nie my to kto”
+1|Mrozu|„Miliony monet”
+0|Taco Hemingway;Taco|„Deszcz na betonie”
+0|Mata|„Patointeligencja”
+1|Mata|„Schodki”
+0|Quebonafide;Quebo|„Candy”
+0|Kwiat Jabłoni|„Dziś późno pójdę spać”
+0|Bajm;Beata Kozidrak|„Biała armia”
+1|Bajm;Beata Kozidrak|„Co mi Panie dasz”
+0|Brathanki|„Czerwone korale”
+0|Sławomir|„Miłość w Zakopanem”
+0|Cleo;Donatan i Cleo|„My Słowianie”

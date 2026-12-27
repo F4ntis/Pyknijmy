@@ -70,7 +70,25 @@
    "id": "superbohaterowie",
    "name": "Superbohaterowie",
    "file": "popsauce/superbohaterowie.json",
-   "count": 76
+   "count": 150
+  },
+  {
+   "id": "postacie_z_gier",
+   "name": "Postacie z gier",
+   "file": "popsauce/postacie_z_gier.json",
+   "count": 96
+  },
+  {
+   "id": "muzyka_pl",
+   "name": "Muzyka: polska",
+   "file": "popsauce/muzyka_pl.json",
+   "count": 51
+  },
+  {
+   "id": "muzyka_en",
+   "name": "Muzyka: zagraniczna",
+   "file": "popsauce/muzyka_en.json",
+   "count": 46
   },
   {
    "id": "internet_memy",
@@ -94,7 +112,7 @@
    "id": "mammonologia",
    "name": "Mammonologia",
    "file": "popsauce/mammonologia.json",
-   "count": 38
+   "count": 49
   },
   {
    "id": "idiomy",

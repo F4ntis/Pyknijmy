@@ -1,0 +1,47 @@
+#Muzyka: zagraniczna|Kto to śpiewa? (tytuł piosenki)
+0|Queen|„Bohemian Rhapsody”
+1|Queen|„Don't Stop Me Now”
+0|Michael Jackson;Jackson|„Billie Jean”
+1|Michael Jackson;Jackson|„Thriller”
+0|The Beatles;Beatles|„Hey Jude”
+1|The Beatles;Beatles|„Yesterday”
+0|Nirvana|„Smells Like Teen Spirit”
+0|ABBA|„Dancing Queen”
+0|Eminem|„Lose Yourself”
+0|The Weeknd;Weeknd|„Blinding Lights”
+0|Ed Sheeran|„Shape of You”
+0|Adele|„Rolling in the Deep”
+0|Billie Eilish|„Bad Guy”
+0|Dua Lipa|„Levitating”
+0|Harry Styles|„As It Was”
+0|Taylor Swift|„Shake It Off”
+0|Miley Cyrus|„Flowers”
+0|Coldplay|„Yellow”
+0|Linkin Park|„In the End”
+0|AC/DC;ACDC|„Thunderstruck”
+0|Guns N' Roses;Guns and Roses|„Sweet Child O' Mine”
+0|Bon Jovi|„Livin' on a Prayer”
+0|Metallica|„Enter Sandman”
+0|The Killers;Killers|„Mr. Brightside”
+0|Oasis|„Wonderwall”
+0|Rick Astley|„Never Gonna Give You Up”
+0|a-ha;aha|„Take On Me”
+0|Survivor|„Eye of the Tiger”
+0|Europe|„The Final Countdown”
+0|Toto|„Africa”
+0|Imagine Dragons|„Believer”
+0|OneRepublic|„Counting Stars”
+0|Lady Gaga|„Poker Face”
+0|Rihanna|„Umbrella”
+0|Shakira|„Waka Waka”
+0|Pharrell Williams;Pharrell|„Happy”
+0|PSY|„Gangnam Style”
+0|Alan Walker|„Faded”
+0|Avicii|„Wake Me Up”
+0|Arctic Monkeys|„Do I Wanna Know?”
+0|Olivia Rodrigo|„drivers license”
+0|Red Hot Chili Peppers;RHCP|„Californication”
+0|The Police;Police;Sting|„Every Breath You Take”
+0|Eagles|„Hotel California”
+0|Gotye|„Somebody That I Used to Know”
+0|Carly Rae Jepsen|„Call Me Maybe”

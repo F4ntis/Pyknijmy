@@ -1,0 +1,97 @@
+#Postacie z gier|Jak nazywa się ta postać z gry?
+0|Mario|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00000000-00000002
+0|Luigi|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00010000-000c0002
+0|Peach;Księżniczka Peach|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00020000-00010002
+0|Yoshi|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00030000-00020002
+0|Bowser|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00050000-00140002
+0|Toad|Obrazek się nie wczytał — kliknij Pomiń|amiibo:000a0000-00380102
+0|Donkey Kong|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00080000-00030002
+1|Diddy Kong|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00090000-000d0002
+1|Wario|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00070000-001a0002
+1|Waluigi|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00140000-02670102
+1|Daisy|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00130000-02660102
+1|Rosalina|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00040000-02620102
+1|Goomba|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00150000-03670102
+1|Boo|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00170000-02680102
+1|Koopa Troopa|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00230000-03680102
+1|Bowser Jr.;bowser junior|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00060000-00150002
+0|Link|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01000000-00040002
+1|Zelda;Księżniczka Zelda|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01010000-000e0002
+1|Ganondorf|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01020100-001b0002
+1|Sheik|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01010100-00170002
+0|Kirby|Obrazek się nie wczytał — kliknij Pomiń|amiibo:1f000000-000a0002
+1|Meta Knight|Obrazek się nie wczytał — kliknij Pomiń|amiibo:1f010000-00270002
+1|King Dedede|Obrazek się nie wczytał — kliknij Pomiń|amiibo:1f020000-00280002
+1|Waddle Dee|Obrazek się nie wczytał — kliknij Pomiń|amiibo:1f030000-02570c02
+1|Samus;Samus Aran|Obrazek się nie wczytał — kliknij Pomiń|amiibo:05c00000-00060002
+1|Ridley|Obrazek się nie wczytał — kliknij Pomiń|amiibo:05c20000-037f0002
+1|Fox;Fox McCloud|Obrazek się nie wczytał — kliknij Pomiń|amiibo:05800000-00050002
+1|Falco|Obrazek się nie wczytał — kliknij Pomiń|amiibo:05810000-001c0002
+1|Wolf|Obrazek się nie wczytał — kliknij Pomiń|amiibo:05840000-037e0002
+0|Pikachu|Obrazek się nie wczytał — kliknij Pomiń|amiibo:19190000-00090002
+0|Charizard|Obrazek się nie wczytał — kliknij Pomiń|amiibo:19060000-00240002
+1|Jigglypuff|Obrazek się nie wczytał — kliknij Pomiń|amiibo:19270000-00260002
+1|Mewtwo|Obrazek się nie wczytał — kliknij Pomiń|amiibo:19960000-023d0002
+1|Lucario|Obrazek się nie wczytał — kliknij Pomiń|amiibo:1ac00000-00110002
+1|Greninja|Obrazek się nie wczytał — kliknij Pomiń|amiibo:1b920000-00250002
+1|Squirtle|Obrazek się nie wczytał — kliknij Pomiń|amiibo:19070000-03840002
+1|Ivysaur|Obrazek się nie wczytał — kliknij Pomiń|amiibo:19020000-03830002
+1|Incineroar|Obrazek się nie wczytał — kliknij Pomiń|amiibo:1bd70000-03860002
+1|Pichu|Obrazek się nie wczytał — kliknij Pomiń|amiibo:19ac0000-03850002
+0|Sonic|Obrazek się nie wczytał — kliknij Pomiń|amiibo:32000000-00300002
+1|Mega Man;megaman|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34800000-00310002
+0|Pac-Man;pacman|Obrazek się nie wczytał — kliknij Pomiń|amiibo:33400000-00320002
+1|Ryu|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c00000-02530002
+1|Ken|Obrazek się nie wczytał — kliknij Pomiń|amiibo:02a60001-01240502
+1|Chun-Li;chun li|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c50001-04b01d02
+1|Cloud;Cloud Strife|Obrazek się nie wczytał — kliknij Pomiń|amiibo:36000000-02590002
+1|Sephiroth|Obrazek się nie wczytał — kliknij Pomiń|amiibo:36010000-04210002
+1|Snake;Solid Snake|Obrazek się nie wczytał — kliknij Pomiń|amiibo:04970001-007a0502
+1|Bayonetta|Obrazek się nie wczytał — kliknij Pomiń|amiibo:32400000-025b0002
+1|Joker|Obrazek się nie wczytał — kliknij Pomiń|amiibo:3a000000-03a10002
+0|Steve;Steve z Minecrafta|Obrazek się nie wczytał — kliknij Pomiń|amiibo:3dc00000-04220002
+1|Alex|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34db0001-04e61d02
+1|Kazuya|Obrazek się nie wczytał — kliknij Pomiń|amiibo:33c00000-04200002
+1|Sora|Obrazek się nie wczytał — kliknij Pomiń|amiibo:3f000000-042e0002
+1|Terry|Obrazek się nie wczytał — kliknij Pomiń|amiibo:3c800000-03a40002
+1|Isabelle|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01810000-037d0002
+1|Tom Nook|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01830000-02420502
+1|Villager;Wieśniak;mieszkaniec|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01800000-00080002
+1|Inkling|Obrazek się nie wczytał — kliknij Pomiń|amiibo:08000100-03820002
+1|Pit|Obrazek się nie wczytał — kliknij Pomiń|amiibo:07400000-00100002
+1|Palutena|Obrazek się nie wczytał — kliknij Pomiń|amiibo:07420000-001f0002
+1|Marth|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21000000-000b0002
+1|Roy|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21040000-02520002
+1|Ike|Obrazek się nie wczytał — kliknij Pomiń|amiibo:021f0001-03170502
+1|Lucina|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21020000-00290002
+1|Robin|Obrazek się nie wczytał — kliknij Pomiń|amiibo:022e0001-01d30502
+1|Ness|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22800000-002c0002
+1|Lucas|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22810000-02510002
+1|Captain Falcon|Obrazek się nie wczytał — kliknij Pomiń|amiibo:06000000-00120002
+1|Olimar|Obrazek się nie wczytał — kliknij Pomiń|amiibo:06400100-001e0002
+1|Little Mac|Obrazek się nie wczytał — kliknij Pomiń|amiibo:06c00000-000f0002
+1|King K. Rool;k rool|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00c00000-037b0002
+1|Simon|Obrazek się nie wczytał — kliknij Pomiń|amiibo:03fb0001-01cf0502
+1|Richter|Obrazek się nie wczytał — kliknij Pomiń|amiibo:37c10000-038c0002
+1|Shulk|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22400000-002b0002
+1|Pyra|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22410000-041e0002
+1|Mythra|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22420000-041f0002
+1|Min Min|Obrazek się nie wczytał — kliknij Pomiń|amiibo:0a400000-041d0002
+1|Shovel Knight|Obrazek się nie wczytał — kliknij Pomiń|amiibo:35c00000-02500a02
+1|Ice Climbers|Obrazek się nie wczytał — kliknij Pomiń|amiibo:078f0000-03810002
+1|Piranha Plant|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00240000-038d0002
+1|Banjo & Kazooie;banjo;banjo kazooie|Obrazek się nie wczytał — kliknij Pomiń|amiibo:3b400000-03a30002
+1|Guile|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c60001-04b11d02
+1|Zangief|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34cf0001-04ba1d02
+1|Dhalsim|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c90001-04b41d02
+1|Blanka|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c80001-04b31d02
+1|Akuma|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34d50001-04c01d02
+1|Sidon|Obrazek się nie wczytał — kliknij Pomiń|amiibo:010a0000-04a40902
+1|Mipha|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01070000-035a0902
+1|Daruk|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01050000-03580902
+1|Revali|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01080000-035b0902
+1|Urbosa|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01060000-03590902
+1|Celeste|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01930000-02480502
+1|Blathers|Obrazek się nie wczytał — kliknij Pomiń|amiibo:01920000-02470502
+1|Mr. Game & Watch;game and watch;game & watch|Obrazek się nie wczytał — kliknij Pomiń|amiibo:07800000-002d0002
+1|Duck Hunt|Obrazek się nie wczytał — kliknij Pomiń|amiibo:07820000-002f0002

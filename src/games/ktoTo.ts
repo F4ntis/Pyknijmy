@@ -11,6 +11,7 @@ export const KTO_SETS = [
   ['brainrot', '🧠 Brainrot'],
   ['pokemony', '⚡ Pokémony'],
   ['superbohaterowie', '🦸 Superbohaterowie'],
+  ['postacie_z_gier', '🎮 Postacie z gier'],
   ['zwierzaki', '🐾 Zwierzaki']
 ] as const;
 
@@ -234,14 +235,15 @@ function view(): GameView {
 }
 
 async function loadCards(set: string): Promise<Card[]> {
-  if (set === 'pokemony' || set === 'superbohaterowie') {
+  if (set === 'pokemony' || set === 'superbohaterowie' || set === 'postacie_z_gier') {
     const file = await fetchJson<{ items: { answer: string; pokemon?: number; remote?: string }[] }>(`popsauce/${set}.json`);
     const raw = 'https://raw.githubusercontent.com/';
     return shuffle(file.items).slice(0, BOARD_SIZE).map((it) => ({
       name: it.answer,
-      emoji: set === 'pokemony' ? '⚡' : '🦸',
+      emoji: set === 'pokemony' ? '⚡' : set === 'superbohaterowie' ? '🦸' : '🎮',
       img: it.pokemon
         ? `${raw}PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${it.pokemon}.png`
+        : it.remote?.startsWith('amiibo:') ? `${raw}N3evin/AmiiboAPI/master/images/icon_${it.remote.slice(7)}.png`
         : it.remote?.startsWith('hero:') ? `${raw}akabab/superhero-api/master/api/images/md/${it.remote.slice(5)}` : undefined
     }));
   }

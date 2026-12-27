@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
+import { inviteCode, inviteHash } from '../src/core/invite';
 import { defaultSettings } from '../src/core/roomState';
+import { parseRoute } from '../src/core/router';
 import { Bomba } from '../src/games/bomba';
 import { Impostor } from '../src/games/impostor';
 import { JednoSlowo } from '../src/games/jednoSlowo';
@@ -139,5 +141,18 @@ describe('poprawki', () => {
     const before = g.getRemainingMs();
     g.onPlayerAction(g.getPublicView().activeId, 'submit', { text: 'mama' });
     expect(g.getRemainingMs()).toBeLessThanOrEqual(Math.max(before, 5000) + 5);
+  });
+});
+
+describe('link z zaproszeniem', () => {
+  it('nie pokazuje kodu i odczytuje go z powrotem', () => {
+    for (const code of ['ABCDE', 'Z9Q2', 'H94FF']) {
+      const hash = inviteHash(code);
+      expect(hash.toUpperCase()).not.toContain(code);
+      const { path, params } = parseRoute(hash);
+      expect(inviteCode(path, params)).toBe(code);
+    }
+    expect(inviteCode('/j/%%%', new URLSearchParams())).toBe('');
+    expect(inviteCode('/', new URLSearchParams('code=abcde'))).toBe('ABCDE');
   });
 });

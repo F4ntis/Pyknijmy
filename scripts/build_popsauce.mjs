@@ -169,7 +169,7 @@ const TV = {
   kreskowki: ['SpongeBob Kanciastoporty=SpongeBob SquarePants', 'Tom i Jerry=The Tom and Jerry Show', 'Scooby-Doo=Scooby-Doo, Where Are You!', 'Smerfy=The Smurfs', 'Świnka Peppa=Peppa Pig', 'Psi Patrol=PAW Patrol', 'Simpsonowie=The Simpsons', 'Pingwiny z Madagaskaru=The Penguins of Madagascar', 'Phineas i Ferb=Phineas and Ferb', 'Pora na przygodę=Adventure Time', 'Atomówki=The Powerpuff Girls', 'Johnny Bravo', "Laboratorium Dextera=Dexter's Laboratory", 'Wodogrzmoty Małe=Gravity Falls', 'Rick i Morty=Rick and Morty', 'Kaczor Donald=DuckTales', 'Wojownicze Żółwie Ninja=Teenage Mutant Ninja Turtles', 'Chojrak tchórzliwy pies=Courage the Cowardly Dog', 'Niesamowity świat Gumballa=The Amazing World of Gumball', 'Steven Universe', 'Ed Edd i Eddy=Ed, Edd n Eddy', 'Muminki=Moomin']
 };
 /** Kategorie pokazywane wyłącznie z obrazkiem — hasła bez źródła pomijamy. */
-const PICTURES_ONLY = new Set(['seriale', 'kreskowki', 'gry_komputerowe', 'superbohaterowie', 'internet_memy']);
+const PICTURES_ONLY = new Set(['seriale', 'kreskowki', 'gry_komputerowe', 'superbohaterowie', 'internet_memy', 'postacie_z_gier']);
 const SOURCES = {
   wiki: { license: 'CC BY-SA 4.0', author: 'Mammonopedia', sourceUrl: 'https://mammonopedia.pl/' },
   tv: { license: 'CC BY-SA', author: 'TVmaze', sourceUrl: 'https://www.tvmaze.com/' },
@@ -177,6 +177,7 @@ const SOURCES = {
   steam: { license: '© twórcy gry', author: 'Steam', sourceUrl: 'https://store.steampowered.com/' },
   snap: { license: '© twórcy gry', author: 'libretro-thumbnails', sourceUrl: 'https://github.com/libretro-thumbnails' },
   hero: { license: '© Marvel / DC / Dark Horse', author: 'superhero-api', sourceUrl: 'https://github.com/akabab/superhero-api' },
+  amiibo: { license: '© Nintendo i właściciele marek', author: 'AmiiboAPI', sourceUrl: 'https://github.com/N3evin/AmiiboAPI' },
   meme: { license: '© autorzy zdjęć', author: 'memegen', sourceUrl: 'https://github.com/jacebrowning/memegen' }
 };
 /** Obrazek pobierany przez przeglądarkę w trakcie gry; dopisany w liście albo wyszukiwany po tytule. */
@@ -189,7 +190,7 @@ function picture(id, answer, aliases, src) {
   }
   return src ? { remote: src, ...SOURCES[src.split(':')[0]] } : {};
 }
-const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'internet_memy', 'sport', 'owoce_warzywa', 'mammonologia', 'idiomy', 'ciekawostki'];
+const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'postacie_z_gier', 'muzyka_pl', 'muzyka_en', 'internet_memy', 'sport', 'owoce_warzywa', 'mammonologia', 'idiomy', 'ciekawostki'];
 for (const id of ORDER) {
   const [head, ...lines] = readFileSync(`${root}scripts/popsauce/${id}.txt`, 'utf8').trim().split('\n');
   const [name, question] = head.slice(1).split('|');
@@ -215,7 +216,7 @@ for (const id of ORDER) {
     // Przy obrazku z wiki treść pytania jest nad zdjęciem, więc bez niej nie wiadomo, o co chodzi.
     if (id === 'mammonologia') {
       return item(answer, aliases, Number(level), {
-        type: 'quote', question: src ? text : question, text: src ? 'Obrazek się nie wczytał' : text,
+        type: 'quote', question: src ? text : '', text: src ? 'Obrazek się nie wczytał' : text,
         ...(src ? { remote: src, ...SOURCES.wiki } : { ...SOURCES.wiki })
       });
     }

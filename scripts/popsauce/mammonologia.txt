@@ -32,8 +32,19 @@
 1|Palonego;pieca palonego|Dokończ przepis: „Pizza z pieca…”
 2|Cytrusów;z cytrusów|Dokończ przepis: „Zdrowy sok z…”
 1|Ogórkowa;Afera ogórkowa|Obok afery krzakowej i ukraińskiej mem o aferze…
-1|Cztery koła;4 koła;cztery|Dokończ mem: „Jeden wózek…”
 2|Sołtysa;sołtys|Dokończ mem: „Łoś zjadł…”
 1|Ozonowa;warstwa ozonowa|Dokończ nazwę mema: „Warstwa…”
 2|Kulisty;piorun kulisty|Jaki piorun ma swój artykuł wśród memów?
 2|Doby;Paradoks Doby Mammońskiej;doba|Dokończ: „Paradoks … Mammońskiej”
+0|Płock;z Płocka|Z jakiego miasta pochodzi Mammon?
+1|TikTok;tik tok|Na jakiej platformie Mammon zrobił pierwszego live’a w październiku 2026?
+1|World of Warcraft;wow|W jaką grę Mammon miał „arc” w listopadzie 2026, gdy wszyscy grali w GTA 6?
+1|PS5;PlayStation 5;playstation|Na jakiej konsoli Mammon miał pierwszą sesję w grudniu 2026?
+2|Wardogs|W jaką nową grę Mammon grał w październiku 2026?
+2|Metin 2;Metin;metin2|Z turnieju w jakiej grze Mammon wycofał się w październiku 2026?
+1|Valorant|W turnieju której gry z Sucharem Mammon został usunięty w lipcu 2026?
+1|Logitech;Logitecha|Na event jakiej firmy Mammon pojechał we wrześniu 2026?
+1|Minecraft;Minecrafcie|W jakiej grze w lutym 2026 znaleziono „God Seed” do speedruna?
+1|Kick;kicku|Na jakiej platformie Mammon wrócił do GTA RP w kwietniu 2026?
+0|Bieżnia;bieżnię|Jaki sprzęt do ćwiczeń Mammon zapowiedział kupić w kwietniu 2026?
+1|Arc Raiders;ARC|W której grze Mammon spędzał najwięcej streamów jesienią 2026?

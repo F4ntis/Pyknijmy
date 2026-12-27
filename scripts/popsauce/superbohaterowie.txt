@@ -75,3 +75,77 @@
 3|Darkseid|Obrazek się nie wczytał — kliknij Pomiń|hero:204-darkseid.jpg
 3|Sinestro|Obrazek się nie wczytał — kliknij Pomiń|hero:601-sinestro.jpg
 3|Scarecrow;Strach na Wróble|Obrazek się nie wczytał — kliknij Pomiń|hero:576-scarecrow.jpg
+2|Abomination|Obrazek się nie wczytał — kliknij Pomiń|hero:4-abomination.jpg
+2|Apocalypse|Obrazek się nie wczytał — kliknij Pomiń|hero:35-apocalypse.jpg
+2|Aqualad|Obrazek się nie wczytał — kliknij Pomiń|hero:37-aqualad.jpg
+2|Ares|Obrazek się nie wczytał — kliknij Pomiń|hero:43-ares.jpg
+2|Beast|Obrazek się nie wczytał — kliknij Pomiń|hero:75-beast.jpg
+2|Beast Boy|Obrazek się nie wczytał — kliknij Pomiń|hero:76-beast-boy.jpg
+2|Ben 10|Obrazek się nie wczytał — kliknij Pomiń|hero:78-ben-10.jpg
+2|Big Barda|Obrazek się nie wczytał — kliknij Pomiń|hero:81-big-barda.jpg
+2|Bishop|Obrazek się nie wczytał — kliknij Pomiń|hero:92-bishop.jpg
+2|Bizarro|Obrazek się nie wczytał — kliknij Pomiń|hero:93-bizarro.jpg
+2|Black Adam|Obrazek się nie wczytał — kliknij Pomiń|hero:95-black-adam.jpg
+2|Black Bolt|Obrazek się nie wczytał — kliknij Pomiń|hero:96-black-bolt.jpg
+2|Black Canary|Obrazek się nie wczytał — kliknij Pomiń|hero:97-black-canary.jpg
+2|Black Cat|Obrazek się nie wczytał — kliknij Pomiń|hero:99-black-cat.jpg
+2|Black Manta|Obrazek się nie wczytał — kliknij Pomiń|hero:105-black-manta.jpg
+2|Brainiac|Obrazek się nie wczytał — kliknij Pomiń|hero:136-brainiac.jpg
+2|Bumblebee|Obrazek się nie wczytał — kliknij Pomiń|hero:142-bumblebee.jpg
+2|Cable|Obrazek się nie wczytał — kliknij Pomiń|hero:145-cable.jpg
+2|Captain Atom|Obrazek się nie wczytał — kliknij Pomiń|hero:150-captain-atom.jpg
+2|Captain Britain|Obrazek się nie wczytał — kliknij Pomiń|hero:151-captain-britain.jpg
+2|Captain Cold|Obrazek się nie wczytał — kliknij Pomiń|hero:152-captain-cold.jpg
+2|Captain Planet|Obrazek się nie wczytał — kliknij Pomiń|hero:160-captain-planet.jpg
+2|Cheetah|Obrazek się nie wczytał — kliknij Pomiń|hero:172-cheetah.jpg
+2|Colossus|Obrazek się nie wczytał — kliknij Pomiń|hero:185-colossus.jpg
+2|Crystal|Obrazek się nie wczytał — kliknij Pomiń|hero:191-crystal.jpg
+2|Deadman|Obrazek się nie wczytał — kliknij Pomiń|hero:212-deadman.jpg
+2|Deadshot|Obrazek się nie wczytał — kliknij Pomiń|hero:214-deadshot.jpg
+2|Doctor Fate|Obrazek się nie wczytał — kliknij Pomiń|hero:224-doctor-fate.jpg
+2|Domino|Obrazek się nie wczytał — kliknij Pomiń|hero:227-domino.jpg
+2|Doomsday|Obrazek się nie wczytał — kliknij Pomiń|hero:230-doomsday.jpg
+2|Dormammu|Obrazek się nie wczytał — kliknij Pomiń|hero:232-dormammu.jpg
+2|Electro|Obrazek się nie wczytał — kliknij Pomiń|hero:237-electro.jpg
+2|Elektra|Obrazek się nie wczytał — kliknij Pomiń|hero:238-elektra.jpg
+2|Emma Frost|Obrazek się nie wczytał — kliknij Pomiń|hero:241-emma-frost.jpg
+2|Enchantress|Obrazek się nie wczytał — kliknij Pomiń|hero:242-enchantress.jpg
+2|Firestorm|Obrazek się nie wczytał — kliknij Pomiń|hero:260-firestorm.jpg
+2|General Zod|Obrazek się nie wczytał — kliknij Pomiń|hero:278-general-zod.jpg
+2|Gorilla Grodd|Obrazek się nie wczytał — kliknij Pomiń|hero:294-gorilla-grodd.jpg
+2|Havok|Obrazek się nie wczytał — kliknij Pomiń|hero:311-havok.jpg
+2|Hawkgirl|Obrazek się nie wczytał — kliknij Pomiń|hero:315-hawkgirl.jpg
+2|Hela|Obrazek się nie wczytał — kliknij Pomiń|hero:321-hela.jpg
+2|Hercules|Obrazek się nie wczytał — kliknij Pomiń|hero:325-hercules.jpg
+2|Human Torch;Ludzka Pochodnia|Obrazek się nie wczytał — kliknij Pomiń|hero:333-human-torch.jpg
+2|Iceman;Człowiek Lód|Obrazek się nie wczytał — kliknij Pomiń|hero:339-iceman.jpg
+2|Invisible Woman;Niewidzialna Kobieta|Obrazek się nie wczytał — kliknij Pomiń|hero:344-invisible-woman.jpg
+2|Iron Fist|Obrazek się nie wczytał — kliknij Pomiń|hero:345-iron-fist.jpg
+2|John Constantine|Obrazek się nie wczytał — kliknij Pomiń|hero:367-john-constantine.jpg
+2|Jubilee|Obrazek się nie wczytał — kliknij Pomiń|hero:372-jubilee.jpg
+2|Juggernaut|Obrazek się nie wczytał — kliknij Pomiń|hero:374-juggernaut.jpg
+2|Killer Croc|Obrazek się nie wczytał — kliknij Pomiń|hero:386-killer-croc.jpg
+2|Killer Frost|Obrazek się nie wczytał — kliknij Pomiń|hero:387-killer-frost.jpg
+2|Kingpin|Obrazek się nie wczytał — kliknij Pomiń|hero:391-kingpin.jpg
+2|Kraven the Hunter|Obrazek się nie wczytał — kliknij Pomiń|hero:395-kraven-the-hunter.jpg
+2|Krypto|Obrazek się nie wczytał — kliknij Pomiń|hero:396-krypto.jpg
+2|Lizard;Jaszczur|Obrazek się nie wczytał — kliknij Pomiń|hero:412-lizard.jpg
+2|Lobo|Obrazek się nie wczytał — kliknij Pomiń|hero:413-lobo.jpg
+2|Mandarin|Obrazek się nie wczytał — kliknij Pomiń|hero:430-mandarin.jpg
+2|Martian Manhunter;Marsjanin|Obrazek się nie wczytał — kliknij Pomiń|hero:432-martian-manhunter.jpg
+2|Medusa|Obrazek się nie wczytał — kliknij Pomiń|hero:441-medusa.jpg
+2|Mera|Obrazek się nie wczytał — kliknij Pomiń|hero:444-mera.jpg
+2|Mister Fantastic|Obrazek się nie wczytał — kliknij Pomiń|hero:456-mister-fantastic.jpg
+2|Mister Freeze;Mr Freeze|Obrazek się nie wczytał — kliknij Pomiń|hero:457-mister-freeze.jpg
+2|Moon Knight|Obrazek się nie wczytał — kliknij Pomiń|hero:470-moon-knight.jpg
+2|Mysterio|Obrazek się nie wczytał — kliknij Pomiń|hero:479-mysterio.jpg
+2|Namor|Obrazek się nie wczytał — kliknij Pomiń|hero:481-namor.jpg
+2|Nova|Obrazek się nie wczytał — kliknij Pomiń|hero:496-nova.jpg
+2|Odin|Obrazek się nie wczytał — kliknij Pomiń|hero:498-odin.jpg
+2|Professor Zoom|Obrazek się nie wczytał — kliknij Pomiń|hero:528-professor-zoom.jpg
+2|Psylocke|Obrazek się nie wczytał — kliknij Pomiń|hero:529-psylocke.jpg
+2|Pyro|Obrazek się nie wczytał — kliknij Pomiń|hero:532-pyro.jpg
+2|Quicksilver|Obrazek się nie wczytał — kliknij Pomiń|hero:536-quicksilver.jpg
+2|Ra's Al Ghul|Obrazek się nie wczytał — kliknij Pomiń|hero:538-ras-al-ghul.jpg
+2|Raven|Obrazek się nie wczytał — kliknij Pomiń|hero:542-raven.jpg
+2|Red Hulk|Obrazek się nie wczytał — kliknij Pomiń|hero:547-red-hulk.jpg

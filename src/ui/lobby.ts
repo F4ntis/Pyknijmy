@@ -1,3 +1,4 @@
+import { inviteHash } from '../core/invite';
 import { KTO_SETS } from '../games/ktoTo';
 import type { GameId, PublicRoomState, RoomSettings } from '../core/contracts';
 import type { Session } from '../core/session';
@@ -64,7 +65,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   // Link zawiera kod, więc kopiujemy go bez pokazywania na ekranie.
   const invite = h('button', { type: 'button', class: 'primary' }, '🔗 Kopiuj link do pokoju');
   invite.addEventListener('click', () => {
-    const url = `${location.origin}${location.pathname}#/?code=${session.roomCode}`;
+    const url = `${location.origin}${location.pathname}${inviteHash(session.roomCode)}`;
     const manual = () => void prompt('Skopiuj link:', url);
     if (!navigator.clipboard) return manual();
     void navigator.clipboard.writeText(url).then(() => {

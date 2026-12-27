@@ -1,3 +1,4 @@
+import { inviteCode } from '../core/invite';
 import { createHostPeer, connectToRoom, type HostPeer, type Link } from '../core/network';
 import { RoomHost, type RoomSnapshot } from '../core/roomState';
 import { onRouteChange, parseRoute, replaceRoute } from '../core/router';
@@ -92,7 +93,7 @@ export function startApp(root: HTMLElement): void {
       });
     });
     const joinForm = h('form', { class: 'stack' },
-      h('label', { class: 'field' }, h('span', {}, 'Kod pokoju'), code),
+      !invited && h('label', { class: 'field' }, h('span', {}, 'Kod pokoju'), code),
       h('button', { type: 'submit', class: 'primary' }, 'Dołącz do pokoju'));
     joinForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -101,7 +102,10 @@ export function startApp(root: HTMLElement): void {
       if (needNick()) join(c);
     });
     nick.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && code.value) joinForm.requestSubmit();
+      if (e.key === 'Enter' && code.value) {
+        e.preventDefault();
+        joinForm.requestSubmit();
+      }
     });
     // Telefon: logo, dołączanie, lista gier. Komputer: gry po lewej, dołączanie zawsze pod ręką po prawej.
     return h('main', { class: 'page home' },
@@ -113,8 +117,9 @@ export function startApp(root: HTMLElement): void {
           invited && h('p', { class: 'center invited' }, '🎉 Masz zaproszenie do pokoju. Wpisz nick i dołącz.'),
           h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick),
           joinForm,
+          invited && h('button', { type: 'button', class: 'small', onClick: () => { invited = ''; screen = ''; home(); } }, 'To nie ten pokój'),
           h('details', { class: 'profile' }, h('summary', {}, '🎨 Mój wygląd'), lookEditor(getLook(), saveLook))),
-        h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, 'albo załóż własny pokój'), create,
+        !invited && h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, 'albo załóż własny pokój'), create,
           h('details', {}, h('summary', {}, '🔒 Pokój z hasłem'), password)),
         h('div', { class: 'row middle' }, settingsButton())),
       h('ul', { class: 'catalog', 'aria-label': 'Gry' }, Object.values(GAMES).map((g) =>
@@ -326,16 +331,22 @@ export function startApp(root: HTMLElement): void {
     else if (!host) session?.resume();
   });
 
-  // Link z zaproszeniem (`?code=`) wypełnia pole kodu; kod od razu znika z paska adresu.
+  // Link z zaproszeniem: z zapisanym nickiem wchodzimy od razu, bez niego pytamy tylko o nick.
   function route(): void {
     const { path, params } = parseRoute();
-    const inRoomPath = path !== '/' && !params.has('code');
-    if (session && params.get('code')?.toUpperCase() === session.roomCode) return replaceRoute('#/lobby');
-    if (session && inRoomPath) return;
-    if (!inRoomPath) {
-      const c = (params.get('code') ?? '').toUpperCase();
-      invited = /^[A-Z0-9]{4,5}$/.test(c) ? c : '';
+    const invite = path.startsWith('/j/') || params.has('code');
+    const code = invite ? inviteCode(path, params) : '';
+    if (session && code === session.roomCode) return replaceRoute('#/lobby');
+    if (session && !invite && path !== '/') return;
+    if (invite || path === '/') {
       saveSnapshot('');
+      if (!code) {
+        home();
+        if (invite) notify('Ten link z zaproszeniem jest niepełny.');
+        return;
+      }
+      if ((load('partyhub_nick') ?? '').trim().length >= 2) return join(code);
+      invited = code;
       return home();
     }
     const snapshot = readSnapshot();
