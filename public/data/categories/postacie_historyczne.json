@@ -1,0 +1,102 @@
+{
+ "id": "postacie_historyczne",
+ "name": "Postacie historyczne",
+ "words": [
+  {
+   "word": "Mikołaj Kopernik",
+   "pair": "Galileusz"
+  },
+  {
+   "word": "Maria Skłodowska-Curie",
+   "pair": "Albert Einstein"
+  },
+  {
+   "word": "Fryderyk Chopin",
+   "pair": "Mozart"
+  },
+  {
+   "word": "Adam Mickiewicz",
+   "pair": "Juliusz Słowacki"
+  },
+  {
+   "word": "Józef Piłsudski",
+   "pair": "Roman Dmowski"
+  },
+  {
+   "word": "Władysław Jagiełło",
+   "pair": "Zawisza Czarny"
+  },
+  {
+   "word": "Kazimierz Wielki",
+   "pair": "Bolesław Chrobry"
+  },
+  {
+   "word": "Mieszko I",
+   "pair": "Dobrawa"
+  },
+  {
+   "word": "Jan III Sobieski",
+   "pair": "Stefan Batory"
+  },
+  {
+   "word": "Tadeusz Kościuszko",
+   "pair": "Kazimierz Pułaski"
+  },
+  {
+   "word": "Jan Matejko",
+   "pair": "Jacek Malczewski"
+  },
+  {
+   "word": "Henryk Sienkiewicz",
+   "pair": "Bolesław Prus"
+  },
+  {
+   "word": "Juliusz Cezar",
+   "pair": "Neron"
+  },
+  {
+   "word": "Kleopatra",
+   "pair": "Nefertiti"
+  },
+  {
+   "word": "Napoleon",
+   "pair": "Aleksander Wielki"
+  },
+  {
+   "word": "Krzysztof Kolumb",
+   "pair": "Marco Polo"
+  },
+  {
+   "word": "Leonardo da Vinci",
+   "pair": "Michał Anioł"
+  },
+  {
+   "word": "William Szekspir",
+   "pair": "Molier"
+  },
+  {
+   "word": "Isaac Newton",
+   "pair": "Archimedes"
+  },
+  {
+   "word": "Joanna d’Arc",
+   "pair": "Królowa Jadwiga"
+  },
+  {
+   "word": "Wincent van Gogh",
+   "pair": "Pablo Picasso"
+  },
+  {
+   "word": "Nikola Tesla",
+   "pair": "Thomas Edison"
+  },
+  {
+   "word": "Karol Darwin",
+   "pair": "Zygmunt Freud"
+  },
+  {
+   "word": "Czyngis-chan",
+   "pair": "Attyla"
+  }
+ ]
+}

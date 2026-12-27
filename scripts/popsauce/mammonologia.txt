@@ -30,3 +30,11 @@
 1|Koks;Płocki Koks|Dokończ tytuł utworu Mammona: „Płocki…”
 0|GTA RP;GTA;gta rp|W jakiej grze Mammon odgrywa postać na serwerach fabularnych?
 1|League of Legends;LoL|W którą grę MOBA od Riotu gra Mammon?
+1|Einstein;Einsteina;Albert Einstein|Czyj cytat o dwóch nieskończonych rzeczach Mammon powtarza po swojemu?
+0|Sołtysa;sołtys|Dokończ mem: „Łoś zjadł…”
+1|Inflacja;inflacji|Dokończ mem: „Mammon wyjaśnia, jak działa…”
+1|Komputer;w komputer|Dokończ mem: „Ja tylko gram w…”
+1|Amumu|Dokończ mem: „Cosplay…”
+2|Tle;w tle|Dokończ mem: „Odkurzacz w…”
+1|Flash;flasha|Dokończ mem: „Nice…”
+2|Dowód;na dowód|Dokończ mem: „Internet na…”

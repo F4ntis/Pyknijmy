@@ -1,0 +1,126 @@
+{
+ "id": "zawody",
+ "name": "Zawody",
+ "words": [
+  {
+   "word": "Strażak",
+   "pair": "Policjant"
+  },
+  {
+   "word": "Lekarz",
+   "pair": "Pielęgniarka"
+  },
+  {
+   "word": "Nauczyciel",
+   "pair": "Wykładowca"
+  },
+  {
+   "word": "Kucharz",
+   "pair": "Piekarz"
+  },
+  {
+   "word": "Fryzjer",
+   "pair": "Barber"
+  },
+  {
+   "word": "Kierowca autobusu",
+   "pair": "Motorniczy"
+  },
+  {
+   "word": "Pilot",
+   "pair": "Stewardesa"
+  },
+  {
+   "word": "Mechanik",
+   "pair": "Elektryk"
+  },
+  {
+   "word": "Murarz",
+   "pair": "Hydraulik"
+  },
+  {
+   "word": "Programista",
+   "pair": "Informatyk"
+  },
+  {
+   "word": "Grafik",
+   "pair": "Malarz"
+  },
+  {
+   "word": "Aktor",
+   "pair": "Komik"
+  },
+  {
+   "word": "Piosenkarz",
+   "pair": "Raper"
+  },
+  {
+   "word": "Dentysta",
+   "pair": "Ortodonta"
+  },
+  {
+   "word": "Weterynarz",
+   "pair": "Hodowca"
+  },
+  {
+   "word": "Listonosz",
+   "pair": "Kurier"
+  },
+  {
+   "word": "Rolnik",
+   "pair": "Ogrodnik"
+  },
+  {
+   "word": "Rybak",
+   "pair": "Myśliwy"
+  },
+  {
+   "word": "Sędzia",
+   "pair": "Adwokat"
+  },
+  {
+   "word": "Górnik",
+   "pair": "Hutnik"
+  },
+  {
+   "word": "Ratownik",
+   "pair": "Trener"
+  },
+  {
+   "word": "Bibliotekarz",
+   "pair": "Księgarz"
+  },
+  {
+   "word": "Fotograf",
+   "pair": "Kamerzysta"
+  },
+  {
+   "word": "Astronauta",
+   "pair": "Astronom"
+  },
+  {
+   "word": "Kelner",
+   "pair": "Barman"
+  },
+  {
+   "word": "Sprzedawca",
+   "pair": "Kasjer"
+  },
+  {
+   "word": "Architekt",
+   "pair": "Inżynier"
+  },
+  {
+   "word": "Dziennikarz",
+   "pair": "Prezenter"
+  },
+  {
+   "word": "Stolarz",
+   "pair": "Tapicer"
+  },
+  {
+   "word": "Krawiec",
+   "pair": "Szewc"
+  }
+ ]
+}

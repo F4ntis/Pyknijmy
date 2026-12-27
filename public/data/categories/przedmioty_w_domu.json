@@ -1,0 +1,126 @@
+{
+ "id": "przedmioty_w_domu",
+ "name": "Rzeczy w domu",
+ "words": [
+  {
+   "word": "Lodówka",
+   "pair": "Zamrażarka"
+  },
+  {
+   "word": "Pralka",
+   "pair": "Zmywarka"
+  },
+  {
+   "word": "Odkurzacz",
+   "pair": "Mop"
+  },
+  {
+   "word": "Czajnik",
+   "pair": "Ekspres do kawy"
+  },
+  {
+   "word": "Toster",
+   "pair": "Opiekacz"
+  },
+  {
+   "word": "Mikrofalówka",
+   "pair": "Piekarnik"
+  },
+  {
+   "word": "Telewizor",
+   "pair": "Monitor"
+  },
+  {
+   "word": "Pilot",
+   "pair": "Pad"
+  },
+  {
+   "word": "Kanapa",
+   "pair": "Fotel"
+  },
+  {
+   "word": "Łóżko",
+   "pair": "Materac"
+  },
+  {
+   "word": "Poduszka",
+   "pair": "Kołdra"
+  },
+  {
+   "word": "Lustro",
+   "pair": "Okno"
+  },
+  {
+   "word": "Zegar",
+   "pair": "Budzik"
+  },
+  {
+   "word": "Lampa",
+   "pair": "Świeczka"
+  },
+  {
+   "word": "Dywan",
+   "pair": "Wycieraczka"
+  },
+  {
+   "word": "Szafa",
+   "pair": "Komoda"
+  },
+  {
+   "word": "Krzesło",
+   "pair": "Taboret"
+  },
+  {
+   "word": "Stół",
+   "pair": "Biurko"
+  },
+  {
+   "word": "Widelec",
+   "pair": "Łyżka"
+  },
+  {
+   "word": "Nóż",
+   "pair": "Nożyczki"
+  },
+  {
+   "word": "Patelnia",
+   "pair": "Garnek"
+  },
+  {
+   "word": "Deska do krojenia",
+   "pair": "Tarka"
+  },
+  {
+   "word": "Ręcznik",
+   "pair": "Szlafrok"
+  },
+  {
+   "word": "Szczoteczka do zębów",
+   "pair": "Grzebień"
+  },
+  {
+   "word": "Parasol",
+   "pair": "Peleryna"
+  },
+  {
+   "word": "Drabina",
+   "pair": "Schody"
+  },
+  {
+   "word": "Młotek",
+   "pair": "Śrubokręt"
+  },
+  {
+   "word": "Żelazko",
+   "pair": "Prostownica"
+  },
+  {
+   "word": "Wentylator",
+   "pair": "Klimatyzator"
+  },
+  {
+   "word": "Doniczka",
+   "pair": "Wazon"
+  }
+ ]
+}
