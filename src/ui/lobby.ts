@@ -60,6 +60,17 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   copy.addEventListener('click', () => {
     void navigator.clipboard?.writeText(session.roomCode).then(() => (copy.textContent = 'Skopiowano ✔'));
   });
+  // Link zawiera kod, więc kopiujemy go bez pokazywania na ekranie.
+  const invite = h('button', { type: 'button', class: 'primary' }, '🔗 Kopiuj link do pokoju');
+  invite.addEventListener('click', () => {
+    const url = `${location.origin}${location.pathname}#/?code=${session.roomCode}`;
+    const manual = () => void prompt('Skopiuj link:', url);
+    if (!navigator.clipboard) return manual();
+    void navigator.clipboard.writeText(url).then(() => {
+      invite.textContent = 'Link skopiowany ✔';
+      setTimeout(() => (invite.textContent = '🔗 Kopiuj link do pokoju'), 2000);
+    }, manual);
+  });
   const heading = h('h2', {}, 'Gracze');
   const rules = h('div', { class: 'rules-box' });
 
@@ -97,7 +108,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const el = h('main', { class: 'page lobby' },
     h('div', { class: 'stack side' },
       h('section', { class: 'card stack center roomcode' },
-        h('div', { class: 'muted' }, 'Kod pokoju'), codeText, h('div', { class: 'wrap middle' }, toggle, copy)),
+        h('div', { class: 'muted' }, 'Kod pokoju'), codeText, h('div', { class: 'wrap middle' }, toggle, copy), invite),
       h('section', { class: 'card stack people' }, heading, players),
       profile,
       h('div', { class: 'row middle tools' }, settingsButton(),
@@ -222,7 +233,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
     keyed(players, state.players, () => state.players.map((p) =>
       h('div', { class: 'member-card' }, h('div', { class: 'who' }, chip(p, p.isHost ? h('span', { title: 'Host' }, '👑') : null),
           TITLES[p.title] ? h('small', { class: 'muted' }, TITLES[p.title]) : null),
-        isHost && !p.isHost && h('button', { class: 'small', 'aria-label': `Usuń gracza ${p.nick}`, onClick: () => session.send({ type: 'KICK_PLAYER', targetPlayerId: p.id }) }, '✕'))));
+        isHost && !p.isHost && h('button', { class: 'small', 'aria-label': `Usuń gracza ${p.nick}`, onClick: () => session.send({ type: 'KICK_PLAYER', targetPlayerId: p.id }) }, '✕ Usuń'))));
     const taken = state.players.filter((p) => p.id !== session.playerId).map((p) => p.colorIndex);
     keyed(colors, [taken, me?.colorIndex], () => Array.from({ length: 15 }, (_, i) =>
       h('button', {

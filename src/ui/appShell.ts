@@ -19,6 +19,7 @@ export function startApp(root: HTMLElement): void {
   let screen = '';
   let frame = 0;
   let known = new Set<string>();
+  let invited = ''; // kod z linku z zaproszeniem
   let lobby: ReturnType<typeof lobbyView> | null = null;
   let game: { view: GameView; board: ReturnType<typeof scoreboard>; head: HTMLElement; timer: HTMLElement } | null = null;
 
@@ -68,7 +69,7 @@ export function startApp(root: HTMLElement): void {
 
   function homeScreen(): HTMLElement {
     const nick = textInput({ maxlength: 18, value: load('partyhub_nick') ?? '', placeholder: 'np. Kuba', enterkeyhint: 'next' });
-    const code = textInput({ maxlength: 5, placeholder: 'ABCDE', class: 'codeinput', autocapitalize: 'characters' });
+    const code = textInput({ maxlength: 5, value: invited, placeholder: 'ABCDE', class: 'codeinput', autocapitalize: 'characters' });
     const password = textInput({ type: 'password', maxlength: 30, placeholder: 'opcjonalne', 'aria-label': 'Hasło do nowego pokoju' });
     const needNick = () => {
       if (nick.value.trim().length >= 2) {
@@ -99,13 +100,18 @@ export function startApp(root: HTMLElement): void {
       if (c.length < 4) return notify('Wpisz kod pokoju.');
       if (needNick()) join(c);
     });
+    nick.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && code.value) joinForm.requestSubmit();
+    });
     // Telefon: logo, dołączanie, lista gier. Komputer: gry po lewej, dołączanie zawsze pod ręką po prawej.
     return h('main', { class: 'page home' },
       h('header', { class: 'hero' },
         h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 })),
         h('p', {}, 'Gry imprezowe na telefony i komputery, do 15 osób. Bez kont i instalacji.')),
       h('div', { class: 'stack enter' },
-        h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick),
+        h('section', { class: 'card stack' },
+          invited && h('p', { class: 'center invited' }, '🎉 Masz zaproszenie do pokoju. Wpisz nick i dołącz.'),
+          h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick),
           joinForm,
           h('details', { class: 'profile' }, h('summary', {}, '🎨 Mój wygląd'), lookEditor(getLook(), saveLook))),
         h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, 'albo załóż własny pokój'), create,
@@ -151,6 +157,7 @@ export function startApp(root: HTMLElement): void {
   }
 
   function join(code: string, password = ''): void {
+    invited = '';
     leave();
     replaceRoute('#/lobby');
     session = new Session(code, (handlers) => connectToRoom(code, handlers), false, password);
@@ -264,7 +271,7 @@ export function startApp(root: HTMLElement): void {
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
       h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       h('div', { class: 'top-actions' }, settingsButton(),
-        s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ'))
+        s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ', h('span', { class: 'wide' }, ' grę')))
     ]);
     g.board.update(state.players, s.playerId, id);
     // Stan prywatny musi pochodzić z tej samej rundy co publiczny.
@@ -319,12 +326,15 @@ export function startApp(root: HTMLElement): void {
     else if (!host) session?.resume();
   });
 
-  // Kod nigdy nie jest częścią adresu; stare linki z `?code=` otwierają stronę główną.
+  // Link z zaproszeniem (`?code=`) wypełnia pole kodu; kod od razu znika z paska adresu.
   function route(): void {
     const { path, params } = parseRoute();
     const inRoomPath = path !== '/' && !params.has('code');
+    if (session && params.get('code')?.toUpperCase() === session.roomCode) return replaceRoute('#/lobby');
     if (session && inRoomPath) return;
     if (!inRoomPath) {
+      const c = (params.get('code') ?? '').toUpperCase();
+      invited = /^[A-Z0-9]{4,5}$/.test(c) ? c : '';
       saveSnapshot('');
       return home();
     }

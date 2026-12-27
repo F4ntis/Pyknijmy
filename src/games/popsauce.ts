@@ -240,7 +240,7 @@ function view(): GameView {
   const input = textInput({ maxlength: 60, placeholder: 'Twoja odpowiedź…', 'aria-label': 'Odpowiedź' });
   const send = h('button', { class: 'primary', type: 'submit' }, 'Zgaduję');
   const form = h('form', { class: 'row answer' }, input, send);
-  const media = h('div', { class: 'media' }, img, quote);
+  const media = h('div', { class: 'media' }, quote, img);
   // Regulamin RAWG wymaga aktywnego linku tam, gdzie pokazujemy ich dane.
   const source = h('a', { class: 'source', href: 'https://rawg.io/', target: '_blank', rel: 'noopener' }, 'Źródło: RAWG');
   const el = h('div', { class: 'stack' }, media, source, form, choices, hint, status, skip, extra);
@@ -329,7 +329,7 @@ function view(): GameView {
 
       skip.disabled = pub.stage !== 'playing' || priv.solved || priv.skipped;
       skip.classList.toggle('selected', priv.skipped);
-      skip.textContent = `⏭ Pomiń (${pub.skips[0]}/${pub.skips[1]})`;
+      skip.textContent = `⏭ Chcę pominąć (${pub.skips[0]}/${pub.skips[1]})`;
 
       keyed(extra, [pub.solved, pub.credit, ctx.state.players.map((p) => p.nick)], () => [
         h('ul', { class: 'list' }, pub.solved.map(([id, n]) => h('li', {}, chip(playerOf(ctx.state, id)), ` +${n}`))),

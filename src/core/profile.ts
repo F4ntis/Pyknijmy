@@ -36,7 +36,7 @@ export interface Prefs {
   reactions: boolean;
 }
 
-const DEFAULTS: Prefs = { theme: 'auto', bg: 'party', text: 'normal', motion: true, volume: 2, vibration: true, reactions: true };
+const DEFAULTS: Prefs = { theme: 'light', bg: 'plain', text: 'normal', motion: true, volume: 2, vibration: true, reactions: true };
 
 function read<T>(key: string, fallback: T): T {
   try {

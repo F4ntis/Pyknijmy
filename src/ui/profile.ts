@@ -33,7 +33,7 @@ export function lookEditor(initial: Look, onChange: (look: Look) => void): HTMLE
 
 /** Przycisk ⚙️ i okno z ustawieniami tego urządzenia. */
 export function settingsButton(): HTMLButtonElement {
-  const button = h('button', { type: 'button', class: 'gear', 'aria-label': 'Ustawienia wyglądu i dźwięku' }, '⚙️');
+  const button = h('button', { type: 'button', class: 'gear', 'aria-label': 'Ustawienia wyglądu i dźwięku' }, '⚙️', h('span', { class: 'wide' }, ' Ustawienia'));
   button.addEventListener('click', openSettings);
   return button;
 }
@@ -49,7 +49,7 @@ function openSettings(): void {
   const draw = () => body.replaceChildren(
     h('h2', {}, '⚙️ Ustawienia'),
     group('Motyw', 'theme', [['auto', 'Auto'], ['light', '☀️ Jasny'], ['dark', '🌙 Ciemny']]),
-    group('Tło', 'bg', [['party', '🎉 Impreza'], ['sunset', '🌅 Zachód'], ['ocean', '🌊 Ocean'], ['forest', '🌲 Las'], ['plain', 'Gładkie']]),
+    group('Tło', 'bg', [['party', '🎉 Impreza'], ['sunset', '🌅 Zachód'], ['ocean', '🌊 Ocean'], ['forest', '🌲 Las'], ['plain', '⬜ Białe']]),
     group('Wielkość tekstu', 'text', [['normal', 'Normalny'], ['big', 'Duży'], ['huge', 'Bardzo duży']]),
     group('Głośność', 'volume', [[0, '🔇'], [1, 'Cicho'], [2, 'Średnio'], [3, 'Głośno']]),
     group('Wibracje', 'vibration', [[true, 'Tak'], [false, 'Nie']]),

@@ -622,3 +622,26 @@ button { overflow-wrap: break-word; }
   .studio .quizopts button { min-height: 48px; }
   .play-teleturniej .page { padding-block: 6px; }
 }
+
+/* Poprawki układu 4.1 */
+:where(.card) { border: 1px solid var(--line); }
+.media { gap: 16px; }
+.play .hint:empty { visibility: hidden; }
+.play .row > button.small { flex: none; }
+.hero { text-align: center; }
+.invited { margin: 0; font-weight: 800; color: var(--primary); }
+.lobby .row > .small, .roster button.small { white-space: nowrap; }
+@media (max-width: 899px) { .topbar .wide { display: none; } }
+@media (min-width: 1024px) {
+  .play .topbar > div:first-child { flex: 1 1 auto; grid-template-columns: auto 1fr; }
+  .play .top-actions { justify-self: end; }
+  .play .topbar .timer { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+/* Plansza na środku ekranu, wyniki obok niej. */
+@media (min-width: 1280px) {
+  .play { grid-template-columns: minmax(240px, 1fr) minmax(0, 760px) minmax(240px, 1fr); }
+  .play > main { grid-column: 2; }
+  .play > .scores { grid-column: 3; justify-self: start; width: min(100%, 320px); }
+}
+.home .hero, .home .hero p { text-align: center; margin-inline: auto; }
+.home .hero h1 { margin-inline: auto; }
