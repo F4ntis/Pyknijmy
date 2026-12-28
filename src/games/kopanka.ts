@@ -273,7 +273,8 @@ export const kopanka: GameDef = {
   defaultRounds: 3,
   defaultCategories: [],
   load: async () => null,
-  canStart: (ids) => (ids.length > 8 ? 'Kopanka jest dla 2–8 graczy.' : null),
+  canStart: (ids, s) =>
+    ids.length > 8 ? 'Kopanka jest dla 2–8 graczy.' : teamsOf(ids, s).teams.some((t) => !t.length) ? 'W każdej drużynie musi być ktoś.' : null,
   create: () => new Kopanka(),
   view
 };
