@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 6;
+export const PROTOCOL_VERSION = 7;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -181,6 +181,7 @@ export type ServerMessage =
     }
   | { type: 'PRIVATE_STATE'; privateState: PrivatePlayerState }
   | { type: 'REACTION'; playerId: string; emoji: number }
+  | { type: 'GAME_FRAME'; roundId: string; gamePublic: unknown }
   | { type: 'ERROR'; code: ErrorCode; message: string }
   | { type: 'PONG'; clientSentAt: number; hostNow: number }
   | { type: 'ROOM_CLOSED'; reason: string }

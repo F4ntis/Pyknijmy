@@ -334,6 +334,7 @@ export function startApp(root: HTMLElement): void {
     if (document.visibilityState === 'hidden') saveHost();
     else if (!host) session?.resume();
   });
+  window.addEventListener('online', () => !host && session?.resume());
 
   // Link z zaproszeniem: z zapisanym nickiem wchodzimy od razu, bez niego pytamy tylko o nick.
   function route(): void {

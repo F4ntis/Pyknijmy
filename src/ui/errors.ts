@@ -8,7 +8,7 @@ export interface ErrorActions {
 }
 
 const TEXT: Record<SessionError, string> = {
-  NAT_TIMEOUT: 'Nie udało się połączyć bezpośrednio (blokada sieci/NAT). Spróbuj przez Wi-Fi lub inną sieć.',
+  NAT_TIMEOUT: 'Nie udało się połączyć bezpośrednio (blokada sieci/NAT). Spróbuj przez inną sieć albo wyłącz VPN. W ⚙️ Ustawieniach możesz sprawdzić połączenie.',
   NETWORK: 'Brak połączenia z serwerem zestawiającym pokoje. Sprawdź internet i spróbuj ponownie.',
   NOT_FOUND: 'Nie ma pokoju o takim kodzie.',
   ROOM_FULL: 'Pokój jest pełny (15/15 graczy).',

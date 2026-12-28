@@ -173,3 +173,25 @@ export function connectToRoom(code: string, handlers: ConnectionHandlers): Promi
     peer.on('error', (err) => fail(err.type === 'peer-unavailable' ? 'NOT_FOUND' : 'NETWORK'));
   });
 }
+
+/** Sprawdza, jakimi drogami to urządzenie może się łączyć. */
+export function testConnection(timeoutMs = 7000): Promise<{ direct: boolean; public: boolean; relay: boolean }> {
+  const found = { direct: false, public: false, relay: false };
+  const pc = new RTCPeerConnection(RTC_CONFIG);
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      pc.close();
+      resolve(found);
+    };
+    const timer = setTimeout(done, timeoutMs);
+    pc.onicecandidate = ({ candidate }) => {
+      if (!candidate) return done();
+      if (candidate.type === 'host') found.direct = true;
+      if (candidate.type === 'srflx') found.public = true;
+      if (candidate.type === 'relay') found.relay = true;
+    };
+    pc.createDataChannel('test');
+    void pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(done);
+  });
+}

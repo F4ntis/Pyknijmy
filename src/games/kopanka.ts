@@ -64,12 +64,13 @@ export class Kopanka extends BasePlugin<Pub, null> {
     this.setPhase('scoreboard');
   }
 
-  override tick(): boolean {
+  override tick(): boolean | 'frame' {
     if (this.phase !== 'playing') return false;
     const now = this.now();
     // Przy uśpionej karcie Hosta czas fizyki zwalnia, zamiast przeskakiwać.
     let left = Math.min(0.25, (now - this.last) / 1000);
     this.last = now;
+    const before = `${this.score}:${this.freeze > 0}`;
     for (; left >= DT / 2; left -= DT) {
       if (this.freeze > 0) {
         this.freeze -= DT;
@@ -88,7 +89,8 @@ export class Kopanka extends BasePlugin<Pub, null> {
     // Stan do graczy najwyżej 10 razy na sekundę.
     if (now - this.sent < 95) return false;
     this.sent = now;
-    return true;
+    // Gol i wznowienie idą pełnym stanem, zwykły ruch lekką klatką.
+    return before === `${this.score}:${this.freeze > 0}` ? 'frame' : true;
   }
 
   onPlayerAction(playerId: string, action: string, payload: unknown): boolean {

@@ -1,4 +1,5 @@
 import { t } from '../core/i18n';
+import { testConnection } from '../core/network';
 import { AVATARS, getPrefs, setPrefs, SHAPES, TITLES, type Look, type Prefs } from '../core/profile';
 import { h } from './dom';
 
@@ -39,6 +40,25 @@ export function settingsButton(): HTMLButtonElement {
   return button;
 }
 
+function connectionTest(): HTMLElement {
+  const out = h('p', { class: 'muted', role: 'status' });
+  const button = h('button', { type: 'button' }, '📶 Sprawdź połączenie');
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    out.textContent = 'Sprawdzam…';
+    void testConnection().then(
+      (r) => {
+        const mark = (ok: boolean) => (ok ? '✔' : '✖');
+        out.textContent = `Sieć lokalna ${mark(r.direct)} · adres publiczny ${mark(r.public)} · przekaźnik ${mark(r.relay)}. ${
+          r.relay ? 'Połączenie powinno działać.' : r.public ? 'Zwykle zadziała, ale w części sieci nie.' : 'Ta sieć może blokować grę. Spróbuj innej sieci lub wyłącz VPN.'
+        }`;
+        button.disabled = false;
+      },
+      () => { out.textContent = 'Ta przeglądarka nie obsługuje WebRTC.'; button.disabled = false; });
+  });
+  return h('div', { class: 'stack' }, button, out);
+}
+
 function openSettings(): void {
   const body = h('div', { class: 'stack' });
   const dialog = h('dialog', { class: 'card settings', 'aria-label': 'Ustawienia' }, body);
@@ -56,6 +76,7 @@ function openSettings(): void {
     group('Wibracje', 'vibration', [[true, 'Tak'], [false, 'Nie']]),
     group('Animacje', 'motion', [[true, 'Tak'], [false, 'Nie']]),
     group('Reakcje innych', 'reactions', [[true, 'Pokazuj'], [false, 'Ukryj']]),
+    connectionTest(),
     h('button', { type: 'button', class: 'primary', onClick: () => dialog.close() }, 'Gotowe'));
   draw();
   dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());

@@ -6,6 +6,8 @@ import { ClockSync, Deadline } from './timer';
 
 export type SessionError = ErrorCode | ConnectFailure | 'KICKED';
 export type SessionStatus = 'connecting' | 'connected' | 'reconnecting' | 'error';
+const RETRY_S = [1, 2, 3, 5, 5, 8, 8, 10, 10, 15, 15, 20, 20];
+
 export type Connector = (handlers: ConnectionHandlers) => Promise<Link>;
 
 /** Strona klienta. Host używa tej samej klasy przez łącze lokalne. */
@@ -24,6 +26,9 @@ export class Session {
   private heartbeat = 0;
   private closed = false;
   private retries = 0;
+  private retryTimer = 0;
+  /** Próby powrotu się wyczerpały (to nie to samo co zamknięcie pokoju przez Hosta). */
+  private gaveUp = false;
   private unanswered = 0;
   private connecting = false;
   private syncRequested = false;
@@ -49,12 +54,18 @@ export class Session {
     }
   }
 
-  /** Po odblokowaniu telefonu lub powrocie do karty. */
+  /** Po odblokowaniu telefonu, powrocie do karty albo odzyskaniu sieci. */
   resume(): void {
     if (this.closed || this.connecting) return;
     this.unanswered = 0;
-    if (this.status === 'error') {
-      if (this.error !== 'HOST_CLOSED' && this.error !== 'NETWORK' && this.error !== 'NAT_TIMEOUT') return;
+    if (this.status === 'reconnecting') {
+      // Nie czekamy do końca odstępu.
+      clearTimeout(this.retryTimer);
+      this.retries = 0;
+      void this.start();
+    } else if (this.status === 'error') {
+      if (!this.gaveUp && this.error !== 'NETWORK' && this.error !== 'NAT_TIMEOUT') return;
+      this.gaveUp = false;
       this.retries = 0;
       void this.start();
     } else this.ping();
@@ -163,15 +174,19 @@ export class Session {
     else this.fail('NAT_TIMEOUT');
   }
 
-  /** 10 prób co 2 s — tyle wystarcza Hostowi na odświeżenie karty. */
+  /** Rosnące odstępy, razem ok. 2 minut. */
   private retry(): void {
-    if (this.retries >= 10) return this.fail('HOST_CLOSED');
-    this.retries++;
+    if (this.retries >= RETRY_S.length) {
+      this.gaveUp = true;
+      return this.fail('HOST_CLOSED');
+    }
+    const wait = RETRY_S[this.retries++] * 1000;
     this.status = 'reconnecting';
     this.onChange();
-    setTimeout(() => {
+    clearTimeout(this.retryTimer);
+    this.retryTimer = window.setTimeout(() => {
       if (!this.closed) void this.start();
-    }, 2000);
+    }, wait);
   }
 
   private receive(raw: string): void {
@@ -218,6 +233,10 @@ export class Session {
         this.drawListener?.(msg.ops, !!msg.reset);
         return;
       }
+      case 'GAME_FRAME':
+        if (!this.state || this.state.roundId !== msg.roundId) return;
+        this.state = { ...this.state, gamePublic: msg.gamePublic };
+        break;
       case 'REACTION':
         this.onReaction(msg.playerId, msg.emoji);
         return;

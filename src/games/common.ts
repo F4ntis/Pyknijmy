@@ -54,8 +54,8 @@ export abstract class BasePlugin<TPublic extends { stage: string } = BaseView, T
     // Ktoś rozłączony w chwili startu gry nie jest ani graczem, ani widzem.
     if (!this.waiting.includes(playerId)) this.onPlayerJoin(playerId);
   }
-  /** Zdarzenia zależne od czasu wewnątrz fazy; `true` = stan się zmienił. */
-  tick(): boolean {
+  /** Zdarzenia zależne od czasu wewnątrz fazy; `true` = stan się zmienił, `'frame'` = sam ruch na planszy. */
+  tick(): boolean | 'frame' {
     return false;
   }
   /** Gry z rysowaniem: zwraca operację do rozesłania albo null. */

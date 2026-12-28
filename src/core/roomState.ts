@@ -1,6 +1,7 @@
 import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type GameId, type GameStat, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
 import { KTO_SETS } from '../games/ktoTo';
 import { cleanLook, REACTIONS } from './profile';
+import { startTicker } from './ticker';
 import { MAX_PACKET_BYTES, type ConnectionHandlers, type Link } from './network';
 import { GAMES } from '../games';
 import { shuffle, type BasePlugin } from '../games/common';
@@ -87,7 +88,8 @@ export class RoomHost {
   private stateVersion = 0;
   private starting = false;
   private impostorCountTouched = false;
-  private tickTimer: number;
+  private stopTicker: () => void;
+  private lastTick = performance.now();
   private nextReaction = new Map<string, number>();
   notice: (text: string) => void = () => {};
 
@@ -96,7 +98,7 @@ export class RoomHost {
     private password = ''
   ) {
     this.settings.passwordRequired = password.length > 0;
-    this.tickTimer = window.setInterval(() => this.tick(), 100);
+    this.stopTicker = startTicker(() => this.tick(), 100);
   }
 
   snapshot(): RoomSnapshot {
@@ -164,7 +166,7 @@ export class RoomHost {
   }
 
   close(): void {
-    clearInterval(this.tickTimer);
+    this.stopTicker();
     this.plugin?.destroy();
     for (const [id, seat] of this.seats) {
       if (!this.player(id)?.isHost) seat.link?.send({ type: 'ROOM_CLOSED', reason: 'HOST_CLOSED' } satisfies ServerMessage);
@@ -455,6 +457,11 @@ export class RoomHost {
 
   private tick(): void {
     const now = performance.now();
+    // Host był uśpiony: ich pingi mogą jeszcze czekać w kolejce, więc liczymy ciszę od nowa.
+    if (now - this.lastTick > 5000) {
+      for (const seat of this.seats.values()) seat.lastSeen = seat.disconnectedAt = now;
+    }
+    this.lastTick = now;
     for (const p of this.players) {
       const seat = this.seats.get(p.id)!;
       if (!p.isHost && p.connected && now - seat.lastSeen > SILENCE_LIMIT_MS) this.disconnect(p.id);
@@ -468,8 +475,10 @@ export class RoomHost {
     if (plugin.getRemainingMs() <= 0) {
       plugin.onTimerEnd();
       this.commit();
-    } else if (plugin.tick()) {
-      this.commit();
+    } else {
+      const changed = plugin.tick();
+      if (changed === 'frame') this.frame();
+      else if (changed) this.commit();
     }
   }
 
@@ -537,6 +546,12 @@ export class RoomHost {
       }
     }
     if (ops.length) flush();
+  }
+
+  /** Sam stan gry, bez listy graczy i ustawień i bez podbijania wersji. */
+  private frame(): void {
+    const msg: ServerMessage = { type: 'GAME_FRAME', roundId: this.roundId(), gamePublic: this.plugin!.getPublicView() };
+    for (const seat of this.seats.values()) seat.link?.send(msg);
   }
 
   private commit(): void {
