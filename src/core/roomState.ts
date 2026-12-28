@@ -423,7 +423,7 @@ export class RoomHost {
       this.plugin = plugin;
       this.activeGame = def.id;
       // Żetony i PopSauce (gra do celu) zaczynają od zera; pozostałe wyniki sumują się w sesji.
-      if (def.id === 'poker-holdem' || def.id === 'popsauce-jklm' || def.id === 'teleturniej') this.stats.delete(def.id);
+      if (def.id === 'poker-holdem' || def.id === 'blackjack' || def.id === 'popsauce-jklm' || def.id === 'teleturniej') this.stats.delete(def.id);
       this.players.forEach((p) => (p.ready = false));
       this.commit();
     } catch (e) {

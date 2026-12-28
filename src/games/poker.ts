@@ -153,7 +153,7 @@ class Poker extends BasePlugin<Pub, Priv> {
 const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const SUITS = ['♠', '♥', '♦', '♣'];
 
-function card(c: number | null): HTMLElement {
+export function card(c: number | null): HTMLElement {
   if (c === null) return h('span', { class: 'pcard empty' });
   const suit = Math.floor(c / 13);
   return h('span', { class: `pcard${suit === 1 || suit === 2 ? ' red' : ''}` }, h('b', {}, RANKS[c % 13]), SUITS[suit]);

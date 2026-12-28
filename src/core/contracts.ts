@@ -14,7 +14,8 @@ export type GameId =
   | 'mafia'
   | 'kto-to'
   | 'jedno-slowo'
-  | 'prawda-falsz';
+  | 'prawda-falsz'
+  | 'blackjack';
 
 /** Osobna metryka na każdą grę (spec 2.1). */
 export interface GameStat {
