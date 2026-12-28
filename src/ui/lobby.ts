@@ -232,6 +232,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         return [];
       case 'zrzutka':
         return [rounds([1, 3, 5])];
+      case 'literki':
+        return [];
       case 'prawda-falsz':
         return [rounds([10, 15, 20])];
       case 'jedno-slowo':

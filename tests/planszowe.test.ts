@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { canMove, Chinczyk } from '../src/games/chinczyk';
 import { deck, Zrzutka } from '../src/games/zrzutka';
+import { judge, Literki } from '../src/games/literki';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
 import { Blackjack, handValue, payout } from '../src/games/blackjack';
@@ -76,5 +77,32 @@ describe('Zrzutka', () => {
       else g.onPlayerAction(turn, priv.drew ? 'pass' : 'draw', null);
     }
     expect(g.getPublicView().winner).not.toBeNull();
+  });
+});
+
+describe('Literki', () => {
+  const empty = () => Array(225).fill(null) as (null | { ch: string; blank: boolean })[];
+  const word = (from: number, text: string, step = 1) => [...text].map((ch, k) => ({ i: from + k * step, ch, blank: false }));
+  const dict = (w: string) => ['kot', 'oko', 'to'].includes(w);
+  it('pierwsze słowo przez środek, liczy premię słowną', () => {
+    expect(judge(empty(), word(0, 'kot'), dict)).toHaveProperty('error');
+    // k=2 o=1 t=2, środek 2W
+    expect(judge(empty(), word(111, 'kot'), dict)).toEqual({ score: 10, words: ['kot'] });
+  });
+  it('dostawianie w pionie, dziury i obce słowa', () => {
+    const board = empty();
+    for (const t of word(111, 'kot')) board[t.i] = t;
+    expect(judge(board, word(127, 'ko', 15), dict)).toMatchObject({ words: ['oko'] });
+    expect(judge(board, word(0, 'to'), dict)).toHaveProperty('error');
+    expect(judge(board, word(127, 'x', 15), () => false)).toHaveProperty('error');
+    expect(judge(board, [{ i: 82, ch: 't', blank: false }, { i: 127, ch: 'o', blank: false }], dict)).toHaveProperty('error');
+  });
+  it('worek ma 100 płytek, stojaki są prywatne', () => {
+    const g = new Literki();
+    g.init(players(2), settings(), () => true);
+    expect(g.getPublicView().bag).toBe(86);
+    expect(g.getPrivateView('p0').rack).toHaveLength(7);
+    for (let i = 0; i < 4; i++) g.onPlayerAction(g.getPublicView().turn, 'pass', null);
+    expect(g.getPhase()).toBe('scoreboard');
   });
 });
