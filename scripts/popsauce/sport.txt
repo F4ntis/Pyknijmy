@@ -18,7 +18,7 @@
 1|Skok o tyczce|🤸📏 Długi kij i poprzeczka|wp:Pole vault
 1|Bilard|🎱|wp:Cue sports
 1|Dart;Rzutki|🎯 180 punktów w trzech rzutach|wp:Darts
-1|Igrzyska olimpijskie;Olimpiada|🔥⭕⭕⭕⭕⭕
+1|Igrzyska olimpijskie;Olimpiada|🔥⭕⭕⭕⭕⭕|wp:Olympic Games
 1|Kajakarstwo|🛶|wp:Canoeing
 2|Badminton|🏸 Lotka|wp:Badminton
 2|Rugby|🏉|wp:Rugby union
@@ -29,11 +29,11 @@
 2|Triathlon|🏊🚴🏃|wp:Triathlon
 2|Snowboard;Snowboarding|🏂|wp:Snowboarding
 2|Wspinaczka sportowa;Wspinaczka|🧗|wp:Sport climbing
-2|Tour de France|🚴🟨🇫🇷
-2|Super Bowl|🏈🏆 Finał z przerwą pełną reklam
+2|Tour de France|🚴🟨🇫🇷|wp:Tour de France
+2|Super Bowl|🏈🏆 Finał z przerwą pełną reklam|wp:Super Bowl
 3|Krykiet|🏏|wp:Cricket
 3|Lacrosse|🥍|wp:Lacrosse
-3|Pięciobój nowoczesny;Pięciobój|5️⃣ Szermierka, pływanie, laser-run i przeszkody
+3|Pięciobój nowoczesny;Pięciobój|5️⃣ Szermierka, pływanie, laser-run i przeszkody|wp:Modern pentathlon
 3|Bobsleje;Bobslej|🛷 Załoga w sankach z osłoną w lodowej rynnie|wp:Bobsleigh
 3|Polo|🐎🏑|wp:Polo
 3|Sumo|🤼 Japońskie zapasy na glinianym kręgu|wp:Sumo

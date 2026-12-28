@@ -13,7 +13,10 @@ export const KTO_SETS = [
   ['pokemony', '⚡ Pokémony'],
   ['superbohaterowie', '🦸 Superbohaterowie'],
   ['postacie_z_gier', '🎮 Postacie z gier'],
-  ['zwierzaki', '🐾 Zwierzaki']
+  ['zwierzaki', '🐾 Zwierzaki'],
+  ['flagi', '🏳️ Flagi'],
+  ['marki', '🏷️ Marki'],
+  ['owoce', '🍎 Owoce i warzywa']
 ] as const;
 
 export interface Card {

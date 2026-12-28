@@ -1,12 +1,12 @@
 #Gry planszowe|Jaka to gra planszowa lub towarzyska?
-0|Szachy;Chess|♟️♞♛
+0|Szachy;Chess|♟️♞♛|wp:Chess
 0|Monopoly;Eurobiznes|🎲🏠🏨💵
-0|Scrabble|🔤🟫 Układanie słów z płytek
+0|Scrabble|🔤🟫 Układanie słów z płytek|wp:Scrabble
 0|Uno|🃏🔴🔵 Karta +4
 0|Chińczyk|🎲🔴🟢 Pionki wracają do domku po szóstce
-0|Warcaby|⚫⚪ Bicie przez przeskok
-0|Jenga|🧱🗼 Wyciąganie klocków z wieży
-0|Domino|🁣 Kostki z kropkami układane w węża
+0|Warcaby|⚫⚪ Bicie przez przeskok|wp:Draughts
+0|Jenga|🧱🗼 Wyciąganie klocków z wieży|wp:Jenga
+0|Domino|🁣 Kostki z kropkami układane w węża|wp:Dominoes
 1|Catan;Osadnicy z Catanu|🐑🌾🧱🌲
 1|Dixit|🐰🖼️ Skojarzenia do bajkowych kart
 1|Cluedo;Clue|🔪🕯️🔍 Kto, czym i gdzie
@@ -23,8 +23,8 @@
 2|Splendor|💎🪙 Żetony klejnotów i karty
 2|Eksplodujące kotki;Exploding Kittens|🐱💣
 2|Mafia;Wilkołaki|🌙🔪 Miasto zasypia
-2|Reversi;Othello|⚫⚪🔄 Odwracanie pionków
-2|Go|⚫⚪ Azjatycka gra o terytorium na przecięciach linii
+2|Reversi;Othello|⚫⚪🔄 Odwracanie pionków|wp:Reversi
+2|Go|⚫⚪ Azjatycka gra o terytorium na przecięciach linii|wp:Go (game)
 3|Terraformacja Marsa;Terraforming Mars|🔴🌱🚀
 3|Gloomhaven|🗡️🌑 Wielka kampania w pudle
 3|Wingspan;Na skrzydłach|🐦🥚 Rezerwat ptaków

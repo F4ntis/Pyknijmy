@@ -345,6 +345,552 @@
     "emoji": "🐝",
     "img": "wp:Western honey bee"
    }
+  ],
+  "flagi": [
+   {
+    "name": "Australia",
+    "emoji": "🏳️",
+    "img": "images/flagi/ffe4c114ec.svg"
+   },
+   {
+    "name": "Brazylia",
+    "emoji": "🏳️",
+    "img": "images/flagi/14e087640e.svg"
+   },
+   {
+    "name": "Kanada",
+    "emoji": "🏳️",
+    "img": "images/flagi/06f9c1eba4.svg"
+   },
+   {
+    "name": "Chiny",
+    "emoji": "🏳️",
+    "img": "images/flagi/410b99b195.svg"
+   },
+   {
+    "name": "Czechy",
+    "emoji": "🏳️",
+    "img": "images/flagi/68bbc5985b.svg"
+   },
+   {
+    "name": "Niemcy",
+    "emoji": "🏳️",
+    "img": "images/flagi/dcee4695dd.svg"
+   },
+   {
+    "name": "Hiszpania",
+    "emoji": "🏳️",
+    "img": "images/flagi/7eda15f056.svg"
+   },
+   {
+    "name": "Francja",
+    "emoji": "🏳️",
+    "img": "images/flagi/adc23d1bc2.svg"
+   },
+   {
+    "name": "Wielka Brytania",
+    "emoji": "🏳️",
+    "img": "images/flagi/28fa718b25.svg"
+   },
+   {
+    "name": "Grecja",
+    "emoji": "🏳️",
+    "img": "images/flagi/a0847ee41a.svg"
+   },
+   {
+    "name": "Włochy",
+    "emoji": "🏳️",
+    "img": "images/flagi/f3f5282b2d.svg"
+   },
+   {
+    "name": "Japonia",
+    "emoji": "🏳️",
+    "img": "images/flagi/2a3c6a7b65.svg"
+   },
+   {
+    "name": "Norwegia",
+    "emoji": "🏳️",
+    "img": "images/flagi/278e78b428.svg"
+   },
+   {
+    "name": "Polska",
+    "emoji": "🏳️",
+    "img": "images/flagi/8ca113a761.svg"
+   },
+   {
+    "name": "Rosja",
+    "emoji": "🏳️",
+    "img": "images/flagi/1d1cd64da9.svg"
+   },
+   {
+    "name": "Szwecja",
+    "emoji": "🏳️",
+    "img": "images/flagi/590c7914a0.svg"
+   },
+   {
+    "name": "Ukraina",
+    "emoji": "🏳️",
+    "img": "images/flagi/fc2d92bf3d.svg"
+   },
+   {
+    "name": "Stany Zjednoczone",
+    "emoji": "🏳️",
+    "img": "images/flagi/ca15e6a26a.svg"
+   },
+   {
+    "name": "Argentyna",
+    "emoji": "🏳️",
+    "img": "images/flagi/a954eb1135.svg"
+   },
+   {
+    "name": "Austria",
+    "emoji": "🏳️",
+    "img": "images/flagi/28ae9becd2.svg"
+   },
+   {
+    "name": "Belgia",
+    "emoji": "🏳️",
+    "img": "images/flagi/d4c0e7750c.svg"
+   },
+   {
+    "name": "Bułgaria",
+    "emoji": "🏳️",
+    "img": "images/flagi/95d8a71e8f.svg"
+   },
+   {
+    "name": "Szwajcaria",
+    "emoji": "🏳️",
+    "img": "images/flagi/10ca13d760.svg"
+   },
+   {
+    "name": "Dania",
+    "emoji": "🏳️",
+    "img": "images/flagi/b8f69aef3e.svg"
+   },
+   {
+    "name": "Egipt",
+    "emoji": "🏳️",
+    "img": "images/flagi/91d6dfa8d8.svg"
+   },
+   {
+    "name": "Finlandia",
+    "emoji": "🏳️",
+    "img": "images/flagi/24246718b2.svg"
+   },
+   {
+    "name": "Chorwacja",
+    "emoji": "🏳️",
+    "img": "images/flagi/8088db6153.svg"
+   },
+   {
+    "name": "Węgry",
+    "emoji": "🏳️",
+    "img": "images/flagi/9ab4f28f81.svg"
+   },
+   {
+    "name": "Indie",
+    "emoji": "🏳️",
+    "img": "images/flagi/56c833d5bd.svg"
+   },
+   {
+    "name": "Irlandia",
+    "emoji": "🏳️",
+    "img": "images/flagi/d9ac14322c.svg"
+   },
+   {
+    "name": "Islandia",
+    "emoji": "🏳️",
+    "img": "images/flagi/e57263cfac.svg"
+   },
+   {
+    "name": "Izrael",
+    "emoji": "🏳️",
+    "img": "images/flagi/078240a30a.svg"
+   },
+   {
+    "name": "Korea Południowa",
+    "emoji": "🏳️",
+    "img": "images/flagi/f2953ead76.svg"
+   },
+   {
+    "name": "Litwa",
+    "emoji": "🏳️",
+    "img": "images/flagi/ea497de6fe.svg"
+   },
+   {
+    "name": "Meksyk",
+    "emoji": "🏳️",
+    "img": "images/flagi/03ada06cb9.svg"
+   },
+   {
+    "name": "Holandia",
+    "emoji": "🏳️",
+    "img": "images/flagi/3276eb1f32.svg"
+   }
+  ],
+  "marki": [
+   {
+    "name": "Apple",
+    "emoji": "🏷️",
+    "img": "images/marki/42e50107e0.svg"
+   },
+   {
+    "name": "McDonald’s",
+    "emoji": "🏷️",
+    "img": "images/marki/d3e30ae22a.svg"
+   },
+   {
+    "name": "Nike",
+    "emoji": "🏷️",
+    "img": "images/marki/235af71a64.svg"
+   },
+   {
+    "name": "Adidas",
+    "emoji": "🏷️",
+    "img": "images/marki/daf1358352.svg"
+   },
+   {
+    "name": "YouTube",
+    "emoji": "🏷️",
+    "img": "images/marki/5eaf3d2352.svg"
+   },
+   {
+    "name": "Facebook",
+    "emoji": "🏷️",
+    "img": "images/marki/22fbd32eab.svg"
+   },
+   {
+    "name": "Instagram",
+    "emoji": "🏷️",
+    "img": "images/marki/57b176142f.svg"
+   },
+   {
+    "name": "TikTok",
+    "emoji": "🏷️",
+    "img": "images/marki/7fd672fd2a.svg"
+   },
+   {
+    "name": "Spotify",
+    "emoji": "🏷️",
+    "img": "images/marki/4b9f9de920.svg"
+   },
+   {
+    "name": "Netflix",
+    "emoji": "🏷️",
+    "img": "images/marki/343c8cdfa4.svg"
+   },
+   {
+    "name": "PlayStation",
+    "emoji": "🏷️",
+    "img": "images/marki/1d08da0fff.svg"
+   },
+   {
+    "name": "Google",
+    "emoji": "🏷️",
+    "img": "images/marki/88bc10c428.svg"
+   },
+   {
+    "name": "WhatsApp",
+    "emoji": "🏷️",
+    "img": "images/marki/d30e019145.svg"
+   },
+   {
+    "name": "Messenger",
+    "emoji": "🏷️",
+    "img": "images/marki/316b443f93.svg"
+   },
+   {
+    "name": "Snapchat",
+    "emoji": "🏷️",
+    "img": "images/marki/159a2eb8fa.svg"
+   },
+   {
+    "name": "Discord",
+    "emoji": "🏷️",
+    "img": "images/marki/99bdcfcba4.svg"
+   },
+   {
+    "name": "Audi",
+    "emoji": "🏷️",
+    "img": "images/marki/dc40f66e4a.svg"
+   },
+   {
+    "name": "Starbucks",
+    "emoji": "🏷️",
+    "img": "images/marki/629db4a275.svg"
+   },
+   {
+    "name": "PayPal",
+    "emoji": "🏷️",
+    "img": "images/marki/50e62bc3fb.svg"
+   },
+   {
+    "name": "Xiaomi",
+    "emoji": "🏷️",
+    "img": "images/marki/3888b0a88c.svg"
+   },
+   {
+    "name": "Burger King",
+    "emoji": "🏷️",
+    "img": "images/marki/5821bab38e.svg"
+   },
+   {
+    "name": "Twitch",
+    "emoji": "🏷️",
+    "img": "images/marki/9f31bd3a47.svg"
+   },
+   {
+    "name": "X",
+    "emoji": "🏷️",
+    "img": "images/marki/447a373a02.svg"
+   },
+   {
+    "name": "Telegram",
+    "emoji": "🏷️",
+    "img": "images/marki/f07e0a6028.svg"
+   },
+   {
+    "name": "Linux",
+    "emoji": "🏷️",
+    "img": "images/marki/35ee2a7f60.svg"
+   },
+   {
+    "name": "Android",
+    "emoji": "🏷️",
+    "img": "images/marki/19f818ed94.svg"
+   },
+   {
+    "name": "Google Chrome",
+    "emoji": "🏷️",
+    "img": "images/marki/8a3906fbf4.svg"
+   },
+   {
+    "name": "Firefox",
+    "emoji": "🏷️",
+    "img": "images/marki/fa1849f465.svg"
+   },
+   {
+    "name": "Opera",
+    "emoji": "🏷️",
+    "img": "images/marki/f2c383f29f.svg"
+   },
+   {
+    "name": "Safari",
+    "emoji": "🏷️",
+    "img": "images/marki/42ce7be00b.svg"
+   },
+   {
+    "name": "Steam",
+    "emoji": "🏷️",
+    "img": "images/marki/c92dce6171.svg"
+   },
+   {
+    "name": "Reddit",
+    "emoji": "🏷️",
+    "img": "images/marki/6a6feac233.svg"
+   },
+   {
+    "name": "Pinterest",
+    "emoji": "🏷️",
+    "img": "images/marki/83b02f4a52.svg"
+   },
+   {
+    "name": "Volkswagen",
+    "emoji": "🏷️",
+    "img": "images/marki/23e56dc063.svg"
+   },
+   {
+    "name": "Toyota",
+    "emoji": "🏷️",
+    "img": "images/marki/61a11ab2cf.svg"
+   },
+   {
+    "name": "Renault",
+    "emoji": "🏷️",
+    "img": "images/marki/65375b3718.svg"
+   }
+  ],
+  "owoce": [
+   {
+    "name": "Jabłko",
+    "emoji": "🍎",
+    "img": "images/owoce/4007d05557.webp"
+   },
+   {
+    "name": "Banan",
+    "emoji": "🍎",
+    "img": "images/owoce/a825dd6129.webp"
+   },
+   {
+    "name": "Cytryna",
+    "emoji": "🍎",
+    "img": "images/owoce/852eeac939.webp"
+   },
+   {
+    "name": "Arbuz",
+    "emoji": "🍎",
+    "img": "images/owoce/82b5139853.webp"
+   },
+   {
+    "name": "Pomarańcza",
+    "emoji": "🍎",
+    "img": "images/owoce/3e4ea2b02d.webp"
+   },
+   {
+    "name": "Pomidor",
+    "emoji": "🍎",
+    "img": "images/owoce/b10cdf2535.webp"
+   },
+   {
+    "name": "Marchewka",
+    "emoji": "🍎",
+    "img": "images/owoce/c7a9aeaccc.webp"
+   },
+   {
+    "name": "Ogórek",
+    "emoji": "🍎",
+    "img": "images/owoce/31ee883a2e.webp"
+   },
+   {
+    "name": "Ziemniak",
+    "emoji": "🍎",
+    "img": "images/owoce/d9f99e19a8.webp"
+   },
+   {
+    "name": "Ananas",
+    "emoji": "🍎",
+    "img": "images/owoce/cdd065885a.webp"
+   },
+   {
+    "name": "Gruszka",
+    "emoji": "🍎",
+    "img": "images/owoce/1ebd524645.webp"
+   },
+   {
+    "name": "Cebula",
+    "emoji": "🍎",
+    "img": "images/owoce/1bd5aae5f5.webp"
+   },
+   {
+    "name": "Czosnek",
+    "emoji": "🍎",
+    "img": "images/owoce/c1876d6703.webp"
+   },
+   {
+    "name": "Brzoskwinia",
+    "emoji": "🍎",
+    "img": "images/owoce/03419896f5.webp"
+   },
+   {
+    "name": "Śliwka",
+    "emoji": "🍎",
+    "img": "images/owoce/e17b509dd8.webp"
+   },
+   {
+    "name": "Kiwi",
+    "emoji": "🍎",
+    "img": "images/owoce/49076f2f9c.webp"
+   },
+   {
+    "name": "Mandarynka",
+    "emoji": "🍎",
+    "img": "images/owoce/8220c47af7.webp"
+   },
+   {
+    "name": "Mango",
+    "emoji": "🍎",
+    "img": "images/owoce/daa4e0390b.webp"
+   },
+   {
+    "name": "Awokado",
+    "emoji": "🍎",
+    "img": "images/owoce/610685b135.webp"
+   },
+   {
+    "name": "Papryka",
+    "emoji": "🍎",
+    "img": "images/owoce/aa12b18731.webp"
+   },
+   {
+    "name": "Bakłażan",
+    "emoji": "🍎",
+    "img": "images/owoce/c5b992ebd3.webp"
+   },
+   {
+    "name": "Kapusta",
+    "emoji": "🍎",
+    "img": "images/owoce/5f7287298d.webp"
+   },
+   {
+    "name": "Pieczarka",
+    "emoji": "🍎",
+    "img": "images/owoce/3c54943940.webp"
+   },
+   {
+    "name": "Melon",
+    "emoji": "🍎",
+    "img": "images/owoce/0ddce4527c.webp"
+   },
+   {
+    "name": "Limonka",
+    "emoji": "🍎",
+    "img": "images/owoce/37dc5740da.webp"
+   },
+   {
+    "name": "Nektarynka",
+    "emoji": "🍎",
+    "img": "images/owoce/8dbb44e55b.webp"
+   },
+   {
+    "name": "Grejpfrut",
+    "emoji": "🍎",
+    "img": "images/owoce/1de7b99f2e.webp"
+   },
+   {
+    "name": "Granat",
+    "emoji": "🍎",
+    "img": "images/owoce/720b7dd99d.webp"
+   },
+   {
+    "name": "Cukinia",
+    "emoji": "🍎",
+    "img": "images/owoce/6703a1c542.webp"
+   },
+   {
+    "name": "Burak",
+    "emoji": "🍎",
+    "img": "images/owoce/017d3044a9.webp"
+   },
+   {
+    "name": "Szparagi",
+    "emoji": "🍎",
+    "img": "images/owoce/0a82c55bfd.webp"
+   },
+   {
+    "name": "Por",
+    "emoji": "🍎",
+    "img": "images/owoce/2478c25d25.webp"
+   },
+   {
+    "name": "Imbir",
+    "emoji": "🍎",
+    "img": "images/owoce/ff62c4bd37.webp"
+   },
+   {
+    "name": "Papaja",
+    "emoji": "🍎",
+    "img": "images/owoce/9df9077568.webp"
+   },
+   {
+    "name": "Marakuja",
+    "emoji": "🍎",
+    "img": "images/owoce/9049b9b9be.webp"
+   },
+   {
+    "name": "Batat",
+    "emoji": "🍎",
+    "img": "images/owoce/3ce6ec78db.webp"
+   }
   ]
  }
 }

@@ -749,3 +749,15 @@ u.t0 { background: #b91c1c; } u.t1 { background: #1d4ed8; } u.t2 { background: #
 button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem; touch-action: none; }
 /* Plansze mieszczą się w wysokości okna na laptopie. */
 @media (min-width: 900px) { .lit-board { max-width: min(600px, 68vh); } }
+
+/* Duże ekrany: więcej kart i kafelków obok siebie, mniej przewijania. */
+@media (min-width: 1280px) {
+  .play-kto-to { grid-template-columns: minmax(0, 1fr) 280px; }
+  .play-kto-to > main { grid-column: 1; width: 100%; max-width: 1100px; }
+  .play-kto-to > .scores { grid-column: 2; }
+  .play-kto-to .kto-board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (min-width: 1300px) {
+  .page.home { width: min(100%, 1320px); }
+  .home .catalog { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
