@@ -22,7 +22,7 @@ const EN: Record<string, string> = {
   'Nie udało się utworzyć pokoju. Sprawdź internet.': 'Could not create the room. Check your connection.',
   'Wpisz kod pokoju.': 'Enter the room code.',
   'Gry': 'Games',
-  '⚙️ Ustawienia': '⚙️ Settings',
+  'Ustawienia': 'Settings',
   'od {n} graczy': '{n}+ players',
   '🙈 Ukryj kod': '🙈 Hide code',
   '👁 Pokaż kod': '👁 Show code',

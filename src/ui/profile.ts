@@ -34,7 +34,7 @@ export function lookEditor(initial: Look, onChange: (look: Look) => void): HTMLE
 
 /** Przycisk ⚙️ i okno z ustawieniami tego urządzenia. */
 export function settingsButton(): HTMLButtonElement {
-  const button = h('button', { type: 'button', class: 'gear', 'aria-label': 'Ustawienia wyglądu i dźwięku' }, '⚙️', h('span', { class: 'wide' }, ' Ustawienia'));
+  const button = h('button', { type: 'button', class: 'gear', 'aria-label': 'Ustawienia wyglądu i dźwięku' }, '⚙️', h('span', { class: 'wide' }, ' ', t('Ustawienia')));
   button.addEventListener('click', openSettings);
   return button;
 }
@@ -48,7 +48,7 @@ function openSettings(): void {
       return h('button', { type: 'button', class: active ? 'selected' : '', 'aria-pressed': String(active), onClick: () => { setPrefs({ [key]: v }); draw(); } }, label);
     })));
   const draw = () => body.replaceChildren(
-    h('h2', {}, t('⚙️ Ustawienia')),
+    h('h2', {}, '⚙️ Ustawienia'),
     group('Motyw', 'theme', [['auto', 'Auto'], ['light', '☀️ Jasny'], ['dark', '🌙 Ciemny']]),
     group('Tło', 'bg', [['party', '🎉 Impreza'], ['sunset', '🌅 Zachód'], ['ocean', '🌊 Ocean'], ['forest', '🌲 Las'], ['plain', '⬜ Białe']]),
     group('Wielkość tekstu', 'text', [['normal', 'Normalny'], ['big', 'Duży'], ['huge', 'Bardzo duży']]),
