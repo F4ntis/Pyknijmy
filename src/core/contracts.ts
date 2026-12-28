@@ -72,6 +72,8 @@ export interface RoomSettings {
   czolkoMode: 'live' | 'online';
   /** Obrazki zamiast haseł; zestaw wybiera `ktoSet`. */
   czolkoImages: boolean;
+  /** Prawda czy fałsz: gracze piszą zdania sami albo losujemy gotowe. */
+  pfOwn: boolean;
   /** Szyfranci: kto w której drużynie i kto jest szefem. */
   szTeams: Record<string, 0 | 1>;
   szBosses: [string, string];
@@ -90,7 +92,7 @@ export interface RoomSettings {
   popsauceScoring: 'speed-rank' | 'first-only';
   popsauceTarget: number;
   popsauceHints: boolean;
-  popsauceLevel: 'all' | 'mainstream' | 'easy' | 'medium' | 'hard';
+  popsauceLevel: 'ambitious' | 'all' | 'mainstream' | 'easy' | 'medium' | 'hard';
   bombMode: 'easy' | 'normal' | 'hard';
   pokerStack: 500 | 1000 | 2000;
   pokerBlind: 5 | 10 | 25;

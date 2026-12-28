@@ -366,6 +366,19 @@ function view(): GameView {
   };
 }
 
+/** „Ambitny” odrzuca oczywiste hasła, ale nie opróżnia paczki, która ma tylko łatwe. */
+export function byLevel<T extends { level?: number }>(items: T[], level: string): T[] {
+  if (level === 'ambitious') {
+    for (const min of [2, 1]) {
+      const hard = items.filter((item) => (item.level ?? 1) >= min);
+      if (hard.length >= 15) return hard;
+    }
+    return items;
+  }
+  const fits: Record<string, number[]> = { all: [0, 1, 2, 3], mainstream: [0], easy: [0, 1], medium: [2], hard: [3] };
+  return items.filter((item) => fits[level].includes(item.level ?? 1));
+}
+
 export const popsauce: GameDef = {
   id: 'popsauce-jklm',
   name: 'PopSauce',
@@ -382,9 +395,7 @@ export const popsauce: GameDef = {
     const packs = index.packs.filter((p) => s.selectedCategories.includes(p.id));
     if (!packs.length) throw new Error('Wybierz przynajmniej jedną kategorię.');
     const lists = await Promise.all(packs.map((p) => fetchJson<{ items: Item[] }>(p.file)));
-    const fits: Record<typeof s.popsauceLevel, number[]> = { all: [0, 1, 2, 3], mainstream: [0], easy: [0, 1], medium: [2], hard: [3] };
-    const items = lists.flatMap((l, i) => l.items.map((item) => ({ ...item, pack: packs[i].id })))
-      .filter((item) => fits[s.popsauceLevel].includes(item.level ?? 1));
+    const items = lists.flatMap((l, i) => byLevel(l.items, s.popsauceLevel).map((item) => ({ ...item, pack: packs[i].id })));
     if (!items.length) throw new Error('W tych kategoriach nie ma haseł na wybranym poziomie.');
     return items;
   },

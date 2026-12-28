@@ -37,6 +37,7 @@ export const defaultSettings = (): RoomSettings => ({
   passwordRequired: false,
   czolkoMode: 'live',
   czolkoImages: false,
+  pfOwn: true,
   fortunaTheme: 'slask',
   szTeams: {},
   szBosses: ['', ''],
@@ -46,7 +47,7 @@ export const defaultSettings = (): RoomSettings => ({
   impostorPhoneVote: false,
   ttRounds: [0, 1, 2, 3],
   ttLevel: 'mixed',
-  pmExcludedLetters: ['Ą', 'Ć', 'Ę', 'Ń', 'Ó', 'Q', 'V', 'X', 'Y', 'Ź', 'Ż'],
+  pmExcludedLetters: ['Ą', 'Ć', 'Ę', 'Ń', 'Ó', 'Ś', 'Q', 'V', 'X', 'Y', 'Ź', 'Ż'],
   pmTieRule: 'host',
   bombLives: 3,
   bombAllowNoDiacritics: false,
@@ -54,7 +55,7 @@ export const defaultSettings = (): RoomSettings => ({
   popsauceScoring: 'speed-rank',
   popsauceTarget: 100,
   popsauceHints: true,
-  popsauceLevel: 'all',
+  popsauceLevel: 'ambitious',
   bombMode: 'normal',
   pokerStack: 1000,
   pokerBlind: 10,
@@ -374,6 +375,7 @@ export class RoomHost {
     if ([0, 60, 90, 120].includes(patch.szTurnSec!)) s.szTurnSec = patch.szTurnSec!;
     if (patch.czolkoMode === 'live' || patch.czolkoMode === 'online') s.czolkoMode = patch.czolkoMode;
     if (typeof patch.czolkoImages === 'boolean') s.czolkoImages = patch.czolkoImages;
+    if (typeof patch.pfOwn === 'boolean') s.pfOwn = patch.pfOwn;
     if ([1, 2, 3].includes(patch.impostorCount!)) {
       s.impostorCount = patch.impostorCount!;
       this.impostorCountTouched = true;
@@ -393,7 +395,7 @@ export class RoomHost {
     if (patch.popsauceScoring === 'speed-rank' || patch.popsauceScoring === 'first-only') s.popsauceScoring = patch.popsauceScoring;
     if (typeof patch.popsauceHints === 'boolean') s.popsauceHints = patch.popsauceHints;
     if ([30, 50, 100, 150, 200, 300].includes(patch.popsauceTarget!)) s.popsauceTarget = patch.popsauceTarget!;
-    if (['all', 'mainstream', 'easy', 'medium', 'hard'].includes(patch.popsauceLevel!)) s.popsauceLevel = patch.popsauceLevel!;
+    if (['ambitious', 'all', 'mainstream', 'easy', 'medium', 'hard'].includes(patch.popsauceLevel!)) s.popsauceLevel = patch.popsauceLevel!;
     if (patch.bombMode === 'easy' || patch.bombMode === 'normal' || patch.bombMode === 'hard') s.bombMode = patch.bombMode;
     if ([500, 1000, 2000].includes(patch.pokerStack!)) s.pokerStack = patch.pokerStack!;
     if ([5, 10, 25].includes(patch.pokerBlind!)) s.pokerBlind = patch.pokerBlind!;

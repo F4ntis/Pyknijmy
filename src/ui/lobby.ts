@@ -201,7 +201,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           cats('Kategorie', catalog.packs),
           group('Szybki wybór', choice('Wszystkie', s.selectedCategories.length === catalog.packs.length, () => set({ selectedCategories: catalog.packs.map((p) => p.id) })),
             choice('Żadne', !s.selectedCategories.length, () => set({ selectedCategories: [] }))),
-          group('Poziom', ...([['all', 'Wszystkie'], ['mainstream', 'Mainstream'], ['easy', 'Łatwy'], ['medium', 'Średni'], ['hard', 'Trudny']] as const).map(([v, l]) =>
+          group('Poziom', ...([['ambitious', 'Ambitny'], ['all', 'Wszystkie'], ['mainstream', 'Mainstream'], ['easy', 'Łatwy'], ['medium', 'Średni'], ['hard', 'Trudny']] as const).map(([v, l]) =>
             choice(l, s.popsauceLevel === v, () => set({ popsauceLevel: v })))),
           group('Gramy do (pkt)', ...[30, 50, 100, 150, 200, 300].map((n) => choice(String(n), s.popsauceTarget === n, () => set({ popsauceTarget: n })))),
           group('Podpowiedzi', choice('Włączone', s.popsauceHints, () => set({ popsauceHints: true })),
@@ -240,7 +240,12 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
       case 'kopanka':
         return [group('Do ilu goli', ...[3, 5, 7].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n })))), ...teamPicker(s, false)];
       case 'prawda-falsz':
-        return [rounds([10, 15, 20])];
+        return [
+          group('Zdania', choice('Piszecie sami', s.pfOwn, () => set({ pfOwn: true, roundsCount: 1 })), choice('Gotowe', !s.pfOwn, () => set({ pfOwn: false, roundsCount: 10 }))),
+          s.pfOwn
+            ? group('Ile razy każdy pisze', ...[1, 2, 3].map((n) => choice(String(n), ([1, 2, 3].includes(s.roundsCount) ? s.roundsCount : 1) === n, () => set({ roundsCount: n }))))
+            : rounds([10, 15, 20])
+        ];
       case 'jedno-slowo':
         return [rounds([5, 10, 15])];
       case 'bazgroly':

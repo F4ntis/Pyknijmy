@@ -8,6 +8,7 @@ import { Kopanka } from '../src/games/kopanka';
 import { step } from '../src/games/kopankaEngine';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
+import { PrawdaFalsz } from '../src/games/prawdaFalsz';
 import { Blackjack, handValue, payout } from '../src/games/blackjack';
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
@@ -163,6 +164,26 @@ describe('Kopanka', () => {
       g.tick();
     }
     expect(g.getPublicView().score).toEqual([1, 0]);
+    expect(g.getPhase()).toBe('scoreboard');
+  });
+});
+
+describe('Prawda czy fałsz — piszecie sami', () => {
+  it('autor pisze, reszta zgaduje, autor punktuje za zmylonych', () => {
+    const g = new PrawdaFalsz();
+    g.init(players(3), settings({ roundsCount: 1, pfOwn: true }), []);
+    const author = g.getPublicView().author!;
+    const others = ids(3).filter((id) => id !== author);
+    expect(g.getPublicView().stage).toBe('write');
+    expect(g.onPlayerAction(others[0], 'write', { text: 'abc', truth: true })).toBe(false);
+    expect(g.onPlayerAction(author, 'write', { text: 'Mam trzy koty', truth: false })).toBe(true);
+    expect(g.onPlayerAction(author, 'pick', { pick: false })).toBe(false);
+    for (const id of others) g.onPlayerAction(id, 'pick', { pick: true });
+    expect(g.getPublicView().result!.truth).toBe(false);
+    for (let i = 0; i < 2; i++) {
+      g.onTimerEnd();
+      g.onTimerEnd(); // autor nic nie napisał
+    }
     expect(g.getPhase()).toBe('scoreboard');
   });
 });

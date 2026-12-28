@@ -58,3 +58,35 @@
 3|Sublimacja|Przejście ciała stałego prosto w gaz
 3|Oksford;Uniwersytet Oksfordzki|Najstarszy uniwersytet w Anglii
 3|Reymont;Władysław Reymont|Nobel literacki dla autora „Chłopów”
+3|Hel|Gaz szlachetny odkryty najpierw w widmie Słońca, dopiero potem na Ziemi
+3|Merkury|Na tej planecie doba słoneczna trwa dłużej niż rok
+3|Wolfram|Metal o najwyższej temperaturze topnienia
+3|Gal|Metal, który topi się w dłoni i trafia do diod LED
+3|Kopernikum;Copernicium|Pierwiastek o liczbie atomowej 112
+2|Polon|Pierwiastek nazwany na cześć Polski
+3|Hańcza|Najgłębsze jezioro w Polsce
+2|Śniardwy|Największe jezioro w Polsce
+3|Atakama;Pustynia Atakama|Najsuchsza pustynia poza obszarami polarnymi
+3|Morze Sargassowe|Morze, które nie ma ani jednego brzegu
+3|Mitochondrium;Mitochondria|Dostarcza komórce energii i ma własne DNA
+3|Strzemiączko|Najmniejsza kość w ludzkim ciele
+3|Kazimierz Funk;Funk|Polak, który wprowadził słowo „witamina”
+3|Jan Czochralski;Czochralski|Od jego nazwiska pochodzi metoda hodowli kryształów krzemu
+3|Marian Rejewski;Rejewski|Matematyk, który pierwszy złamał szyfr Enigmy
+3|Ernest Malinowski;Malinowski|Polski inżynier, który poprowadził kolej przez peruwiańskie Andy
+3|Paweł Edmund Strzelecki;Strzelecki|Nazwał najwyższy szczyt Australii Górą Kościuszki
+3|Naypyidaw;Nay Pyi Taw|Stolica Mjanmy
+2|Ułan Bator;Ułan-Bator|Stolica Mongolii
+3|Wagadugu|Stolica Burkina Faso
+2|Astana|Stolica Kazachstanu
+3|Johannes Vermeer;Vermeer|Namalował „Dziewczynę z perłą”
+2|Salvador Dalí;Dali|Namalował „Trwałość pamięci” z cieknącymi zegarami
+2|Fiodor Dostojewski;Dostojewski|Napisał „Braci Karamazow”
+3|Gabriel García Márquez;Marquez|Napisał „Sto lat samotności”
+2|Władysław Reymont;Reymont|Nobel z literatury za „Chłopów”
+3|Aksolotl|Meksykański płaz, który odtwarza utracone kończyny
+2|Dziobak|Jajorodny ssak z dziobem jak u kaczki
+3|Okapi|Krewny żyrafy z pasami na nogach
+3|Kiwi|Ptak z nozdrzami na końcu dzioba
+2|Ada Lovelace;Lovelace|Uznawana za pierwszą programistkę
+2|Alan Turing;Turing|Jego test sprawdza, czy maszynę da się odróżnić od człowieka
