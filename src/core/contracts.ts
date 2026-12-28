@@ -15,6 +15,7 @@ export type GameId =
   | 'kto-to'
   | 'jedno-slowo'
   | 'prawda-falsz'
+  | 'chinczyk'
   | 'blackjack';
 
 /** Osobna metryka na każdą grę (spec 2.1). */

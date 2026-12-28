@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
+import { canMove, Chinczyk } from '../src/games/chinczyk';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
 import { Blackjack, handValue, payout } from '../src/games/blackjack';
@@ -26,6 +27,31 @@ describe('Blackjack', () => {
     expect(g.getPublicView().step).toBe('end');
     for (const s of g.getPublicView().seats) expect(s.chips).toBe(1000 + s.won);
     g.onTimerEnd();
+    expect(g.getPhase()).toBe('scoreboard');
+  });
+});
+
+describe('Chińczyk', () => {
+  it('wyjście po szóstce, zbicie i blokada własnego pola', () => {
+    expect(canMove([-1, -1, -1, -1], 0, 5)).toBeNull();
+    expect(canMove([0, -1, -1, -1], 1, 6)).toBeNull();
+    expect(canMove([41, -1, -1, -1], 0, 3)).toBeNull();
+    const dice = [6, 3, 6, 3];
+    const g = new Chinczyk(() => dice.shift() ?? 1);
+    g.init(players(2), settings(), null);
+    g.onPlayerAction('p0', 'roll', null);
+    g.onPlayerAction('p0', 'move', { pawn: 0 }); // wyjście
+    g.onPlayerAction('p0', 'roll', null);
+    g.onPlayerAction('p0', 'move', { pawn: 0 });
+    expect(g.getPublicView().seats[0].pawns[0]).toBe(3);
+    expect(g.getPublicView().turn).toBe('p1');
+    expect(g.onPlayerAction('p0', 'roll', null)).toBe(false);
+  });
+  it('gra bez udziału ludzi kończy się zwycięzcą', () => {
+    let n = 12345;
+    const g = new Chinczyk(() => 1 + Math.floor((n = (n * 48271 + 1) % 2147483647) / 2147483647 * 6));
+    g.init(players(4), settings(), null);
+    for (let i = 0; i < 20000 && g.getPhase() !== 'scoreboard'; i++) g.onTimerEnd();
     expect(g.getPhase()).toBe('scoreboard');
   });
 });

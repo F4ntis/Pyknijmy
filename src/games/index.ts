@@ -1,6 +1,7 @@
 import type { GameId } from '../core/contracts';
 import { bazgroly } from './bazgroly';
 import { blackjack } from './blackjack';
+import { chinczyk } from './chinczyk';
 import { bomba } from './bomba';
 import type { GameDef } from './common';
 import { czolko } from './czolko';
@@ -29,5 +30,6 @@ export const GAMES: Record<GameId, GameDef> = {
   'kto-to': ktoTo,
   'jedno-slowo': jednoSlowo,
   'prawda-falsz': prawdaFalsz,
+  chinczyk,
   blackjack
 };
