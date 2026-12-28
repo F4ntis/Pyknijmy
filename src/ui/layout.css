@@ -728,11 +728,6 @@ button.tf.selected { outline: 4px solid var(--primary); outline-offset: 2px; }
 .g-bj { --accent: #065f46; --primary: #065f46; }
 .g-ch { --accent: #9a3412; --primary: #9a3412; }
 .g-zr { --accent: #be123c; --primary: #be123c; }
-.zhand { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.zcard { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 58px; height: 84px; padding: 2px; border-radius: 10px; border: 4px solid #fff; color: #fff; font-size: 1.2rem; text-shadow: 0 1px 2px rgb(0 0 0 / .5); box-shadow: 0 2px 6px rgb(0 0 0 / .3); }
-.zcard.z0 { background: #be123c; } .zcard.z1 { background: #3730a3; } .zcard.z2 { background: #3f6212; } .zcard.z3 { background: #a16207; } .zcard.z4 { background: #1f2937; }
-button.zcard:disabled { opacity: .45; }
-.big-card { width: 86px; height: 122px; font-size: 1.8rem; margin: 0 auto; }
 .g-lit { --accent: #854d0e; --primary: #854d0e; }
 .lit-board { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 1px; width: 100%; max-width: 600px; margin: 0 auto; padding: 3px; background: #a8a29e; border-radius: 8px; }
 button.lit { position: relative; min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; background: #f5f5f4; color: #57534e; font-size: clamp(.5rem, 2.2vw, .7rem); box-shadow: none; overflow: hidden; }

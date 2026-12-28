@@ -1,3 +1,4 @@
+import '../ui/board.css';
 import { chip, h, keyed } from '../ui/dom';
 import { BasePlugin, playerOf, shuffle, type GameDef, type GameView } from './common';
 
@@ -220,6 +221,8 @@ function view(): GameView {
   const el = h('div', { class: 'stack' });
   let choosing: number | null = null;
   let key = '';
+  let shown: number | null = null;
+  const corners = (c: Parameters<typeof face>[0]) => h('span', {}, h('small', {}, face(c)), face(c), h('small', {}, face(c)));
   return {
     el,
     update(ctx) {
@@ -229,17 +232,28 @@ function view(): GameView {
         keyed(el, [pub, priv, choosing, ctx.state.players.map((p) => p.nick)], () => {
           const mine = pub.turn === ctx.me;
           const me = pub.seats.find((s) => s.id === ctx.me);
+          // Rywale siedzą w kolejności gry, licząc od ciebie.
+          const at = pub.seats.findIndex((s) => s.id === ctx.me);
+          const rivals = [...pub.seats.slice(at + 1), ...pub.seats.slice(0, at + 1)].filter((s) => s.id !== ctx.me);
+          const fresh = pub.top.id !== shown;
+          shown = pub.top.id;
+          const draw = mine && !pub.winner && !priv.drew;
           return [
-            h('div', { class: 'wrap middle' }, pub.seats.map((s) => h('div', { class: `card center${s.id === pub.turn ? ' selected' : ''}` }, chip(playerOf(ctx.state, s.id)), h('div', {}, `🂠 ${s.count}${s.called ? ' · ostatnia!' : ''}`)))),
-            h('div', { class: 'center stack' }, h('div', { class: `zcard big-card z${pub.top.color}`, 'aria-label': 'Karta na stosie' }, face(pub.top)),
-              h('strong', {}, `Kolor: ${FRUIT[pub.color]} ${NAMES[pub.color]} ${pub.dir === 1 ? '↻' : '↺'}`)),
-            pub.log ? h('p', { class: 'center', role: 'status' }, pub.log) : null,
-            pub.winner ? h('p', { class: 'big center' }, '🏆 ', chip(playerOf(ctx.state, pub.winner))) : h('p', { class: 'center' }, mine ? 'Twój ruch!' : ''),
+            h('div', { class: 'zr-table' },
+              h('div', { class: 'rivals' }, rivals.map((s) => h('div', { class: `rival${s.id === pub.turn ? ' now' : ''}` },
+                h('div', { class: 'backs', 'aria-hidden': 'true' }, Array.from({ length: Math.min(s.count, 7) }, (_, i) => h('i', { style: `--i:${i - (Math.min(s.count, 7) - 1) / 2}` }))),
+                chip(playerOf(ctx.state, s.id)),
+                h('small', {}, `kart: ${s.count}${s.called ? ', ostatnia!' : ''}`)))),
+              h('div', { class: `piles z${pub.color}` },
+                h('button', { type: 'button', class: 'zcard big-card back', disabled: !draw, 'aria-label': 'Dobierz kartę z talii', onClick: () => ctx.action('draw') }, '🧺'),
+                h('div', { class: `zcard big-card z${pub.top.color}${fresh ? ' landed' : ''}`, 'aria-label': 'Karta na stosie' }, corners(pub.top))),
+              h('p', { class: 'zr-note' }, `Kolor: ${FRUIT[pub.color]} ${NAMES[pub.color]} ${pub.dir === 1 ? '↻' : '↺'}`),
+              h('p', { class: 'zr-note', role: 'status' }, pub.winner ? ['🏆 ', chip(playerOf(ctx.state, pub.winner))] : mine ? 'Twój ruch!' : pub.log || '')),
             choosing !== null && h('div', { class: 'card stack center' }, h('div', {}, 'Wybierz kolor'), h('div', { class: 'wrap middle' },
               FRUIT.map((f, color) => h('button', { type: 'button', 'aria-label': NAMES[color], onClick: () => { ctx.action('play', { id: choosing, color }); choosing = null; render(); } }, `${f} ${NAMES[color]}`)))),
             h('div', { class: 'zhand' }, priv.hand.map((c) => h('button', { type: 'button', class: `zcard z${c.color}`, disabled: !priv.playable.includes(c.id), onClick: () => {
               if (c.color === 4) { choosing = c.id; render(); } else ctx.action('play', { id: c.id });
-            } }, face(c)))),
+            } }, corners(c)))),
             h('div', { class: 'wrap middle' },
               mine && !pub.winner && (priv.drew
                 ? h('button', { type: 'button', onClick: () => ctx.action('pass') }, 'Pomijam')
