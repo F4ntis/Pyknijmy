@@ -33,6 +33,26 @@ const THEMES: Record<Theme, { label: string; groups: string[][]; stations: strin
     label: 'Internet',
     groups: [['Czat', 'Forum'], ['Blog', 'Podcast', 'Newsletter'], ['Mem', 'GIF'], ['Stream', 'Klip', 'Rolka'], ['Serwer', 'Chmura'], ['Gra indie', 'Speedrun', 'E-sport'], ['Viral', 'Trend'], ['Algorytm', 'Metaświat', 'Sztuczna inteligencja']],
     stations: ['Router', 'Światłowód', 'Wi-Fi', 'Satelita']
+  },
+  polska: {
+    label: 'Polska',
+    groups: [['Radom', 'Kielce'], ['Opole', 'Rzeszów', 'Olsztyn'], ['Toruń', 'Białystok'], ['Lublin', 'Bydgoszcz', 'Szczecin'], ['Łódź', 'Katowice'], ['Poznań', 'Gdynia', 'Sopot'], ['Wrocław', 'Gdańsk'], ['Zakopane', 'Kraków', 'Warszawa']],
+    stations: ['PKP', 'Lotnisko', 'Prom', 'Autostrada']
+  },
+  swiat: {
+    label: 'Świat',
+    groups: [['Kair', 'Delhi'], ['Ateny', 'Praga', 'Lizbona'], ['Wiedeń', 'Madryt'], ['Rzym', 'Berlin', 'Amsterdam'], ['Seul', 'Toronto'], ['Sydney', 'Dubaj', 'Singapur'], ['Paryż', 'Londyn'], ['Zurych', 'Tokio', 'Nowy Jork']],
+    stations: ['Heathrow', 'JFK', 'Narita', 'Changi']
+  },
+  jedzenie: {
+    label: 'Jedzenie',
+    groups: [['Chleb', 'Bułka'], ['Zupa', 'Żurek', 'Rosół'], ['Pierogi', 'Bigos'], ['Burger', 'Kebab', 'Pizza'], ['Sushi', 'Ramen'], ['Lody', 'Gofry', 'Sernik'], ['Stek', 'Homar'], ['Trufle', 'Kawior', 'Szafran']],
+    stations: ['Bar mleczny', 'Food truck', 'Piekarnia', 'Targ']
+  },
+  gry: {
+    label: 'Gry wideo',
+    groups: [['Pong', 'Tetris'], ['Pac-Man', 'Snake', 'Mario'], ['Sonic', 'Zelda'], ['Doom', 'Quake', 'Diablo'], ['The Sims', 'Gothic'], ['Portal', 'Skyrim', 'Fortnite'], ['Wiedźmin', 'Elden Ring'], ['Minecraft', 'GTA', 'Half-Life 3']],
+    stations: ['Steam', 'PlayStation', 'Xbox', 'Switch']
   }
 };
 
@@ -346,7 +366,7 @@ function xy(i: number): Spot {
   const [x, y] = i <= 8 ? [8 - i, 8] : i <= 16 ? [0, 16 - i] : i <= 24 ? [i - 16, 0] : [8, i - 24];
   return [x, y];
 }
-const ICONS: Record<Theme, string[]> = { slask: ['🚉', '✈️', '⚓', '🚆'], kosmos: ['🚀', '🛗', '🛸', '🛰️'], net: ['📡', '🔌', '📶', '🛰️'] };
+const ICONS: Record<Theme, string[]> = { slask: ['🚉', '✈️', '⚓', '🚆'], kosmos: ['🚀', '🛗', '🛸', '🛰️'], net: ['📡', '🔌', '📶', '🛰️'], polska: ['🚆', '✈️', '⛴️', '🛣️'], swiat: ['✈️', '🛫', '🛬', '🧳'], jedzenie: ['🥛', '🚚', '🥐', '🧺'], gry: ['🎮', '🕹️', '🎯', '👾'] };
 const CORNERS: Record<number, string> = { 0: '🏁', [JAIL]: '🚔', 16: '🅿️', [GO_JAIL]: '👮' };
 
 /** Pola do przeskoczenia: po rzucie pionek idzie po planszy, karta i areszt przenoszą od razu. */
@@ -392,10 +412,13 @@ function view(): GameView {
             const [x, y] = xy(i);
             const icon = STATIONS.includes(i) ? ICONS[pub.theme][STATIONS.indexOf(i)] : CHANCE.includes(i) ? '❓' : CORNERS[i];
             const name = squareName(pub.theme, i);
+            // Słowa idą w osobnych wierszach, a czcionkę dobiera najdłuższe z nich.
+            const words = name.split(' ');
+            const fit = `--len:${Math.max(...words.map((w) => w.length), 6)}`;
             return h('button', { type: 'button', class: `mono${own ? ` owned t${num(own)}` : ''}${CORNERS[i] ? ' corner' : ''}${CHANCE.includes(i) ? ' luck' : ''}${shown === i ? ' shown' : ''}`, style: `grid-column:${x + 1};grid-row:${y + 1}`, 'aria-label': name, onClick: () => { info = i; render(); } },
               g >= 0 ? h('i', { style: `background:${GROUP_COLORS[g]}` }, '🏠'.repeat(pub.houses[i] ?? 0)) : null,
               icon ? h('em', {}, icon) : null,
-              g >= 0 ? [h('span', { class: 'full' }, name), h('span', { class: 'short' }, name.slice(0, 5))] : null,
+              g >= 0 ? [h('span', { class: 'full', style: fit }, words.map((w) => h('span', {}, w))), h('span', { class: 'short' }, name.slice(0, 5))] : null,
               priceOf(i) ? h('span', { class: 'price' }, String(priceOf(i))) : null);
           }),
           mid

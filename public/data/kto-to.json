@@ -3,893 +3,2011 @@
   "minecraft": [
    {
     "name": "Alex",
-    "emoji": "👩‍🌾",
     "img": "https://crafthead.net/helm/MHF_Alex/128"
    },
    {
     "name": "Steve",
-    "emoji": "🧑",
     "img": "https://crafthead.net/helm/MHF_Steve/128"
    },
    {
     "name": "Creeper",
-    "emoji": "💣",
     "img": "https://crafthead.net/helm/MHF_Creeper/128"
    },
    {
     "name": "Enderman",
-    "emoji": "👁️",
     "img": "https://crafthead.net/helm/MHF_Enderman/128"
    },
    {
     "name": "Zombie",
-    "emoji": "🧟",
     "img": "https://crafthead.net/helm/MHF_Zombie/128"
    },
    {
     "name": "Szkielet",
-    "emoji": "💀",
     "img": "https://crafthead.net/helm/MHF_Skeleton/128"
    },
    {
     "name": "Wither szkielet",
-    "emoji": "☠️",
     "img": "https://crafthead.net/helm/MHF_WSkeleton/128"
    },
    {
     "name": "Pająk",
-    "emoji": "🕷️",
     "img": "https://crafthead.net/helm/MHF_Spider/128"
    },
    {
     "name": "Pająk jaskiniowy",
-    "emoji": "🕸️",
     "img": "https://crafthead.net/helm/MHF_CaveSpider/128"
    },
    {
     "name": "Blaze",
-    "emoji": "🔥",
     "img": "https://crafthead.net/helm/MHF_Blaze/128"
    },
    {
     "name": "Ghast",
-    "emoji": "👻",
     "img": "https://crafthead.net/helm/MHF_Ghast/128"
    },
    {
     "name": "Slime",
-    "emoji": "🟩",
     "img": "https://crafthead.net/helm/MHF_Slime/128"
    },
    {
     "name": "Kostka magmy",
-    "emoji": "🌋",
     "img": "https://crafthead.net/helm/MHF_LavaSlime/128"
    },
    {
     "name": "Świnia",
-    "emoji": "🐷",
     "img": "https://crafthead.net/helm/MHF_Pig/128"
    },
    {
     "name": "Zombie piglin",
-    "emoji": "🐽",
     "img": "https://crafthead.net/helm/MHF_PigZombie/128"
    },
    {
     "name": "Krowa",
-    "emoji": "🐮",
     "img": "https://crafthead.net/helm/MHF_Cow/128"
    },
    {
     "name": "Grzybowa krowa",
-    "emoji": "🍄",
     "img": "https://crafthead.net/helm/MHF_MushroomCow/128"
    },
    {
     "name": "Owca",
-    "emoji": "🐑",
     "img": "https://crafthead.net/helm/MHF_Sheep/128"
    },
    {
     "name": "Kurczak",
-    "emoji": "🐔",
     "img": "https://crafthead.net/helm/MHF_Chicken/128"
    },
    {
     "name": "Kałamarnica",
-    "emoji": "🦑",
     "img": "https://crafthead.net/helm/MHF_Squid/128"
    },
    {
     "name": "Ocelot",
-    "emoji": "🐆",
     "img": "https://crafthead.net/helm/MHF_Ocelot/128"
    },
    {
     "name": "Osadnik",
-    "emoji": "👃",
     "img": "https://crafthead.net/helm/MHF_Villager/128"
    },
    {
     "name": "Żelazny golem",
-    "emoji": "🤖",
     "img": "https://crafthead.net/helm/MHF_Golem/128"
    },
    {
     "name": "Herobrine",
-    "emoji": "👀",
     "img": "https://crafthead.net/helm/MHF_Herobrine/128"
    }
   ],
   "brainrot": [
    {
     "name": "Tung Tung Tung Sahur",
-    "emoji": "🪵🏏",
     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Full%20image%20of%20Tung%20Tung%20Tung%20Sahur.png?width=300"
    },
    {
     "name": "Tralalero Tralala",
-    "emoji": "🦈👟",
     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tralalero%20Tralala.webp?width=300"
    },
    {
     "name": "Bombardiro Crocodilo",
-    "emoji": "🐊✈️"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombardiro%20Crocodillo.jpg?width=300"
    },
    {
     "name": "Ballerina Cappuccina",
-    "emoji": "🩰☕"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ballerina%20Cappuccina.png?width=300"
    },
    {
     "name": "Cappuccino Assassino",
-    "emoji": "☕🗡️"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cappucino%20assasino.webp?width=300"
    },
    {
     "name": "Brr Brr Patapim",
-    "emoji": "🐒🌳",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Patapimos.png?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Brr%20brr%20patapim.jpg?width=300"
    },
    {
     "name": "Lirilì Larilà",
-    "emoji": "🐘🌵",
     "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Liril%C3%AC%20Laril%C3%A0.webp?width=300"
    },
    {
     "name": "Chimpanzini Bananini",
-    "emoji": "🐵🍌"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/ChimpanziniBananini.webp?width=300"
    },
    {
     "name": "Trippi Troppi",
-    "emoji": "🦐🐱"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Trippi%20Troppi%20Italian%20brainrot.png?width=300"
    },
    {
     "name": "Boneca Ambalabu",
-    "emoji": "🐸🛞"
-   },
-   {
-    "name": "La Vaca Saturno Saturnita",
-    "emoji": "🐮🪐"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Boneca%20Ambalabu.jpg?width=300"
    },
    {
     "name": "Frigo Camelo",
-    "emoji": "🐫🧊"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Frigo%20Camelo.png?width=300"
    },
    {
     "name": "Bombombini Gusini",
-    "emoji": "🪿💣"
-   },
-   {
-    "name": "Glorbo Fruttodrillo",
-    "emoji": "🐊🍉"
-   },
-   {
-    "name": "Trulimero Trulicina",
-    "emoji": "🐟🐈"
-   },
-   {
-    "name": "Orangutini Ananassini",
-    "emoji": "🦧🍍"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombini%20Gusini.webp?width=300"
    },
    {
     "name": "Giraffa Celeste",
-    "emoji": "🦒🌌"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Giraffa%20Celeste.jpg?width=300"
    },
    {
-    "name": "Bobrito Bandito",
-    "emoji": "🦫🔫"
+    "name": "Frulli Frulla",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Frulli%20Frulla.jpg?width=300"
    },
    {
-    "name": "Rhino Toasterino",
-    "emoji": "🦏🍞"
+    "name": "Cavallo Virtuoso",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ecco%20Cavallo%20Virtuoso.webp?width=300"
    },
    {
-    "name": "Cocofanto Elefanto",
-    "emoji": "🐘🥥"
+    "name": "Bombardiro Gattino",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombardiro%20gatino.webp?width=300"
    },
    {
-    "name": "Burbaloni Luliloli",
-    "emoji": "🦫🥥"
-   },
-   {
-    "name": "Ta Ta Ta Sahur",
-    "emoji": "🫖👣"
-   },
-   {
-    "name": "Trenostruzzo Turbo 3000",
-    "emoji": "🚂🐦"
-   },
-   {
-    "name": "Girafa Meloni",
-    "emoji": "🦒🍈"
+    "name": "Merluzzini Marraquetini",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Merluzzini%20Marraquetini.png?width=300"
    }
   ],
   "zwierzaki": [
    {
     "name": "Pies",
-    "emoji": "🐶",
     "img": "wp:Dog"
    },
    {
     "name": "Kot",
-    "emoji": "🐱",
     "img": "wp:Cat"
    },
    {
     "name": "Lew",
-    "emoji": "🦁",
     "img": "wp:Lion"
    },
    {
     "name": "Słoń",
-    "emoji": "🐘",
     "img": "wp:African bush elephant"
    },
    {
     "name": "Żyrafa",
-    "emoji": "🦒",
     "img": "wp:Giraffe"
    },
    {
     "name": "Pingwin",
-    "emoji": "🐧",
     "img": "wp:Emperor penguin"
    },
    {
     "name": "Żaba",
-    "emoji": "🐸",
     "img": "wp:Common frog"
    },
    {
     "name": "Małpa",
-    "emoji": "🐵",
     "img": "wp:Rhesus macaque"
    },
    {
     "name": "Panda",
-    "emoji": "🐼",
     "img": "wp:Giant panda"
    },
    {
     "name": "Lis",
-    "emoji": "🦊",
     "img": "wp:Red fox"
    },
    {
     "name": "Niedźwiedź",
-    "emoji": "🐻",
     "img": "wp:Brown bear"
    },
    {
     "name": "Koń",
-    "emoji": "🐴",
     "img": "wp:Horse"
    },
    {
     "name": "Świnia",
-    "emoji": "🐷",
     "img": "wp:Pig"
    },
    {
     "name": "Krowa",
-    "emoji": "🐮",
     "img": "wp:Cattle"
    },
    {
     "name": "Królik",
-    "emoji": "🐰",
     "img": "wp:European rabbit"
    },
    {
     "name": "Sowa",
-    "emoji": "🦉",
     "img": "wp:Eurasian eagle-owl"
    },
    {
     "name": "Rekin",
-    "emoji": "🦈",
     "img": "wp:Great white shark"
    },
    {
     "name": "Ośmiornica",
-    "emoji": "🐙",
     "img": "wp:Common octopus"
    },
    {
     "name": "Krokodyl",
-    "emoji": "🐊",
     "img": "wp:Nile crocodile"
    },
    {
     "name": "Żółw",
-    "emoji": "🐢",
     "img": "wp:Turtle"
    },
    {
     "name": "Wąż",
-    "emoji": "🐍",
     "img": "wp:Snake"
    },
    {
     "name": "Jeż",
-    "emoji": "🦔",
     "img": "wp:European hedgehog"
    },
    {
     "name": "Motyl",
-    "emoji": "🦋",
     "img": "wp:Monarch butterfly"
    },
    {
     "name": "Pszczoła",
-    "emoji": "🐝",
     "img": "wp:Western honey bee"
+   },
+   {
+    "name": "Owca",
+    "img": "wp:Sheep"
+   },
+   {
+    "name": "Koza",
+    "img": "wp:Goat"
+   },
+   {
+    "name": "Kura",
+    "img": "wp:Chicken"
+   },
+   {
+    "name": "Kaczka",
+    "img": "wp:Mallard"
+   },
+   {
+    "name": "Orzeł",
+    "img": "wp:Bald eagle"
+   },
+   {
+    "name": "Papuga",
+    "img": "wp:Macaw"
+   },
+   {
+    "name": "Bocian",
+    "img": "wp:White stork"
+   },
+   {
+    "name": "Wieloryb",
+    "img": "wp:Humpback whale"
+   },
+   {
+    "name": "Foka",
+    "img": "wp:Harbor seal"
+   },
+   {
+    "name": "Mors",
+    "img": "wp:Walrus"
+   },
+   {
+    "name": "Hipopotam",
+    "img": "wp:Hippopotamus"
+   },
+   {
+    "name": "Nosorożec",
+    "img": "wp:White rhinoceros"
+   },
+   {
+    "name": "Goryl",
+    "img": "wp:Gorilla"
+   },
+   {
+    "name": "Szympans",
+    "img": "wp:Chimpanzee"
+   },
+   {
+    "name": "Gepard",
+    "img": "wp:Cheetah"
+   },
+   {
+    "name": "Lampart",
+    "img": "wp:Leopard"
+   },
+   {
+    "name": "Wielbłąd",
+    "img": "wp:Dromedary"
+   },
+   {
+    "name": "Lama",
+    "img": "wp:Llama"
+   },
+   {
+    "name": "Łoś",
+    "img": "wp:Moose"
+   },
+   {
+    "name": "Jeleń",
+    "img": "wp:Red deer"
+   },
+   {
+    "name": "Dzik",
+    "img": "wp:Wild boar"
+   },
+   {
+    "name": "Bóbr",
+    "img": "wp:Eurasian beaver"
+   },
+   {
+    "name": "Wydra",
+    "img": "wp:Eurasian otter"
+   },
+   {
+    "name": "Szop pracz",
+    "img": "wp:Raccoon"
+   },
+   {
+    "name": "Skunks",
+    "img": "wp:Striped skunk"
+   },
+   {
+    "name": "Dziobak",
+    "img": "wp:Platypus"
+   },
+   {
+    "name": "Kapibara",
+    "img": "wp:Capybara"
+   },
+   {
+    "name": "Surykatka",
+    "img": "wp:Meerkat"
+   },
+   {
+    "name": "Paw",
+    "img": "wp:Indian peafowl"
+   },
+   {
+    "name": "Pelikan",
+    "img": "wp:Pelican"
    }
   ],
   "flagi": [
    {
     "name": "Australia",
-    "emoji": "🏳️",
     "img": "images/flagi/ffe4c114ec.svg"
    },
    {
     "name": "Brazylia",
-    "emoji": "🏳️",
     "img": "images/flagi/14e087640e.svg"
    },
    {
     "name": "Kanada",
-    "emoji": "🏳️",
     "img": "images/flagi/06f9c1eba4.svg"
    },
    {
     "name": "Chiny",
-    "emoji": "🏳️",
     "img": "images/flagi/410b99b195.svg"
    },
    {
     "name": "Czechy",
-    "emoji": "🏳️",
     "img": "images/flagi/68bbc5985b.svg"
    },
    {
     "name": "Niemcy",
-    "emoji": "🏳️",
     "img": "images/flagi/dcee4695dd.svg"
    },
    {
     "name": "Hiszpania",
-    "emoji": "🏳️",
     "img": "images/flagi/7eda15f056.svg"
    },
    {
     "name": "Francja",
-    "emoji": "🏳️",
     "img": "images/flagi/adc23d1bc2.svg"
    },
    {
     "name": "Wielka Brytania",
-    "emoji": "🏳️",
     "img": "images/flagi/28fa718b25.svg"
    },
    {
     "name": "Grecja",
-    "emoji": "🏳️",
     "img": "images/flagi/a0847ee41a.svg"
    },
    {
     "name": "Włochy",
-    "emoji": "🏳️",
     "img": "images/flagi/f3f5282b2d.svg"
    },
    {
     "name": "Japonia",
-    "emoji": "🏳️",
     "img": "images/flagi/2a3c6a7b65.svg"
    },
    {
     "name": "Norwegia",
-    "emoji": "🏳️",
     "img": "images/flagi/278e78b428.svg"
    },
    {
     "name": "Polska",
-    "emoji": "🏳️",
     "img": "images/flagi/8ca113a761.svg"
    },
    {
     "name": "Rosja",
-    "emoji": "🏳️",
     "img": "images/flagi/1d1cd64da9.svg"
    },
    {
     "name": "Szwecja",
-    "emoji": "🏳️",
     "img": "images/flagi/590c7914a0.svg"
    },
    {
     "name": "Ukraina",
-    "emoji": "🏳️",
     "img": "images/flagi/fc2d92bf3d.svg"
    },
    {
     "name": "Stany Zjednoczone",
-    "emoji": "🏳️",
     "img": "images/flagi/ca15e6a26a.svg"
    },
    {
     "name": "Argentyna",
-    "emoji": "🏳️",
     "img": "images/flagi/a954eb1135.svg"
    },
    {
     "name": "Austria",
-    "emoji": "🏳️",
     "img": "images/flagi/28ae9becd2.svg"
    },
    {
     "name": "Belgia",
-    "emoji": "🏳️",
     "img": "images/flagi/d4c0e7750c.svg"
    },
    {
     "name": "Bułgaria",
-    "emoji": "🏳️",
     "img": "images/flagi/95d8a71e8f.svg"
    },
    {
     "name": "Szwajcaria",
-    "emoji": "🏳️",
     "img": "images/flagi/10ca13d760.svg"
    },
    {
     "name": "Dania",
-    "emoji": "🏳️",
     "img": "images/flagi/b8f69aef3e.svg"
    },
    {
     "name": "Egipt",
-    "emoji": "🏳️",
     "img": "images/flagi/91d6dfa8d8.svg"
    },
    {
     "name": "Finlandia",
-    "emoji": "🏳️",
     "img": "images/flagi/24246718b2.svg"
    },
    {
     "name": "Chorwacja",
-    "emoji": "🏳️",
     "img": "images/flagi/8088db6153.svg"
    },
    {
     "name": "Węgry",
-    "emoji": "🏳️",
     "img": "images/flagi/9ab4f28f81.svg"
    },
    {
     "name": "Indie",
-    "emoji": "🏳️",
     "img": "images/flagi/56c833d5bd.svg"
    },
    {
     "name": "Irlandia",
-    "emoji": "🏳️",
     "img": "images/flagi/d9ac14322c.svg"
    },
    {
     "name": "Islandia",
-    "emoji": "🏳️",
     "img": "images/flagi/e57263cfac.svg"
    },
    {
     "name": "Izrael",
-    "emoji": "🏳️",
     "img": "images/flagi/078240a30a.svg"
    },
    {
     "name": "Korea Południowa",
-    "emoji": "🏳️",
     "img": "images/flagi/f2953ead76.svg"
    },
    {
     "name": "Litwa",
-    "emoji": "🏳️",
     "img": "images/flagi/ea497de6fe.svg"
    },
    {
     "name": "Meksyk",
-    "emoji": "🏳️",
     "img": "images/flagi/03ada06cb9.svg"
    },
    {
     "name": "Holandia",
-    "emoji": "🏳️",
     "img": "images/flagi/3276eb1f32.svg"
    }
   ],
   "marki": [
    {
     "name": "Apple",
-    "emoji": "🏷️",
     "img": "images/marki/42e50107e0.svg"
    },
    {
     "name": "McDonald’s",
-    "emoji": "🏷️",
     "img": "images/marki/d3e30ae22a.svg"
    },
    {
     "name": "Nike",
-    "emoji": "🏷️",
     "img": "images/marki/235af71a64.svg"
    },
    {
     "name": "Adidas",
-    "emoji": "🏷️",
     "img": "images/marki/daf1358352.svg"
    },
    {
     "name": "YouTube",
-    "emoji": "🏷️",
     "img": "images/marki/5eaf3d2352.svg"
    },
    {
     "name": "Facebook",
-    "emoji": "🏷️",
     "img": "images/marki/22fbd32eab.svg"
    },
    {
     "name": "Instagram",
-    "emoji": "🏷️",
     "img": "images/marki/57b176142f.svg"
    },
    {
     "name": "TikTok",
-    "emoji": "🏷️",
     "img": "images/marki/7fd672fd2a.svg"
    },
    {
     "name": "Spotify",
-    "emoji": "🏷️",
     "img": "images/marki/4b9f9de920.svg"
    },
    {
     "name": "Netflix",
-    "emoji": "🏷️",
     "img": "images/marki/343c8cdfa4.svg"
    },
    {
     "name": "PlayStation",
-    "emoji": "🏷️",
     "img": "images/marki/1d08da0fff.svg"
    },
    {
     "name": "Google",
-    "emoji": "🏷️",
     "img": "images/marki/88bc10c428.svg"
    },
    {
     "name": "WhatsApp",
-    "emoji": "🏷️",
     "img": "images/marki/d30e019145.svg"
    },
    {
     "name": "Messenger",
-    "emoji": "🏷️",
     "img": "images/marki/316b443f93.svg"
    },
    {
     "name": "Snapchat",
-    "emoji": "🏷️",
     "img": "images/marki/159a2eb8fa.svg"
    },
    {
     "name": "Discord",
-    "emoji": "🏷️",
     "img": "images/marki/99bdcfcba4.svg"
    },
    {
     "name": "Audi",
-    "emoji": "🏷️",
     "img": "images/marki/dc40f66e4a.svg"
    },
    {
     "name": "Starbucks",
-    "emoji": "🏷️",
     "img": "images/marki/629db4a275.svg"
    },
    {
     "name": "PayPal",
-    "emoji": "🏷️",
     "img": "images/marki/50e62bc3fb.svg"
    },
    {
     "name": "Xiaomi",
-    "emoji": "🏷️",
     "img": "images/marki/3888b0a88c.svg"
    },
    {
     "name": "Burger King",
-    "emoji": "🏷️",
     "img": "images/marki/5821bab38e.svg"
    },
    {
     "name": "Twitch",
-    "emoji": "🏷️",
     "img": "images/marki/9f31bd3a47.svg"
    },
    {
     "name": "X",
-    "emoji": "🏷️",
     "img": "images/marki/447a373a02.svg"
    },
    {
     "name": "Telegram",
-    "emoji": "🏷️",
     "img": "images/marki/f07e0a6028.svg"
    },
    {
     "name": "Linux",
-    "emoji": "🏷️",
     "img": "images/marki/35ee2a7f60.svg"
    },
    {
     "name": "Android",
-    "emoji": "🏷️",
     "img": "images/marki/19f818ed94.svg"
    },
    {
     "name": "Google Chrome",
-    "emoji": "🏷️",
     "img": "images/marki/8a3906fbf4.svg"
    },
    {
     "name": "Firefox",
-    "emoji": "🏷️",
     "img": "images/marki/fa1849f465.svg"
    },
    {
     "name": "Opera",
-    "emoji": "🏷️",
     "img": "images/marki/f2c383f29f.svg"
    },
    {
     "name": "Safari",
-    "emoji": "🏷️",
     "img": "images/marki/42ce7be00b.svg"
    },
    {
     "name": "Steam",
-    "emoji": "🏷️",
     "img": "images/marki/c92dce6171.svg"
    },
    {
     "name": "Reddit",
-    "emoji": "🏷️",
     "img": "images/marki/6a6feac233.svg"
    },
    {
     "name": "Pinterest",
-    "emoji": "🏷️",
     "img": "images/marki/83b02f4a52.svg"
    },
    {
     "name": "Volkswagen",
-    "emoji": "🏷️",
     "img": "images/marki/23e56dc063.svg"
    },
    {
     "name": "Toyota",
-    "emoji": "🏷️",
     "img": "images/marki/61a11ab2cf.svg"
    },
    {
     "name": "Renault",
-    "emoji": "🏷️",
     "img": "images/marki/65375b3718.svg"
    }
   ],
   "owoce": [
    {
     "name": "Jabłko",
-    "emoji": "🍎",
     "img": "images/owoce/4007d05557.webp"
    },
    {
     "name": "Banan",
-    "emoji": "🍎",
     "img": "images/owoce/a825dd6129.webp"
    },
    {
     "name": "Cytryna",
-    "emoji": "🍎",
     "img": "images/owoce/852eeac939.webp"
    },
    {
     "name": "Arbuz",
-    "emoji": "🍎",
     "img": "images/owoce/82b5139853.webp"
    },
    {
     "name": "Pomarańcza",
-    "emoji": "🍎",
     "img": "images/owoce/3e4ea2b02d.webp"
    },
    {
     "name": "Pomidor",
-    "emoji": "🍎",
     "img": "images/owoce/b10cdf2535.webp"
    },
    {
     "name": "Marchewka",
-    "emoji": "🍎",
     "img": "images/owoce/c7a9aeaccc.webp"
    },
    {
     "name": "Ogórek",
-    "emoji": "🍎",
     "img": "images/owoce/31ee883a2e.webp"
    },
    {
     "name": "Ziemniak",
-    "emoji": "🍎",
     "img": "images/owoce/d9f99e19a8.webp"
    },
    {
     "name": "Ananas",
-    "emoji": "🍎",
     "img": "images/owoce/cdd065885a.webp"
    },
    {
     "name": "Gruszka",
-    "emoji": "🍎",
     "img": "images/owoce/1ebd524645.webp"
    },
    {
     "name": "Cebula",
-    "emoji": "🍎",
     "img": "images/owoce/1bd5aae5f5.webp"
    },
    {
     "name": "Czosnek",
-    "emoji": "🍎",
     "img": "images/owoce/c1876d6703.webp"
    },
    {
     "name": "Brzoskwinia",
-    "emoji": "🍎",
     "img": "images/owoce/03419896f5.webp"
    },
    {
     "name": "Śliwka",
-    "emoji": "🍎",
     "img": "images/owoce/e17b509dd8.webp"
    },
    {
     "name": "Kiwi",
-    "emoji": "🍎",
     "img": "images/owoce/49076f2f9c.webp"
    },
    {
     "name": "Mandarynka",
-    "emoji": "🍎",
     "img": "images/owoce/8220c47af7.webp"
    },
    {
     "name": "Mango",
-    "emoji": "🍎",
     "img": "images/owoce/daa4e0390b.webp"
    },
    {
     "name": "Awokado",
-    "emoji": "🍎",
     "img": "images/owoce/610685b135.webp"
    },
    {
     "name": "Papryka",
-    "emoji": "🍎",
     "img": "images/owoce/aa12b18731.webp"
    },
    {
     "name": "Bakłażan",
-    "emoji": "🍎",
     "img": "images/owoce/c5b992ebd3.webp"
    },
    {
     "name": "Kapusta",
-    "emoji": "🍎",
     "img": "images/owoce/5f7287298d.webp"
    },
    {
     "name": "Pieczarka",
-    "emoji": "🍎",
     "img": "images/owoce/3c54943940.webp"
    },
    {
     "name": "Melon",
-    "emoji": "🍎",
     "img": "images/owoce/0ddce4527c.webp"
    },
    {
     "name": "Limonka",
-    "emoji": "🍎",
     "img": "images/owoce/37dc5740da.webp"
    },
    {
     "name": "Nektarynka",
-    "emoji": "🍎",
     "img": "images/owoce/8dbb44e55b.webp"
    },
    {
     "name": "Grejpfrut",
-    "emoji": "🍎",
     "img": "images/owoce/1de7b99f2e.webp"
    },
    {
     "name": "Granat",
-    "emoji": "🍎",
     "img": "images/owoce/720b7dd99d.webp"
    },
    {
     "name": "Cukinia",
-    "emoji": "🍎",
     "img": "images/owoce/6703a1c542.webp"
    },
    {
     "name": "Burak",
-    "emoji": "🍎",
     "img": "images/owoce/017d3044a9.webp"
    },
    {
     "name": "Szparagi",
-    "emoji": "🍎",
     "img": "images/owoce/0a82c55bfd.webp"
    },
    {
     "name": "Por",
-    "emoji": "🍎",
     "img": "images/owoce/2478c25d25.webp"
    },
    {
     "name": "Imbir",
-    "emoji": "🍎",
     "img": "images/owoce/ff62c4bd37.webp"
    },
    {
     "name": "Papaja",
-    "emoji": "🍎",
     "img": "images/owoce/9df9077568.webp"
    },
    {
     "name": "Marakuja",
-    "emoji": "🍎",
     "img": "images/owoce/9049b9b9be.webp"
    },
    {
     "name": "Batat",
-    "emoji": "🍎",
     "img": "images/owoce/3ce6ec78db.webp"
+   }
+  ],
+  "kosmos": [
+   {
+    "name": "Słońce",
+    "img": "wp:Sun"
+   },
+   {
+    "name": "Księżyc",
+    "img": "wp:Moon"
+   },
+   {
+    "name": "Merkury",
+    "img": "wp:Mercury (planet)"
+   },
+   {
+    "name": "Wenus",
+    "img": "wp:Venus"
+   },
+   {
+    "name": "Ziemia",
+    "img": "wp:Earth"
+   },
+   {
+    "name": "Mars",
+    "img": "wp:Mars"
+   },
+   {
+    "name": "Jowisz",
+    "img": "wp:Jupiter"
+   },
+   {
+    "name": "Saturn",
+    "img": "wp:Saturn"
+   },
+   {
+    "name": "Uran",
+    "img": "wp:Uranus"
+   },
+   {
+    "name": "Neptun",
+    "img": "wp:Neptune"
+   },
+   {
+    "name": "Pluton",
+    "img": "wp:Pluto"
+   },
+   {
+    "name": "Io",
+    "img": "wp:Io (moon)"
+   },
+   {
+    "name": "Europa",
+    "img": "wp:Europa (moon)"
+   },
+   {
+    "name": "Ganimedes",
+    "img": "wp:Ganymede (moon)"
+   },
+   {
+    "name": "Tytan",
+    "img": "wp:Titan (moon)"
+   },
+   {
+    "name": "Enceladus",
+    "img": "wp:Enceladus"
+   },
+   {
+    "name": "Fobos",
+    "img": "wp:Phobos (moon)"
+   },
+   {
+    "name": "Galaktyka Andromedy",
+    "img": "wp:Andromeda Galaxy"
+   },
+   {
+    "name": "Mgławica Oriona",
+    "img": "wp:Orion Nebula"
+   },
+   {
+    "name": "Mgławica Kraba",
+    "img": "wp:Crab Nebula"
+   },
+   {
+    "name": "Filary Stworzenia",
+    "img": "wp:Pillars of Creation"
+   },
+   {
+    "name": "Kometa Halleya",
+    "img": "wp:Halley's Comet"
+   },
+   {
+    "name": "Stacja kosmiczna ISS",
+    "img": "wp:International Space Station"
+   },
+   {
+    "name": "Teleskop Hubble'a",
+    "img": "wp:Hubble Space Telescope"
+   },
+   {
+    "name": "Teleskop Webba",
+    "img": "wp:James Webb Space Telescope"
+   },
+   {
+    "name": "Wahadłowiec",
+    "img": "wp:Space Shuttle"
+   },
+   {
+    "name": "Rakieta Saturn V",
+    "img": "wp:Saturn V"
+   },
+   {
+    "name": "Łazik Curiosity",
+    "img": "wp:Curiosity (rover)"
+   },
+   {
+    "name": "Sputnik",
+    "img": "wp:Sputnik 1"
+   },
+   {
+    "name": "Galaktyka Sombrero",
+    "img": "wp:Sombrero Galaxy"
+   },
+   {
+    "name": "Galaktyka Wir",
+    "img": "wp:Whirlpool Galaxy"
+   },
+   {
+    "name": "Czarna dziura",
+    "img": "wp:Black hole"
+   },
+   {
+    "name": "Astronauta",
+    "img": "wp:Astronaut"
+   },
+   {
+    "name": "Meteoryt",
+    "img": "wp:Meteorite"
+   },
+   {
+    "name": "Zorza polarna",
+    "img": "wp:Aurora"
+   },
+   {
+    "name": "Westa",
+    "img": "wp:4 Vesta"
+   }
+  ],
+  "rasy": [
+   {
+    "name": "Labrador",
+    "img": "wp:Labrador Retriever"
+   },
+   {
+    "name": "Owczarek niemiecki",
+    "img": "wp:German Shepherd"
+   },
+   {
+    "name": "Golden retriever",
+    "img": "wp:Golden Retriever"
+   },
+   {
+    "name": "Buldog francuski",
+    "img": "wp:French Bulldog"
+   },
+   {
+    "name": "Mops",
+    "img": "wp:Pug"
+   },
+   {
+    "name": "Jamnik",
+    "img": "wp:Dachshund"
+   },
+   {
+    "name": "Husky",
+    "img": "wp:Siberian Husky"
+   },
+   {
+    "name": "Beagle",
+    "img": "wp:Beagle"
+   },
+   {
+    "name": "Pudel",
+    "img": "wp:Poodle"
+   },
+   {
+    "name": "Chihuahua",
+    "img": "wp:Chihuahua (dog breed)"
+   },
+   {
+    "name": "Dalmatyńczyk",
+    "img": "wp:Dalmatian dog"
+   },
+   {
+    "name": "Bernardyn",
+    "img": "wp:St. Bernard (dog breed)"
+   },
+   {
+    "name": "Yorkshire terrier",
+    "img": "wp:Yorkshire Terrier"
+   },
+   {
+    "name": "Shiba inu",
+    "img": "wp:Shiba Inu"
+   },
+   {
+    "name": "Border collie",
+    "img": "wp:Border Collie"
+   },
+   {
+    "name": "Corgi",
+    "img": "wp:Pembroke Welsh Corgi"
+   },
+   {
+    "name": "Doberman",
+    "img": "wp:Dobermann"
+   },
+   {
+    "name": "Rottweiler",
+    "img": "wp:Rottweiler"
+   },
+   {
+    "name": "Bokser",
+    "img": "wp:Boxer (dog)"
+   },
+   {
+    "name": "Samojed",
+    "img": "wp:Samoyed (dog)"
+   },
+   {
+    "name": "Akita",
+    "img": "wp:Akita (dog)"
+   },
+   {
+    "name": "Chow chow",
+    "img": "wp:Chow Chow"
+   },
+   {
+    "name": "Owczarek podhalański",
+    "img": "wp:Tatra Shepherd Dog"
+   },
+   {
+    "name": "Maine coon",
+    "img": "wp:Maine Coon"
+   },
+   {
+    "name": "Kot perski",
+    "img": "wp:Persian cat"
+   },
+   {
+    "name": "Kot syjamski",
+    "img": "wp:Siamese cat"
+   },
+   {
+    "name": "Sfinks",
+    "img": "wp:Sphynx cat"
+   },
+   {
+    "name": "Ragdoll",
+    "img": "wp:Ragdoll"
+   },
+   {
+    "name": "Kot bengalski",
+    "img": "wp:Bengal cat"
+   },
+   {
+    "name": "Brytyjski krótkowłosy",
+    "img": "wp:British Shorthair"
+   }
+  ],
+  "dinozaury": [
+   {
+    "name": "Tyranozaur",
+    "img": "wp:Tyrannosaurus"
+   },
+   {
+    "name": "Triceratops",
+    "img": "wp:Triceratops"
+   },
+   {
+    "name": "Stegozaur",
+    "img": "wp:Stegosaurus"
+   },
+   {
+    "name": "Welociraptor",
+    "img": "wp:Velociraptor"
+   },
+   {
+    "name": "Brachiozaur",
+    "img": "wp:Brachiosaurus"
+   },
+   {
+    "name": "Diplodok",
+    "img": "wp:Diplodocus"
+   },
+   {
+    "name": "Ankylozaur",
+    "img": "wp:Ankylosaurus"
+   },
+   {
+    "name": "Spinozaur",
+    "img": "wp:Spinosaurus"
+   },
+   {
+    "name": "Allozaur",
+    "img": "wp:Allosaurus"
+   },
+   {
+    "name": "Iguanodon",
+    "img": "wp:Iguanodon"
+   },
+   {
+    "name": "Parazaurolof",
+    "img": "wp:Parasaurolophus"
+   },
+   {
+    "name": "Pachycefalozaur",
+    "img": "wp:Pachycephalosaurus"
+   },
+   {
+    "name": "Karnotaur",
+    "img": "wp:Carnotaurus"
+   },
+   {
+    "name": "Pteranodon",
+    "img": "wp:Pteranodon"
+   },
+   {
+    "name": "Archeopteryks",
+    "img": "wp:Archaeopteryx"
+   },
+   {
+    "name": "Plezjozaur",
+    "img": "wp:Plesiosaurus"
+   },
+   {
+    "name": "Mozazaur",
+    "img": "wp:Mosasaurus"
+   },
+   {
+    "name": "Dilofozaur",
+    "img": "wp:Dilophosaurus"
+   },
+   {
+    "name": "Deinonych",
+    "img": "wp:Deinonychus"
+   },
+   {
+    "name": "Gallimim",
+    "img": "wp:Gallimimus"
+   },
+   {
+    "name": "Terizinozaur",
+    "img": "wp:Therizinosaurus"
+   },
+   {
+    "name": "Argentynozaur",
+    "img": "wp:Argentinosaurus"
+   },
+   {
+    "name": "Mamut",
+    "img": "wp:Mammoth"
+   },
+   {
+    "name": "Tygrys szablozębny",
+    "img": "wp:Smilodon"
+   },
+   {
+    "name": "Megalodon",
+    "img": "wp:Megalodon"
+   },
+   {
+    "name": "Dodo",
+    "img": "wp:Dodo"
+   }
+  ],
+  "zabytki": [
+   {
+    "name": "Wieża Eiffla",
+    "img": "wp:Eiffel Tower"
+   },
+   {
+    "name": "Koloseum",
+    "img": "wp:Colosseum"
+   },
+   {
+    "name": "Krzywa Wieża w Pizie",
+    "img": "wp:Leaning Tower of Pisa"
+   },
+   {
+    "name": "Statua Wolności",
+    "img": "wp:Statue of Liberty"
+   },
+   {
+    "name": "Big Ben",
+    "img": "wp:Big Ben"
+   },
+   {
+    "name": "Piramidy w Gizie",
+    "img": "wp:Giza pyramid complex"
+   },
+   {
+    "name": "Wielki Mur Chiński",
+    "img": "wp:Great Wall of China"
+   },
+   {
+    "name": "Tadż Mahal",
+    "img": "wp:Taj Mahal"
+   },
+   {
+    "name": "Sagrada Família",
+    "img": "wp:Sagrada Família"
+   },
+   {
+    "name": "Machu Picchu",
+    "img": "wp:Machu Picchu"
+   },
+   {
+    "name": "Chrystus Odkupiciel",
+    "img": "wp:Christ the Redeemer (statue)"
+   },
+   {
+    "name": "Opera w Sydney",
+    "img": "wp:Sydney Opera House"
+   },
+   {
+    "name": "Petra",
+    "img": "wp:Petra"
+   },
+   {
+    "name": "Stonehenge",
+    "img": "wp:Stonehenge"
+   },
+   {
+    "name": "Akropol",
+    "img": "wp:Acropolis of Athens"
+   },
+   {
+    "name": "Brama Brandenburska",
+    "img": "wp:Brandenburg Gate"
+   },
+   {
+    "name": "Most Golden Gate",
+    "img": "wp:Golden Gate Bridge"
+   },
+   {
+    "name": "Burdż Chalifa",
+    "img": "wp:Burj Khalifa"
+   },
+   {
+    "name": "Mount Rushmore",
+    "img": "wp:Mount Rushmore"
+   },
+   {
+    "name": "Wawel",
+    "img": "wp:Wawel Castle"
+   },
+   {
+    "name": "Pałac Kultury i Nauki",
+    "img": "wp:Palace of Culture and Science"
+   },
+   {
+    "name": "Zamek w Malborku",
+    "img": "wp:Malbork Castle"
+   },
+   {
+    "name": "Kopalnia soli w Wieliczce",
+    "img": "wp:Wieliczka Salt Mine"
+   },
+   {
+    "name": "Neuschwanstein",
+    "img": "wp:Neuschwanstein Castle"
+   },
+   {
+    "name": "Hagia Sophia",
+    "img": "wp:Hagia Sophia"
+   },
+   {
+    "name": "Angkor Wat",
+    "img": "wp:Angkor Wat"
+   },
+   {
+    "name": "Alhambra",
+    "img": "wp:Alhambra"
+   },
+   {
+    "name": "Atomium",
+    "img": "wp:Atomium"
+   },
+   {
+    "name": "Mont Saint-Michel",
+    "img": "wp:Mont-Saint-Michel"
+   }
+  ],
+  "gry": [
+   {
+    "name": "The Sims",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222670/header.jpg"
+   },
+   {
+    "name": "Grand Theft Auto",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+   },
+   {
+    "name": "Counter-Strike",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
+   },
+   {
+    "name": "Wiedźmin 3",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg"
+   },
+   {
+    "name": "Among Us",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/945360/header.jpg"
+   },
+   {
+    "name": "Cyberpunk 2077",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+   },
+   {
+    "name": "Red Dead Redemption 2",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
+   },
+   {
+    "name": "Elden Ring",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
+   },
+   {
+    "name": "Rocket League",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/252950/header.jpg"
+   },
+   {
+    "name": "Skyrim",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/489830/header.jpg"
+   },
+   {
+    "name": "Stardew Valley",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg"
+   },
+   {
+    "name": "Portal",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg"
+   },
+   {
+    "name": "Half-Life",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/70/header.jpg"
+   },
+   {
+    "name": "Dying Light",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/239140/header.jpg"
+   },
+   {
+    "name": "Gothic",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/65540/header.jpg"
+   },
+   {
+    "name": "This War of Mine",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/282070/header.jpg"
+   },
+   {
+    "name": "Hollow Knight",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"
+   },
+   {
+    "name": "Terraria",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg"
+   },
+   {
+    "name": "Fall Guys",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1097150/header.jpg"
+   },
+   {
+    "name": "Hades",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg"
+   },
+   {
+    "name": "Dota 2",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg"
+   },
+   {
+    "name": "Disco Elysium",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/632470/header.jpg"
+   },
+   {
+    "name": "Celeste",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg"
+   },
+   {
+    "name": "Outer Wilds",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/753640/header.jpg"
+   },
+   {
+    "name": "Factorio",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/header.jpg"
+   },
+   {
+    "name": "Frostpunk",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/323190/header.jpg"
+   },
+   {
+    "name": "Euro Truck Simulator 2",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/227300/header.jpg"
+   },
+   {
+    "name": "PUBG",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"
+   },
+   {
+    "name": "Apex Legends",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg"
+   },
+   {
+    "name": "Rust",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg"
+   },
+   {
+    "name": "Phasmophobia",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/739630/header.jpg"
+   },
+   {
+    "name": "Baldur's Gate 3",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg"
+   },
+   {
+    "name": "Forza Horizon 5",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg"
+   },
+   {
+    "name": "Left 4 Dead 2",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg"
+   },
+   {
+    "name": "Team Fortress 2",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg"
+   },
+   {
+    "name": "Valheim",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/892970/header.jpg"
+   },
+   {
+    "name": "Lethal Company",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/header.jpg"
+   },
+   {
+    "name": "Cuphead",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/268910/header.jpg"
+   },
+   {
+    "name": "Subnautica",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/264710/header.jpg"
+   },
+   {
+    "name": "Sea of Thieves",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172620/header.jpg"
+   },
+   {
+    "name": "God of War",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg"
+   },
+   {
+    "name": "Cities Skylines",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/255710/header.jpg"
+   },
+   {
+    "name": "Civilization VI",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/289070/header.jpg"
+   },
+   {
+    "name": "Human Fall Flat",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/477160/header.jpg"
+   },
+   {
+    "name": "Goat Simulator",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/265930/header.jpg"
+   },
+   {
+    "name": "Undertale",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/391540/header.jpg"
+   },
+   {
+    "name": "Dead by Daylight",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/381210/header.jpg"
+   },
+   {
+    "name": "Raft",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/648800/header.jpg"
+   },
+   {
+    "name": "Far Cry 5",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/552520/header.jpg"
+   },
+   {
+    "name": "Hogwarts Legacy",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg"
+   },
+   {
+    "name": "Sekiro",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/header.jpg"
+   },
+   {
+    "name": "Dark Souls",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/header.jpg"
+   },
+   {
+    "name": "Doom",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/782330/header.jpg"
+   },
+   {
+    "name": "Resident Evil 4",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg"
+   },
+   {
+    "name": "Resident Evil Village",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/header.jpg"
+   },
+   {
+    "name": "Monster Hunter World",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/582010/header.jpg"
+   },
+   {
+    "name": "Death Stranding",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/header.jpg"
+   },
+   {
+    "name": "Horizon Zero Dawn",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/header.jpg"
+   },
+   {
+    "name": "Assassin's Creed Odyssey",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/header.jpg"
+   },
+   {
+    "name": "Assassin's Creed Origins",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/header.jpg"
+   },
+   {
+    "name": "Tomb Raider",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/203160/header.jpg"
+   },
+   {
+    "name": "Fallout 4",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/377160/header.jpg"
+   },
+   {
+    "name": "Fallout New Vegas",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/22380/header.jpg"
+   },
+   {
+    "name": "Mass Effect",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1328670/header.jpg"
+   },
+   {
+    "name": "Dragon Age Inkwizycja",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222690/header.jpg"
+   },
+   {
+    "name": "BioShock Infinite",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/8870/header.jpg"
+   },
+   {
+    "name": "Dishonored",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/205100/header.jpg"
+   },
+   {
+    "name": "Metro Exodus",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/412020/header.jpg"
+   },
+   {
+    "name": "Satisfactory",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/526870/header.jpg"
+   },
+   {
+    "name": "RimWorld",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/294100/header.jpg"
+   },
+   {
+    "name": "Slay the Spire",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/646570/header.jpg"
+   },
+   {
+    "name": "Vampire Survivors",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1794680/header.jpg"
+   },
+   {
+    "name": "Balatro",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/2379780/header.jpg"
+   },
+   {
+    "name": "Inscryption",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1092790/header.jpg"
+   },
+   {
+    "name": "It Takes Two",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1426210/header.jpg"
+   },
+   {
+    "name": "Overcooked",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/728880/header.jpg"
+   },
+   {
+    "name": "Deep Rock Galactic",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/548430/header.jpg"
+   },
+   {
+    "name": "Helldivers 2",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg"
+   },
+   {
+    "name": "Palworld",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg"
+   },
+   {
+    "name": "Sons of the Forest",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1326470/header.jpg"
+   },
+   {
+    "name": "Don't Starve",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/322330/header.jpg"
+   },
+   {
+    "name": "Ori",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1057090/header.jpg"
+   },
+   {
+    "name": "Little Nightmares",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/header.jpg"
+   },
+   {
+    "name": "Inside",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/304430/header.jpg"
+   },
+   {
+    "name": "Limbo",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/48000/header.jpg"
+   },
+   {
+    "name": "Firewatch",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/383870/header.jpg"
+   },
+   {
+    "name": "Ghost of Tsushima",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg"
+   },
+   {
+    "name": "Marvel's Spider-Man",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg"
+   },
+   {
+    "name": "Black Myth: Wukong",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg"
+   },
+   {
+    "name": "Kingdom Come: Deliverance II",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1771300/header.jpg"
+   },
+   {
+    "name": "Manor Lords",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1363080/header.jpg"
+   },
+   {
+    "name": "Age of Empires IV",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1466860/header.jpg"
+   },
+   {
+    "name": "Starfield",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1716740/header.jpg"
+   },
+   {
+    "name": "ARK",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/346110/header.jpg"
+   },
+   {
+    "name": "No Man's Sky",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/header.jpg"
+   },
+   {
+    "name": "BeamNG.drive",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/284160/header.jpg"
+   },
+   {
+    "name": "Farming Simulator",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1248130/header.jpg"
+   },
+   {
+    "name": "House Flipper",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/613100/header.jpg"
+   },
+   {
+    "name": "Car Mechanic Simulator",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190000/header.jpg"
+   },
+   {
+    "name": "Superhot",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/322500/header.jpg"
+   },
+   {
+    "name": "Dead Cells",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/588650/header.jpg"
+   },
+   {
+    "name": "Papers, Please",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/239030/header.jpg"
+   }
+  ],
+  "lol": [
+   {
+    "name": "Aatrox",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Aatrox_0.jpg"
+   },
+   {
+    "name": "Ahri",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Ahri_0.jpg"
+   },
+   {
+    "name": "Akali",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Akali_0.jpg"
+   },
+   {
+    "name": "Annie",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Annie_0.jpg"
+   },
+   {
+    "name": "Ashe",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Ashe_0.jpg"
+   },
+   {
+    "name": "Blitzcrank",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Blitzcrank_0.jpg"
+   },
+   {
+    "name": "Braum",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Braum_0.jpg"
+   },
+   {
+    "name": "Caitlyn",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Caitlyn_0.jpg"
+   },
+   {
+    "name": "Darius",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Darius_0.jpg"
+   },
+   {
+    "name": "Draven",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Draven_0.jpg"
+   },
+   {
+    "name": "Ekko",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Ekko_0.jpg"
+   },
+   {
+    "name": "Ezreal",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Ezreal_0.jpg"
+   },
+   {
+    "name": "Garen",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Garen_0.jpg"
+   },
+   {
+    "name": "Jhin",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Jhin_0.jpg"
+   },
+   {
+    "name": "Jinx",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Jinx_0.jpg"
+   },
+   {
+    "name": "Katarina",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Katarina_0.jpg"
+   },
+   {
+    "name": "Lee Sin",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/LeeSin_0.jpg"
+   },
+   {
+    "name": "Leona",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Leona_0.jpg"
+   },
+   {
+    "name": "Lux",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Lux_0.jpg"
+   },
+   {
+    "name": "Malphite",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Malphite_0.jpg"
+   },
+   {
+    "name": "Master Yi",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/MasterYi_0.jpg"
+   },
+   {
+    "name": "Miss Fortune",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/MissFortune_0.jpg"
+   },
+   {
+    "name": "Morgana",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Morgana_0.jpg"
+   },
+   {
+    "name": "Nasus",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Nasus_0.jpg"
+   },
+   {
+    "name": "Pyke",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Pyke_0.jpg"
+   },
+   {
+    "name": "Riven",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Riven_0.jpg"
+   },
+   {
+    "name": "Sett",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Sett_0.jpg"
+   },
+   {
+    "name": "Sona",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Sona_0.jpg"
+   },
+   {
+    "name": "Teemo",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Teemo_0.jpg"
+   },
+   {
+    "name": "Thresh",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Thresh_0.jpg"
+   },
+   {
+    "name": "Vayne",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Vayne_0.jpg"
+   },
+   {
+    "name": "Vi",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Vi_0.jpg"
+   },
+   {
+    "name": "Viego",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Viego_0.jpg"
+   },
+   {
+    "name": "Yasuo",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Yasuo_0.jpg"
+   },
+   {
+    "name": "Yone",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Yone_0.jpg"
+   },
+   {
+    "name": "Yuumi",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Yuumi_0.jpg"
+   },
+   {
+    "name": "Zed",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Zed_0.jpg"
+   },
+   {
+    "name": "Ziggs",
+    "img": "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Ziggs_0.jpg"
+   }
+  ],
+  "dota": [
+   {
+    "name": "Anti-Mage",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png"
+   },
+   {
+    "name": "Axe",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png"
+   },
+   {
+    "name": "Bane",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bane.png"
+   },
+   {
+    "name": "Bloodseeker",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bloodseeker.png"
+   },
+   {
+    "name": "Crystal Maiden",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png"
+   },
+   {
+    "name": "Drow Ranger",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/drow_ranger.png"
+   },
+   {
+    "name": "Earthshaker",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earthshaker.png"
+   },
+   {
+    "name": "Juggernaut",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png"
+   },
+   {
+    "name": "Mirana",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/mirana.png"
+   },
+   {
+    "name": "Shadow Fiend",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png"
+   },
+   {
+    "name": "Phantom Assassin",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png"
+   },
+   {
+    "name": "Phantom Lancer",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_lancer.png"
+   },
+   {
+    "name": "Puck",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/puck.png"
+   },
+   {
+    "name": "Pudge",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png"
+   },
+   {
+    "name": "Razor",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/razor.png"
+   },
+   {
+    "name": "Sand King",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sand_king.png"
+   },
+   {
+    "name": "Storm Spirit",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/storm_spirit.png"
+   },
+   {
+    "name": "Sven",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png"
+   },
+   {
+    "name": "Tiny",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tiny.png"
+   },
+   {
+    "name": "Vengeful Spirit",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/vengefulspirit.png"
+   },
+   {
+    "name": "Windranger",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/windrunner.png"
+   },
+   {
+    "name": "Zeus",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/zuus.png"
+   },
+   {
+    "name": "Kunkka",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kunkka.png"
+   },
+   {
+    "name": "Lina",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png"
+   },
+   {
+    "name": "Lion",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lion.png"
+   },
+   {
+    "name": "Shadow Shaman",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/shadow_shaman.png"
+   },
+   {
+    "name": "Slardar",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slardar.png"
+   },
+   {
+    "name": "Tidehunter",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tidehunter.png"
+   },
+   {
+    "name": "Witch Doctor",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/witch_doctor.png"
+   },
+   {
+    "name": "Riki",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/riki.png"
+   },
+   {
+    "name": "Sniper",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png"
+   },
+   {
+    "name": "Invoker",
+    "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png"
    }
   ]
  }

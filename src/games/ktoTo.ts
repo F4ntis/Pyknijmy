@@ -13,7 +13,14 @@ export const KTO_SETS = [
   ['pokemony', '⚡ Pokémony'],
   ['superbohaterowie', '🦸 Superbohaterowie'],
   ['postacie_z_gier', '🎮 Postacie z gier'],
+  ['gry', '🕹️ Gry komputerowe'],
+  ['lol', '⚔️ League of Legends'],
+  ['dota', '🛡️ Dota 2'],
+  ['kosmos', '🪐 Kosmos'],
   ['zwierzaki', '🐾 Zwierzaki'],
+  ['rasy', '🐶 Psy i koty'],
+  ['dinozaury', '🦖 Dinozaury'],
+  ['zabytki', '🏰 Zabytki'],
   ['flagi', '🏳️ Flagi'],
   ['marki', '🏷️ Marki'],
   ['owoce', '🍎 Owoce i warzywa']
@@ -131,7 +138,10 @@ export class KtoTo extends BasePlugin<Pub, Priv> {
 }
 
 export function picture(card: Card): HTMLElement {
-  const fallback = () => h('span', { class: 'kto-emoji emoji', 'aria-hidden': 'true' }, card.emoji ?? '❓');
+  // Karta obrazkowa bez wczytanego zdjęcia pokazuje inicjał, nie emotkę.
+  const fallback = () => card.emoji
+    ? h('span', { class: 'kto-emoji emoji', 'aria-hidden': 'true' }, card.emoji)
+    : h('span', { class: 'kto-missing', 'aria-hidden': 'true' }, card.name.charAt(0));
   if (!card.img) return fallback();
   const src = card.img.startsWith('https://') || card.img.startsWith('wp:') ? card.img : dataUrl(card.img);
   const image = (url: string) => {
@@ -141,7 +151,7 @@ export function picture(card: Card): HTMLElement {
   };
   if (!card.img.startsWith('wp:')) return image(src);
   const placeholder = fallback();
-  void imageUrls(card.img).then(([url]) => url && placeholder.replaceWith(image(url)));
+  void imageUrls(card.img, true).then(([url]) => url && placeholder.replaceWith(image(url)));
   return placeholder;
 }
 
@@ -248,14 +258,14 @@ export async function loadCards(set: string, limit = BOARD_SIZE): Promise<Card[]
   if (set === 'pokemony' || set === 'superbohaterowie' || set === 'postacie_z_gier') {
     const file = await fetchJson<{ items: { answer: string; pokemon?: number; remote?: string }[] }>(`popsauce/${set}.json`);
     const raw = 'https://raw.githubusercontent.com/';
-    return shuffle(file.items).slice(0, limit).map((it) => ({
+    const cards = file.items.map((it) => ({
       name: it.answer,
-      emoji: set === 'pokemony' ? '⚡' : set === 'superbohaterowie' ? '🦸' : '🎮',
       img: it.pokemon
         ? `${raw}PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${it.pokemon}.png`
         : it.remote?.startsWith('amiibo:') ? `${raw}N3evin/AmiiboAPI/master/images/icon_${it.remote.slice(7)}.png`
         : it.remote?.startsWith('hero:') ? `${raw}akabab/superhero-api/master/api/images/md/${it.remote.slice(5)}` : undefined
     }));
+    return shuffle(cards.filter((c) => c.img)).slice(0, limit);
   }
   const file = await fetchJson<{ sets: Record<string, Card[]> }>('kto-to.json');
   return file.sets[set] ?? file.sets.minecraft;

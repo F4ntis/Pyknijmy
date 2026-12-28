@@ -761,3 +761,10 @@ button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem
   .page.home { width: min(100%, 1320px); }
   .home .catalog { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Same obrazki w „Zgadnij kto to?”, inicjał zamiast brakującego zdjęcia. */
+.kto-board .kto-img { width: 100%; max-width: 120px; height: 68px; }
+.kto-missing { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: var(--line); font-size: 1.8rem; font-weight: 900; }
+/* Emotki na kafelkach gier odcinają się od koloru. */
+.catalog .game-icon, .games .game .game-icon { box-shadow: 0 4px 10px rgb(0 0 0 / .35); }
+.emoji { box-shadow: 0 1px 4px rgb(0 0 0 / .28); }

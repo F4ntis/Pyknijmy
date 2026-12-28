@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 8;
+export const PROTOCOL_VERSION = 9;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -102,7 +102,7 @@ export interface RoomSettings {
   bzMaxTurns: 0 | 6 | 10;
   mafiaTalkSec: 60 | 120 | 180;
   ktoSet: string;
-  fortunaTheme: 'slask' | 'kosmos' | 'net';
+  fortunaTheme: 'slask' | 'kosmos' | 'net' | 'polska' | 'swiat' | 'jedzenie' | 'gry';
 }
 
 export interface PublicRoomState {

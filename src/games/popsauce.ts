@@ -193,25 +193,27 @@ async function getJson(url: string): Promise<unknown> {
 }
 
 const PHOTO = /\.jpe?g$/i;
+const ANY = /./;
 const photos = new Map<string, Promise<string[]>>();
 
 /** Zdjęcie z artykułu angielskiej Wikipedii. Loga, mapy i flagi (svg/png) pomijamy, bo zdradzają odpowiedź. */
-function articlePhoto(title: string): Promise<string[]> {
-  let found = photos.get(title);
+function articlePhoto(title: string, type = PHOTO): Promise<string[]> {
+  let found = photos.get(type.source + title);
   if (!found) {
     found = getJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replaceAll(' ', '_'))}`).then((json) => {
       const page = json as { thumbnail?: { source?: string }; originalimage?: { source?: string } };
       const url = page.thumbnail?.source;
-      return url?.startsWith('https://upload.wikimedia.org/') && PHOTO.test(page.originalimage?.source ?? '') ? [url] : [];
+      return url?.startsWith('https://upload.wikimedia.org/') && type.test(page.originalimage?.source ?? '') ? [url] : [];
     });
-    photos.set(title, found);
-    found.catch(() => photos.delete(title));
+    photos.set(type.source + title, found);
+    found.catch(() => photos.delete(type.source + title));
   }
   return found;
 }
 
 /** Zamienia opis obrazka na adresy do wypróbowania. Tylko znane źródła; pusta lista = pokaż sam opis. */
-export async function imageUrls(file: string): Promise<string[]> {
+/** `any`: gdy podpis i tak jest widoczny, obrazek z napisem niczego nie zdradza. */
+export async function imageUrls(file: string, any = false): Promise<string[]> {
   const [, kind, value] = /^(\w+):(.+)$/.exec(file) ?? [];
   if (!kind) return /^images\/[\w-]+\/[\w-]+\.(webp|svg|png|jpg)$/.test(file) ? [dataUrl(file)] : [];
   // Miniatury z Mammonopedii (CC BY-SA 4.0).
@@ -220,7 +222,7 @@ export async function imageUrls(file: string): Promise<string[]> {
   if (kind === 'pokemon' && /^\d{1,4}$/.test(value)) return [`${RAW}/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${value}.png`];
   if (kind === 'hero' && /^[\w-]+\.jpg$/.test(value)) return [`${RAW}/akabab/superhero-api/master/api/images/md/${value}`];
   if (kind === 'amiibo' && /^[0-9a-f]{8}-[0-9a-f]{8}$/.test(value)) return [`${RAW}/N3evin/AmiiboAPI/master/images/icon_${value}.png`];
-  if (kind === 'wp') return /^[^/?#]+$/.test(value) ? articlePhoto(value).catch(() => []) : [];
+  if (kind === 'wp') return /^[^/?#]+$/.test(value) ? articlePhoto(value, any ? ANY : PHOTO).catch(() => []) : [];
   if (kind === 'meme' && /^[\w-]+\/default\.(jpg|png)$/.test(value)) return [`${RAW}/jacebrowning/memegen/main/templates/${value}`];
   if (kind === 'snap') {
     const [system, name] = value.split('/');

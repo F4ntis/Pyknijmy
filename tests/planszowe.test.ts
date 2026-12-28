@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { canMove, Chinczyk, hops } from '../src/games/chinczyk';
 import { deck, Zrzutka } from '../src/games/zrzutka';
 import { judge, Literki } from '../src/games/literki';
-import { Fortuna, walk } from '../src/games/fortuna';
+import { Fortuna, FORTUNA_THEMES, squareName, walk } from '../src/games/fortuna';
 import { Kopanka } from '../src/games/kopanka';
 import { step } from '../src/games/kopankaEngine';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
@@ -194,5 +194,17 @@ describe('Pionki na planszy', () => {
     expect(hops(0, 7, -1, 0)).toHaveLength(1);
     expect(walk(30, 3, 5)).toEqual([31, 0, 1, 2, 3]);
     expect(walk(10, 8, 5)).toEqual([8]);
+  });
+});
+
+describe('Obrazki i motywy', () => {
+  it('zestawy „kto to” to same obrazki, a każdy motyw Fortuny ma komplet pól', async () => {
+    const { sets } = (await import('../public/data/kto-to.json')).default as { sets: Record<string, { name: string; img?: string; emoji?: string }[]> };
+    for (const [set, cards] of Object.entries(sets)) {
+      expect(cards.length, set).toBeGreaterThanOrEqual(16);
+      expect(new Set(cards.map((c) => c.name)).size, set).toBe(cards.length);
+      expect(cards.every((c) => c.img && !c.emoji), set).toBe(true);
+    }
+    for (const [theme] of FORTUNA_THEMES) for (let i = 0; i < 32; i++) expect(squareName(theme, i), `${theme} ${i}`).toBeTruthy();
   });
 });
