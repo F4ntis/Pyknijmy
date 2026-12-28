@@ -4,6 +4,8 @@ import { canMove, Chinczyk } from '../src/games/chinczyk';
 import { deck, Zrzutka } from '../src/games/zrzutka';
 import { judge, Literki } from '../src/games/literki';
 import { Fortuna } from '../src/games/fortuna';
+import { Kopanka } from '../src/games/kopanka';
+import { step } from '../src/games/kopankaEngine';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
 import { Blackjack, handValue, payout } from '../src/games/blackjack';
@@ -134,5 +136,33 @@ describe('Fortuna', () => {
       }
       expect(g.getPhase()).toBe('scoreboard');
     }
+  });
+});
+
+describe('Kopanka', () => {
+  it('piłka wpada do bramki tylko w jej świetle', () => {
+    const shoot = (y: number) => {
+      const ball = { x: 98, y, vx: 60, vy: 0 };
+      let goal = null;
+      for (let i = 0; i < 60 && goal === null; i++) goal = step([], ball);
+      return goal;
+    };
+    expect(shoot(30)).toBe(0);
+    expect(shoot(5)).toBeNull();
+  });
+  it('gol liczy się drużynie, mecz kończy się po limicie', () => {
+    let now = 0;
+    const g = new Kopanka(() => now);
+    g.init(players(2), settings({ roundsCount: 1 }), null);
+    g.onTimerEnd();
+    // p0 biegnie prawym skrótem i kopie piłkę do bramki po prawej.
+    g.onPlayerAction('p0', 'move', { x: 1, y: 0, kick: true });
+    for (let i = 0; i < 100 && g.getPhase() === 'playing'; i++) {
+      now += 100;
+      g.onPlayerAction('p1', 'move', { x: 0, y: -1 });
+      g.tick();
+    }
+    expect(g.getPublicView().score).toEqual([1, 0]);
+    expect(g.getPhase()).toBe('scoreboard');
   });
 });

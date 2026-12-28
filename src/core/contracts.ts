@@ -15,6 +15,7 @@ export type GameId =
   | 'kto-to'
   | 'jedno-slowo'
   | 'prawda-falsz'
+  | 'kopanka'
   | 'fortuna'
   | 'literki'
   | 'zrzutka'

@@ -5,6 +5,7 @@ import { chinczyk } from './chinczyk';
 import { zrzutka } from './zrzutka';
 import { literki } from './literki';
 import { fortuna } from './fortuna';
+import { kopanka } from './kopanka';
 import { bomba } from './bomba';
 import type { GameDef } from './common';
 import { czolko } from './czolko';
@@ -33,6 +34,7 @@ export const GAMES: Record<GameId, GameDef> = {
   'kto-to': ktoTo,
   'jedno-slowo': jednoSlowo,
   'prawda-falsz': prawdaFalsz,
+  kopanka,
   fortuna,
   literki,
   zrzutka,

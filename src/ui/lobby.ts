@@ -237,6 +237,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         return [];
       case 'fortuna':
         return [group('Motyw planszy', ...FORTUNA_THEMES.map(([v, l]) => choice(l, s.fortunaTheme === v, () => set({ fortunaTheme: v })))), group('Liczba okrążeń', ...[8, 12, 15].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
+      case 'kopanka':
+        return [group('Do ilu goli', ...[3, 5, 7].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n })))), ...teamPicker(s, false)];
       case 'prawda-falsz':
         return [rounds([10, 15, 20])];
       case 'jedno-slowo':
@@ -291,7 +293,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
     keyed(rules, s.gameId, () => [h('details', {}, h('summary', {}, `Zasady: ${GAMES[s.gameId].name}`), h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r))))]);
-    keyed(options, [s, catalog, s.gameId === 'szyfranci' || s.gameId === 'kto-to' ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
+    keyed(options, [s, catalog, ['szyfranci', 'kto-to', 'kopanka'].includes(s.gameId) ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
     customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];
     el.className = `page lobby ${def.theme}`;
