@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { canMove, Chinczyk } from '../src/games/chinczyk';
+import { deck, Zrzutka } from '../src/games/zrzutka';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
 import { Blackjack, handValue, payout } from '../src/games/blackjack';
@@ -53,5 +54,27 @@ describe('Chińczyk', () => {
     g.init(players(4), settings(), null);
     for (let i = 0; i < 20000 && g.getPhase() !== 'scoreboard'; i++) g.onTimerEnd();
     expect(g.getPhase()).toBe('scoreboard');
+  });
+});
+
+describe('Zrzutka', () => {
+  it('talia ma 108 kart, a ręce są prywatne', () => {
+    expect(deck()).toHaveLength(108);
+    const g = new Zrzutka();
+    g.init(players(3), settings(), null);
+    expect(g.getPrivateView('p0').hand).toHaveLength(7);
+    expect(g.getPrivateView('p1').playable).toEqual([]);
+    expect(JSON.stringify(g.getPublicView())).not.toContain('"hand"');
+  });
+  it('da się dograć partię do końca', () => {
+    const g = new Zrzutka();
+    g.init(players(3), settings(), null);
+    for (let i = 0; i < 3000 && g.getPhase() === 'playing'; i++) {
+      const turn = g.getPublicView().turn;
+      const priv = g.getPrivateView(turn);
+      if (priv.playable.length) g.onPlayerAction(turn, 'play', { id: priv.playable[0], color: 1 });
+      else g.onPlayerAction(turn, priv.drew ? 'pass' : 'draw', null);
+    }
+    expect(g.getPublicView().winner).not.toBeNull();
   });
 });
