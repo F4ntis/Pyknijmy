@@ -15,6 +15,7 @@ export type GameId =
   | 'kto-to'
   | 'jedno-slowo'
   | 'prawda-falsz'
+  | 'fortuna'
   | 'literki'
   | 'zrzutka'
   | 'chinczyk'
@@ -98,6 +99,7 @@ export interface RoomSettings {
   bzMaxTurns: 0 | 6 | 10;
   mafiaTalkSec: 60 | 120 | 180;
   ktoSet: string;
+  fortunaTheme: 'slask' | 'kosmos' | 'net';
 }
 
 export interface PublicRoomState {

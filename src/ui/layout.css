@@ -750,3 +750,16 @@ button.lit sub { position: absolute; right: 1px; bottom: 0; font-size: .5rem; li
 .rack { display: flex; justify-content: center; gap: 4px; }
 .rack button.lit.tile { width: 44px; height: 48px; font-size: 1.3rem; }
 .rack button.lit.tile:disabled { opacity: .25; }
+.g-fo { --accent: #166534; --primary: #166534; }
+.mono-board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 640px; aspect-ratio: 1; margin: 0 auto; }
+button.mono { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; min-height: 0; padding: 0; border-radius: 4px; overflow: hidden; font-size: clamp(.45rem, 1.9vw, .65rem); line-height: 1.1; box-shadow: none; }
+button.mono i { width: 100%; height: 9px; font-style: normal; font-size: 7px; line-height: 9px; color: #fff; }
+button.mono span { overflow-wrap: anywhere; }
+button.mono b { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; min-height: 11px; }
+button.mono.owned { border-width: 3px; }
+button.mono.shown { outline: 3px solid var(--primary); }
+.mono-board u, u.token { display: inline-block; width: 11px; height: 11px; border-radius: 50%; color: #fff; font-size: 8px; line-height: 11px; text-align: center; text-decoration: none; }
+u.token { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+.mono-mid { grid-area: 2 / 2 / 9 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
+u.t0 { background: #b91c1c; } u.t1 { background: #1d4ed8; } u.t2 { background: #15803d; } u.t3 { background: #a16207; } u.t4 { background: #7e22ce; } u.t5 { background: #be185d; } u.t6 { background: #0f766e; } u.t7 { background: #334155; }
+button.mono.t0 { border-color: #b91c1c; } button.mono.t1 { border-color: #1d4ed8; } button.mono.t2 { border-color: #15803d; } button.mono.t3 { border-color: #a16207; } button.mono.t4 { border-color: #7e22ce; } button.mono.t5 { border-color: #be185d; } button.mono.t6 { border-color: #0f766e; } button.mono.t7 { border-color: #334155; }

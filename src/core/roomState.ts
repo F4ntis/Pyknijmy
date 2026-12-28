@@ -36,6 +36,7 @@ export const defaultSettings = (): RoomSettings => ({
   passwordRequired: false,
   czolkoMode: 'live',
   czolkoImages: false,
+  fortunaTheme: 'slask',
   szTeams: {},
   szBosses: ['', ''],
   szTurnSec: 90,
@@ -399,6 +400,7 @@ export class RoomHost {
     if ([0, 6, 10].includes(patch.bzMaxTurns!)) s.bzMaxTurns = patch.bzMaxTurns!;
     if ([60, 120, 180].includes(patch.mafiaTalkSec!)) s.mafiaTalkSec = patch.mafiaTalkSec!;
     if (KTO_SETS.some(([id]) => id === patch.ktoSet)) s.ktoSet = patch.ktoSet!;
+    if (['slask', 'kosmos', 'net'].includes(patch.fortunaTheme as string)) s.fortunaTheme = patch.fortunaTheme!;
   }
 
   private autoImpostors(): void {

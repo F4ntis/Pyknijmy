@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { canMove, Chinczyk } from '../src/games/chinczyk';
 import { deck, Zrzutka } from '../src/games/zrzutka';
 import { judge, Literki } from '../src/games/literki';
+import { Fortuna } from '../src/games/fortuna';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
 import { Blackjack, handValue, payout } from '../src/games/blackjack';
@@ -104,5 +105,34 @@ describe('Literki', () => {
     expect(g.getPrivateView('p0').rack).toHaveLength(7);
     for (let i = 0; i < 4; i++) g.onPlayerAction(g.getPublicView().turn, 'pass', null);
     expect(g.getPhase()).toBe('scoreboard');
+  });
+});
+
+describe('Fortuna', () => {
+  it('kupno i czynsz', () => {
+    const dice = [1, 2, 1, 2]; // obaj na polu 3
+    const g = new Fortuna(() => dice.shift() ?? 1);
+    g.init(players(2), settings({ roundsCount: 8 }), null);
+    g.onPlayerAction('p0', 'roll', null);
+    expect(g.getPublicView().step).toBe('buy');
+    g.onPlayerAction('p0', 'buy', null);
+    g.onPlayerAction('p1', 'roll', null);
+    expect(g.getPublicView().seats.map((s) => s.cash)).toEqual([1500 - 60 + 6, 1500 - 6]);
+  });
+  it('gra zawsze się kończy, a gotówka nie schodzi poniżej zera', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      let n = seed;
+      const rnd = () => (n = (n * 48271) % 2147483647) / 2147483647;
+      const g = new Fortuna(() => 1 + Math.floor(rnd() * 6), () => Math.floor(rnd() * 8));
+      g.init(players(8), settings({ roundsCount: 15 }), null);
+      for (let i = 0; i < 4000 && g.getPhase() === 'playing'; i++) {
+        const v = g.getPublicView();
+        if (v.step === 'buy') g.onPlayerAction(v.turn, 'buy', null);
+        else if (v.buildable.length) g.onPlayerAction(v.turn, 'build', { i: v.buildable[0] });
+        else g.onTimerEnd();
+        for (const s of g.getPublicView().seats) expect(s.cash).toBeGreaterThanOrEqual(0);
+      }
+      expect(g.getPhase()).toBe('scoreboard');
+    }
   });
 });

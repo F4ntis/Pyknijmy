@@ -1,5 +1,6 @@
 import { inviteHash } from '../core/invite';
 import { KTO_SETS } from '../games/ktoTo';
+import { FORTUNA_THEMES } from '../games/fortuna';
 import type { GameId, PublicRoomState, RoomSettings } from '../core/contracts';
 import type { Session } from '../core/session';
 import { dataUrl } from '../games/common';
@@ -234,6 +235,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         return [rounds([1, 3, 5])];
       case 'literki':
         return [];
+      case 'fortuna':
+        return [group('Motyw planszy', ...FORTUNA_THEMES.map(([v, l]) => choice(l, s.fortunaTheme === v, () => set({ fortunaTheme: v })))), group('Liczba okrążeń', ...[8, 12, 15].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
       case 'prawda-falsz':
         return [rounds([10, 15, 20])];
       case 'jedno-slowo':
