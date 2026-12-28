@@ -136,7 +136,8 @@ export function startApp(root: HTMLElement): void {
 
   async function createRoom(password: string, snapshot?: RoomSnapshot): Promise<void> {
     let room: RoomHost | null = null;
-    const peer = await createHostPeer((l) => room!.accept(l), snapshot?.roomCode);
+    const peer = await createHostPeer((l) => room!.accept(l), snapshot?.roomCode, undefined, (online) =>
+      notify(online ? 'Połączono z serwerem. Nowi gracze mogą dołączać.' : 'Brak łączności z serwerem: gra trwa, ale nowi gracze nie dołączą.'));
     room = new RoomHost(peer.code, password);
     if (snapshot) room.restore(snapshot);
     room.notice = notify;

@@ -69,10 +69,20 @@ export interface HostPeer {
 }
 
 /** `wanted` = przywracamy pokój pod starym kodem; serwer może go jeszcze chwilę trzymać. */
-export function createHostPeer(accept: (link: Link) => ConnectionHandlers, wanted?: string, attempts = wanted ? 15 : 3): Promise<HostPeer> {
+export function createHostPeer(
+  accept: (link: Link) => ConnectionHandlers,
+  wanted?: string,
+  attempts = wanted ? 15 : 3,
+  /** `false` = brak serwera sygnalizacyjnego, nowi gracze nie dołączą. */
+  onSignal: (online: boolean) => void = () => {}
+): Promise<HostPeer> {
   const code = wanted ?? randomRoomCode();
   return new Promise((resolve, reject) => {
     const peer = new Peer(ROOM_PREFIX + code, peerOptions());
+    // Po pierwszym otwarciu błąd sygnalizacji nie może zniszczyć peera: zerwałby wszystkich graczy.
+    let opened = false;
+    let retry = 0;
+    let retries = 0;
     const timer = setTimeout(() => {
       peer.destroy();
       reject(new ConnectError('NETWORK'));
@@ -80,6 +90,9 @@ export function createHostPeer(accept: (link: Link) => ConnectionHandlers, wante
 
     peer.on('open', () => {
       clearTimeout(timer);
+      retries = 0;
+      if (opened) return onSignal(true);
+      opened = true;
       resolve({ code, destroy: () => peer.destroy() });
     });
     peer.on('connection', (conn) => {
@@ -95,15 +108,19 @@ export function createHostPeer(accept: (link: Link) => ConnectionHandlers, wante
     });
     // Utrata łącza z serwerem sygnalizacyjnym nie zrywa istniejących połączeń P2P.
     peer.on('disconnected', () => {
-      setTimeout(() => {
-        if (!peer.destroyed) peer.reconnect();
-      }, 1000);
+      if (peer.destroyed) return;
+      if (opened && !retries) onSignal(false);
+      clearTimeout(retry);
+      retry = window.setTimeout(() => {
+        if (!peer.destroyed && peer.disconnected) peer.reconnect();
+      }, Math.min(15_000, 1000 * 2 ** retries++));
     });
     peer.on('error', (err) => {
+      if (opened) return;
       if (err.type === 'unavailable-id' && attempts > 1) {
         clearTimeout(timer);
         peer.destroy();
-        setTimeout(() => createHostPeer(accept, wanted, attempts - 1).then(resolve, reject), wanted ? 2000 : 0);
+        setTimeout(() => createHostPeer(accept, wanted, attempts - 1, onSignal).then(resolve, reject), wanted ? 2000 : 0);
       } else if (!peer.open) {
         clearTimeout(timer);
         peer.destroy();
