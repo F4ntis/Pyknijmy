@@ -727,13 +727,6 @@ button.tf.selected { outline: 4px solid var(--primary); outline-offset: 2px; }
 @keyframes toast-in { from { opacity: 0; translate: 0 8px; } }
 .g-bj { --accent: #065f46; --primary: #065f46; }
 .g-ch { --accent: #9a3412; --primary: #9a3412; }
-.ch-board { display: grid; grid-template-columns: repeat(11, 1fr); grid-template-rows: repeat(11, 1fr); aspect-ratio: 1; width: 100%; max-width: 560px; margin: 0 auto; gap: 2px; padding: 6px; background: #fef3c7; border-radius: var(--radius); }
-.ch-cell { border-radius: 50%; background: #fff; border: 1px solid #a8a29e; }
-.ch-cell.s0 { background: #fecaca; } .ch-cell.s1 { background: #bfdbfe; } .ch-cell.s2 { background: #bbf7d0; } .ch-cell.s3 { background: #fef08a; }
-.ch-board .pawn { z-index: 1; min-width: 0; min-height: 0; width: 100%; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid #fff; color: #fff; font-size: .7rem; line-height: 1; box-shadow: 0 1px 3px rgb(0 0 0 / .5); }
-.ch-board .pawn:disabled { opacity: 1; }
-.pawn.p0 { background: #b91c1c; } .pawn.p1 { background: #1d4ed8; } .pawn.p2 { background: #15803d; } .pawn.p3 { background: #a16207; }
-.ch-board .pawn.on { outline: 3px solid #0f172a; cursor: pointer; }
 .g-zr { --accent: #be123c; --primary: #be123c; }
 .zhand { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .zcard { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 58px; height: 84px; padding: 2px; border-radius: 10px; border: 4px solid #fff; color: #fff; font-size: 1.2rem; text-shadow: 0 1px 2px rgb(0 0 0 / .5); box-shadow: 0 2px 6px rgb(0 0 0 / .3); }
@@ -751,18 +744,8 @@ button.lit sub { position: absolute; right: 1px; bottom: 0; font-size: .5rem; li
 .rack button.lit.tile { width: 44px; height: 48px; font-size: 1.3rem; }
 .rack button.lit.tile:disabled { opacity: .25; }
 .g-fo { --accent: #166534; --primary: #166534; }
-.mono-board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 640px; aspect-ratio: 1; margin: 0 auto; }
-button.mono { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; min-height: 0; padding: 0; border-radius: 4px; overflow: hidden; font-size: clamp(.45rem, 1.9vw, .65rem); line-height: 1.1; box-shadow: none; }
-button.mono i { width: 100%; height: 9px; font-style: normal; font-size: 7px; line-height: 9px; color: #fff; }
-button.mono span { overflow-wrap: anywhere; }
-button.mono b { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; min-height: 11px; }
-button.mono.owned { border-width: 3px; }
-button.mono.shown { outline: 3px solid var(--primary); }
-.mono-board u, u.token { display: inline-block; width: 11px; height: 11px; border-radius: 50%; color: #fff; font-size: 8px; line-height: 11px; text-align: center; text-decoration: none; }
 u.token { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
-.mono-mid { grid-area: 2 / 2 / 9 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
 u.t0 { background: #b91c1c; } u.t1 { background: #1d4ed8; } u.t2 { background: #15803d; } u.t3 { background: #a16207; } u.t4 { background: #7e22ce; } u.t5 { background: #be185d; } u.t6 { background: #0f766e; } u.t7 { background: #334155; }
-button.mono.t0 { border-color: #b91c1c; } button.mono.t1 { border-color: #1d4ed8; } button.mono.t2 { border-color: #15803d; } button.mono.t3 { border-color: #a16207; } button.mono.t4 { border-color: #7e22ce; } button.mono.t5 { border-color: #be185d; } button.mono.t6 { border-color: #0f766e; } button.mono.t7 { border-color: #334155; }
 .g-ko { --accent: #166534; --primary: #166534; }
 .pitch { width: 100%; max-width: 720px; height: auto; margin: 0 auto; display: block; border-radius: 10px; touch-action: none; }
 .controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; user-select: none; -webkit-user-select: none; }
@@ -770,4 +753,4 @@ button.mono.t0 { border-color: #b91c1c; } button.mono.t1 { border-color: #1d4ed8
 .knob { width: 56px; height: 56px; border-radius: 50%; background: var(--primary); pointer-events: none; }
 button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem; touch-action: none; }
 /* Plansze mieszczą się w wysokości okna na laptopie. */
-@media (min-width: 900px) { .lit-board { max-width: min(600px, 68vh); } .mono-board { max-width: min(640px, 76vh); } .ch-board { max-width: min(560px, 68vh); } }
+@media (min-width: 900px) { .lit-board { max-width: min(600px, 68vh); } }

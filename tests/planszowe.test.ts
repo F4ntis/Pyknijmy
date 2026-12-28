@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { canMove, Chinczyk } from '../src/games/chinczyk';
+import { canMove, Chinczyk, hops } from '../src/games/chinczyk';
 import { deck, Zrzutka } from '../src/games/zrzutka';
 import { judge, Literki } from '../src/games/literki';
-import { Fortuna } from '../src/games/fortuna';
+import { Fortuna, walk } from '../src/games/fortuna';
 import { Kopanka } from '../src/games/kopanka';
 import { step } from '../src/games/kopankaEngine';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
@@ -185,5 +185,14 @@ describe('Prawda czy fałsz — piszecie sami', () => {
       g.onTimerEnd(); // autor nic nie napisał
     }
     expect(g.getPhase()).toBe('scoreboard');
+  });
+});
+
+describe('Pionki na planszy', () => {
+  it('idą pole po polu, a zbicie i karta to jeden skok', () => {
+    expect(hops(0, 2, 5, 0)).toHaveLength(3);
+    expect(hops(0, 7, -1, 0)).toHaveLength(1);
+    expect(walk(30, 3, 5)).toEqual([31, 0, 1, 2, 3]);
+    expect(walk(10, 8, 5)).toEqual([8]);
   });
 });

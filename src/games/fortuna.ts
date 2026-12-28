@@ -1,4 +1,5 @@
 import type { RoomSettings } from '../core/contracts';
+import { dice, movePawn, type Spot } from '../ui/board';
 import { chip, h, keyed } from '../ui/dom';
 import { BasePlugin, playerOf, type GameDef, type GameView } from './common';
 
@@ -68,6 +69,7 @@ interface Pub {
   turn: string;
   step: 'roll' | 'buy';
   dice: [number, number] | null;
+  rolls: number;
   owners: Record<number, string>;
   houses: Record<number, number>;
   log: string[];
@@ -84,6 +86,7 @@ export class Fortuna extends BasePlugin<Pub, null> {
   private step: Pub['step'] = 'roll';
   private dice: [number, number] | null = null;
   private doubles = 0;
+  private rolls = 0;
   private owners = new Map<number, string>();
   private houses = new Map<number, number>();
   private log: string[] = [];
@@ -194,6 +197,7 @@ export class Fortuna extends BasePlugin<Pub, null> {
   private roll(): void {
     const s = this.cur;
     this.dice = [this.die(), this.die()];
+    this.rolls++;
     const [a, b] = this.dice;
     const double = a === b;
     if (s.jail) {
@@ -304,6 +308,7 @@ export class Fortuna extends BasePlugin<Pub, null> {
       turn: this.cur.id,
       step: this.step,
       dice: this.dice,
+      rolls: this.rolls,
       owners: Object.fromEntries(this.owners),
       houses: Object.fromEntries(this.houses),
       log: this.log,
@@ -336,55 +341,112 @@ const CARDS: { run(g: Fortuna, s: Seat): void }[] = (
   }
 }));
 
-/** Pola po obwodzie planszy 9×9, od prawego dolnego rogu. */
-function place(i: number): string {
-  const [x, y] = i <= 8 ? [9 - i, 9] : i <= 16 ? [1, 17 - i] : i <= 24 ? [i - 15, 1] : [9, i - 23];
-  return `grid-column:${x};grid-row:${y}`;
+/** Pola po obwodzie planszy 9×9, od prawego dolnego rogu (współrzędne od 0). */
+function xy(i: number): Spot {
+  const [x, y] = i <= 8 ? [8 - i, 8] : i <= 16 ? [0, 16 - i] : i <= 24 ? [i - 16, 0] : [8, i - 24];
+  return [x, y];
+}
+const ICONS: Record<Theme, string[]> = { slask: ['🚉', '✈️', '⚓', '🚆'], kosmos: ['🚀', '🛗', '🛸', '🛰️'], net: ['📡', '🔌', '📶', '🛰️'] };
+const CORNERS: Record<number, string> = { 0: '🏁', [JAIL]: '🚔', 16: '🅿️', [GO_JAIL]: '👮' };
+
+/** Pola do przeskoczenia: po rzucie pionek idzie po planszy, karta i areszt przenoszą od razu. */
+export function walk(from: number, to: number, sum: number): number[] {
+  return (from + sum) % 32 === to ? Array.from({ length: sum }, (_, k) => (from + k + 1) % 32) : [to];
 }
 
 function view(): GameView {
-  const el = h('div', { class: 'stack' });
+  const cells = h('div', { class: 'mono-board' });
+  const mid = h('div', { class: 'mono-mid' });
+  const title = h('div', { class: 'mono-title' });
+  const cubes = dice(2);
+  const deed = h('div', { class: 'deed' });
+  mid.append(title, cubes.el, deed);
+  const layer = h('div', { class: 'pawns', style: '--pad:6px', 'aria-hidden': 'true' });
+  const turn = h('div', { class: 'turn', role: 'status' });
+  const actions = h('div', { class: 'stack' });
+  const list = h('ul', { class: 'money' });
+  const el = h('div', { class: 'table-game' }, h('div', { class: 'board-wrap mono-wrap' }, cells, layer), h('div', { class: 'side-panel' }, turn, actions, list));
+  const pawns = new Map<string, { el: HTMLElement; pos: number }>();
   let info: number | null = null;
+  let rolls: number | null = null;
   return {
     el,
     update(ctx) {
       const pub = ctx.state.gamePublic as Pub;
-      const render = () =>
-        keyed(el, [pub, info, ctx.state.players.map((p) => p.nick)], () => {
-          const mine = pub.turn === ctx.me;
-          const me = pub.seats.find((s) => s.id === ctx.me);
-          const num = (id: string) => pub.seats.findIndex((s) => s.id === id);
-          const here = pub.seats.find((s) => s.id === pub.turn)!;
-          const shown = info ?? here.pos;
+      const nicks = ctx.state.players.map((p) => p.nick);
+      const num = (id: string) => pub.seats.findIndex((s) => s.id === id);
+      const mine = pub.turn === ctx.me;
+      const me = pub.seats.find((s) => s.id === ctx.me);
+      const here = pub.seats.find((s) => s.id === pub.turn)!;
+      const theme = THEMES[pub.theme];
+      const rolled = rolls !== null && rolls !== pub.rolls;
+      if (rolled) info = null;
+      rolls = pub.rolls;
+
+      const render = () => {
+        const shown = info ?? here.pos;
+        keyed(cells, [pub.theme, pub.owners, pub.houses, shown], () => [
+          ...Array.from({ length: 32 }, (_, i) => {
+            const g = groupOf(i);
+            const own = pub.owners[i];
+            const [x, y] = xy(i);
+            const icon = STATIONS.includes(i) ? ICONS[pub.theme][STATIONS.indexOf(i)] : CHANCE.includes(i) ? '❓' : CORNERS[i];
+            const name = squareName(pub.theme, i);
+            return h('button', { type: 'button', class: `mono${own ? ` owned t${num(own)}` : ''}${CORNERS[i] ? ' corner' : ''}${CHANCE.includes(i) ? ' luck' : ''}${shown === i ? ' shown' : ''}`, style: `grid-column:${x + 1};grid-row:${y + 1}`, 'aria-label': name, onClick: () => { info = i; render(); } },
+              g >= 0 ? h('i', { style: `background:${GROUP_COLORS[g]}` }, '🏠'.repeat(pub.houses[i] ?? 0)) : null,
+              icon ? h('em', {}, icon) : null,
+              g >= 0 ? [h('span', { class: 'full' }, name), h('span', { class: 'short' }, name.slice(0, 5))] : null,
+              priceOf(i) ? h('span', { class: 'price' }, String(priceOf(i))) : null);
+          }),
+          mid
+        ]);
+        keyed(deed, [pub.theme, shown, pub.owners, pub.houses, nicks], () => {
+          const g = groupOf(shown);
+          const price = priceOf(shown);
           const owner = pub.owners[shown];
+          const base = price / 10;
           return [
-            h('div', { class: 'mono-board' },
-              Array.from({ length: 32 }, (_, i) => {
-                const g = groupOf(i);
-                const own = pub.owners[i];
-                return h('button', { type: 'button', class: `mono${own ? ` owned t${num(own)}` : ''}${shown === i ? ' shown' : ''}`, style: place(i), 'aria-label': squareName(pub.theme, i), onClick: () => { info = i; render(); } },
-                  g >= 0 ? h('i', { style: `background:${GROUP_COLORS[g]}` }, '▪'.repeat(pub.houses[i] ?? 0)) : null,
-                  h('span', {}, STATIONS.includes(i) ? '🚉' : CHANCE.includes(i) ? '❓' : squareName(pub.theme, i).slice(0, 7)),
-                  h('b', {}, pub.seats.map((s, n) => (!s.out && s.pos === i ? h('u', { class: `t${n}` }, String(n + 1)) : null))));
-              }),
-              h('div', { class: 'mono-mid' },
-                h('small', {}, `Okrążenie ${pub.lap}/${pub.laps}`),
-                h('div', { class: 'big' }, pub.dice ? `🎲 ${pub.dice[0]} + ${pub.dice[1]}` : '🎲'),
-                h('strong', {}, squareName(pub.theme, shown)),
-                priceOf(shown) ? h('small', {}, `Cena ${priceOf(shown)}${owner ? ` · właściciel: gracz ${num(owner) + 1}` : ' · wolne'}`) : null)),
-            h('p', { class: 'center muted', role: 'status' }, pub.log.join(' ')),
-            h('div', { class: 'center' }, mine ? h('strong', {}, 'Twój ruch!') : h('span', {}, 'Ruch: ', chip(playerOf(ctx.state, pub.turn)))),
-            mine && h('div', { class: 'wrap middle' }, pub.step === 'buy'
-              ? [h('button', { type: 'button', class: 'primary', onClick: () => ctx.action('buy') }, `Kupuję za ${priceOf(here.pos)}`),
-                  h('button', { type: 'button', onClick: () => ctx.action('skip') }, 'Rezygnuję')]
-              : [h('button', { type: 'button', class: 'primary', onClick: () => { info = null; ctx.action('roll'); } }, '🎲 Rzuć kośćmi'),
-                  me?.jail ? h('button', { type: 'button', disabled: me.cash < FINE, onClick: () => ctx.action('pay') }, `Zapłać ${FINE} i wyjdź`) : null,
-                  ...pub.buildable.map((i) => h('button', { type: 'button', class: 'small', onClick: () => ctx.action('build', { i }) }, `🏠 ${squareName(pub.theme, i)} (${houseCost(i)})`))]),
-            h('ul', { class: 'list' }, pub.seats.map((s, n) => h('li', {}, h('u', { class: `token t${n}` }, String(n + 1)), ' ', chip(playerOf(ctx.state, s.id)),
-              s.out ? ' — bankrut' : ` ${s.cash}${s.jail ? ' · w areszcie' : ''} · pól: ${Object.values(pub.owners).filter((o) => o === s.id).length}`)))
+            h('header', { style: `background:${g >= 0 ? GROUP_COLORS[g] : '#443a33'}` }, squareName(pub.theme, shown)),
+            price ? h('p', {}, `Cena ${price}`) : h('p', {}, CHANCE.includes(shown) ? 'Karta losu' : shown === 0 ? `Przejście: +${PASS}` : ''),
+            price ? h('p', {}, STATIONS.includes(shown) ? 'Czynsz 25–200' : `Czynsz ${base}, z domem od ${base * 5}`) : null,
+            price ? h('p', {}, owner ? `Właściciel: gracz ${num(owner) + 1}` : 'Wolne') : null
           ];
         });
+      };
+      title.textContent = `${theme.label}, okrążenie ${pub.lap}/${pub.laps}`;
+      mid.className = `mono-mid ${pub.theme}`;
       render();
+      cubes.show(pub.dice ?? [null, null], pub.rolls);
+
+      pub.seats.forEach((s, n) => {
+        let p = pawns.get(s.id);
+        if (!p) {
+          p = { el: h('b', { class: `mono-pawn t${n}` }, String(n + 1)), pos: s.pos };
+          pawns.set(s.id, p);
+          layer.append(p.el);
+        }
+        // Przesunięcie w obrębie pola, żeby pionki się nie zasłaniały.
+        const place = (i: number): Spot => { const [x, y] = xy(i); return [x + ((n % 4) - 1.5) * 0.2, y + (n < 4 ? 0.1 : -0.25)]; };
+        const sum = rolled && pub.dice ? pub.dice[0] + pub.dice[1] : 0;
+        movePawn(p.el, 9, place(s.pos), p.pos === s.pos ? [] : walk(p.pos, s.pos, sum).map(place));
+        p.pos = s.pos;
+        p.el.hidden = s.out;
+        p.el.classList.toggle('now', s.id === pub.turn);
+      });
+
+      keyed(turn, [pub.turn, pub.log, nicks], () => [
+        h('div', {}, mine ? h('strong', {}, 'Twój ruch!') : h('span', {}, 'Ruch: ', chip(playerOf(ctx.state, pub.turn)))),
+        h('small', {}, pub.log.slice(-2).join(' '))
+      ]);
+      turn.classList.toggle('mine', mine);
+      keyed(actions, [mine, pub.step, here, pub.buildable], () => mine ? [h('div', { class: 'wrap middle' }, pub.step === 'buy'
+        ? [h('button', { type: 'button', class: 'primary', onClick: () => ctx.action('buy') }, `Kupuję za ${priceOf(here.pos)}`),
+            h('button', { type: 'button', onClick: () => ctx.action('skip') }, 'Rezygnuję')]
+        : [h('button', { type: 'button', class: 'primary', onClick: () => ctx.action('roll') }, 'Rzuć kośćmi'),
+            me?.jail ? h('button', { type: 'button', disabled: me.cash < FINE, onClick: () => ctx.action('pay') }, `Zapłać ${FINE} i wyjdź`) : null,
+            ...pub.buildable.map((i) => h('button', { type: 'button', class: 'small', onClick: () => ctx.action('build', { i }) }, `🏠 ${squareName(pub.theme, i)} (${houseCost(i)})`))])] : []);
+      keyed(list, [pub.seats, pub.owners, nicks], () => pub.seats.map((s, n) => h('li', { class: `t${n}${s.out ? ' out' : ''}` }, h('u', { class: 'token' }, String(n + 1)), chip(playerOf(ctx.state, s.id)),
+        h('small', {}, s.out ? 'bankrut' : `${s.jail ? 'areszt, ' : ''}pól: ${Object.values(pub.owners).filter((o) => o === s.id).length}`), h('b', {}, `${s.cash} zł`))));
     }
   };
 }

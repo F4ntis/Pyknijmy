@@ -1,3 +1,4 @@
+import { dice, movePawn } from '../ui/board';
 import { chip, h, keyed } from '../ui/dom';
 import { BasePlugin, playerOf, type GameDef, type GameView } from './common';
 
@@ -21,6 +22,9 @@ interface Pub {
   seats: { id: string; seat: number; pawns: number[] }[];
   turn: string;
   die: number | null;
+  /** Ostatni wynik i numer rzutu — żeby kostka była widoczna także, gdy ruch od razu przechodzi dalej. */
+  last: number | null;
+  rolls: number;
   movable: number[];
   log: string;
 }
@@ -31,6 +35,8 @@ export class Chinczyk extends BasePlugin<Pub, null> {
   private turnNo = 0;
   private die: number | null = null;
   private tries = 0;
+  private last: number | null = null;
+  private rolls = 0;
   private log = '';
   private roll: () => number;
 
@@ -71,6 +77,8 @@ export class Chinczyk extends BasePlugin<Pub, null> {
 
   private doRoll(): void {
     this.die = this.roll();
+    this.last = this.die;
+    this.rolls++;
     this.tries--;
     this.log = `${COLORS[this.cur.seat]} wyrzucono ${this.die}`;
     if (this.movable().length) return this.wait();
@@ -134,7 +142,7 @@ export class Chinczyk extends BasePlugin<Pub, null> {
   }
 
   getPublicView(): Pub {
-    return { stage: this.phase as Pub['stage'], seats: this.seats, turn: this.cur.id, die: this.die, movable: this.movable(), log: this.log };
+    return { stage: this.phase as Pub['stage'], seats: this.seats, turn: this.cur.id, die: this.die, last: this.last, rolls: this.rolls, movable: this.movable(), log: this.log };
   }
 
   getPrivateView(): null {
@@ -160,33 +168,60 @@ const BASES: XY[] = [[0, 0], [9, 0], [9, 9], [0, 9]];
 const spot = (seat: number, pos: number, i: number): XY =>
   pos < 0 ? [BASES[seat][0] + (i % 2), BASES[seat][1] + (i >> 1)] : pos >= HOME ? HOMES[seat][pos - HOME] : TRACK[square(seat, pos)];
 
+/** Kolejne pola, przez które pionek przeskakuje (bicie i wyjście z bazy to jeden skok). */
+export function hops(seat: number, from: number, to: number, i: number): XY[] {
+  if (from < 0 || to <= from) return [spot(seat, to, i)];
+  return Array.from({ length: to - from }, (_, k) => spot(seat, from + k + 1, i));
+}
+
 function view(): GameView {
-  const el = h('div', { class: 'stack' });
+  const at = ([x, y]: XY) => `grid-column:${x + 1};grid-row:${y + 1}`;
+  const cell = (xy: XY, cls: string, text = '') => h('i', { class: `ch-cell ${cls}`, style: at(xy) }, text);
+  const layer = h('div', { class: 'pawns' });
+  const board = h('div', { class: 'board-wrap ch-wrap' },
+    h('div', { class: 'ch-board', 'aria-hidden': 'true' },
+      [0, 1, 2, 3].map((s) => h('i', { class: `ch-base s${s}` })),
+      h('i', { class: 'ch-center' }),
+      TRACK.map((xy, n) => cell(xy, n % 10 === 0 ? `s${n / 10}` : '', n % 10 === 0 ? '➤' : '')),
+      HOMES.flatMap((row, s) => row.map((xy) => cell(xy, `s${s}`))),
+      BASES.flatMap((_, s) => [0, 1, 2, 3].map((i) => cell(spot(s, -1, i), 'base')))),
+    layer);
+  const cube = dice(1);
+  const turn = h('div', { class: 'turn', role: 'status' });
+  const actions = h('div', { class: 'stack' });
+  const list = h('ul', { class: 'list' });
+  const el = h('div', { class: 'table-game' }, board, h('div', { class: 'side-panel' }, turn, cube.el, actions, list));
+  const pawns = new Map<string, { el: HTMLButtonElement; pos: number }>();
   return {
     el,
     update(ctx) {
       const pub = ctx.state.gamePublic as Pub;
-      keyed(el, [pub, ctx.state.players.map((p) => p.nick)], () => {
-        const mine = pub.turn === ctx.me;
-        const at = ([x, y]: XY) => `grid-column:${x + 1};grid-row:${y + 1}`;
-        const cell = (xy: XY, cls: string) => h('i', { class: `ch-cell ${cls}`, style: at(xy) });
-        return [
-          h('div', { class: 'ch-board' },
-            TRACK.map((xy, n) => cell(xy, n % 10 === 0 ? `s${n / 10}` : '')),
-            HOMES.flatMap((row, s) => row.map((xy) => cell(xy, `s${s}`))),
-            BASES.flatMap((_, s) => [0, 1, 2, 3].map((i) => cell(spot(s, -1, i), `s${s}`))),
-            pub.seats.flatMap((s) => s.pawns.map((pos, i) => {
-              const on = mine && s.id === ctx.me && pub.movable.includes(i);
-              return h('button', { type: 'button', class: `pawn p${s.seat}${on ? ' on' : ''}`, style: at(spot(s.seat, pos, i)), disabled: !on, 'aria-label': `Pionek ${i + 1}`, onClick: () => ctx.action('move', { pawn: i }) }, String(i + 1));
-            }))),
-          h('p', { class: 'center', role: 'status' }, pub.log || 'Szóstka wyprowadza pionek z bazy.'),
-          h('div', { class: 'center' }, 'Ruch: ', chip(playerOf(ctx.state, pub.turn))),
-          mine && pub.die === null
-            ? h('button', { type: 'button', class: 'primary', onClick: () => ctx.action('roll') }, '🎲 Rzuć kostką')
-            : pub.die !== null ? h('p', { class: 'big center' }, `🎲 ${pub.die}`) : null,
-          h('ul', { class: 'list' }, pub.seats.map((s) => h('li', {}, `${COLORS[s.seat]} `, chip(playerOf(ctx.state, s.id)), ` w domku: ${s.pawns.filter((x) => x >= HOME).length}/4`)))
-        ];
+      const mine = pub.turn === ctx.me;
+      for (const s of pub.seats) s.pawns.forEach((pos, i) => {
+        let p = pawns.get(`${s.seat}-${i}`);
+        if (!p) {
+          p = { el: h('button', { type: 'button', class: `pawn p${s.seat}`, 'aria-label': `Pionek ${i + 1}`, onClick: () => ctx.action('move', { pawn: i }) }, String(i + 1)), pos };
+          pawns.set(`${s.seat}-${i}`, p);
+          layer.append(p.el);
+        }
+        movePawn(p.el, 11, spot(s.seat, pos, i), p.pos === pos ? [] : hops(s.seat, p.pos, pos, i));
+        p.pos = pos;
+        const on = mine && s.id === ctx.me && pub.movable.includes(i);
+        p.el.classList.toggle('on', on);
+        p.el.disabled = !on;
       });
+      cube.show([pub.last], pub.rolls);
+      keyed(turn, [pub.turn, pub.log, ctx.state.players.map((p) => p.nick)], () => [
+        h('div', {}, mine ? h('strong', {}, 'Twój ruch!') : h('span', {}, 'Ruch: ', chip(playerOf(ctx.state, pub.turn)))),
+        h('small', {}, pub.log || 'Szóstka wyprowadza pionek z bazy.')
+      ]);
+      turn.classList.toggle('mine', mine);
+      keyed(actions, [mine, pub.die, pub.movable.length], () => [
+        mine && pub.die === null
+          ? h('button', { type: 'button', class: 'primary', onClick: () => ctx.action('roll') }, 'Rzuć kostką')
+          : mine && pub.movable.length ? h('p', { class: 'center' }, 'Wybierz podświetlony pionek.') : null
+      ]);
+      keyed(list, [pub.seats, ctx.state.players.map((p) => p.nick)], () => pub.seats.map((s) => h('li', {}, `${COLORS[s.seat]} `, chip(playerOf(ctx.state, s.id)), ` w domku: ${s.pawns.filter((x) => x >= HOME).length}/4`)));
     }
   };
 }
