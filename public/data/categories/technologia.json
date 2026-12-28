@@ -1,0 +1,106 @@
+{
+ "id": "technologia",
+ "name": "Technologia i internet",
+ "words": [
+  {
+   "word": "Smartfon",
+   "pair": "Tablet"
+  },
+  {
+   "word": "Laptop",
+   "pair": "Komputer"
+  },
+  {
+   "word": "Klawiatura",
+   "pair": "Mysz"
+  },
+  {
+   "word": "Słuchawki",
+   "pair": "Głośnik"
+  },
+  {
+   "word": "Wi-Fi",
+   "pair": "Bluetooth"
+  },
+  {
+   "word": "Hasło",
+   "pair": "PIN"
+  },
+  {
+   "word": "Selfie",
+   "pair": "Zdjęcie"
+  },
+  {
+   "word": "Ładowarka",
+   "pair": "Powerbank"
+  },
+  {
+   "word": "Drukarka",
+   "pair": "Skaner"
+  },
+  {
+   "word": "Konsola",
+   "pair": "Pad"
+  },
+  {
+   "word": "YouTube",
+   "pair": "Twitch"
+  },
+  {
+   "word": "TikTok",
+   "pair": "Instagram"
+  },
+  {
+   "word": "Discord",
+   "pair": "Skype"
+  },
+  {
+   "word": "Mail",
+   "pair": "SMS"
+  },
+  {
+   "word": "Emotka",
+   "pair": "Naklejka"
+  },
+  {
+   "word": "Hejter",
+   "pair": "Troll"
+  },
+  {
+   "word": "Influencer",
+   "pair": "Streamer"
+  },
+  {
+   "word": "Aktualizacja",
+   "pair": "Instalacja"
+  },
+  {
+   "word": "Wirus",
+   "pair": "Antywirus"
+  },
+  {
+   "word": "Chmura",
+   "pair": "Pendrive"
+  },
+  {
+   "word": "Dron",
+   "pair": "Kamerka"
+  },
+  {
+   "word": "Smartwatch",
+   "pair": "Opaska sportowa"
+  },
+  {
+   "word": "Gogle VR",
+   "pair": "Okulary 3D"
+  },
+  {
+   "word": "Czatbot",
+   "pair": "Asystent głosowy"
+  },
+  {
+   "word": "Kod QR",
+   "pair": "Kod kreskowy"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "napoje_i_slodycze",
+ "name": "Napoje i słodycze",
+ "words": [
+  {
+   "word": "Herbata",
+   "pair": "Kawa"
+  },
+  {
+   "word": "Kakao",
+   "pair": "Gorąca czekolada"
+  },
+  {
+   "word": "Lemoniada",
+   "pair": "Oranżada"
+  },
+  {
+   "word": "Kompot",
+   "pair": "Sok"
+  },
+  {
+   "word": "Cola",
+   "pair": "Pepsi"
+  },
+  {
+   "word": "Mleko",
+   "pair": "Kefir"
+  },
+  {
+   "word": "Koktajl",
+   "pair": "Smoothie"
+  },
+  {
+   "word": "Czekolada",
+   "pair": "Baton"
+  },
+  {
+   "word": "Żelki",
+   "pair": "Pianki"
+  },
+  {
+   "word": "Lizak",
+   "pair": "Cukierek"
+  },
+  {
+   "word": "Guma do żucia",
+   "pair": "Mamba"
+  },
+  {
+   "word": "Lody",
+   "pair": "Sorbet"
+  },
+  {
+   "word": "Pączek",
+   "pair": "Donut"
+  },
+  {
+   "word": "Gofr",
+   "pair": "Naleśnik"
+  },
+  {
+   "word": "Sernik",
+   "pair": "Szarlotka"
+  },
+  {
+   "word": "Makowiec",
+   "pair": "Piernik"
+  },
+  {
+   "word": "Krówka",
+   "pair": "Toffi"
+  },
+  {
+   "word": "Chałwa",
+   "pair": "Marcepan"
+  },
+  {
+   "word": "Delicje",
+   "pair": "Pierniczki"
+  },
+  {
+   "word": "Ptasie mleczko",
+   "pair": "Pianka"
+  },
+  {
+   "word": "Wata cukrowa",
+   "pair": "Popcorn"
+  },
+  {
+   "word": "Kisiel",
+   "pair": "Budyń"
+  },
+  {
+   "word": "Galaretka",
+   "pair": "Dżem"
+  },
+  {
+   "word": "Miód",
+   "pair": "Syrop"
+  },
+  {
+   "word": "Energetyk",
+   "pair": "Izotonik"
+  }
+ ]
+}

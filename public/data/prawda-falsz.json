@@ -275,6 +275,156 @@
    "t": false,
    "e": "Kółek na fladze olimpijskiej jest pięć.",
    "w": "Flaga olimpijska"
+  },
+  {
+   "s": "Wenus jest najgorętszą planetą Układu Słonecznego.",
+   "t": true,
+   "e": "Gęsta atmosfera zatrzymuje ciepło, więc jest gorętsza od Merkurego.",
+   "w": "Wenus"
+  },
+  {
+   "s": "Na Marsie zachody słońca mają niebieskawy odcień.",
+   "t": true,
+   "e": "Drobny pył rozprasza światło inaczej niż ziemskie powietrze.",
+   "w": "Mars"
+  },
+  {
+   "s": "Słońce jest planetą.",
+   "t": false,
+   "e": "Słońce to gwiazda.",
+   "w": "Słońce"
+  },
+  {
+   "s": "Saturn jest jedyną planetą z pierścieniami.",
+   "t": false,
+   "e": "Pierścienie mają też Jowisz, Uran i Neptun.",
+   "w": "Pierścień planetarny"
+  },
+  {
+   "s": "Doba na Wenus trwa dłużej niż jej rok.",
+   "t": true,
+   "e": "Obrót wokół osi zajmuje ok. 243 dni, a obieg Słońca ok. 225.",
+   "w": "Wenus"
+  },
+  {
+   "s": "Banany z botanicznego punktu widzenia są jagodami.",
+   "t": true,
+   "e": "Truskawka za to jagodą nie jest.",
+   "w": "Banan"
+  },
+  {
+   "s": "Truskawka botanicznie jest jagodą.",
+   "t": false,
+   "e": "To owoc rzekomy.",
+   "w": "Truskawka"
+  },
+  {
+   "s": "Rekiny mają szkielet z chrząstki.",
+   "t": true,
+   "e": "Nie mają prawdziwych kości.",
+   "w": "Rekiny"
+  },
+  {
+   "s": "Delfiny oddychają skrzelami.",
+   "t": false,
+   "e": "To ssaki, oddychają płucami.",
+   "w": "Delfiny"
+  },
+  {
+   "s": "Miś polarny ma pod białym futrem czarną skórę.",
+   "t": true,
+   "e": "Skóra jest ciemna.",
+   "w": "Niedźwiedź polarny"
+  },
+  {
+   "s": "Pioruny nigdy nie uderzają dwa razy w to samo miejsce.",
+   "t": false,
+   "e": "Wysokie budynki są trafiane wielokrotnie.",
+   "w": "Piorun"
+  },
+  {
+   "s": "Lód unosi się na wodzie, bo ma mniejszą gęstość.",
+   "t": true,
+   "e": "Woda rozszerza się przy zamarzaniu.",
+   "w": "Lód"
+  },
+  {
+   "s": "Dźwięk rozchodzi się w próżni.",
+   "t": false,
+   "e": "Potrzebuje ośrodka, np. powietrza lub wody.",
+   "w": "Dźwięk"
+  },
+  {
+   "s": "Kleopatra żyła bliżej czasów lądowania na Księżycu niż budowy Wielkiej Piramidy.",
+   "t": true,
+   "e": "Piramida powstała ok. 2500 lat p.n.e., a Kleopatra żyła w I w. p.n.e.",
+   "w": "Kleopatra"
+  },
+  {
+   "s": "Uniwersytet Jagielloński założono w XIV wieku.",
+   "t": true,
+   "e": "W 1364 roku.",
+   "w": "Uniwersytet Jagielloński"
+  },
+  {
+   "s": "Rysy są najwyższym szczytem Polski.",
+   "t": true,
+   "e": "Polski wierzchołek ma ok. 2499 m.",
+   "w": "Rysy"
+  },
+  {
+   "s": "Wisła wpada do Morza Czarnego.",
+   "t": false,
+   "e": "Uchodzi do Bałtyku.",
+   "w": "Wisła"
+  },
+  {
+   "s": "Australia ma stolicę w Sydney.",
+   "t": false,
+   "e": "Stolicą jest Canberra.",
+   "w": "Canberra"
+  },
+  {
+   "s": "Islandia leży na granicy dwóch płyt tektonicznych.",
+   "t": true,
+   "e": "Rozsuwają się tam płyty północnoamerykańska i eurazjatycka.",
+   "w": "Islandia"
+  },
+  {
+   "s": "Pierwsza gra Tetris powstała w Japonii.",
+   "t": false,
+   "e": "Stworzył ją Aleksiej Pażytnow w ZSRR.",
+   "w": "Tetris"
+  },
+  {
+   "s": "Minecraft stworzył Markus Persson.",
+   "t": true,
+   "e": "Znany jako Notch.",
+   "w": "Minecraft"
+  },
+  {
+   "s": "Mario pierwotnie nazywał się Jumpman.",
+   "t": true,
+   "e": "Pojawił się w grze Donkey Kong.",
+   "w": "Mario"
+  },
+  {
+   "s": "Miód nie psuje się łatwo nawet przez wiele lat.",
+   "t": true,
+   "e": "Ma bardzo mało wody i kwaśny odczyn.",
+   "w": "Miód"
+  },
+  {
+   "s": "Marchew od zawsze była pomarańczowa.",
+   "t": false,
+   "e": "Dawne odmiany były m.in. fioletowe i żółte.",
+   "w": "Marchew"
+  },
+  {
+   "s": "Kichając, można mieć serce zatrzymane na dłużej.",
+   "t": false,
+   "e": "Serce nie zatrzymuje się przy kichnięciu.",
+   "w": "Kichanie"
   }
  ]
 }

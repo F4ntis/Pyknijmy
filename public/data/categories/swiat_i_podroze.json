@@ -1,0 +1,106 @@
+{
+ "id": "swiat_i_podroze",
+ "name": "Świat i podróże",
+ "words": [
+  {
+   "word": "Paryż",
+   "pair": "Londyn"
+  },
+  {
+   "word": "Rzym",
+   "pair": "Ateny"
+  },
+  {
+   "word": "Egipt",
+   "pair": "Meksyk"
+  },
+  {
+   "word": "Japonia",
+   "pair": "Chiny"
+  },
+  {
+   "word": "Australia",
+   "pair": "Nowa Zelandia"
+  },
+  {
+   "word": "Alaska",
+   "pair": "Syberia"
+  },
+  {
+   "word": "Sahara",
+   "pair": "Gobi"
+  },
+  {
+   "word": "Amazonka",
+   "pair": "Nil"
+  },
+  {
+   "word": "Everest",
+   "pair": "Kilimandżaro"
+  },
+  {
+   "word": "Wieża Eiffla",
+   "pair": "Big Ben"
+  },
+  {
+   "word": "Statua Wolności",
+   "pair": "Pomnik Chrystusa"
+  },
+  {
+   "word": "Piramidy",
+   "pair": "Sfinks"
+  },
+  {
+   "word": "Hawaje",
+   "pair": "Malediwy"
+  },
+  {
+   "word": "Wenecja",
+   "pair": "Amsterdam"
+  },
+  {
+   "word": "Grenlandia",
+   "pair": "Islandia"
+  },
+  {
+   "word": "Walizka",
+   "pair": "Plecak"
+  },
+  {
+   "word": "Paszport",
+   "pair": "Dowód osobisty"
+  },
+  {
+   "word": "Samolot",
+   "pair": "Helikopter"
+  },
+  {
+   "word": "Prom",
+   "pair": "Statek"
+  },
+  {
+   "word": "Hotel",
+   "pair": "Hostel"
+  },
+  {
+   "word": "Kemping",
+   "pair": "Glamping"
+  },
+  {
+   "word": "Pamiątka",
+   "pair": "Magnes na lodówkę"
+  },
+  {
+   "word": "Przewodnik",
+   "pair": "Mapa"
+  },
+  {
+   "word": "Lotnisko",
+   "pair": "Dworzec"
+  },
+  {
+   "word": "Plaża",
+   "pair": "Basen"
+  }
+ ]
+}

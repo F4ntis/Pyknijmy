@@ -95,6 +95,36 @@
       "id": "postacie_historyczne",
       "name": "Postacie historyczne",
       "file": "categories/postacie_historyczne.json"
+    },
+    {
+      "id": "kosmos_i_nauka",
+      "name": "Kosmos i nauka",
+      "file": "categories/kosmos_i_nauka.json"
+    },
+    {
+      "id": "napoje_i_slodycze",
+      "name": "Napoje i słodycze",
+      "file": "categories/napoje_i_slodycze.json"
+    },
+    {
+      "id": "swiat_i_podroze",
+      "name": "Świat i podróże",
+      "file": "categories/swiat_i_podroze.json"
+    },
+    {
+      "id": "technologia",
+      "name": "Technologia i internet",
+      "file": "categories/technologia.json"
+    },
+    {
+      "id": "bajki_i_basnie",
+      "name": "Bajki i baśnie",
+      "file": "categories/bajki_i_basnie.json"
+    },
+    {
+      "id": "ubrania_i_wyglad",
+      "name": "Ubrania i wygląd",
+      "file": "categories/ubrania_i_wyglad.json"
     }
   ]
 }

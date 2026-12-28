@@ -1,0 +1,106 @@
+{
+ "id": "bajki_i_basnie",
+ "name": "Bajki i baśnie",
+ "words": [
+  {
+   "word": "Kopciuszek",
+   "pair": "Śpiąca Królewna"
+  },
+  {
+   "word": "Czerwony Kapturek",
+   "pair": "Babcia"
+  },
+  {
+   "word": "Smok Wawelski",
+   "pair": "Szewczyk Dratewka"
+  },
+  {
+   "word": "Pinokio",
+   "pair": "Gepetto"
+  },
+  {
+   "word": "Shrek",
+   "pair": "Fiona"
+  },
+  {
+   "word": "Kubuś Puchatek",
+   "pair": "Prosiaczek"
+  },
+  {
+   "word": "Reksio",
+   "pair": "Bolek"
+  },
+  {
+   "word": "Lolek",
+   "pair": "Tola"
+  },
+  {
+   "word": "Mała Syrenka",
+   "pair": "Arielka"
+  },
+  {
+   "word": "Piotruś Pan",
+   "pair": "Kapitan Hak"
+  },
+  {
+   "word": "Alicja",
+   "pair": "Kapelusznik"
+  },
+  {
+   "word": "Jaś",
+   "pair": "Małgosia"
+  },
+  {
+   "word": "Baba Jaga",
+   "pair": "Czarownica"
+  },
+  {
+   "word": "Krasnoludek",
+   "pair": "Elf"
+  },
+  {
+   "word": "Czarodziej",
+   "pair": "Wróżka"
+  },
+  {
+   "word": "Rycerz",
+   "pair": "Książę"
+  },
+  {
+   "word": "Jednorożec",
+   "pair": "Pegaz"
+  },
+  {
+   "word": "Aladyn",
+   "pair": "Dżin"
+  },
+  {
+   "word": "Simba",
+   "pair": "Mufasa"
+  },
+  {
+   "word": "Olaf",
+   "pair": "Elsa"
+  },
+  {
+   "word": "Zygzak McQueen",
+   "pair": "Złomek"
+  },
+  {
+   "word": "Nemo",
+   "pair": "Dory"
+  },
+  {
+   "word": "Koziołek Matołek",
+   "pair": "Miś Uszatek"
+  },
+  {
+   "word": "Muminek",
+   "pair": "Włóczykij"
+  },
+  {
+   "word": "Smerf",
+   "pair": "Gargamel"
+  }
+ ]
+}

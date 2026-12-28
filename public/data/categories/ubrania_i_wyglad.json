@@ -1,0 +1,106 @@
+{
+ "id": "ubrania_i_wyglad",
+ "name": "Ubrania i wygląd",
+ "words": [
+  {
+   "word": "Bluza",
+   "pair": "Sweter"
+  },
+  {
+   "word": "Koszulka",
+   "pair": "Koszula"
+  },
+  {
+   "word": "Dżinsy",
+   "pair": "Dresy"
+  },
+  {
+   "word": "Trampki",
+   "pair": "Adidasy"
+  },
+  {
+   "word": "Glany",
+   "pair": "Kalosze"
+  },
+  {
+   "word": "Klapki",
+   "pair": "Sandały"
+  },
+  {
+   "word": "Czapka",
+   "pair": "Kapelusz"
+  },
+  {
+   "word": "Szalik",
+   "pair": "Komin"
+  },
+  {
+   "word": "Rękawiczki",
+   "pair": "Mitenki"
+  },
+  {
+   "word": "Kurtka",
+   "pair": "Płaszcz"
+  },
+  {
+   "word": "Garnitur",
+   "pair": "Smoking"
+  },
+  {
+   "word": "Sukienka",
+   "pair": "Spódnica"
+  },
+  {
+   "word": "Krawat",
+   "pair": "Mucha"
+  },
+  {
+   "word": "Okulary",
+   "pair": "Soczewki"
+  },
+  {
+   "word": "Zegarek",
+   "pair": "Bransoletka"
+  },
+  {
+   "word": "Kolczyk",
+   "pair": "Piercing"
+  },
+  {
+   "word": "Tatuaż",
+   "pair": "Henna"
+  },
+  {
+   "word": "Grzywka",
+   "pair": "Kok"
+  },
+  {
+   "word": "Warkocz",
+   "pair": "Kucyk"
+  },
+  {
+   "word": "Broda",
+   "pair": "Wąsy"
+  },
+  {
+   "word": "Piżama",
+   "pair": "Szlafrok"
+  },
+  {
+   "word": "Skarpetki",
+   "pair": "Rajstopy"
+  },
+  {
+   "word": "Pasek",
+   "pair": "Szelki"
+  },
+  {
+   "word": "Torebka",
+   "pair": "Nerka"
+  },
+  {
+   "word": "Kominiarka",
+   "pair": "Kask"
+  }
+ ]
+}

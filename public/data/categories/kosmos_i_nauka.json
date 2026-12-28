@@ -1,0 +1,106 @@
+{
+ "id": "kosmos_i_nauka",
+ "name": "Kosmos i nauka",
+ "words": [
+  {
+   "word": "Słońce",
+   "pair": "Gwiazda"
+  },
+  {
+   "word": "Księżyc",
+   "pair": "Planeta"
+  },
+  {
+   "word": "Mars",
+   "pair": "Wenus"
+  },
+  {
+   "word": "Saturn",
+   "pair": "Jowisz"
+  },
+  {
+   "word": "Czarna dziura",
+   "pair": "Supernowa"
+  },
+  {
+   "word": "Kometa",
+   "pair": "Meteoryt"
+  },
+  {
+   "word": "Rakieta",
+   "pair": "Wahadłowiec"
+  },
+  {
+   "word": "Astronauta",
+   "pair": "Kosmonauta"
+  },
+  {
+   "word": "Teleskop",
+   "pair": "Lornetka"
+  },
+  {
+   "word": "UFO",
+   "pair": "Kosmita"
+  },
+  {
+   "word": "Galaktyka",
+   "pair": "Mgławica"
+  },
+  {
+   "word": "Mikroskop",
+   "pair": "Lupa"
+  },
+  {
+   "word": "Atom",
+   "pair": "Cząsteczka"
+  },
+  {
+   "word": "Magnes",
+   "pair": "Kompas"
+  },
+  {
+   "word": "Wulkan",
+   "pair": "Gejzer"
+  },
+  {
+   "word": "Dinozaur",
+   "pair": "Mamut"
+  },
+  {
+   "word": "Robot",
+   "pair": "Android"
+  },
+  {
+   "word": "Laser",
+   "pair": "Latarka"
+  },
+  {
+   "word": "Grawitacja",
+   "pair": "Magnetyzm"
+  },
+  {
+   "word": "DNA",
+   "pair": "Komórka"
+  },
+  {
+   "word": "Satelita",
+   "pair": "Sonda"
+  },
+  {
+   "word": "Zaćmienie",
+   "pair": "Zmierzch"
+  },
+  {
+   "word": "Piorun",
+   "pair": "Grzmot"
+  },
+  {
+   "word": "Tęcza",
+   "pair": "Zorza polarna"
+  },
+  {
+   "word": "Lodowiec",
+   "pair": "Góra lodowa"
+  }
+ ]
+}
