@@ -1,0 +1,338 @@
+[
+ {
+  "slug": "panstwa-miasta-online",
+  "name": "Państwa-Miasta",
+  "title": "Państwa-Miasta online ze znajomymi — za darmo",
+  "h1": "Państwa-Miasta online",
+  "desc": "Graj w Państwa-Miasta online po polsku: losowana litera, własne kategorie, głosowanie i punktacja. Bez kont i instalacji.",
+  "intro": [
+   "Państwa-Miasta to gra, którą większość osób zna z kartki i długopisu wyrwanego z zeszytu. W Pyknijmy zasady są te same, tylko nie trzeba rysować tabelki, pilnować czasu ani kłócić się, kto pierwszy krzyknął stop. Każdy gra na swoim telefonie albo komputerze, a wystarczy, że jedna osoba założy pokój i poda znajomym kod.",
+   "Gra sprawdza się zarówno przy stole, jak i na rozmowie głosowej, gdy ekipa siedzi w różnych miastach. Do pokoju wejdzie do 15 osób.",
+   "Na pierwszą partię warto zostawić cztery albo pięć kategorii. Rundy są wtedy krótkie, a nowe osoby szybko łapią tempo."
+  ],
+  "rules": [
+   "Gra losuje literę, która przewija się chwilę na ekranie i zatrzymuje na wyniku.",
+   "Wpisujesz po jednym haśle w każdej kategorii, zaczynając od wylosowanej litery.",
+   "Kto wypełni wszystko, może nacisnąć STOP. Pozostali mają wtedy 10 sekund.",
+   "Po rundzie wszyscy oceniają odpowiedzi przyciskami ✔ i ✖. Decyduje większość.",
+   "Unikalna odpowiedź daje 10 punktów, powtórzona 5, a jedyna poprawna w kategorii 15."
+  ],
+  "tips": [
+   "Zacznij od kategorii, z którymi masz kłopot, a imię i zwierzę zostaw na koniec.",
+   "Mniej oczywiste hasło opłaca się bardziej: powtórka daje tylko połowę punktów.",
+   "Przy wątpliwej odpowiedzi użyj przycisku ze znakiem zapytania, żeby zobaczyć krótki opis z Wikipedii."
+  ],
+  "faq": [
+   [
+    "Czy mogę dodać własne kategorie?",
+    "Tak. Host wpisuje własną kategorię w lobby i może ją dowolnie łączyć z gotowymi. Można też wybrać jeden z zestawów, na przykład klasyczny, popkulturę, kuchnię albo podróże."
+   ],
+   [
+    "Kto sprawdza, czy słowo jest poprawne?",
+    "Gra wstępnie porównuje odpowiedzi z listami państw, miast, zwierząt, roślin i imion, ale to tylko podpowiedź. Ostateczną decyzję podejmują gracze w głosowaniu."
+   ],
+   [
+    "Co z odpowiedzią na złą literę?",
+    "Jest odrzucana automatycznie i nie da się jej przegłosować."
+   ],
+   [
+    "Czy można wyłączyć trudne litery?",
+    "Tak, host może wykluczyć dowolne litery, na przykład Q, X albo polskie znaki."
+   ]
+  ]
+ },
+ {
+  "slug": "czolko-online",
+  "name": "Czółko",
+  "title": "Czółko online — zgadnij, kim jesteś",
+  "h1": "Czółko online",
+  "desc": "Czółko w przeglądarce: każdy ma hasło na czole i widzi wszystkie oprócz swojego. Tryb haseł i obrazków, na żywo lub online.",
+  "intro": [
+   "Czółko, znane też jako zgadywanka z karteczkami na czole, to jedna z najprostszych gier na imprezę. Każdy dostaje postać, rzecz albo hasło, którego sam nie widzi, a widzą je wszyscy pozostali. Trzeba pytaniami na tak lub nie dojść do tego, kim albo czym się jest.",
+   "W Pyknijmy nie potrzebujesz karteczek ani taśmy. Telefon pokazuje hasła innych graczy, a twoje zostaje zakryte aż do trafienia. Wystarczą dwie osoby, a najweselej jest w grupie od czterech do ośmiu.",
+   "Gra nie wymaga prowadzącego ani przygotowań, więc można ją włączyć spontanicznie, czekając na pizzę, w pociągu czy na wyjeździe. Gdy ktoś odgadnie swoje hasło, nie nudzi się, bo dalej odpowiada na pytania pozostałych i widzi ich karty. Między rundami gra pokazuje wszystkie hasła, co zwykle kończy się sporem o to, czy któraś odpowiedź nie wprowadziła kogoś w błąd."
+  ],
+  "rules": [
+   "Host wybiera tryb: hasła tekstowe z kategorii albo obrazki z gotowych zestawów.",
+   "Każdy gracz dostaje własną kartę i widzi karty pozostałych.",
+   "Zadajecie pytania na tak lub nie, na głos albo w polu na ekranie.",
+   "Trafienie zatwierdza host lub większość graczy, a w trybie online wystarczy wpisać poprawne hasło.",
+   "Za każde odgadnięte hasło dostajesz punkt. Runda na żywo trwa trzy minuty, online cztery."
+  ],
+  "tips": [
+   "Zacznij od szerokich pytań: czy jestem człowiekiem, czy istnieję naprawdę, czy da się mnie zjeść.",
+   "Zapisuj odpowiedzi w notatniku, który widzisz tylko ty.",
+   "Gdy hasło jest dla kogoś zupełnie nieznane, przegłosujcie jego zmianę zamiast tracić rundę."
+  ],
+  "faq": [
+   [
+    "Czy da się grać przez Discorda albo telefon?",
+    "Tak. Wybierz tryb online, wtedy pytania i odpowiedzi widać na ekranie, albo rozmawiajcie głosowo w trybie na żywo."
+   ],
+   [
+    "Jakie są kategorie haseł?",
+    "Między innymi polskie filmy i seriale, memy, jedzenie, gry komputerowe, zwierzęta, zawody, rzeczy w domu i postacie historyczne."
+   ],
+   [
+    "Czy gospodarz widzi moje hasło?",
+    "Na ekranie nie. Jego urządzenie prowadzi grę, więc technicznie ma dostęp do danych, ale zwykła rozgrywka ich nie pokazuje."
+   ],
+   [
+    "Co jeśli ktoś się rozłączy?",
+    "Może wrócić do pokoju. Nadal nie zobaczy własnej karty."
+   ]
+  ]
+ },
+ {
+  "slug": "bomba-gra-slowna",
+  "name": "Bomba",
+  "title": "Bomba — gra słowna online po polsku",
+  "h1": "Bomba, czyli gra słowna na czas",
+  "desc": "Wpisz polskie słowo z podanymi literami, zanim bomba wybuchnie. Słownik SJP.PL, do 15 graczy, za darmo w przeglądarce.",
+  "intro": [
+   "Bomba to szybka gra słowna, w której liczy się refleks i zasób słów. Na ekranie pojawia się krótki ciąg liter, a gracz, który trzyma bombę, musi wpisać słowo zawierające te litery, zanim skończy się lont. Jeśli zdąży, bomba wędruje dalej. Jeśli nie, traci życie.",
+   "Gra działa w przeglądarce na telefonie i komputerze. Nie ma reklam do przeklikania ani kont do zakładania, a cała ekipa widzi na żywo, co wpisuje osoba z bombą.",
+   "Kto lubi krzyżówki, Scrabble albo literaki, poczuje się tu jak w domu, ale tempo jest znacznie wyższe. Długie i wyszukane słowa nie dają przewagi, liczy się to, żeby wpisać cokolwiek poprawnego przed wybuchem. Dlatego często wygrywa nie największy erudyta, tylko osoba, która nie panikuje i ma w głowie kilka prostych słów na każdą okazję."
+  ],
+  "rules": [
+   "Na start każdy dostaje od dwóch do czterech żyć, zależnie od ustawień hosta.",
+   "Słowo musi zawierać podane litery w tej samej kolejności, obok siebie.",
+   "Odmiany wyrazów się liczą, bo słownik pochodzi ze słownika do gier SJP.PL.",
+   "Imion, nazwisk, państw i miast w słowniku nie ma, chyba że to jednocześnie zwykłe słowo.",
+   "Wygrywa ostatnia osoba, która zachowała choć jedno życie."
+  ],
+  "tips": [
+   "Myśl o końcówkach: odmiana przez przypadki i czasy otwiera mnóstwo możliwości.",
+   "Dodawaj przedrostki, takie jak prze, roz, wy czy za, do czasowników, które znasz.",
+   "W trybie łatwym kombinacje liter są częstsze, więc to dobry start dla nowych graczy."
+  ],
+  "faq": [
+   [
+    "Dlaczego nazwa miasta nie przechodzi?",
+    "Słownik zawiera tylko słowa dopuszczalne w grach słownych, a nazwy własne do nich nie należą. Informacja o tym jest widoczna także w trakcie gry."
+   ],
+   [
+    "Czy muszę pisać polskie znaki?",
+    "Domyślnie tak. Host może jednak pozwolić na pisanie bez ogonków."
+   ],
+   [
+    "Ile osób może grać?",
+    "Od dwóch do piętnastu. Przy większej grupie warto dać po dwa życia, żeby mecz się nie dłużył."
+   ],
+   [
+    "Czy mogę użyć tego samego słowa drugi raz?",
+    "Nie, słowo zużyte w meczu jest odrzucane, więc trzeba wymyślać nowe."
+   ]
+  ]
+ },
+ {
+  "slug": "popsauce-po-polsku",
+  "name": "PopSauce",
+  "title": "PopSauce po polsku — quiz obrazkowy na szybkość",
+  "h1": "PopSauce po polsku",
+  "desc": "Quiz w stylu PopSauce po polsku: flagi, zabytki, zwierzęta, gry, marki i muzyka. Im szybsza odpowiedź, tym więcej punktów.",
+  "intro": [
+   "PopSauce to quiz, w którym wszyscy patrzą na to samo pytanie i ścigają się z odpowiedzią. Raz jest to flaga, raz zdjęcie zabytku, raz logo, emoji albo tytuł piosenki. Nie ma czekania na swoją kolej, więc tempo jest wysokie od pierwszej rundy.",
+   "Nasza wersja jest po polsku i ma ponad dwadzieścia kategorii, w tym takie, których trudno szukać gdzie indziej: rebusy z polskimi powiedzeniami, polską muzykę i pytania o przysłowia.",
+   "Każda runda to nowa dziedzina, więc trudno o jednego niepokonanego mistrza. Ktoś, kto zna wszystkie flagi, może polec na memach, a fan gier komputerowych nie rozpozna owocu ze zdjęcia. Dzięki temu gra dobrze sprawdza się w mieszanym towarzystwie, także wtedy, gdy część osób na co dzień w nic nie gra. Nowe pytania z wybranych kategorii są losowane przy każdym meczu, więc po kolejnym włączeniu zestaw wygląda inaczej."
+  ],
+  "rules": [
+   "Host wybiera kategorie, poziom trudności i liczbę punktów potrzebną do zwycięstwa.",
+   "Na każde pytanie jest 20 sekund.",
+   "Im szybciej wpiszesz dobrą odpowiedź, tym więcej punktów: od 15 do 6.",
+   "Można też grać tak, że punktuje tylko pierwsza osoba.",
+   "W połowie czasu pojawia się podpowiedź, a gdy wszyscy klikną pomiń, leci następne pytanie."
+  ],
+  "tips": [
+   "Wpisuj od razu pierwsze skojarzenie, bo błędna próba kosztuje tylko krótką przerwę.",
+   "W muzyce zgadujesz wykonawcę po tytule, więc liczy się kojarzenie całych płyt, a nie tylko hitów.",
+   "Na pierwszą grę wybierz poziom mainstream i kilka kategorii, które wszyscy lubią."
+  ],
+  "faq": [
+   [
+    "Czy literówka przekreśla odpowiedź?",
+    "Jedna literówka w dłuższym haśle jest wybaczana, o ile nie zamienia go w inną poprawną odpowiedź."
+   ],
+   [
+    "Czy można grać z wyborem z czterech opcji?",
+    "Tak, host może włączyć tryb ABCD. Wtedy każdy ma jedną próbę."
+   ],
+   [
+    "Skąd są obrazki?",
+    "Z otwartych zbiorów i serwisów takich jak Wikipedia. Źródło widać po rundzie."
+   ],
+   [
+    "Czy zagram w pojedynkę?",
+    "Tak, PopSauce działa już od jednej osoby."
+   ]
+  ]
+ },
+ {
+  "slug": "zgadnij-slowo-online",
+  "name": "Jedno słowo",
+  "title": "Zgadnij słowo online — gra kooperacyjna",
+  "h1": "Zgadnij słowo online",
+  "desc": "Jedno słowo: kooperacyjna gra w zgadywanie haseł. Podpowiadacie po jednym wyrazie, a takie same podpowiedzi znikają.",
+  "intro": [
+   "Jedno słowo to gra w zgadywanie, w której cała grupa gra razem. Jedna osoba ma odgadnąć hasło, a reszta pomaga, wpisując po jednym wyrazie. Haczyk polega na tym, że jeśli dwie osoby wpiszą to samo, obie podpowiedzi znikają i zgadujący ich nie zobaczy.",
+   "Dzięki temu warto myśleć nie tylko o haśle, ale i o tym, co wpiszą inni. Gra jest dobra na początek spotkania, bo nikt nie odpada i nie trzeba znać skomplikowanych zasad.",
+   "To gra kooperacyjna, więc wynik liczy się całej drużynie tak samo mocno jak pojedynczym osobom. Najlepsze momenty zdarzają się wtedy, gdy trzy osoby wpadają na ten sam genialny pomysł i wszystkie trzy podpowiedzi znikają, a zgadującemu zostaje jedno dziwne słowo. Warto wtedy po rundzie porozmawiać, kto co miał na myśli, i przy następnym haśle spróbować czegoś mniej przewidywalnego. Grać można z jednego pokoju albo na odległość, bo każdy widzi tylko to, co powinien."
+  ],
+  "rules": [
+   "Gra wskazuje zgadującego, który nie widzi hasła.",
+   "Pozostali wpisują po jednym słowie jako podpowiedź.",
+   "Powtórzone podpowiedzi są ukrywane.",
+   "Zgadujący ma jedną próbę albo może spasować.",
+   "Za trafienie punkt dostają zgadujący i autorzy widocznych podpowiedzi. Potrzeba co najmniej trzech graczy."
+  ],
+  "tips": [
+   "Unikaj pierwszego skojarzenia, bo prawdopodobnie wpadnie na nie ktoś jeszcze.",
+   "Podpowiadaj z różnych stron: ktoś miejsce, ktoś kolor, ktoś przykład użycia.",
+   "Zgadujący powinien szukać tego, co łączy wszystkie widoczne słowa, a nie skupiać się na jednym."
+  ],
+  "faq": [
+   [
+    "Czy można podać dwa słowa?",
+    "Zasadą gry jest jedno słowo. Dzięki temu podpowiedzi są krótkie i porównywalne."
+   ],
+   [
+    "Co liczy się jako powtórka?",
+    "To samo słowo niezależnie od wielkości liter i polskich znaków."
+   ],
+   [
+    "Ile trwa mecz?",
+    "Domyślnie dziesięć rund, czyli zwykle kilkanaście minut."
+   ],
+   [
+    "Czy trzeba rozmawiać?",
+    "Nie, wszystko dzieje się na ekranie, ale rozmowa po rundzie to połowa zabawy."
+   ]
+  ]
+ },
+ {
+  "slug": "prawda-czy-falsz",
+  "name": "Prawda czy fałsz",
+  "title": "Prawda czy fałsz online — take or fake po polsku",
+  "h1": "Prawda czy fałsz, czyli take or fake",
+  "desc": "Szybka gra online: jedno zdanie, dwa przyciski. Zgadnijcie, co jest prawdą, a co mitem, i sprawdźcie wyjaśnienie.",
+  "intro": [
+   "Prawda czy fałsz to gra dla osób, które lubią ciekawostki i pewnym głosem twierdzą rzeczy, których nie sprawdziły. Na ekranie pojawia się jedno zdanie, a wy macie kilkanaście sekund, żeby zdecydować, czy to fakt, czy mit. Po rundzie gra pokazuje wyjaśnienie i link do artykułu, w którym można je sprawdzić.",
+   "W pytaniach są nauka, historia, geografia, przyroda i trochę gier wideo. Zasady da się wytłumaczyć w jednym zdaniu, więc nadaje się na rozgrzewkę dla każdej grupy.",
+   "Dobrze działa też jako przerywnik między dłuższymi grami. Mecz z dziesięcioma zdaniami trwa kilka minut, nikt nie odpada i każdy ma szansę trafić, nawet strzelając. Najciekawsze jest to, co dzieje się po odsłonięciu odpowiedzi: ktoś zawsze przysięga, że uczono go w szkole czegoś innego, i można od razu otworzyć artykuł, żeby to rozstrzygnąć."
+  ],
+  "rules": [
+   "Gra pokazuje jedno zdanie wszystkim jednocześnie.",
+   "Wybierasz przycisk Prawda albo Fałsz i nie możesz zmienić decyzji.",
+   "Na odpowiedź jest 15 sekund.",
+   "Dobra odpowiedź daje od 15 do 6 punktów, zależnie od tempa, a zła zero.",
+   "Host ustawia 10, 15 albo 20 rund."
+  ],
+  "tips": [
+   "Uważaj na popularne mity: to, co słyszałeś wiele razy, bywa nieprawdą.",
+   "Słowa takie jak zawsze, nigdy i tylko często zdradzają fałsz, choć nie za każdym razem.",
+   "Nie czekaj do końca, bo różnica punktów między szybką a spóźnioną odpowiedzią jest duża."
+  ],
+  "faq": [
+   [
+    "Czy pytania są sprawdzone?",
+    "Zostały wybrane z dobrze znanych faktów i mitów, a przy każdym jest odnośnik do Wikipedii. Jeśli znajdziesz błąd, zgłoś go na GitHubie."
+   ],
+   [
+    "Czy można grać samemu?",
+    "Tak, gra działa już od jednej osoby i nadaje się do treningu."
+   ],
+   [
+    "Czy widzę odpowiedzi innych przed końcem?",
+    "Nie. Widać tylko, ile osób już odpowiedziało."
+   ],
+   [
+    "Czy potrzebuję aplikacji?",
+    "Nie, wystarczy przeglądarka i kod pokoju od hosta."
+   ]
+  ]
+ },
+ {
+  "slug": "poker-online",
+  "name": "Poker",
+  "title": "Poker online ze znajomymi bez pieniędzy",
+  "h1": "Poker online ze znajomymi",
+  "desc": "Texas Hold'em ze znajomymi na wirtualne żetony. Bez prawdziwych pieniędzy, bez kont, prosto w przeglądarce.",
+  "intro": [
+   "Ten poker jest do zabawy ze znajomymi, nie do hazardu. Gracie w Texas Hold'em na żetony, których nie da się kupić, sprzedać ani wypłacić. Nie ma wpłat, rankingów pieniężnych ani obcych przy stole, bo do pokoju wchodzą tylko osoby, które dostały od was kod.",
+   "To dobry sposób, żeby nauczyć kogoś zasad albo zagrać wieczorem, gdy nikt nie ma pod ręką talii i żetonów. Gra sama rozdaje karty, liczy pulę i wskazuje zwycięski układ.",
+   "Przy stole nie ma presji, bo przegrana nic nie kosztuje. Można spokojnie zobaczyć, czym różni się strit od koloru, przećwiczyć czytanie przeciwników i po prostu pogadać. Jeśli ktoś straci wszystkie żetony, host może zacząć nowy mecz i wszyscy wracają z pełnym stosem."
+  ],
+  "rules": [
+   "Każdy dostaje dwie karty zakryte, a na stół trafia pięć wspólnych.",
+   "Licytacja odbywa się w czterech turach: przed flopem, po flopie, po turnie i po riverze.",
+   "Możesz spasować, sprawdzić, podbić albo wejść za wszystko.",
+   "Na ruch jest 30 sekund.",
+   "Wygrywa najlepszy układ pięciu kart złożony z twoich i wspólnych."
+  ],
+  "tips": [
+   "Nie graj każdej ręki. Słabe, niepasujące do siebie karty lepiej od razu spasować.",
+   "Pozycja ma znaczenie: kto decyduje później, wie więcej o zamiarach innych.",
+   "Blef działa rzadziej, gdy przy stole siedzi dużo osób."
+  ],
+  "faq": [
+   [
+    "Czy można wygrać prawdziwe pieniądze?",
+    "Nie. Żetony są tylko do zabawy i nie mają żadnej wartości."
+   ],
+   [
+    "Jakie są ustawienia stołu?",
+    "Host wybiera startowy stos, wysokość ciemnych i kolor stołu."
+   ],
+   [
+    "Ilu graczy się zmieści?",
+    "Od dwóch do piętnastu, choć najprzyjemniej gra się w gronie do ośmiu."
+   ],
+   [
+    "Czy ktoś może podejrzeć moje karty?",
+    "Inni gracze nie widzą ich na swoich ekranach. Urządzenie hosta prowadzi rozdanie, dlatego gra jest przeznaczona dla osób, którym ufacie."
+   ]
+  ]
+ },
+ {
+  "slug": "impostor-gra",
+  "name": "Impostor",
+  "title": "Impostor — gra towarzyska online",
+  "h1": "Impostor, gra na blef",
+  "desc": "Wszyscy znają hasło oprócz impostora. Rozmawiacie, głosujecie i szukacie oszusta. Od 3 do 15 osób.",
+  "intro": [
+   "Impostor to gra towarzyska o kłamaniu z pokerową twarzą. Wszyscy poza jedną osobą widzą to samo hasło. Impostor nie ma pojęcia, o czym mowa, ale musi udawać, że wie. Gracze po kolei rzucają skojarzenia, a potem głosują, kto ich zdaniem blefuje.",
+   "Najlepiej działa przy stole albo na rozmowie głosowej, bo cała zabawa dzieje się w tym, co i jak mówicie. Telefon rozdaje role i pilnuje głosowania.",
+   "Runda trwa zwykle kilka minut, więc nawet nieudany blef szybko idzie w zapomnienie i można spróbować od nowa. Gra nagradza uważne słuchanie bardziej niż wiedzę o świecie. Zbyt ostrożne skojarzenie wygląda podejrzanie, a zbyt trafne pomaga impostorowi, i to napięcie sprawia, że nawet proste hasło potrafi wywołać długą kłótnię przed głosowaniem."
+  ],
+  "rules": [
+   "Każdy sprawdza swój ekran: załoga widzi hasło, impostor nie.",
+   "Po kolei mówicie krótkie podpowiedzi związane z hasłem.",
+   "Po naradzie głosujecie przy stole albo na telefonach.",
+   "Złapany impostor może jeszcze zgadnąć hasło i zdobyć punkt.",
+   "Host może ustawić więcej impostorów albo tryb z podobnym słowem."
+  ],
+  "tips": [
+   "Jako załoga nie mów zbyt oczywistych rzeczy, bo podasz impostorowi hasło na tacy.",
+   "Jako impostor mów po kimś, kto podał coś ogólnego, i trzymaj się tego tematu.",
+   "Zwracaj uwagę na osoby, które powtarzają cudze skojarzenia innymi słowami."
+  ],
+  "faq": [
+   [
+    "Na czym polega tryb z podobnym słowem?",
+    "Impostor dostaje słowo bliskie hasłu załogi, więc sam może nie wiedzieć, że jest inny."
+   ],
+   [
+    "Ile rund warto zagrać?",
+    "Trzy do pięciu rund zwykle wystarcza, żeby każdy choć raz był podejrzany."
+   ],
+   [
+    "Jakie są kategorie?",
+    "Polskie filmy i seriale, memy, jedzenie, gry, zwierzęta, zawody, postacie i inne."
+   ],
+   [
+    "Czy potrzebny jest prowadzący?",
+    "Nie, gra sama losuje role i liczy punkty."
+   ]
+  ]
+ }
+]

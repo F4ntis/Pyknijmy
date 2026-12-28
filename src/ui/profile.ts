@@ -1,3 +1,4 @@
+import { t } from '../core/i18n';
 import { AVATARS, getPrefs, setPrefs, SHAPES, TITLES, type Look, type Prefs } from '../core/profile';
 import { h } from './dom';
 
@@ -47,7 +48,7 @@ function openSettings(): void {
       return h('button', { type: 'button', class: active ? 'selected' : '', 'aria-pressed': String(active), onClick: () => { setPrefs({ [key]: v }); draw(); } }, label);
     })));
   const draw = () => body.replaceChildren(
-    h('h2', {}, '⚙️ Ustawienia'),
+    h('h2', {}, t('⚙️ Ustawienia')),
     group('Motyw', 'theme', [['auto', 'Auto'], ['light', '☀️ Jasny'], ['dark', '🌙 Ciemny']]),
     group('Tło', 'bg', [['party', '🎉 Impreza'], ['sunset', '🌅 Zachód'], ['ocean', '🌊 Ocean'], ['forest', '🌲 Las'], ['plain', '⬜ Białe']]),
     group('Wielkość tekstu', 'text', [['normal', 'Normalny'], ['big', 'Duży'], ['huge', 'Bardzo duży']]),

@@ -10,6 +10,7 @@ import { TEAM_NAMES, teamsOf } from '../games/teams';
 import { ALPHABET, type PmSets } from '../games/panstwaMiasta';
 import { getLook, saveLook, TITLES } from '../core/profile';
 import { load, save } from '../core/storage';
+import { t } from '../core/i18n';
 import { chip, h, keyed, textInput } from './dom';
 import { lookEditor, settingsButton } from './profile';
 
@@ -50,7 +51,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const toggle = h('button', { type: 'button' });
   const showCode = () => {
     codeText.textContent = shown ? session.roomCode : '•••••';
-    toggle.textContent = shown ? '🙈 Ukryj kod' : '👁 Pokaż kod';
+    toggle.textContent = shown ? t('🙈 Ukryj kod') : t('👁 Pokaż kod');
   };
   toggle.addEventListener('click', () => {
     shown = !shown;
@@ -58,26 +59,26 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
     showCode();
   });
   showCode();
-  const copy = h('button', { type: 'button' }, '📋 Kopiuj kod');
+  const copy = h('button', { type: 'button' }, t('📋 Kopiuj kod'));
   copy.addEventListener('click', () => {
-    void navigator.clipboard?.writeText(session.roomCode).then(() => (copy.textContent = 'Skopiowano ✔'));
+    void navigator.clipboard?.writeText(session.roomCode).then(() => (copy.textContent = t('Skopiowano ✔')));
   });
   // Link zawiera kod, więc kopiujemy go bez pokazywania na ekranie.
-  const invite = h('button', { type: 'button', class: 'primary' }, '🔗 Kopiuj link do pokoju');
+  const invite = h('button', { type: 'button', class: 'primary' }, t('🔗 Kopiuj link do pokoju'));
   invite.addEventListener('click', () => {
     const url = `${location.origin}${location.pathname}${inviteHash(session.roomCode)}`;
     const manual = () => void prompt('Skopiuj link:', url);
     if (!navigator.clipboard) return manual();
     void navigator.clipboard.writeText(url).then(() => {
-      invite.textContent = 'Link skopiowany ✔';
-      setTimeout(() => (invite.textContent = '🔗 Kopiuj link do pokoju'), 2000);
+      invite.textContent = t('Link skopiowany ✔');
+      setTimeout(() => (invite.textContent = t('🔗 Kopiuj link do pokoju')), 2000);
     }, manual);
   });
-  const heading = h('h2', {}, 'Gracze');
+  const heading = h('h2', {}, t('Gracze'));
   const rules = h('div', { class: 'rules-box' });
 
-  const nick = textInput({ maxlength: 18, 'aria-label': 'Twój nick', enterkeyhint: 'done' });
-  const nickForm = h('form', { class: 'row' }, nick, h('button', { type: 'submit' }, 'Zmień nick'));
+  const nick = textInput({ maxlength: 18, 'aria-label': t('Twój nick'), enterkeyhint: 'done' });
+  const nickForm = h('form', { class: 'row' }, nick, h('button', { type: 'submit' }, t('Zmień nick')));
   nickForm.addEventListener('submit', (e) => {
     e.preventDefault();
     session.send({ type: 'SET_PROFILE', nick: nick.value });
@@ -99,8 +100,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const start = h('div', { class: 'stack' });
 
   const profile = h('details', { class: 'card profile' },
-    h('summary', {}, '🎨 Mój wygląd'),
-    h('div', { class: 'stack' }, nickForm, h('div', { class: 'muted' }, 'Kolor'), colors,
+    h('summary', {}, t('🎨 Mój wygląd')),
+    h('div', { class: 'stack' }, nickForm, h('div', { class: 'muted' }, t('Kolor')), colors,
       lookEditor(getLook(), (look) => {
         saveLook(look);
         const me = state.players.find((p) => p.id === session.playerId);
@@ -110,15 +111,15 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const el = h('main', { class: 'page lobby' },
     h('div', { class: 'stack side' },
       h('section', { class: 'card stack center roomcode' },
-        h('div', { class: 'muted' }, 'Kod pokoju'), codeText, h('div', { class: 'wrap middle' }, toggle, copy), invite),
+        h('div', { class: 'muted' }, t('Kod pokoju')), codeText, h('div', { class: 'wrap middle' }, toggle, copy), invite),
       h('section', { class: 'card stack people' }, heading, players),
       profile,
       h('div', { class: 'row middle tools' }, settingsButton(),
         h('button', { type: 'button', class: 'exit', onClick: () => {
-          if (!isHost || confirm('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.')) exit();
-        } }, '🚪 Wyjdź'))),
+          if (!isHost || confirm(t('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.'))) exit();
+        } }, t('🚪 Wyjdź')))),
     h('div', { class: 'stack main' },
-      h('section', { class: 'card stack pick' }, h('h2', {}, isHost ? 'Wybierz grę' : 'Gra wybrana przez Hosta'), games, rules, options, customForm),
+      h('section', { class: 'card stack pick' }, h('h2', {}, isHost ? t('Wybierz grę') : t('Gra wybrana przez Hosta')), games, rules, options, customForm),
       start));
   start.className = 'startbar';
 
@@ -273,7 +274,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         disabled: taken.includes(i),
         onClick: () => session.send({ type: 'PICK_COLOR', colorIndex: i })
       }, me?.colorIndex === i ? '✔' : '')));
-    heading.textContent = `Gracze (${state.players.length}/15)`;
+    heading.textContent = `${t('Gracze')} (${state.players.length}/15)`;
     keyed(games, s.gameId, () => (Object.keys(GAMES) as GameId[]).map((id) =>
       h('button', { type: 'button', class: `game ${GAMES[id].theme}${s.gameId === id ? ' selected' : ''}`, 'aria-pressed': String(s.gameId === id), disabled: !isHost, onClick: () => set({ gameId: id }) },
         h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
@@ -287,8 +288,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
     keyed(start, [s.gameId, count], () => [
       isHost
         ? h('button', { class: 'primary', disabled: count < def.minPlayers, onClick: () => session.send({ type: 'START_GAME' }) },
-            count < def.minPlayers ? `Potrzeba min. ${def.minPlayers} graczy` : `Start! ${def.icon}`)
-        : h('p', { class: 'center muted' }, 'Czekamy, aż Host wystartuje grę…')
+            count < def.minPlayers ? t('Potrzeba min. {n} graczy', def.minPlayers) : `Start! ${def.icon}`)
+        : h('p', { class: 'center muted' }, t('Czekamy, aż Host wystartuje grę…'))
     ]);
   }
 

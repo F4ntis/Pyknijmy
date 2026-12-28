@@ -13,6 +13,7 @@
     "data:pm": "node scripts/build_pm.mjs",
     "data:rawg": "node scripts/rawg_screeny.mjs",
     "data:quiz": "node scripts/build_quiz.mjs",
+    "data:seo": "node scripts/build_seo.mjs",
     "data:commons": "node scripts/commons_screeny.mjs",
     "test": "vitest run"
   },

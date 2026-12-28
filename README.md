@@ -17,7 +17,7 @@
 
 | Gra | Graczy | O co chodzi |
 |---|---|---|
-| Czółko | 2–15 | Jeden zgaduje, reszta podpowiada. Na żywo albo online (pytania na ekranie). |
+| Czółko | 2–15 | Widzisz hasła innych, swojego nie. Hasła albo obrazki, na żywo lub online. |
 | Impostor | 3–15 | Wszyscy znają hasło oprócz impostora. Dyskusja na żywo. |
 | Państwa-Miasta | 2–15 | Kategorie na wylosowaną literę, wstępne sprawdzanie i głosowanie. |
 | Bomba | 2–15 | Słowo z podanymi literami, zanim wybuchnie. |
@@ -29,13 +29,19 @@
 | Mafia | 5–15 | Noc, dzień i głosowanie; telefon zastępuje prowadzącego. |
 | Zgadnij kto to? | 2–15 | Dwie drużyny, 24 karty i pytania na tak/nie. |
 | Jedno słowo | 3–15 | Podpowiedzi po jednym słowie; powtórki znikają. |
+| Prawda czy fałsz | 1–15 | Zdanie, dwa przyciski, punkty za szybkość i wyjaśnienie. |
 
 ## Jak zacząć
 1. Wejdź na stronę, wpisz nick i kliknij **Załóż pokój**.
-2. Podaj znajomym kod pokoju (w lobby jest ukryty, dopóki go nie pokażesz). Linków z kodem nie ma.
+2. Podaj znajomym kod pokoju (w lobby jest ukryty, dopóki go nie pokażesz). 
 3. Wybierz grę i kliknij **Start**.
 
+Zamiast kodu możesz wysłać link z przycisku **Kopiuj link do pokoju** — znajomy wpisuje tylko nick. Ekran startowy i lobby mają wersję angielską; treści gier są po polsku.
+
 Pokój prowadzi przeglądarka osoby, która go założyła (WebRTC przez PeerJS, bez własnego serwera).
+
+## Sterowanie i tryby
+Wszystko działa dotykiem i klawiaturą (Enter wysyła odpowiedź). Tryby i liczbę rund ustawia Host w lobby.
 
 ## Praca lokalna
 ```
@@ -44,7 +50,15 @@ npm run dev
 npm test
 npm run build
 ```
-W trybie dev każda karta to osobny gracz. Push na `main` publikuje stronę przez GitHub Actions.
+W trybie dev każda karta to osobny gracz, więc pokój sprawdzisz w dwóch kartach. Push na `main` publikuje stronę przez GitHub Actions.
+
+## Prywatność
+Brak kont, reklam i analityki w kodzie gry. Nick, wygląd i ustawienia zostają w przeglądarce. Gracze łączą się przez WebRTC, więc widzą wzajemnie swoje adresy IP na poziomie połączenia. Serwer sygnałowy PeerJS pośredniczy w zestawieniu, a obrazki i opisy słów pobierane są z zewnętrznych serwisów (m.in. Wikipedia). W repozytorium nie ma sekretów ani plików `.env`.
+
+## Plan rozwoju
+1. Dopracowanie obecnych gier i strony (w toku).
+2. Blackjack, Chińczyk, własna gra karciana w stylu UNO.
+3. Po ocenie wykonalności: gra w stylu Haxball, literaki, gra planszowa w stylu Monopoly.
 
 ## Dodawanie haseł
 | Co | Gdzie |
@@ -53,7 +67,9 @@ W trybie dev każda karta to osobny gracz. Push na `main` publikuje stronę prze
 | Zestawy Państw-Miast | `public/data/kategorie_pm.json` |
 | Listy do sprawdzania odpowiedzi | `public/data/pm/*.json` (`npm run data:pm` odtwarza państwa i miasta) |
 | PopSauce | `scripts/popsauce/`, potem `npm run data:popsauce` |
-| Szyfranci | `public/data/szyfranci/slowa.json` |
+| Szyfranci i Jedno słowo | `public/data/szyfranci/slowa.json` |
+| Prawda czy fałsz | `public/data/prawda-falsz.json` |
+| Podstrony dla wyszukiwarek | `scripts/seo_pages.json`, potem `npm run data:seo` |
 | Bazgroły | `public/data/bazgroly/hasla.json` |
 | Teleturniej | `public/data/teleturniej/pytania.json` (pierwsza odpowiedź jest poprawna, `d` to trudność 1–3); `npm run data:quiz` odtwarza pytania ze zbiorów (`g: 1`) |
 | Zgadnij kto to? | `public/data/kto-to.json` (karta: `name`, `emoji`, opcjonalnie `img` — adres https albo plik w `public/data/`) |
@@ -77,9 +93,12 @@ Filmy animowane z obrazkami: klucz z themoviedb.org w `public/data/config.json` 
 - Pytania i listy haseł nie przeszły niezależnej kontroli faktów — zgłaszaj błędy.
 - `robots.txt` w podkatalogu GitHub Pages nie jest czytany przez Google; sitemapę dodaj w Search Console.
 
+## Pozycjonowanie poza kodem
+Nikt nie zagwarantuje miejsca w TOP3. Pomaga: zgłoszenie `sitemap.xml` w Search Console i prośba o indeksację podstron, linki z profili i repozytorium, katalogi gier przeglądarkowych, krótkie filmy z rozgrywki, wpisy na forach i Discordach (bez spamu) oraz własna domena.
+
 ## Licencje i źródła
 - Słownik Bomby i zestawy liter: [SJP.PL](https://sjp.pl/sl/growy/), CC BY 4.0.
 - Miasta w Państwach-Miastach: [GeoNames](https://www.geonames.org/) (CC BY 4.0) przez pakiet all-the-cities. Państwa: world-countries. Zwierzęta, rośliny i imiona: listy własne.
-- PopSauce: flag-icons (MIT), Simple Icons (CC0, znaki towarowe należą do właścicieli), Natural Earth (domena publiczna), GroceryStoreDataset (MIT, Marcus Klasson), akabab/superhero-api, jacebrowning/memegen, libretro-thumbnails, Steam, TVmaze (CC BY-SA), PokeAPI/sprites (© Nintendo / Game Freak), [Mammonopedia](https://mammonopedia.pl/) (CC BY-SA 4.0; kategoria „Mammonologia”). Obrazki postaci, gier, memów i Pokémonów należą do ich właścicieli i są wczytywane w trakcie gry.
+- Zdjęcia i opisy z [Wikipedii / Wikimedia](https://pl.wikipedia.org/) na licencjach autorów. PopSauce: flag-icons (MIT), Simple Icons (CC0, znaki towarowe należą do właścicieli), Natural Earth (domena publiczna), GroceryStoreDataset (MIT, Marcus Klasson), akabab/superhero-api, jacebrowning/memegen, libretro-thumbnails, Steam, TVmaze (CC BY-SA), PokeAPI/sprites (© Nintendo / Game Freak), [Mammonopedia](https://mammonopedia.pl/) (CC BY-SA 4.0; kategoria „Mammonologia”). Obrazki postaci, gier, memów i Pokémonów należą do ich właścicieli i są wczytywane w trakcie gry.
 - Screeny z gier (jeśli dodane): [RAWG](https://rawg.io/), prawa mają wydawcy gier.
 - Font: Nunito (OFL).

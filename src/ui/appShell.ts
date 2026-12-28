@@ -4,6 +4,7 @@ import { RoomHost, type RoomSnapshot } from '../core/roomState';
 import { onRouteChange, parseRoute, replaceRoute } from '../core/router';
 import { Session } from '../core/session';
 import { load, save } from '../core/storage';
+import { getLang, setLang, t } from '../core/i18n';
 import type { GameView, ViewContext } from '../games/common';
 import { GAMES } from '../games';
 import { h, keyed, textInput } from './dom';
@@ -69,36 +70,36 @@ export function startApp(root: HTMLElement): void {
   }
 
   function homeScreen(): HTMLElement {
-    const nick = textInput({ maxlength: 18, value: load('partyhub_nick') ?? '', placeholder: 'np. Kuba', enterkeyhint: 'next' });
+    const nick = textInput({ maxlength: 18, value: load('partyhub_nick') ?? '', placeholder: t('np. Kuba'), enterkeyhint: 'next' });
     const code = textInput({ maxlength: 5, value: invited, placeholder: 'ABCDE', class: 'codeinput', autocapitalize: 'characters' });
-    const password = textInput({ type: 'password', maxlength: 30, placeholder: 'opcjonalne', 'aria-label': 'Hasło do nowego pokoju' });
+    const password = textInput({ type: 'password', maxlength: 30, placeholder: t('opcjonalne'), 'aria-label': 'Hasło do nowego pokoju' });
     const needNick = () => {
       if (nick.value.trim().length >= 2) {
         save('partyhub_nick', nick.value.trim());
         return true;
       }
-      notify('Podaj nick (min. 2 znaki).');
+      notify(t('Podaj nick (min. 2 znaki).'));
       nick.focus();
       return false;
     };
-    const create = h('button', { class: 'primary', type: 'button' }, 'Załóż pokój');
+    const create = h('button', { class: 'primary', type: 'button' }, t('Załóż pokój'));
     create.addEventListener('click', () => {
       if (!needNick()) return;
       create.disabled = true;
-      create.textContent = 'Tworzę pokój…';
+      create.textContent = t('Tworzę pokój…');
       void createRoom(password.value).catch(() => {
         create.disabled = false;
-        create.textContent = 'Załóż pokój';
-        notify('Nie udało się utworzyć pokoju. Sprawdź internet.');
+        create.textContent = t('Załóż pokój');
+        notify(t('Nie udało się utworzyć pokoju. Sprawdź internet.'));
       });
     });
     const joinForm = h('form', { class: 'stack' },
-      !invited && h('label', { class: 'field' }, h('span', {}, 'Kod pokoju'), code),
-      h('button', { type: 'submit', class: 'primary' }, 'Dołącz do pokoju'));
+      !invited && h('label', { class: 'field' }, h('span', {}, t('Kod pokoju')), code),
+      h('button', { type: 'submit', class: 'primary' }, t('Dołącz do pokoju')));
     joinForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const c = code.value.trim().toUpperCase();
-      if (c.length < 4) return notify('Wpisz kod pokoju.');
+      if (c.length < 4) return notify(t('Wpisz kod pokoju.'));
       if (needNick()) join(c);
     });
     nick.addEventListener('keydown', (e) => {
@@ -111,24 +112,26 @@ export function startApp(root: HTMLElement): void {
     return h('main', { class: 'page home' },
       h('header', { class: 'hero' },
         h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 })),
-        h('p', {}, 'Gry imprezowe na telefony i komputery, do 15 osób. Bez kont i instalacji.')),
+        h('p', {}, t('Gry imprezowe na telefony i komputery, do 15 osób. Bez kont i instalacji.'))),
       h('div', { class: 'stack enter' },
         h('section', { class: 'card stack' },
-          invited && h('p', { class: 'center invited' }, '🎉 Masz zaproszenie do pokoju. Wpisz nick i dołącz.'),
-          h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick),
+          invited && h('p', { class: 'center invited' }, t('🎉 Masz zaproszenie do pokoju. Wpisz nick i dołącz.')),
+          h('label', { class: 'field' }, h('span', {}, t('Twój nick')), nick),
           joinForm,
-          invited && h('button', { type: 'button', class: 'small', onClick: () => { invited = ''; screen = ''; home(); } }, 'To nie ten pokój'),
-          h('details', { class: 'profile' }, h('summary', {}, '🎨 Mój wygląd'), lookEditor(getLook(), saveLook))),
-        !invited && h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, 'albo załóż własny pokój'), create,
-          h('details', {}, h('summary', {}, '🔒 Pokój z hasłem'), password)),
-        h('div', { class: 'row middle' }, settingsButton())),
-      h('ul', { class: 'catalog', 'aria-label': 'Gry' }, Object.values(GAMES).map((g) =>
+          invited && h('button', { type: 'button', class: 'small', onClick: () => { invited = ''; screen = ''; home(); } }, t('To nie ten pokój')),
+          h('details', { class: 'profile' }, h('summary', {}, t('🎨 Mój wygląd')), lookEditor(getLook(), saveLook))),
+        !invited && h('section', { class: 'card stack' }, h('div', { class: 'muted center' }, t('albo załóż własny pokój')), create,
+          h('details', {}, h('summary', {}, t('🔒 Pokój z hasłem')), password)),
+        h('div', { class: 'row middle' }, settingsButton(),
+          h('button', { type: 'button', class: 'small', lang: getLang() === 'pl' ? 'en' : 'pl', onClick: () => { setLang(getLang() === 'pl' ? 'en' : 'pl'); screen = ''; home(); } },
+            getLang() === 'pl' ? 'English' : 'Polski'))),
+      h('ul', { class: 'catalog', 'aria-label': t('Gry') }, Object.values(GAMES).map((g) =>
         h('li', { class: g.theme },
           h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, g.icon),
-          h('strong', {}, g.name), h('span', {}, g.blurb), h('small', {}, `od ${g.minPlayers} graczy`)))),
+          h('strong', {}, g.name), h('span', {}, g.blurb), h('small', {}, t('od {n} graczy', g.minPlayers))))),
       h('footer', { class: 'muted center' }, 'Słownik: ',
         h('a', { href: 'https://sjp.pl/sl/growy/', target: '_blank', rel: 'noopener' }, 'SJP.PL'),
-        ' (CC BY 4.0) · Font: Nunito (OFL)'));
+        ' (CC BY 4.0) · Font: Nunito (OFL) · © 2026 F4ntis'));
   }
 
   async function createRoom(password: string, snapshot?: RoomSnapshot): Promise<void> {
