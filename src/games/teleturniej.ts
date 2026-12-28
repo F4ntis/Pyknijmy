@@ -1,4 +1,5 @@
 import { play } from '../core/sound';
+import '../ui/board.css';
 import { h, keyed, muteButton, textInput } from '../ui/dom';
 import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
 import { isCorrect, pickQuiz, rankCloser, speedPoints, streakFactor, type NumberQuestion, type Question, type Quiz } from './quiz';
@@ -379,9 +380,9 @@ function view(): GameView {
       // Nicki poza kluczem w trakcie pytania: inaczej czyjaś zmiana czyści wpisywaną odpowiedź.
       const typing = pub.stage === 'playing' || pub.stage === 'answer';
       keyed(body, [id, pub.stage, pub.buzzer, priv, pub.answer, typing ? null : names], () => {
-        if (pub.stage === 'intro') return [h('div', { class: 'card stack center' }, h('p', { class: 'big' }, round.name), h('p', {}, round.rule))];
+        if (pub.stage === 'intro') return [h('div', { class: 'card stack center title-card' }, h('p', { class: 'big' }, round.name), h('p', {}, round.rule))];
         if (pub.stage === 'podium') {
-          return [h('div', { class: 'card stack center' }, h('p', { class: 'big' }, 'Po rundzie prowadzą:'),
+          return [h('div', { class: 'card stack center title-card' }, h('p', { class: 'big' }, 'Po rundzie prowadzą:'),
             [...pub.desks].sort((a, b) => b.score - a.score).slice(0, 3).map((d, i) =>
               h('p', {}, `${'🥇🥈🥉'.slice(i * 2, i * 2 + 2)} ${nameOf(ctx.state, d.id)} — ${d.score} pkt`)))];
         }
@@ -428,7 +429,7 @@ function view(): GameView {
               class: pub.answer === o ? 'right' : priv.choice === v ? (pub.answer === null ? 'selected' : 'wrong') : '',
               disabled: pub.stage !== 'playing' || priv.choice !== null,
               onClick: () => ctx.action('answer', { v })
-            }, `${'ABCD'[v]}. ${o}`))));
+            }, h('b', { class: 'letter-badge' }, 'ABCD'[v]), h('span', {}, o)))));
         }
         return out.filter(Boolean) as Node[];
       });
