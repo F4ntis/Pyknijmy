@@ -1,9 +1,9 @@
-import { vibrate } from '../core/profile';
-import { normalizePL } from '../core/normalize';
-import { play } from '../core/sound';
-import { captureTyping, chip, flash, h, keyed, muteButton, textInput } from '../ui/dom';
+import { vibrate } from '../../core/profile';
+import { normalizePL } from '../../core/normalize';
+import { play } from '../../core/sound';
+import { captureTyping, chip, flash, h, keyed, muteButton, textInput } from '../../ui/dom';
 import { createDictionary, type Dictionary } from './slownik';
-import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
 
 // Spec podaje 100 ms, ale 10 pakietów/s + wysłanie słowa przekracza limit 12/s. 120 ms zostawia zapas.
 const TYPING_THROTTLE_MS = 120;

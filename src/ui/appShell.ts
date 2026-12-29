@@ -6,7 +6,7 @@ import { Session } from '../core/session';
 import { load, save } from '../core/storage';
 import { getLang, setLang, t } from '../core/i18n';
 import type { GameView, ViewContext } from '../games/common';
-import { GAMES } from '../games';
+import { GAMES } from '../games/index';
 import { h, keyed, textInput } from './dom';
 import { errorScreen } from './errors';
 import { getLook, saveLook } from '../core/profile';

@@ -49,6 +49,19 @@ Pokój prowadzi przeglądarka osoby, która go założyła (WebRTC przez PeerJS,
 ## Sterowanie i tryby
 Wszystko działa dotykiem i klawiaturą (Enter wysyła odpowiedź). Tryby i liczbę rund ustawia Host w lobby.
 
+## Struktura
+```
+src/
+  core/    pokój, sieć (PeerJS), stan, i18n — bez widoków
+  games/   index.ts i części wspólne; dalej slowne/, wiedza/, imprezowe/, karty/, plansze/
+  ui/      ekrany i pomocniki DOM
+  styles/  CSS; kolejność importów w main.ts ma znaczenie
+public/    dane gier i strony pod wyszukiwarki (adresy nie mogą się zmieniać)
+scripts/   generatory danych do public/data (npm run data:*)
+tests/     vitest
+```
+Słownik pojęć: [CONTEXT.md](CONTEXT.md).
+
 ## Praca lokalna
 ```
 npm ci

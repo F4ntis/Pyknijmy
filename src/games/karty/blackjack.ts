@@ -1,5 +1,5 @@
-import { chip, h, keyed } from '../ui/dom';
-import { BasePlugin, playerOf, shuffle, type GameDef, type GameView } from './common';
+import { chip, h, keyed } from '../../ui/dom';
+import { BasePlugin, playerOf, shuffle, type GameDef, type GameView } from '../common';
 import { card } from './poker';
 
 const TIMES = { bet: 20_000, act: 30_000, reveal: 8000 };

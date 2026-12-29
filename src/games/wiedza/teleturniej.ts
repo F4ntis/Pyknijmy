@@ -1,7 +1,7 @@
-import { play } from '../core/sound';
-import '../ui/board.css';
-import { h, keyed, muteButton, textInput } from '../ui/dom';
-import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { play } from '../../core/sound';
+import '../../styles/plansze.css';
+import { h, keyed, muteButton, textInput } from '../../ui/dom';
+import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
 import { isCorrect, pickQuiz, rankCloser, speedPoints, streakFactor, type NumberQuestion, type Question, type Quiz } from './quiz';
 
 const TIMES = { intro: 4000, abcd: 15_000, closer: 25_000, answer: 12_000, bet: 12_000, wager: 20_000, reveal: 6500, podium: 6000, after: 8000 };

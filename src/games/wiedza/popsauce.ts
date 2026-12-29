@@ -1,6 +1,6 @@
-import { levenshtein, normalizePL } from '../core/normalize';
-import { captureTyping, chip, h, keyed, textInput } from '../ui/dom';
-import { BasePlugin, dataUrl, fetchJson, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { levenshtein, normalizePL } from '../../core/normalize';
+import { captureTyping, chip, h, keyed, textInput } from '../../ui/dom';
+import { BasePlugin, dataUrl, fetchJson, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
 
 const TIMES = { preload: 4000, playing: 20_000, reveal: 4000 };
 const HINT_AT_MS = 10_000;

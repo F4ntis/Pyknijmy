@@ -1,0 +1,127 @@
+/* Układ 4.2: miękkie kształty i ruch w odpowiedzi na dotyk. Gwiazdki pochodzą z logo. */
+:root { --radius: 26px; --spring: cubic-bezier(.34, 1.56, .64, 1); }
+:root[data-bg='plain'][data-theme='light'] body::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cpath%20opacity%3D%270.55%27%20fill%3D%27%237c3aed%27%20d%3D%27M48%2047Q51.3%2058.7%2063%2062Q51.3%2065.3%2048%2077Q44.7%2065.3%2033%2062Q44.7%2058.7%2048%2047Z%27/%3E%3Ccircle%20cx%3D%27122%27%20cy%3D%2738%27%20r%3D%275%27%20fill%3D%27%23f59e0b%27%20opacity%3D%27.45%27/%3E%3Cpath%20opacity%3D%270.55%27%20fill%3D%27%23f59e0b%27%20d%3D%27M356%20108Q358.2%20115.8%20366%20118Q358.2%20120.2%20356%20128Q353.8%20120.2%20346%20118Q353.8%20115.8%20356%20108Z%27/%3E%3Ccircle%20cx%3D%27302%27%20cy%3D%2744%27%20r%3D%274%27%20fill%3D%27%23dc2626%27%20opacity%3D%27.45%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%27238%27%20r%3D%276%27%20fill%3D%27%230ea5e9%27%20opacity%3D%27.45%27/%3E%3Cpath%20opacity%3D%270.35%27%20fill%3D%27%2316a34a%27%20d%3D%27M228%20205Q229.54%20210.46%20235%20212Q229.54%20213.54%20228%20219Q226.46%20213.54%20221%20212Q226.46%20210.46%20228%20205Z%27/%3E%3Cpath%20opacity%3D%270.45%27%20fill%3D%27%23be185d%27%20d%3D%27M384%20296Q387.08%20306.92%20398%20310Q387.08%20313.08%20384%20324Q380.92%20313.08%20370%20310Q380.92%20306.92%20384%20296Z%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27352%27%20r%3D%275%27%20fill%3D%27%2316a34a%27%20opacity%3D%27.45%27/%3E%3Cpath%20opacity%3D%270.55%27%20fill%3D%27%230ea5e9%27%20d%3D%27M92%20379Q93.98%20386.02%20101%20388Q93.98%20389.98%2092%20397Q90.02%20389.98%2083%20388Q90.02%20386.02%2092%20379Z%27/%3E%3Ccircle%20cx%3D%27276%27%20cy%3D%27372%27%20r%3D%274%27%20fill%3D%27%237c3aed%27%20opacity%3D%27.45%27/%3E%3C/svg%3E") var(--bg); }
+.card { box-shadow: 0 2px 0 var(--line), 0 14px 32px rgb(76 29 149 / .08); }
+button { border-radius: 999px; transition: transform .22s var(--spring), box-shadow .15s, border-color .15s; }
+button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
+button.primary { box-shadow: 0 4px 0 color-mix(in srgb, var(--primary) 65%, #000), 0 10px 20px rgb(76 29 149 / .18); }
+button.primary:active:not(:disabled) { transform: translateY(4px) scale(.98); box-shadow: 0 0 0 transparent; }
+input[type='text'], input[type='password'] { border-radius: 999px; padding-inline: 18px; }
+.home .hero h1 { background: none; box-shadow: none; transform: rotate(-2deg); transition: transform .5s var(--spring); }
+/* Kafelki gier jak karty rzucone na stół: nierówne rogi i lekki przechył. */
+.catalog { gap: 12px; }
+.catalog li, .games .game { position: relative; border-radius: 30px 22px 32px 20px; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 65%, #000), 0 12px 22px rgb(76 29 149 / .14); transform: rotate(-1deg); transition: transform .3s var(--spring); }
+.catalog li:nth-child(even), .games .game:nth-child(even) { border-radius: 20px 32px 22px 30px; transform: rotate(1.1deg); }
+.catalog li:nth-child(3n) { transform: rotate(.5deg); }
+.catalog .game-icon, .games .game .game-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border-radius: 50% 46% 52% 48%; background: #fff; transform: rotate(-8deg); transition: transform .35s var(--spring); }
+.games .game.selected { transform: rotate(0) scale(1.03); box-shadow: 0 0 0 3px var(--accent), 0 14px 26px rgb(76 29 149 / .28); }
+.games .game.selected .game-icon { transform: rotate(8deg) scale(1.1); }
+.play .quizopts button, .grid.choices button { border-radius: 24px; }
+@media (hover: hover) {
+  .home .hero h1:hover { transform: rotate(1.5deg) scale(1.03); }
+  .catalog li:hover, .games .game:hover:not(:disabled) { transform: rotate(0) translateY(-5px); }
+  .catalog li:hover .game-icon, .games .game:hover:not(:disabled) .game-icon { transform: rotate(10deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .home .hero h1, .catalog li, .games .game, .game-icon { transition: none !important; }
+}
+
+/* Zgadnij kto to? i Jedno słowo */
+.kto-board { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.kto-board .kto-card { border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; min-width: 0; font-size: .8rem; line-height: 1.2; overflow-wrap: anywhere; }
+.kto-board .kto-card.down { opacity: .25; filter: grayscale(1); }
+.kto-board.guessing .kto-card { opacity: 1; filter: none; border-style: dashed; }
+.kto-img { width: 64px; height: 64px; object-fit: contain; }
+.kto-emoji { font-size: 1.7rem; line-height: 64px; white-space: nowrap; }
+.kto-teams, .kto-secrets { align-items: stretch; justify-content: center; }
+.kto-teams > *, .kto-secrets > * { flex: 1; min-width: 0; }
+.kto-secret { align-items: center; }
+.clue { min-width: 120px; display: flex; flex-direction: column; font-size: 1.15rem; }
+.clue.dup { opacity: .5; text-decoration: line-through; }
+
+/* Większe i czytelniejsze numery oraz ikony przy nickach. */
+.chip .dot { width: 30px; height: 30px; font-size: .95rem; }
+.chip .dot.avatar { font-size: 1.15rem; }
+.note { font-size: .85rem; }
+/* Państwa-Miasta: losowanie i tabela wyników */
+.letter.rolling { opacity: .6; transform: scale(.92); }
+.pm-grid.results .card { display: flex; }
+.pm-grid.results table { width: 100%; border-collapse: collapse; }
+.pm-grid.results th, .pm-grid.results td { padding: 6px 4px; text-align: left; border-bottom: 1px solid rgb(49 46 129 / .12); overflow-wrap: anywhere; vertical-align: top; }
+.pm-grid.results .pts { text-align: right; font-weight: 800; }
+.pm-grid.results tr.rejected td { opacity: .55; }
+button.what { padding: 4px 8px; min-height: 40px; }
+/* Czółko: hasła wszystkich graczy obok siebie */
+.seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.seat { min-width: 0; overflow-wrap: anywhere; }
+.seat .word { font-size: 1.2rem; }
+.seat .kto-img { width: 100%; max-height: 110px; object-fit: contain; }
+.seat.solved { opacity: .7; }
+/* Prawda czy fałsz */
+.g-pf { --accent: #0f766e; --primary: #0f766e; }
+.tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+button.tf { min-height: 76px; font-size: 1.3rem; font-weight: 800; }
+button.tf.yes { border: 2px solid #15803d; }
+button.tf.no { border: 2px solid #b91c1c; }
+button.tf.selected { outline: 4px solid var(--primary); outline-offset: 2px; }
+
+/* Czytelny fokus z klawiatury i krótkie potwierdzenia akcji. */
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.topbar :focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .games .game.selected { animation: picked .22s ease-out; }
+  .toast:not([hidden]) { animation: toast-in .18s ease-out; }
+}
+@keyframes picked { 50% { scale: 1.03; } }
+@keyframes toast-in { from { opacity: 0; translate: 0 8px; } }
+.g-bj { --accent: #065f46; --primary: #065f46; }
+.g-ch { --accent: #9a3412; --primary: #9a3412; }
+.g-zr { --accent: #be123c; --primary: #be123c; }
+.g-lit { --accent: #854d0e; --primary: #854d0e; }
+.lit-board { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 1px; width: 100%; max-width: 600px; margin: 0 auto; padding: 3px; background: #a8a29e; border-radius: 8px; }
+button.lit { position: relative; min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; background: #f5f5f4; color: #57534e; font-size: clamp(.5rem, 2.2vw, .7rem); box-shadow: none; overflow: hidden; }
+button.lit.b3W { background: #fca5a5; } button.lit.b2W { background: #fecdd3; } button.lit.b3L { background: #93c5fd; } button.lit.b2L { background: #bfdbfe; }
+button.lit.full { background: #fde68a; color: #1c1917; font-size: clamp(.8rem, 3.6vw, 1.1rem); opacity: 1; }
+button.lit.own { background: #fbbf24; outline: 2px solid #b45309; }
+button.lit sub { position: absolute; right: 1px; bottom: 0; font-size: .5rem; line-height: 1; }
+.rack { display: flex; justify-content: center; gap: 4px; }
+.rack button.lit.tile { width: 44px; height: 48px; font-size: 1.3rem; }
+.rack button.lit.tile:disabled { opacity: .25; }
+.g-fo { --accent: #166534; --primary: #166534; }
+u.token { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+u.t0 { background: #b91c1c; } u.t1 { background: #1d4ed8; } u.t2 { background: #15803d; } u.t3 { background: #a16207; } u.t4 { background: #7e22ce; } u.t5 { background: #be185d; } u.t6 { background: #0f766e; } u.t7 { background: #334155; }
+.g-ko { --accent: #166534; --primary: #166534; }
+.pitch { width: 100%; max-width: 720px; height: auto; margin: 0 auto; display: block; border-radius: 10px; touch-action: none; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; user-select: none; -webkit-user-select: none; }
+.stick { width: 130px; height: 130px; border-radius: 50%; background: #e7e5e4; display: flex; align-items: center; justify-content: center; touch-action: none; }
+.knob { width: 56px; height: 56px; border-radius: 50%; background: var(--primary); pointer-events: none; }
+button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem; touch-action: none; }
+/* Plansze mieszczą się w wysokości okna na laptopie. */
+@media (min-width: 900px) { .lit-board { max-width: min(600px, 68vh); } }
+
+/* Duże ekrany: więcej kart i kafelków obok siebie, mniej przewijania. */
+@media (min-width: 1280px) {
+  .play-kto-to { grid-template-columns: minmax(0, 1fr) 280px; }
+  .play-kto-to > main { grid-column: 1; width: 100%; max-width: 1100px; }
+  .play-kto-to > .scores { grid-column: 2; }
+  .play-kto-to .kto-board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (min-width: 1300px) {
+  .page.home { width: min(100%, 1320px); }
+  .home .catalog { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Same obrazki w „Zgadnij kto to?”, inicjał zamiast brakującego zdjęcia. */
+.kto-board .kto-img { width: 100%; max-width: 120px; height: 68px; }
+.kto-missing { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: var(--line); font-size: 1.8rem; font-weight: 900; }
+/* Emotki na kafelkach gier odcinają się od koloru. */
+.catalog .game-icon, .games .game .game-icon { box-shadow: 0 4px 10px rgb(0 0 0 / .35); }
+.emoji { box-shadow: 0 1px 4px rgb(0 0 0 / .28); }
+
+/* Państwa-Miasta: własna kategoria na samej górze ustawień. */
+.own-cat { border: 2px dashed var(--accent); border-radius: 16px; padding: 14px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.own-cat form { flex-wrap: nowrap; align-items: stretch; }
+.own-cat form input { flex: 1; min-width: 0; }
+.own-cat form button { background: var(--accent); color: #fff; border-color: var(--accent); }
+.own-cat form button:disabled { opacity: .5; }
+.own-cat .wrap:empty { display: none; }

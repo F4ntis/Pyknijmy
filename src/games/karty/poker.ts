@@ -1,7 +1,7 @@
-import { vibrate } from '../core/profile';
-import type { RoomSettings } from '../core/contracts';
-import { chip, dot, h, keyed } from '../ui/dom';
-import { BasePlugin, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { vibrate } from '../../core/profile';
+import type { RoomSettings } from '../../core/contracts';
+import { chip, dot, h, keyed } from '../../ui/dom';
+import { BasePlugin, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
 import { PokerHand, type HandResult, type Legal, type Move } from './pokerEngine';
 
 const TURN_MS = 30_000;

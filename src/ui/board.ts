@@ -1,5 +1,5 @@
 import { h } from './dom';
-import './board.css';
+import '../styles/plansze.css';
 
 // Oczka na siatce 3×3 dla ścianek 1–6.
 const PIPS = [[5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];

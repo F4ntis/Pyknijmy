@@ -1,24 +1,24 @@
 import type { GameId } from '../core/contracts';
-import { bazgroly } from './bazgroly';
-import { blackjack } from './blackjack';
-import { chinczyk } from './chinczyk';
-import { zrzutka } from './zrzutka';
-import { literki } from './literki';
-import { fortuna } from './fortuna';
-import { kopanka } from './kopanka';
-import { bomba } from './bomba';
+import { bazgroly } from './imprezowe/bazgroly';
+import { blackjack } from './karty/blackjack';
+import { chinczyk } from './plansze/chinczyk';
+import { zrzutka } from './karty/zrzutka';
+import { literki } from './slowne/literki';
+import { fortuna } from './plansze/fortuna';
+import { kopanka } from './plansze/kopanka';
+import { bomba } from './slowne/bomba';
 import type { GameDef } from './common';
-import { czolko } from './czolko';
-import { impostor } from './impostor';
-import { jednoSlowo } from './jednoSlowo';
-import { ktoTo } from './ktoTo';
-import { mafia } from './mafia';
-import { panstwaMiasta } from './panstwaMiasta';
-import { poker } from './poker';
-import { popsauce } from './popsauce';
-import { prawdaFalsz } from './prawdaFalsz';
-import { szyfranci } from './szyfranci';
-import { teleturniej } from './teleturniej';
+import { czolko } from './imprezowe/czolko';
+import { impostor } from './imprezowe/impostor';
+import { jednoSlowo } from './slowne/jednoSlowo';
+import { ktoTo } from './imprezowe/ktoTo';
+import { mafia } from './imprezowe/mafia';
+import { panstwaMiasta } from './slowne/panstwaMiasta';
+import { poker } from './karty/poker';
+import { popsauce } from './wiedza/popsauce';
+import { prawdaFalsz } from './wiedza/prawdaFalsz';
+import { szyfranci } from './slowne/szyfranci';
+import { teleturniej } from './wiedza/teleturniej';
 
 export const GAMES: Record<GameId, GameDef> = {
   czolko,

@@ -1,6 +1,6 @@
-import { dice, movePawn } from '../ui/board';
-import { chip, h, keyed } from '../ui/dom';
-import { BasePlugin, playerOf, type GameDef, type GameView } from './common';
+import { dice, movePawn } from '../../ui/board';
+import { chip, h, keyed } from '../../ui/dom';
+import { BasePlugin, playerOf, type GameDef, type GameView } from '../common';
 
 const TURN = 20_000;
 const AWAY = 1200;

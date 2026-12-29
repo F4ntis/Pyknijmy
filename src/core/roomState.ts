@@ -1,9 +1,9 @@
 import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type GameId, type GameStat, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
-import { KTO_SETS } from '../games/ktoTo';
+import { KTO_SETS } from '../games/imprezowe/ktoTo';
 import { cleanLook, REACTIONS } from './profile';
 import { startTicker } from './ticker';
 import { MAX_PACKET_BYTES, type ConnectionHandlers, type Link } from './network';
-import { GAMES } from '../games';
+import { GAMES } from '../games/index';
 import { shuffle, type BasePlugin } from '../games/common';
 
 const RECONNECT_GRACE_MS = 90_000;

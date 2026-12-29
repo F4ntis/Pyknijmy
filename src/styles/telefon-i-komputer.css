@@ -1,0 +1,145 @@
+/* ===== Układ 4.0: osobno pod telefon i komputer ===== */
+.home { display: flex; flex-direction: column; gap: 16px; max-width: 472px; }
+.hero p { margin-top: 8px; font-weight: 700; text-wrap: balance; }
+.catalog { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.catalog li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: 4px 8px; padding: 12px; border-radius: var(--radius); background: var(--accent); color: #fff; line-height: 1.25; }
+.catalog li > span:not(.emoji), .catalog small { grid-column: 1 / -1; font-size: .82rem; }
+.catalog small { font-weight: 800; }
+.catalog li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#about summary h2 { display: inline; font-size: 1rem; }
+#about details[open] > summary { margin-bottom: 8px; }
+#about h3 { margin-top: 10px; }
+
+.lobby { display: flex; flex-direction: column; }
+.pick details { background: transparent; }
+.lobby .pick .wrap > button { padding: 6px 12px; font-size: .9rem; }
+.member-card { padding: 2px 2px 2px 0; min-height: 44px; }
+.member-card > button { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); }
+.games .game.selected:disabled { grid-column: 1 / -1; }
+
+@media (max-width: 899px) {
+  /* Telefon: kod, gracze i od razu wybór gry; wygląd i wyjście na końcu. */
+  .lobby > .side, .lobby > .main { display: contents; }
+  .lobby .roomcode { order: 1; padding-block: 12px; }
+  .lobby .people { order: 2; }
+  .lobby .pick { order: 3; }
+  .lobby .profile { order: 4; }
+  .lobby .tools { order: 5; }
+  .lobby .startbar { order: 6; }
+}
+@media (max-width: 599px) {
+  .games .game.selected:disabled { flex-direction: row; text-align: left; }
+  .games .game.selected:disabled .game-text { align-items: flex-start; }
+  .games .game.selected:disabled .game-text > span { display: block; }
+}
+
+@media (min-width: 900px) {
+  .page.home { display: grid; width: min(100%, 1120px); max-width: none; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr auto; grid-template-areas: 'hero enter' 'catalog enter' 'footer footer'; column-gap: 32px; align-items: start; padding-top: 40px; }
+  .home .hero { grid-area: hero; text-align: left; padding: 0; }
+  .home .hero h1 { max-width: 520px; }
+  .home .hero p { font-size: 1.15rem; }
+  .home .enter { grid-area: enter; position: sticky; top: 24px; }
+  .home .catalog { grid-area: catalog; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .home .catalog li:last-child:nth-child(odd) { grid-column: auto; }
+  .home > footer { grid-area: footer; }
+  .page.lobby { display: grid; width: min(100%, 1200px); grid-template-columns: 340px minmax(0, 1fr); }
+  .lobby > .side { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; padding-bottom: 8px; }
+  #about { max-width: 1120px; }
+}
+@media (min-width: 1100px) { .grid.games { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Bez :where wygrałoby to z ustawieniem „Wielkość tekstu”. */
+@media (min-width: 1280px) and (min-height: 760px) { :where(html) { font-size: 112.5%; } }
+@media (min-width: 1024px) {
+  /* Pasek na całą szerokość, treść i wyniki wyśrodkowane. */
+  .play { grid-template-columns: minmax(0, 1fr) minmax(0, 820px) 340px minmax(0, 1fr); }
+  .play > main { grid-column: 2; }
+  .play > .scores { grid-column: 3; }
+  .ptable { height: min(520px, 52dvh); min-height: 380px; }
+  .studio .desk .front { padding-block: 14px; font-size: .9rem; }
+  .studio .desk .score { font-size: 1.6rem; }
+  .question { font-size: 1.6rem; padding: 28px 24px; }
+  .quizopts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quizopts button { min-height: 68px; font-size: 1.1rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled) { filter: brightness(1.06); border-color: var(--primary); }
+  .games .game:hover:not(:disabled) { border-color: #fff; }
+  .studio .quizopts::after { content: 'Możesz też użyć klawiszy 1–4'; grid-column: 1 / -1; text-align: center; font-size: .8rem; color: var(--muted); }
+}
+
+/* Państwa-Miasta: wszystkie pola i STOP bez szukania. */
+.play-panstwa-miasta [data-role='stopper']:empty { display: none; }
+@media (max-width: 599px) {
+  .play-panstwa-miasta .page { gap: 8px; padding-top: 8px; }
+  .play-panstwa-miasta .letter { font-size: 2.8rem; }
+  .play-panstwa-miasta .field { flex-direction: row; align-items: center; gap: 8px; }
+  .play-panstwa-miasta .field > span { flex: 0 0 6.5rem; overflow-wrap: anywhere; line-height: 1.15; }
+  .play-panstwa-miasta .field > input { flex: 1; min-width: 0; }
+}
+.play-panstwa-miasta .page > .stack > button.primary { position: sticky; bottom: calc(var(--kb-offset) + 80px); z-index: 1; }
+.kb .play-panstwa-miasta .page > .stack > button.primary { bottom: calc(var(--kb-offset) + 6px); }
+@media (min-width: 900px) {
+  .play-panstwa-miasta .page > .stack:has(> .field) { display: grid; grid-template-columns: 1fr 1fr; }
+  .play-panstwa-miasta .page > .stack:has(> .field) > :not(.field) { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) { .play-panstwa-miasta .page > .stack > button.primary { bottom: 8px; } }
+
+/* Bomba: gracze w zwartej siatce, żeby pole na słowo było na ekranie. */
+.play-bomba-jklm .roster { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.play-bomba-jklm .seat { padding: 4px 2px; }
+@media (max-width: 599px), (max-height: 760px) {
+  .play-bomba-jklm .bomb { font-size: 2.6rem; }
+  .play-bomba-jklm .letter { font-size: 3rem; }
+  .play-bomba-jklm .page, .play-bomba-jklm .stack { gap: 8px; }
+}
+
+/* Reakcje w grze na telefonie siedzą w rogu dolnego paska, zamiast zasłaniać przyciski. */
+.react-toggle { z-index: 4; }
+@media (max-width: 1023px) {
+  body:has(.play) .react-toggle { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); }
+  body:has(.play) .react-menu { right: 8px; bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .play .score-bar { padding-inline: 4px 56px; }
+}
+@media (min-width: 900px) { .lobby > .side .roster { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) {
+  .szcard { font-size: clamp(.64rem, 2.8vw, 1rem); letter-spacing: -.02em; }
+  .play .score-bar > .chip { font-size: .85rem; max-width: 33%; margin: 2px 0; }
+  .play .score-bar { gap: 2px; }
+}
+/* Telefon poziomo: odpowiedzi Teleturnieju bez przewijania. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .studio { gap: 6px; }
+  .studio .desks { padding: 4px 8px; }
+  .studio .desk .lamp { width: 8px; height: 8px; }
+  .studio .desk .front { flex-direction: row; justify-content: center; gap: 6px; padding-block: 2px; clip-path: none; }
+  .studio .tt-board.question { min-height: 0; padding-inline: 8px; font-size: 1.05rem; }
+  .studio .tt-head strong, .studio .tt-cat { display: none; }
+  .studio .tt-board { padding-block: 20px; }
+  .studio button.buzz { width: 130px; height: 130px; }
+  .studio .quizopts button { min-height: 48px; }
+  .play-teleturniej .page { padding-block: 6px; }
+}
+
+/* Poprawki układu 4.1 */
+:where(.card) { border: 1px solid var(--line); }
+.media { gap: 16px; }
+.play .hint:empty { visibility: hidden; }
+.play .row > button.small { flex: none; }
+.hero { text-align: center; }
+.invited { margin: 0; font-weight: 800; color: var(--primary); }
+.lobby .row > .small, .roster button.small { white-space: nowrap; }
+@media (max-width: 899px) { .topbar .wide { display: none; } }
+@media (min-width: 1024px) {
+  .play .topbar > div:first-child { flex: 1 1 auto; grid-template-columns: auto 1fr; }
+  .play .top-actions { justify-self: end; }
+  .play .topbar .timer { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+/* Plansza na środku ekranu, wyniki obok niej. */
+@media (min-width: 1280px) {
+  .play { grid-template-columns: minmax(240px, 1fr) minmax(0, 760px) minmax(240px, 1fr); }
+  .play > main { grid-column: 2; }
+  .play > .scores { grid-column: 3; justify-self: start; width: min(100%, 320px); }
+}
+.home .hero, .home .hero p { text-align: center; margin-inline: auto; }
+.home .hero h1 { margin-inline: auto; }

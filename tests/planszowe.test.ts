@@ -1,15 +1,15 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { canMove, Chinczyk, hops } from '../src/games/chinczyk';
-import { deck, Zrzutka } from '../src/games/zrzutka';
-import { judge, Literki } from '../src/games/literki';
-import { Fortuna, FORTUNA_THEMES, squareName, walk } from '../src/games/fortuna';
-import { Kopanka } from '../src/games/kopanka';
-import { step } from '../src/games/kopankaEngine';
+import { canMove, Chinczyk, hops } from '../src/games/plansze/chinczyk';
+import { deck, Zrzutka } from '../src/games/karty/zrzutka';
+import { judge, Literki } from '../src/games/slowne/literki';
+import { Fortuna, FORTUNA_THEMES, squareName, walk } from '../src/games/plansze/fortuna';
+import { Kopanka } from '../src/games/plansze/kopanka';
+import { step } from '../src/games/plansze/kopankaEngine';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
-import { PrawdaFalsz } from '../src/games/prawdaFalsz';
-import { Blackjack, handValue, payout } from '../src/games/blackjack';
+import { PrawdaFalsz } from '../src/games/wiedza/prawdaFalsz';
+import { Blackjack, handValue, payout } from '../src/games/karty/blackjack';
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
 const players = (n: number) => ids(n).map((id, i) => ({ id, isHost: i === 0 }) as PlayerPublic);

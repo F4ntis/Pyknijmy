@@ -1,6 +1,6 @@
-import { normalizePL } from '../core/normalize';
-import { chip, h, keyed, textInput } from '../ui/dom';
-import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { normalizePL } from '../../core/normalize';
+import { chip, h, keyed, textInput } from '../../ui/dom';
+import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
 
 const TIMES = { preload: 2000, clue: 60_000, guess: 60_000, reveal: 7000 };
 const key = (s: string): string => normalizePL(s, true);

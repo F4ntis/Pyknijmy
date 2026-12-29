@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PokerHand } from '../src/games/pokerEngine';
+import { PokerHand } from '../src/games/karty/pokerEngine';
 
 const deck = () => Array.from({ length: 52 }, (_, i) => i);
 const players = (...stacks: number[]) => stacks.map((stack, i) => ({ id: `p${i}`, stack }));

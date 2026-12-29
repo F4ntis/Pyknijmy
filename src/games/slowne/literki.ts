@@ -1,6 +1,6 @@
-import { chip, h, keyed } from '../ui/dom';
+import { chip, h, keyed } from '../../ui/dom';
 import { loadPool } from './bomba';
-import { BasePlugin, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { BasePlugin, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
 
 const TURN = 180_000;
 const AWAY = 1500;

@@ -1,19 +1,19 @@
 // @vitest-environment happy-dom
-import { PrawdaFalsz } from '../src/games/prawdaFalsz';
-import { Czolko } from '../src/games/czolko';
-import { describe as describeWord } from '../src/games/sprawdzacz';
-import { timePoints } from '../src/games/popsauce';
+import { PrawdaFalsz } from '../src/games/wiedza/prawdaFalsz';
+import { Czolko } from '../src/games/imprezowe/czolko';
+import { describe as describeWord } from '../src/games/slowne/sprawdzacz';
+import { timePoints } from '../src/games/wiedza/popsauce';
 import { describe, expect, it } from 'vitest';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { inviteCode, inviteHash } from '../src/core/invite';
 import { defaultSettings } from '../src/core/roomState';
 import { parseRoute } from '../src/core/router';
-import { Bomba } from '../src/games/bomba';
-import { Impostor } from '../src/games/impostor';
-import { JednoSlowo } from '../src/games/jednoSlowo';
-import { KtoTo } from '../src/games/ktoTo';
-import { Mafia, mafiaCount } from '../src/games/mafia';
-import { votingMs } from '../src/games/panstwaMiasta';
+import { Bomba } from '../src/games/slowne/bomba';
+import { Impostor } from '../src/games/imprezowe/impostor';
+import { JednoSlowo } from '../src/games/slowne/jednoSlowo';
+import { KtoTo } from '../src/games/imprezowe/ktoTo';
+import { Mafia, mafiaCount } from '../src/games/imprezowe/mafia';
+import { votingMs } from '../src/games/slowne/panstwaMiasta';
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
 const players = (n: number) => ids(n).map((id, i) => ({ id, isHost: i === 0 }) as PlayerPublic);

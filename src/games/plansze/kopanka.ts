@@ -1,7 +1,7 @@
-import { chip, h, keyed } from '../ui/dom';
-import { BasePlugin, playerOf, type GameDef, type GameView, type ViewContext } from './common';
+import { chip, h, keyed } from '../../ui/dom';
+import { BasePlugin, playerOf, type GameDef, type GameView, type ViewContext } from '../common';
 import { BR, DT, GOAL, H, PR, W, step, type Body, type Input } from './kopankaEngine';
-import { TEAM_NAMES, teamsOf } from './teams';
+import { TEAM_NAMES, teamsOf } from '../teams';
 
 const MATCH = 180_000;
 const FREEZE = 1.5;

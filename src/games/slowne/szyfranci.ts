@@ -1,8 +1,8 @@
-import { normalizePL } from '../core/normalize';
-import { play } from '../core/sound';
-import { chip, h, keyed, muteButton, textInput } from '../ui/dom';
-import { BasePlugin, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
-import { TEAM_NAMES, teamsOf } from './teams';
+import { normalizePL } from '../../core/normalize';
+import { play } from '../../core/sound';
+import { chip, h, keyed, muteButton, textInput } from '../../ui/dom';
+import { BasePlugin, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
+import { TEAM_NAMES, teamsOf } from '../teams';
 
 type Team = 0 | 1;
 /** 0/1 = drużyna, 2 = neutralne, 3 = zabójca. */

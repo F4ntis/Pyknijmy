@@ -1,7 +1,7 @@
-import type { RoomSettings } from '../core/contracts';
-import { dice, movePawn, type Spot } from '../ui/board';
-import { chip, h, keyed } from '../ui/dom';
-import { BasePlugin, playerOf, type GameDef, type GameView } from './common';
+import type { RoomSettings } from '../../core/contracts';
+import { dice, movePawn, type Spot } from '../../ui/board';
+import { chip, h, keyed } from '../../ui/dom';
+import { BasePlugin, playerOf, type GameDef, type GameView } from '../common';
 
 const TURN = 30_000;
 const AWAY = 1200;

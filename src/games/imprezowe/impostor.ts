@@ -1,5 +1,5 @@
-import { chip, h, keyed } from '../ui/dom';
-import { BasePlugin, loadWords, playerOf, points, shuffle, type GameDef, type GameView, type Word } from './common';
+import { chip, h, keyed } from '../../ui/dom';
+import { BasePlugin, loadWords, playerOf, points, shuffle, type GameDef, type GameView, type Word } from '../common';
 
 /** Tryb „na żywo”: dyskusja i głosowanie przy stole, telefon rozdaje role i ogłasza wynik. */
 const NO_LIMIT = 86_400_000;

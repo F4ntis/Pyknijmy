@@ -1,7 +1,7 @@
-import { levenshtein, normalizePL } from '../core/normalize';
-import { play } from '../core/sound';
-import { captureTyping, chip, h, keyed, muteButton, textInput } from '../ui/dom';
-import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type DrawOp, type GameDef, type GameView, type ViewContext } from './common';
+import { levenshtein, normalizePL } from '../../core/normalize';
+import { play } from '../../core/sound';
+import { captureTyping, chip, h, keyed, muteButton, textInput } from '../../ui/dom';
+import { BasePlugin, fetchJson, nameOf, playerOf, points, shuffle, type DrawOp, type GameDef, type GameView, type ViewContext } from '../common';
 
 const TIMES = { choose: 12_000, reveal: 6000 };
 /** Co tyle zostało, gdy odsłaniamy kolejną literę. */

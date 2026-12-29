@@ -1,5 +1,5 @@
 import type { GameId, PlayerPublic } from '../core/contracts';
-import { GAMES } from '../games';
+import { GAMES } from '../games/index';
 import { chip, h, keyed } from './dom';
 
 const ranked = (players: PlayerPublic[], game: GameId) => {

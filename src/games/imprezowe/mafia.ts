@@ -1,5 +1,5 @@
-import { chip, h, keyed } from '../ui/dom';
-import { BasePlugin, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { chip, h, keyed } from '../../ui/dom';
+import { BasePlugin, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
 
 export const MAFIA_TIMES = { preload: 8000, night: 40_000, nightMin: 12_000, vote: 45_000, verdict: 7000 };
 const NO_LIMIT = 86_400_000;

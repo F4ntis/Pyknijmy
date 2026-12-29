@@ -1,5 +1,5 @@
-import { chip, h, keyed, textInput } from '../ui/dom';
-import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from './common';
+import { chip, h, keyed, textInput } from '../../ui/dom';
+import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from '../common';
 import { timePoints } from './popsauce';
 
 const TIMES = { preload: 2000, playing: 15_000, reveal: 7000, write: 60_000, guess: 30_000 };

@@ -1,6 +1,6 @@
 /** Czysta logika Teleturnieju: dobór pytań, sprawdzanie odpowiedzi i punkty. */
-import type { RoomSettings } from '../core/contracts';
-import { levenshtein, normalizePL } from '../core/normalize';
+import type { RoomSettings } from '../../core/contracts';
+import { levenshtein, normalizePL } from '../../core/normalize';
 
 export interface Question {
   c: string;

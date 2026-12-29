@@ -1,7 +1,7 @@
-import { chip, h, keyed, textInput } from '../ui/dom';
-import { BasePlugin, dataUrl, fetchJson, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
-import { imageUrls } from './popsauce';
-import { TEAM_NAMES, teamsOf } from './teams';
+import { chip, h, keyed, textInput } from '../../ui/dom';
+import { BasePlugin, dataUrl, fetchJson, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
+import { imageUrls } from '../wiedza/popsauce';
+import { TEAM_NAMES, teamsOf } from '../teams';
 
 /** Gra toczy się przy stole lub przez rozmowę — bez zegara. */
 const NO_LIMIT = 86_400_000;

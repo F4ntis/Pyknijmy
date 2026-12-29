@@ -1,7 +1,7 @@
-import { vibrate } from '../core/profile';
-import { levenshtein, normalizePL } from '../core/normalize';
-import { chip, h, keyed, textInput } from '../ui/dom';
-import { BasePlugin, loadWords, playerOf, shuffle, type GameDef, type GameView, type ViewContext, type Word } from './common';
+import { vibrate } from '../../core/profile';
+import { levenshtein, normalizePL } from '../../core/normalize';
+import { chip, h, keyed, textInput } from '../../ui/dom';
+import { BasePlugin, loadWords, playerOf, shuffle, type GameDef, type GameView, type ViewContext, type Word } from '../common';
 import { loadCards, picture, type Card } from './ktoTo';
 
 const TURN_MS = 180_000;

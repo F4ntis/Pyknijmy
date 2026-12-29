@@ -1,6 +1,6 @@
-import '../ui/board.css';
-import { chip, h, keyed } from '../ui/dom';
-import { BasePlugin, playerOf, shuffle, type GameDef, type GameView } from './common';
+import '../../styles/plansze.css';
+import { chip, h, keyed } from '../../ui/dom';
+import { BasePlugin, playerOf, shuffle, type GameDef, type GameView } from '../common';
 
 const TURN = 25_000;
 const AWAY = 1500;

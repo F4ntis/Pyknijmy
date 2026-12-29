@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { isCorrect, pickQuiz, rankCloser, speedPoints, streakFactor } from '../src/games/quiz';
-import { tally } from '../src/games/impostor';
+import { isCorrect, pickQuiz, rankCloser, speedPoints, streakFactor } from '../src/games/wiedza/quiz';
+import { tally } from '../src/games/imprezowe/impostor';
 import { isFree, pickFiles } from '../scripts/commons_screeny.mjs';
 import data from '../public/data/teleturniej/pytania.json';
 

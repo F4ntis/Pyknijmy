@@ -1,9 +1,9 @@
-import { normalizePL } from '../core/normalize';
-import { chip, h, keyed, textInput } from '../ui/dom';
+import { normalizePL } from '../../core/normalize';
+import { chip, h, keyed, textInput } from '../../ui/dom';
 import { loadPool } from './bomba';
 import type { Dictionary } from './slownik';
 import { describe } from './sprawdzacz';
-import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from './common';
+import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from '../common';
 
 const TIMES = { preload: 3000, playing: 90_000, stop: 10_000, voting: 45_000, reveal: 20_000 };
 /** Im więcej graczy, tym więcej odpowiedzi do oceny. */

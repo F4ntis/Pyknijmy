@@ -8,7 +8,7 @@ const RAW = 'raw';
 const OUT_DIR = 'public/data/bomb';
 const VALID = /^[a-ząćęłńóśźż]{2,24}$/;
 
-// Jeden bajt na literę — musi być zgodne z src/games/slownik.ts.
+// Jeden bajt na literę — musi być zgodne z src/games/slowne/slownik.ts.
 const POLISH = 'ąćęłńóśźż';
 const encode = (w) => w.replace(/[ąćęłńóśźż]/g, (c) => String.fromCharCode(128 + POLISH.indexOf(c)));
 
