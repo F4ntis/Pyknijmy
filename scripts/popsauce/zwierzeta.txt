@@ -1,4 +1,4 @@
-#Zwierzęta (zdjęcia)|Jakie to zwierzę?
+#Zwierzęta|Jakie to zwierzę?
 0|Słoń|🐘|wp:African bush elephant
 0|Żyrafa|🦒|wp:Giraffe
 0|Lew|🦁|wp:Lion
@@ -33,3 +33,25 @@
 2|Okapi|🦓|wp:Okapi
 2|Tapir|🐽|wp:Tapir
 2|Lemur;Lemur katta|🐒|wp:Ring-tailed lemur
+0|Kot|🐈|wp:Cat
+0|Koń|🐎|wp:Horse
+0|Gepard|🐆💨|wp:Cheetah
+0|Orangutan|🦧|wp:Orangutan
+1|Goryl|🦍|wp:Gorilla
+1|Wielbłąd;Dromader|🐫|wp:Dromedary
+1|Jeleń|🦌|wp:Red deer
+1|Dzik|🐗|wp:Wild boar
+1|Borsuk|🦡|wp:European badger
+1|Wydra|🦦|wp:Eurasian otter
+1|Foka|🦭|wp:Harbor seal
+1|Mors|🦭🦷|wp:Walrus
+1|Paw|🦚|wp:Indian peafowl
+1|Bocian|🐦|wp:White stork
+2|Rosomak|🐾|wp:Wolverine
+2|Ryś|🐈|wp:Eurasian lynx
+2|Panda czerwona;Pandka ruda;Panda mała|🦊🎋|wp:Red panda
+2|Pancernik|🛡️|wp:Nine-banded armadillo
+2|Mrówkojad|🐜|wp:Giant anteater
+2|Manat|🌊|wp:West Indian manatee
+2|Tukan|🐦🌈|wp:Toco toucan
+2|Żółw|🐢|wp:Galápagos tortoise

@@ -56,9 +56,9 @@
   },
   {
    "id": "gry_planszowe",
-   "name": "Gry planszowe",
+   "name": "Gry towarzyskie",
    "file": "popsauce/gry_planszowe.json",
-   "count": 32
+   "count": 41
   },
   {
    "id": "komiksy",
@@ -80,13 +80,13 @@
   },
   {
    "id": "muzyka_pl",
-   "name": "Muzyka: polska",
+   "name": "Muzyka polska",
    "file": "popsauce/muzyka_pl.json",
    "count": 51
   },
   {
    "id": "muzyka_en",
-   "name": "Muzyka: zagraniczna",
+   "name": "Muzyka zagraniczna",
    "file": "popsauce/muzyka_en.json",
    "count": 46
   },
@@ -104,15 +104,15 @@
   },
   {
    "id": "zabytki",
-   "name": "Zabytki (zdjęcia)",
+   "name": "Zabytki",
    "file": "popsauce/zabytki.json",
-   "count": 29
+   "count": 41
   },
   {
    "id": "zwierzeta",
-   "name": "Zwierzęta (zdjęcia)",
+   "name": "Zwierzęta",
    "file": "popsauce/zwierzeta.json",
-   "count": 34
+   "count": 56
   },
   {
    "id": "owoce_warzywa",
@@ -124,11 +124,11 @@
    "id": "mammonologia",
    "name": "Mammonologia",
    "file": "popsauce/mammonologia.json",
-   "count": 39
+   "count": 64
   },
   {
    "id": "idiomy",
-   "name": "Rebusy: powiedzenia",
+   "name": "Powiedzenia i rebusy",
    "file": "popsauce/idiomy.json",
    "count": 35
   },

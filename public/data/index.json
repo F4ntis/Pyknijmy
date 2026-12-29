@@ -2,7 +2,7 @@
   "categories": [
     {
       "id": "pl_youtube_twitch",
-      "name": "Polscy streamerzy i YouTube",
+      "name": "Polscy streamerzy i youtuberzy",
       "file": "categories/pl_youtube_twitch.json",
       "isSpecial": true
     },
@@ -38,7 +38,7 @@
     },
     {
       "id": "filmy_i_seriale_swiat",
-      "name": "Filmy i seriale (świat)",
+      "name": "Zagraniczne filmy i seriale",
       "file": "categories/filmy_i_seriale_swiat.json"
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "id": "szkola_i_studia",
-      "name": "Szkoła, praca i codzienne",
+      "name": "Szkoła i codzienność",
       "file": "categories/szkola_i_studia.json"
     },
     {

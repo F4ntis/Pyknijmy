@@ -1,4 +1,4 @@
-#Rebusy: powiedzenia|Jakie to powiedzenie?
+#Powiedzenia i rebusy|Jakie to powiedzenie?
 0|Kupić kota w worku|🛒🐱👜
 0|Rzucać grochem o ścianę;Jak grochem o ścianę|🫛➡️🧱
 0|Musztarda po obiedzie|🍽️✅➡️🟨🥄

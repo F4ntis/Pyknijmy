@@ -1,4 +1,4 @@
-#Zabytki (zdjęcia)|Jaki to zabytek lub budowla?
+#Zabytki|Jaki to zabytek lub budowla?
 0|Wieża Eiffla;Eiffel|🇫🇷🗼|wp:Eiffel Tower
 0|Koloseum;Colosseum|🇮🇹🏟️|wp:Colosseum
 0|Krzywa Wieża w Pizie;Krzywa Wieża;Piza|🇮🇹📐|wp:Leaning Tower of Pisa
@@ -28,3 +28,15 @@
 2|Alhambra|🇪🇸🏯|wp:Alhambra
 2|Atomium|🇧🇪⚛️|wp:Atomium
 2|Mont Saint-Michel|🇫🇷🌊|wp:Mont-Saint-Michel
+1|Kreml|🇷🇺|wp:Moscow Kremlin
+1|Katedra Notre-Dame;Notre Dame|🇫🇷⛪|wp:Notre-Dame de Paris
+1|Łuk Triumfalny|🇫🇷|wp:Arc de Triomphe
+1|Bazylika św. Piotra;Bazylika Świętego Piotra|🇻🇦|wp:St. Peter's Basilica
+1|Empire State Building|🇺🇸🏙️|wp:Empire State Building
+1|Sukiennice|🇵🇱|wp:Kraków Cloth Hall
+2|Moai;Posągi z Wyspy Wielkanocnej|🗿|wp:Moai
+2|Chichén Itzá;Chichen Itza|🇲🇽|wp:Chichen Itza
+2|Tower Bridge|🇬🇧🌉|wp:Tower Bridge
+2|Zamek w Mosznej;Moszna|🇵🇱🏰|wp:Moszna Castle
+2|Spodek;Katowicki Spodek|🇵🇱🛸|wp:Spodek
+2|Hala Stulecia|🇵🇱|wp:Centennial Hall

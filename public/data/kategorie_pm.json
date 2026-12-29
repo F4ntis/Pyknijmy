@@ -15,7 +15,7 @@
   "sets": [
     {
       "id": "klasyczne",
-      "name": "Klasyczny",
+      "name": "Klasyka",
       "categories": [
         "Państwo",
         "Miasto",
@@ -27,7 +27,7 @@
     },
     {
       "id": "polska",
-      "name": "Polska",
+      "name": "Po polsku",
       "categories": [
         "Polskie miasto",
         "Województwo / region",
@@ -39,7 +39,7 @@
     },
     {
       "id": "internet",
-      "name": "Internet & Gaming",
+      "name": "Internet i memy",
       "categories": [
         "Polski YouTuber / streamer",
         "Gra komputerowa",
@@ -63,7 +63,7 @@
     },
     {
       "id": "popkultura_2",
-      "name": "Popkultura",
+      "name": "Kino i bajki",
       "categories": [
         "Film",
         "Serial",
@@ -87,7 +87,7 @@
     },
     {
       "id": "szkola",
-      "name": "Szkoła i praca",
+      "name": "Szkoła",
       "categories": [
         "Zawód",
         "Przedmiot szkolny",
@@ -147,7 +147,7 @@
     },
     {
       "id": "gamer",
-      "name": "Gracz",
+      "name": "Gaming",
       "categories": [
         "Gra komputerowa",
         "Postać z gry",
@@ -171,7 +171,7 @@
     },
     {
       "id": "praca",
-      "name": "Praca",
+      "name": "W pracy",
       "categories": [
         "Zawód",
         "Narzędzie pracy",

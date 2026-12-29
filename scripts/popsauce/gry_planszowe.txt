@@ -1,4 +1,4 @@
-#Gry planszowe|Jaka to gra planszowa lub towarzyska?
+#Gry towarzyskie|Jaka to gra lub zabawa?
 0|Szachy;Chess|♟️♞♛|wp:Chess
 0|Monopoly;Eurobiznes|🎲🏠🏨💵
 0|Scrabble|🔤🟫 Układanie słów z płytek|wp:Scrabble
@@ -31,3 +31,12 @@
 3|Azul|🔷🧩 Portugalskie płytki
 3|Agricola|🐖🌾👨‍🌾 Rozbudowa gospodarstwa
 3|7 cudów świata;7 Wonders|7️⃣🏛️ Draft kart i budowa cywilizacji
+1|Mahjong;Madżong|🀄|wp:Mahjong
+1|Backgammon;Tryktrak|🎲🔺|wp:Backgammon
+0|Kostka Rubika;Rubik|🟥🟩🟦|wp:Rubik's Cube
+0|Sudoku|🔢|wp:Sudoku
+0|Dart;Rzutki|🎯|wp:Darts
+0|Bilard|🎱|wp:Pool (cue sports)
+1|Piłkarzyki|⚽🕹️|wp:Table football
+0|Kręgle;Bowling|🎳|wp:Bowling
+1|Mikado;Bierki|🥢|wp:Mikado (game)

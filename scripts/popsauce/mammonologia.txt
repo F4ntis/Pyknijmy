@@ -38,3 +38,28 @@
 2|Tle;w tle|Dokończ mem: „Odkurzacz w…”
 1|Flash;flasha|Dokończ mem: „Nice…”
 2|Dowód;na dowód|Dokończ mem: „Internet na…”
+0|2017;w 2017|W którym roku Mammon zaczął streamować?
+2|Październik;w październiku;pazdziernik|W którym miesiącu 2017 roku ruszyły streamy Mammona?
+2|Angielski;po angielsku|W jakim języku Mammon prowadził swoje pierwsze streamy?
+2|Rust|Jedna z pierwszych gier na streamach: survival o budowaniu baz i rajdach
+2|Path of Exile;PoE|Jedna z pierwszych gier na streamach: hack’n’slash z ogromnym drzewkiem umiejętności
+1|Fortnite|Jedna z pierwszych gier na streamach: battle royale z budowaniem
+1|Prezes|Ksywka, która przylgnęła po stroju Mammona na gali Złote Antosie
+2|Tubson|Kto wcześnie zaobserwował Mammona i pomógł mu się pokazać?
+1|Mortadelkę;mortadelke;mortadela|Dokończ mem: „Ja jednak szanuję…”
+2|Keczap;ketchup|Dokończ mem: „I na to…”
+1|Jabłek;jabłka;jablek|Dokończ mem: „Na *gwizd* mi tyle…”
+1|Siedzi;się siedzi|Dokończ mem: „*gwizd*, nie wiem, niewygodnie mi się…”
+0|Biedronce;Biedronka;w Biedronce|Dokończ mem: „Piekarnia w…”
+0|Prądu;prąd;pradu|Dokończ mem: „Szkoda…”
+1|Ostrzeżenie;ostrzezenie|Dokończ mem: „Masz ostatnie…”
+1|Ibiza;Seat Ibiza|Dokończ mem o aucie: „Seat … 1.4”
+1|Ozonowa;warstwa ozonowa|Dokończ mem: „Warstwa…”
+2|Miasta;Złote Miasta|Dokończ mem: „Tajemnicze Złote…”
+1|Śmiech;smiech;śmiech jokera|Dokończ mem: „Jokerski…”
+1|Demonów;demonow|Dokończ mem: „Książę…”
+1|Robot;robota;robotem|Dokończ mem: „Mammon kontra…”
+0|Stream;streamie;live|Dokończ mem: „Mammon zasypia na…”
+2|Policjanta;policjant|Dokończ mem: „Skin…”
+2|Animals;Party Animals|Dokończ mem o imprezowej bijatyce zwierzaków: „Party…”
+2|SPC Gear;SPC|Z jaką polską marką sprzętu gamingowego współpraca stała się memem?
