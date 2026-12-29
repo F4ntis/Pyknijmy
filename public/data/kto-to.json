@@ -1724,6 +1724,66 @@
    {
     "name": "Papers, Please",
     "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/239030/header.jpg"
+   },
+   {
+    "name": "R.E.P.O.",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg"
+   },
+   {
+    "name": "PEAK",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg"
+   },
+   {
+    "name": "Hollow Knight: Silksong",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg"
+   },
+   {
+    "name": "Hades II",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145350/91ac334a2c137d08968ccc0bc474a02579602100/header.jpg"
+   },
+   {
+    "name": "Clair Obscur: Expedition 33",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/be3305b02d4db0dffa3458537118423bf2792d7e/header.jpg"
+   },
+   {
+    "name": "ARC Raiders",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1808500/04baafaf64a5aa5f46ecda5d71889a4848dc0628/header.jpg"
+   },
+   {
+    "name": "Megabonk",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3405340/d06cb39a82a703e42541085fc61b42d80904b3f8/header.jpg"
+   },
+   {
+    "name": "Split Fiction",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg"
+   },
+   {
+    "name": "Schedule I",
+    "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg"
+   },
+   {
+    "name": "Dave the Diver",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1868140/header.jpg"
+   },
+   {
+    "name": "Cult of the Lamb",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1313140/header.jpg"
+   },
+   {
+    "name": "Dredge",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1562430/header.jpg"
+   },
+   {
+    "name": "Stray",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/1332010/header.jpg"
+   },
+   {
+    "name": "Untitled Goose Game",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/837470/header.jpg"
+   },
+   {
+    "name": "Hotline Miami",
+    "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/219150/header.jpg"
    }
   ],
   "lol": [

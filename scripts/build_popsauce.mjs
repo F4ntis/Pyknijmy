@@ -17,7 +17,10 @@ const atlas = JSON.parse(readFileSync(require.resolve('world-atlas/countries-50m
 const flagDir = require.resolve('flag-icons/package.json').replace('package.json', 'flags/4x3/');
 const packs = [];
 const imgRoot = `${root}public/data/images`;
-rmSync(imgRoot, { recursive: true, force: true });
+// Głowy z Minecrafta robi build_minecraft_heads.py — tych nie kasujemy.
+if (existsSync(imgRoot)) {
+  for (const dir of readdirSync(imgRoot)) if (dir !== 'minecraft') rmSync(`${imgRoot}/${dir}`, { recursive: true, force: true });
+}
 rmSync(`${root}public/data/obrazki`, { recursive: true, force: true });
 rmSync(`${root}public/data/popsauce`, { recursive: true, force: true });
 mkdirSync(`${root}public/data/popsauce`, { recursive: true });

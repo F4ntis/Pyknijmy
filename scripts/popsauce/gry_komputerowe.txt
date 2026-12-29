@@ -166,3 +166,11 @@
 2|Aladdin;Alladyn|Obrazek się nie wczytał — kliknij Pomiń|snap:md/Aladdin (USA)
 3|Vectorman|Obrazek się nie wczytał — kliknij Pomiń|snap:md/Vectorman (USA, Europe)
 2|Dr. Mario;Dr Mario|Obrazek się nie wczytał — kliknij Pomiń|snap:gb/Dr. Mario (World)
+1|Dave the Diver|🤿🐟🍣|steam:1868140
+1|Cult of the Lamb|🐑⛪🔪|steam:1313140
+2|Dredge|🎣⛵🌫️|steam:1562430
+1|Stray|🐈🤖🌃|steam:1332010
+1|Untitled Goose Game;Goose Game|🪿🔔😈|steam:837470
+2|Hotline Miami|📞🐔🔨|steam:219150
+1|Split Fiction|✍️🐉🚀|steam:2001120
+1|Schedule I;Schedule 1|🌿💰🏚️|steam:3164500

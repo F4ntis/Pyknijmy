@@ -834,3 +834,17 @@ button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem
   .lobby .pick:has(.suggest-hint):has(.game) > .suggest-hint { grid-column: 1 / -1; }
   .lobby .pick:has(.suggest-hint):has(.game) > .games { grid-row: 3 / span 2; position: static; }
 }
+
+/* Szerokie monitory: układ korzysta z całego ekranu. */
+@media (min-width: 1500px) {
+  .page.lobby { width: min(96%, 1760px); grid-template-columns: 340px minmax(0, 1fr); }
+  .lobby .pick:has(.game:not(:disabled)) { grid-template-columns: minmax(0, 1fr) 420px; }
+  .lobby .pick:has(.game:not(:disabled)) > .games { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lobby .main:has(.game:not(:disabled)) > .startbar { width: 452px; }
+  .page.home { width: min(96%, 1700px); grid-template-columns: minmax(0, 1fr) 420px; }
+  .home .catalog { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .play { grid-template-columns: minmax(240px, 1fr) minmax(0, 1100px) minmax(240px, 1fr); }
+  .play-kto-to { grid-template-columns: minmax(0, 1fr) 320px; }
+  .play-kto-to > main { max-width: 1500px; }
+  .play-kto-to .kto-board .kto-img { max-width: 160px; height: 112px; }
+}
