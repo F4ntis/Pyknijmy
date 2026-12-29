@@ -284,6 +284,14 @@ export class RoomHost {
         for (const seat of this.seats.values()) seat.link?.send({ type: 'REACTION', playerId: id, emoji: msg.emoji } satisfies ServerMessage);
         return;
       }
+      case 'SUGGEST': {
+        // Propozycja gościa: widzą ją wszyscy, ustawień nie zmienia.
+        const now = performance.now();
+        if (this.plugin || !Object.hasOwn(GAMES, msg.gameId) || now < (this.nextReaction.get(`s:${id}`) ?? 0)) return;
+        this.nextReaction.set(`s:${id}`, now + 3000);
+        for (const seat of this.seats.values()) seat.link?.send({ type: 'SUGGESTION', playerId: id, gameId: msg.gameId } satisfies ServerMessage);
+        return;
+      }
       case 'PICK_COLOR':
         if (this.pickColor(msg.colorIndex, id) !== msg.colorIndex) return;
         me.colorIndex = msg.colorIndex;

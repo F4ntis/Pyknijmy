@@ -89,6 +89,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const players = h('div', { class: 'roster' });
   const colors = h('div', { class: 'colors' });
   const games = h('div', { class: 'grid games' });
+  const hint = h('p', { class: 'muted suggest-hint' }, '💡 Stuknij grę, żeby zaproponować ją Hostowi.');
   const options = h('div', { class: 'stack' });
   const custom = textInput({ maxlength: 30, placeholder: 'Własna kategoria…', 'aria-label': 'Własna kategoria', enterkeyhint: 'done' });
   const customAdd = h('button', { type: 'submit' }, 'Dodaj');
@@ -125,7 +126,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           if (!isHost || confirm(t('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.'))) exit();
         } }, t('🚪 Wyjdź')))),
     h('div', { class: 'stack main' },
-      h('section', { class: 'card stack pick' }, h('h2', {}, isHost ? t('Wybierz grę') : t('Gra wybrana przez Hosta')), games, rules, options),
+      h('section', { class: 'card stack pick' }, h('h2', {}, isHost ? t('Wybierz grę') : t('Gra wybrana przez Hosta')), isHost ? null : hint, games, rules, options),
       start));
   start.className = 'startbar';
 
@@ -304,7 +305,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
       }, me?.colorIndex === i ? '✔' : '')));
     heading.textContent = `${t('Gracze')} (${state.players.length}/15)`;
     keyed(games, s.gameId, () => (Object.keys(GAMES) as GameId[]).map((id) =>
-      h('button', { type: 'button', class: `game ${GAMES[id].theme}${s.gameId === id ? ' selected' : ''}`, 'aria-pressed': String(s.gameId === id), disabled: !isHost, onClick: () => set({ gameId: id }) },
+      h('button', { type: 'button', class: `game ${GAMES[id].theme}${s.gameId === id ? ' selected' : ''}`, 'aria-pressed': String(s.gameId === id), title: isHost ? '' : 'Zaproponuj tę grę Hostowi', onClick: () => (isHost ? set({ gameId: id }) : session.send({ type: 'SUGGEST', gameId: id })) },
         h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
     keyed(rules, s.gameId, () => [h('p', { class: 'blurb' }, GAMES[s.gameId].blurb), h('details', {}, h('summary', {}, `Zasady: ${GAMES[s.gameId].name}`), h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r))))]);

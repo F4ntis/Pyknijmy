@@ -1,4 +1,4 @@
-import { PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type PrivatePlayerState, type PublicRoomState, type ServerMessage } from './contracts';
+import { PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type GameId, type PrivatePlayerState, type PublicRoomState, type ServerMessage } from './contracts';
 import { ConnectError, type ConnectFailure, type ConnectionHandlers, type Link } from './network';
 import { getLook } from './profile';
 import { identity, load, save } from './storage';
@@ -19,6 +19,7 @@ export class Session {
   readonly playerId: string;
   onChange: () => void = () => {};
   onReaction: (playerId: string, emoji: number) => void = () => {};
+  onSuggestion: (playerId: string, gameId: GameId) => void = () => {};
 
   private link: Link | null = null;
   private clock = new ClockSync();
@@ -239,6 +240,9 @@ export class Session {
         break;
       case 'REACTION':
         this.onReaction(msg.playerId, msg.emoji);
+        return;
+      case 'SUGGESTION':
+        this.onSuggestion(msg.playerId, msg.gameId);
         return;
       case 'PONG':
         this.unanswered = 0;

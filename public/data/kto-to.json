@@ -3,169 +3,169 @@
   "minecraft": [
    {
     "name": "Alex",
-    "img": "https://crafthead.net/helm/MHF_Alex/128"
+    "img": "images/minecraft/MHF_Alex.png"
    },
    {
     "name": "Steve",
-    "img": "https://crafthead.net/helm/MHF_Steve/128"
+    "img": "images/minecraft/MHF_Steve.png"
    },
    {
     "name": "Creeper",
-    "img": "https://crafthead.net/helm/MHF_Creeper/128"
+    "img": "images/minecraft/MHF_Creeper.png"
    },
    {
     "name": "Enderman",
-    "img": "https://crafthead.net/helm/MHF_Enderman/128"
+    "img": "images/minecraft/MHF_Enderman.png"
    },
    {
     "name": "Zombie",
-    "img": "https://crafthead.net/helm/MHF_Zombie/128"
+    "img": "images/minecraft/MHF_Zombie.png"
    },
    {
     "name": "Szkielet",
-    "img": "https://crafthead.net/helm/MHF_Skeleton/128"
+    "img": "images/minecraft/MHF_Skeleton.png"
    },
    {
     "name": "Wither szkielet",
-    "img": "https://crafthead.net/helm/MHF_WSkeleton/128"
+    "img": "images/minecraft/MHF_WSkeleton.png"
    },
    {
     "name": "Pająk",
-    "img": "https://crafthead.net/helm/MHF_Spider/128"
+    "img": "images/minecraft/MHF_Spider.png"
    },
    {
     "name": "Pająk jaskiniowy",
-    "img": "https://crafthead.net/helm/MHF_CaveSpider/128"
+    "img": "images/minecraft/MHF_CaveSpider.png"
    },
    {
     "name": "Blaze",
-    "img": "https://crafthead.net/helm/MHF_Blaze/128"
+    "img": "images/minecraft/MHF_Blaze.png"
    },
    {
     "name": "Ghast",
-    "img": "https://crafthead.net/helm/MHF_Ghast/128"
+    "img": "images/minecraft/MHF_Ghast.png"
    },
    {
     "name": "Slime",
-    "img": "https://crafthead.net/helm/MHF_Slime/128"
+    "img": "images/minecraft/MHF_Slime.png"
    },
    {
     "name": "Kostka magmy",
-    "img": "https://crafthead.net/helm/MHF_LavaSlime/128"
+    "img": "images/minecraft/MHF_LavaSlime.png"
    },
    {
     "name": "Świnia",
-    "img": "https://crafthead.net/helm/MHF_Pig/128"
+    "img": "images/minecraft/MHF_Pig.png"
    },
    {
     "name": "Zombie piglin",
-    "img": "https://crafthead.net/helm/MHF_PigZombie/128"
+    "img": "images/minecraft/MHF_PigZombie.png"
    },
    {
     "name": "Krowa",
-    "img": "https://crafthead.net/helm/MHF_Cow/128"
+    "img": "images/minecraft/MHF_Cow.png"
    },
    {
     "name": "Grzybowa krowa",
-    "img": "https://crafthead.net/helm/MHF_MushroomCow/128"
+    "img": "images/minecraft/MHF_MushroomCow.png"
    },
    {
     "name": "Owca",
-    "img": "https://crafthead.net/helm/MHF_Sheep/128"
+    "img": "images/minecraft/MHF_Sheep.png"
    },
    {
     "name": "Kurczak",
-    "img": "https://crafthead.net/helm/MHF_Chicken/128"
+    "img": "images/minecraft/MHF_Chicken.png"
    },
    {
     "name": "Kałamarnica",
-    "img": "https://crafthead.net/helm/MHF_Squid/128"
+    "img": "images/minecraft/MHF_Squid.png"
    },
    {
     "name": "Ocelot",
-    "img": "https://crafthead.net/helm/MHF_Ocelot/128"
+    "img": "images/minecraft/MHF_Ocelot.png"
    },
    {
     "name": "Osadnik",
-    "img": "https://crafthead.net/helm/MHF_Villager/128"
+    "img": "images/minecraft/MHF_Villager.png"
    },
    {
     "name": "Żelazny golem",
-    "img": "https://crafthead.net/helm/MHF_Golem/128"
+    "img": "images/minecraft/MHF_Golem.png"
    },
    {
     "name": "Herobrine",
-    "img": "https://crafthead.net/helm/MHF_Herobrine/128"
+    "img": "images/minecraft/MHF_Herobrine.png"
    }
   ],
   "brainrot": [
    {
     "name": "Tung Tung Tung Sahur",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Full%20image%20of%20Tung%20Tung%20Tung%20Sahur.png?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Full%20image%20of%20Tung%20Tung%20Tung%20Sahur.png?width=330"
    },
    {
     "name": "Tralalero Tralala",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tralalero%20Tralala.webp?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tralalero%20Tralala.webp?width=330"
    },
    {
     "name": "Bombardiro Crocodilo",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombardiro%20Crocodillo.jpg?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombardiro%20Crocodillo.jpg?width=330"
    },
    {
     "name": "Ballerina Cappuccina",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ballerina%20Cappuccina.png?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ballerina%20Cappuccina.png?width=330"
    },
    {
     "name": "Cappuccino Assassino",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cappucino%20assasino.webp?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cappucino%20assasino.webp?width=330"
    },
    {
     "name": "Brr Brr Patapim",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Brr%20brr%20patapim.jpg?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Brr%20brr%20patapim.jpg?width=330"
    },
    {
     "name": "Lirilì Larilà",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Liril%C3%AC%20Laril%C3%A0.webp?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Liril%C3%AC%20Laril%C3%A0.webp?width=330"
    },
    {
     "name": "Chimpanzini Bananini",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/ChimpanziniBananini.webp?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/ChimpanziniBananini.webp?width=330"
    },
    {
     "name": "Trippi Troppi",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Trippi%20Troppi%20Italian%20brainrot.png?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Trippi%20Troppi%20Italian%20brainrot.png?width=330"
    },
    {
     "name": "Boneca Ambalabu",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Boneca%20Ambalabu.jpg?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Boneca%20Ambalabu.jpg?width=330"
    },
    {
     "name": "Frigo Camelo",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Frigo%20Camelo.png?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Frigo%20Camelo.png?width=330"
    },
    {
     "name": "Bombombini Gusini",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombini%20Gusini.webp?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombini%20Gusini.webp?width=330"
    },
    {
     "name": "Giraffa Celeste",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Giraffa%20Celeste.jpg?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Giraffa%20Celeste.jpg?width=330"
    },
    {
     "name": "Frulli Frulla",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Frulli%20Frulla.jpg?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Frulli%20Frulla.jpg?width=330"
    },
    {
     "name": "Cavallo Virtuoso",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ecco%20Cavallo%20Virtuoso.webp?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ecco%20Cavallo%20Virtuoso.webp?width=330"
    },
    {
     "name": "Bombardiro Gattino",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombardiro%20gatino.webp?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bombardiro%20gatino.webp?width=330"
    },
    {
     "name": "Merluzzini Marraquetini",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Merluzzini%20Marraquetini.png?width=300"
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Merluzzini%20Marraquetini.png?width=330"
    }
   ],
   "zwierzaki": [

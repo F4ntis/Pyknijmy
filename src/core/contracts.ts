@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 9;
+export const PROTOCOL_VERSION = 10;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -147,6 +147,7 @@ export type ClientMessage =
     }
   | { type: 'SET_PROFILE'; nick: string; look?: unknown }
   | { type: 'REACT'; emoji: number }
+  | { type: 'SUGGEST'; gameId: GameId }
   | { type: 'PICK_COLOR'; colorIndex: number }
   | { type: 'UPDATE_SETTINGS'; settings: Partial<RoomSettings> }
   | { type: 'START_GAME' }
@@ -183,6 +184,7 @@ export type ServerMessage =
     }
   | { type: 'PRIVATE_STATE'; privateState: PrivatePlayerState }
   | { type: 'REACTION'; playerId: string; emoji: number }
+  | { type: 'SUGGESTION'; playerId: string; gameId: GameId }
   | { type: 'GAME_FRAME'; roundId: string; gamePublic: unknown }
   | { type: 'ERROR'; code: ErrorCode; message: string }
   | { type: 'PONG'; clientSentAt: number; hostNow: number }

@@ -177,6 +177,10 @@ export function startApp(root: HTMLElement): void {
     if (!s.isHost) save('partyhub_last_room', s.roomCode);
     s.onChange = () => s === session && render(s);
     s.onReaction = (id, emoji) => s === session && react.show(s.state?.players.find((p) => p.id === id), emoji);
+    s.onSuggestion = (id, gameId) => {
+      const nick = s.state?.players.find((p) => p.id === id)?.nick;
+      if (s === session && nick) notify(`💡 ${nick} proponuje: ${GAMES[gameId].name}`);
+    };
     void s.start();
   }
 
