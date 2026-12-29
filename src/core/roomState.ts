@@ -63,7 +63,7 @@ export const defaultSettings = (): RoomSettings => ({
   bzDrawSec: 80,
   bzMaxTurns: 0,
   mafiaTalkSec: 120,
-  ktoSet: 'minecraft'
+  ktoSet: 'owoce'
 });
 
 const impostorsFor = (players: number): 1 | 2 | 3 => (players >= 12 ? 3 : players >= 7 ? 2 : 1);

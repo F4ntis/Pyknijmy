@@ -7,23 +7,24 @@ import { TEAM_NAMES, teamsOf } from './teams';
 const NO_LIMIT = 86_400_000;
 export const BOARD_SIZE = 24;
 
+// Najpierw zestawy ze zdjęciami, potem grafiki z gier i komiksów.
 export const KTO_SETS = [
-  ['minecraft', '⛏️ Minecraft'],
+  ['owoce', '🍎 Owoce i warzywa'],
+  ['zwierzaki', '🐾 Zwierzaki'],
+  ['rasy', '🐶 Psy i koty'],
+  ['zabytki', '🏰 Zabytki'],
+  ['kosmos', '🪐 Kosmos'],
+  ['dinozaury', '🦖 Dinozaury'],
+  ['gry', '🕹️ Gry komputerowe'],
   ['brainrot', '🧠 Brainrot'],
+  ['minecraft', '⛏️ Minecraft'],
   ['pokemony', '⚡ Pokémony'],
   ['superbohaterowie', '🦸 Superbohaterowie'],
   ['postacie_z_gier', '🎮 Postacie z gier'],
-  ['gry', '🕹️ Gry komputerowe'],
   ['lol', '⚔️ League of Legends'],
   ['dota', '🛡️ Dota 2'],
-  ['kosmos', '🪐 Kosmos'],
-  ['zwierzaki', '🐾 Zwierzaki'],
-  ['rasy', '🐶 Psy i koty'],
-  ['dinozaury', '🦖 Dinozaury'],
-  ['zabytki', '🏰 Zabytki'],
   ['flagi', '🏳️ Flagi'],
-  ['marki', '🏷️ Marki'],
-  ['owoce', '🍎 Owoce i warzywa']
+  ['marki', '🏷️ Marki']
 ] as const;
 
 export interface Card {

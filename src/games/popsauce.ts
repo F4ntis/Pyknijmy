@@ -200,7 +200,9 @@ const photos = new Map<string, Promise<string[]>>();
 function articlePhoto(title: string, type = PHOTO): Promise<string[]> {
   let found = photos.get(type.source + title);
   if (!found) {
-    found = getJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replaceAll(' ', '_'))}`).then((json) => {
+    const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
+    // Plansza pyta o 24 artykuły naraz — druga próba po chwili łapie odrzucone i spóźnione.
+    found = getJson(url).catch(() => new Promise((done) => setTimeout(done, 1500)).then(() => getJson(url))).then((json) => {
       const page = json as { thumbnail?: { source?: string }; originalimage?: { source?: string } };
       const url = page.thumbnail?.source;
       return url?.startsWith('https://upload.wikimedia.org/') && type.test(page.originalimage?.source ?? '') ? [url] : [];
