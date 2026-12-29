@@ -93,3 +93,6 @@
 1|Ottawa|Stolica Kanady
 0|Pacyfik;Ocean Spokojny;Spokojny|Największy ocean na Ziemi
 1|Amazonka|Rzeka niosąca najwięcej wody na świecie
+0|Odra|Rzeka, nad którą leży Wrocław
+0|Bałtyk;Morze Bałtyckie|Morze na północy Polski
+1|Canberra|Stolica Australii
