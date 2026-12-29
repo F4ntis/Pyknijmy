@@ -90,3 +90,6 @@
 3|Kiwi|Ptak z nozdrzami na końcu dzioba
 2|Ada Lovelace;Lovelace|Uznawana za pierwszą programistkę
 2|Alan Turing;Turing|Jego test sprawdza, czy maszynę da się odróżnić od człowieka
+1|Ottawa|Stolica Kanady
+0|Pacyfik;Ocean Spokojny;Spokojny|Największy ocean na Ziemi
+1|Amazonka|Rzeka niosąca najwięcej wody na świecie

@@ -384,6 +384,14 @@
    {
     "name": "Pelikan",
     "img": "wp:Pelican"
+   },
+   {
+    "name": "Tygrys",
+    "img": "wp:Tiger"
+   },
+   {
+    "name": "Zebra",
+    "img": "wp:Plains zebra"
    }
   ],
   "flagi": [
@@ -1090,6 +1098,14 @@
    {
     "name": "Brytyjski krótkowłosy",
     "img": "wp:British Shorthair"
+   },
+   {
+    "name": "Cocker spaniel",
+    "img": "wp:English Cocker Spaniel"
+   },
+   {
+    "name": "Dog niemiecki",
+    "img": "wp:Great Dane"
    }
   ],
   "dinozaury": [
@@ -1314,6 +1330,14 @@
    {
     "name": "Mont Saint-Michel",
     "img": "wp:Mont-Saint-Michel"
+   },
+   {
+    "name": "Sukiennice",
+    "img": "wp:Kraków Cloth Hall"
+   },
+   {
+    "name": "Moai",
+    "img": "wp:Moai"
    }
   ],
   "gry": [
