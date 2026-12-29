@@ -1,0 +1,209 @@
+{
+ "kto": {
+  "zwierzaki": [
+   [
+    "Tygrys",
+    "Tiger"
+   ],
+   [
+    "Zebra",
+    "Plains zebra"
+   ],
+   [
+    "Kangur",
+    "Red kangaroo"
+   ],
+   [
+    "Koala",
+    "Koala"
+   ],
+   [
+    "Leniwiec",
+    "Sloth"
+   ],
+   [
+    "Flaming",
+    "American flamingo"
+   ],
+   [
+    "Wilk",
+    "Wolf"
+   ],
+   [
+    "Wiewiórka",
+    "Red squirrel"
+   ],
+   [
+    "Żubr",
+    "European bison"
+   ],
+   [
+    "Kameleon",
+    "Chameleon"
+   ],
+   [
+    "Okapi",
+    "Okapi"
+   ],
+   [
+    "Aksolotl",
+    "Axolotl"
+   ],
+   [
+    "Tapir",
+    "South American tapir"
+   ],
+   [
+    "Lemur",
+    "Ring-tailed lemur"
+   ],
+   [
+    "Orangutan",
+    "Bornean orangutan"
+   ],
+   [
+    "Borsuk",
+    "European badger"
+   ],
+   [
+    "Ryś",
+    "Eurasian lynx"
+   ],
+   [
+    "Rosomak",
+    "Wolverine"
+   ],
+   [
+    "Panda czerwona",
+    "Red panda"
+   ],
+   [
+    "Mrówkojad",
+    "Giant anteater"
+   ],
+   [
+    "Tukan",
+    "Toco toucan"
+   ],
+   [
+    "Manat",
+    "Manatee"
+   ]
+  ],
+  "zabytki": [
+   [
+    "Sukiennice",
+    "Kraków Cloth Hall"
+   ],
+   [
+    "Moai",
+    "Moai"
+   ],
+   [
+    "Chichén Itzá",
+    "Chichen Itza"
+   ],
+   [
+    "Tower Bridge",
+    "Tower Bridge"
+   ],
+   [
+    "Hala Stulecia",
+    "Centennial Hall"
+   ],
+   [
+    "Spodek",
+    "Spodek"
+   ],
+   [
+    "Kreml",
+    "Moscow Kremlin"
+   ],
+   [
+    "Katedra Notre-Dame",
+    "Notre-Dame de Paris"
+   ],
+   [
+    "Łuk Triumfalny",
+    "Arc de Triomphe"
+   ],
+   [
+    "Bazylika św. Piotra",
+    "St. Peter's Basilica"
+   ],
+   [
+    "Empire State Building",
+    "Empire State Building"
+   ],
+   [
+    "Panteon",
+    "Pantheon, Rome"
+   ],
+   [
+    "Zamek Książ",
+    "Książ Castle"
+   ],
+   [
+    "Zamek w Mosznej",
+    "Moszna Castle"
+   ]
+  ],
+  "rasy": [
+   [
+    "Cocker spaniel",
+    "English Cocker Spaniel"
+   ],
+   [
+    "Dog niemiecki",
+    "Great Dane"
+   ],
+   [
+    "Shih tzu",
+    "Shih Tzu"
+   ],
+   [
+    "Owczarek australijski",
+    "Australian Shepherd"
+   ],
+   [
+    "Buldog angielski",
+    "Bulldog"
+   ],
+   [
+    "Maltańczyk",
+    "Maltese dog"
+   ],
+   [
+    "Nowofundland",
+    "Newfoundland dog"
+   ],
+   [
+    "Seter irlandzki",
+    "Irish Setter"
+   ],
+   [
+    "Kot syberyjski",
+    "Siberian cat"
+   ],
+   [
+    "Kot rosyjski niebieski",
+    "Russian Blue"
+   ]
+  ]
+ },
+ "popsauce": {
+  "ciekawostki": [
+   "1|Ottawa|Stolica Kanady",
+   "0|Pacyfik;Ocean Spokojny;Spokojny|Największy ocean na Ziemi",
+   "1|Amazonka|Rzeka niosąca najwięcej wody na świecie",
+   "1|Maria Skłodowska-Curie;Skłodowska;Curie|Jedyna Polka z dwiema Nagrodami Nobla",
+   "1|Saturn|Planeta słynąca z pierścieni",
+   "2|Gibraltar;Cieśnina Gibraltarska|Cieśnina oddzielająca Europę od Afryki",
+   "2|Kość udowa;udowa|Najdłuższa kość człowieka",
+   "2|1410|Rok bitwy pod Grunwaldem",
+   "1|1969|Rok pierwszego lądowania ludzi na Księżycu",
+   "2|Brazylia|Największe państwo Ameryki Południowej",
+   "2|Dunaj|Rzeka płynąca przez Wiedeń i Budapeszt"
+  ]
+ }
+}

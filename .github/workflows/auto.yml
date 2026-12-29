@@ -1,0 +1,39 @@
+name: Automatyczne treści
+
+on:
+  schedule:
+    - cron: '17 5,17 * * *' # co 12 godzin (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auto-content
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/auto/run.mjs
+      - run: npx tsc --noEmit && npm test && npm run build
+      - name: Zapisz i opublikuj
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo 'Brak nowych treści.'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Automat: nowe zdjęcia i pytania'
+          git push origin HEAD:main
+          # Push z GITHUB_TOKEN sam nie uruchamia publikacji.
+          gh workflow run deploy.yml --ref main

@@ -62,6 +62,9 @@ tests/     vitest
 ```
 Słownik pojęć: [CONTEXT.md](CONTEXT.md).
 
+## Automatyczne treści
+Co 12 godzin GitHub Actions (`.github/workflows/auto.yml`) przenosi porcję pozycji z `scripts/auto/queue.json` do gier, sprawdza, czy zdjęcia działają, uruchamia testy i publikuje stronę. Nowe pozycje dopisuj do kolejki. Raport jest w zakładce **Actions** przy danym uruchomieniu; tam też przycisk **Run workflow**.
+
 ## Praca lokalna
 ```
 npm ci
