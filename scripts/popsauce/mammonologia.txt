@@ -49,7 +49,7 @@
 1|Mortadelkę;mortadelke;mortadela|Dokończ mem: „Ja jednak szanuję…”
 2|Keczap;ketchup|Dokończ mem: „I na to…”
 1|Jabłek;jabłka;jablek|Dokończ mem: „Na *gwizd* mi tyle…”
-1|Siedzi;się siedzi|Dokończ mem: „*gwizd*, nie wiem, niewygodnie mi się…”
+1|Siedzi;się siedzi|Dokończ mem: „Nie wiem, niewygodnie mi się…”
 0|Biedronce;Biedronka;w Biedronce|Dokończ mem: „Piekarnia w…”
 0|Prądu;prąd;pradu|Dokończ mem: „Szkoda…”
 1|Ostrzeżenie;ostrzezenie|Dokończ mem: „Masz ostatnie…”
