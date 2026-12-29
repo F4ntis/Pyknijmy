@@ -307,7 +307,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
       h('button', { type: 'button', class: `game ${GAMES[id].theme}${s.gameId === id ? ' selected' : ''}`, 'aria-pressed': String(s.gameId === id), disabled: !isHost, onClick: () => set({ gameId: id }) },
         h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
-    keyed(rules, s.gameId, () => [h('details', {}, h('summary', {}, `Zasady: ${GAMES[s.gameId].name}`), h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r))))]);
+    keyed(rules, s.gameId, () => [h('p', { class: 'blurb' }, GAMES[s.gameId].blurb), h('details', {}, h('summary', {}, `Zasady: ${GAMES[s.gameId].name}`), h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r))))]);
     keyed(options, [s, catalog, ['szyfranci', 'kto-to', 'kopanka'].includes(s.gameId) ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
     const def = GAMES[s.gameId];
     el.className = `page lobby ${def.theme}`;

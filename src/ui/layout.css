@@ -661,20 +661,17 @@ button:active:not(:disabled) { transform: translateY(2px) scale(.96); }
 button.primary { box-shadow: 0 4px 0 color-mix(in srgb, var(--primary) 65%, #000), 0 10px 20px rgb(76 29 149 / .18); }
 button.primary:active:not(:disabled) { transform: translateY(4px) scale(.98); box-shadow: 0 0 0 transparent; }
 input[type='text'], input[type='password'] { border-radius: 999px; padding-inline: 18px; }
-.home .hero h1 { background: none; box-shadow: none; transform: rotate(-2deg); transition: transform .5s var(--spring); }
-/* Kafelki gier jak karty rzucone na stół: nierówne rogi i lekki przechył. */
+.home .hero h1 { background: none; box-shadow: none; }
+/* Kafelki gier: równe, proste, z jednym cieniem. Unoszą się tylko te, które da się kliknąć. */
 .catalog { gap: 12px; }
-.catalog li, .games .game { position: relative; border-radius: 30px 22px 32px 20px; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 65%, #000), 0 12px 22px rgb(76 29 149 / .14); transform: rotate(-1deg); transition: transform .3s var(--spring); }
-.catalog li:nth-child(even), .games .game:nth-child(even) { border-radius: 20px 32px 22px 30px; transform: rotate(1.1deg); }
-.catalog li:nth-child(3n) { transform: rotate(.5deg); }
-.catalog .game-icon, .games .game .game-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border-radius: 50% 46% 52% 48%; background: #fff; transform: rotate(-8deg); transition: transform .35s var(--spring); }
-.games .game.selected { transform: rotate(0) scale(1.03); box-shadow: 0 0 0 3px var(--accent), 0 14px 26px rgb(76 29 149 / .28); }
-.games .game.selected .game-icon { transform: rotate(8deg) scale(1.1); }
+.catalog li, .games .game { position: relative; border-radius: 18px; }
+.games .game { box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 65%, #000); transition: transform .2s var(--spring), box-shadow .2s; }
+.catalog .game-icon, .games .game .game-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border-radius: 50%; background: #fff; transition: transform .25s var(--spring); }
+.games .game.selected { box-shadow: 0 0 0 3px var(--accent), 0 14px 26px rgb(15 23 42 / .28); }
 .play .quizopts button, .grid.choices button { border-radius: 24px; }
 @media (hover: hover) {
-  .home .hero h1:hover { transform: rotate(1.5deg) scale(1.03); }
-  .catalog li:hover, .games .game:hover:not(:disabled) { transform: rotate(0) translateY(-5px); }
-  .catalog li:hover .game-icon, .games .game:hover:not(:disabled) .game-icon { transform: rotate(10deg) scale(1.12); }
+  .games .game:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 8px 0 color-mix(in srgb, var(--accent) 65%, #000), 0 16px 24px rgb(15 23 42 / .2); }
+  .games .game:hover:not(:disabled) .game-icon { transform: scale(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
   button, .home .hero h1, .catalog li, .games .game, .game-icon { transition: none !important; }
@@ -779,3 +776,51 @@ button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem
 .own-cat form button { background: var(--accent); color: #fff; border-color: var(--accent); }
 .own-cat form button:disabled { opacity: .5; }
 .own-cat .wrap:empty { display: none; }
+
+/* ===== Układ 5.0: komputer ===== */
+.blurb { margin: 0; font-weight: 700; }
+@media (min-width: 900px) {
+  body::before { opacity: .5; }
+  :root .card { box-shadow: 0 1px 2px rgb(15 23 42 / .06), 0 12px 32px rgb(15 23 42 / .07); }
+}
+/* Lobby: gry po lewej, ustawienia i Start obok, bez przewijania do opcji. */
+@media (min-width: 1200px) {
+  .page.lobby { width: min(100%, 1400px); grid-template-columns: 320px minmax(0, 1fr); }
+  .lobby .pick:has(.game:not(:disabled)) { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto 1fr; column-gap: 24px; align-items: start; }
+  .lobby .pick:has(.game:not(:disabled)) > * { grid-column: 2; min-width: 0; }
+  .lobby .pick:has(.game:not(:disabled)) > h2 { grid-column: 1 / -1; }
+  .lobby .pick:has(.game:not(:disabled)) > .games { grid-column: 1; grid-row: 2 / span 2; position: sticky; top: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lobby .pick .game:not(:disabled) { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding: 14px 8px; }
+  .lobby .pick .game:not(:disabled) .game-text { align-items: center; }
+  .lobby .pick .game:not(:disabled) .game-text > span { display: none; }
+  .lobby .pick .game:not(:disabled) .game-text strong { font-size: .95rem; line-height: 1.2; }
+  .lobby .pick .game.selected:not(:disabled)::after { position: absolute; top: 6px; right: 10px; }
+  .lobby .main:has(.game:not(:disabled)) > .startbar { align-self: flex-end; width: 392px; }
+}
+/* Zgadnij kto to?: drużyny i tajna karta z boku, plansza od razu na ekranie. */
+@media (min-width: 1024px) {
+  .play-kto-to > main > .stack:has(> .kto-board:not([hidden])) { display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 12px 20px; align-items: start; }
+  .play-kto-to > main > .stack:has(> .kto-board:not([hidden])) > * { grid-column: 2; }
+  .play-kto-to > main > .stack:has(> .kto-board:not([hidden])) > :first-child { grid-column: 1; grid-row: 1 / span 3; }
+  .play-kto-to .stack:has(> .kto-board:not([hidden])) .kto-teams { flex-direction: column; }
+  .play-kto-to .stack:has(> .kto-board:not([hidden])) .big { font-size: 1.3rem; }
+  .play-kto-to .kto-board { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .play-kto-to .kto-board .kto-img { height: 92px; }
+}
+/* Ruch: wejście ekranu i kafelków tylko raz, reszta odpowiada na działanie gracza. */
+@media (prefers-reduced-motion: no-preference) {
+  .page.home .enter, .page.home .hero, .page.lobby > *, .play > main { animation: screen-in .35s ease-out backwards; }
+  .page.lobby > .main { animation-delay: .08s; }
+  .home .catalog li { animation: tile-in .4s var(--spring) backwards; }
+  .home .catalog li:nth-child(4n+2) { animation-delay: .05s; }
+  .home .catalog li:nth-child(4n+3) { animation-delay: .1s; }
+  .home .catalog li:nth-child(4n) { animation-delay: .15s; }
+  .podium .step { animation: tile-in .5s var(--spring) backwards; }
+  .podium .step.s2 { animation-delay: .15s; }
+  .podium .step.s1 { animation-delay: .35s; }
+  dialog.settings[open] { animation: tile-in .25s ease-out; }
+  .kto-board .kto-card { transition: opacity .25s, filter .25s, transform .2s var(--spring); }
+  .kto-board .kto-card:hover { transform: translateY(-3px); }
+}
+@keyframes screen-in { from { opacity: 0; translate: 0 10px; } }
+@keyframes tile-in { from { opacity: 0; scale: .9; } }
