@@ -325,7 +325,7 @@ select { font: inherit; font-size: 16px; min-height: 44px; border-radius: 12px; 
 .chat li { overflow-wrap: anywhere; }
 
 /* Teleturniej */
-.studio .desks { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 6px; padding: 12px 8px 8px; border-radius: var(--radius); background: radial-gradient(at top, #4c1d95, #1e1b4b); }
+.studio .desks { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 6px; padding: 14px 0 0; border-top: 2px solid var(--line); }
 .desk { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .desk .lamp { width: 16px; height: 16px; border-radius: 50%; background: #475569; margin-bottom: 2px; }
 .desk.ready .lamp { background: #60a5fa; box-shadow: 0 0 10px 3px #60a5fa; }
@@ -335,10 +335,11 @@ select { font: inherit; font-size: 16px; min-height: 44px; border-radius: 12px; 
 .desk .front { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 6px 2px; border-radius: 4px 4px 12px 12px; clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%); font-size: .75rem; }
 .desk .front span { max-width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .desk .score { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.desk.me .front { outline: 3px solid #fff; outline-offset: -3px; font-weight: 800; }
+.desk.me .front { outline: 3px solid #ffc531; outline-offset: -3px; font-weight: 800; }
+.desk.bad .delta { color: #b91c1c; }
 .desk.good { animation: hop .6s 2; }
 .desk.bad { animation: shake .3s 2; }
-.desk .delta { position: absolute; top: -12px; right: 0; color: #fde047; font-weight: 800; font-size: .8rem; animation: rise .8s ease-out; }
+.desk .delta { position: absolute; top: -12px; right: 0; color: #15803d; font-weight: 900; font-size: .9rem; animation: rise .8s ease-out; }
 .question { text-align: center; font-weight: 800; font-size: 1.25rem; }
 .quizopts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .quizopts button { min-height: 56px; }
@@ -620,8 +621,10 @@ button { overflow-wrap: break-word; }
   .studio .desks { padding: 4px 8px; }
   .studio .desk .lamp { width: 8px; height: 8px; }
   .studio .desk .front { flex-direction: row; justify-content: center; gap: 6px; padding-block: 2px; clip-path: none; }
-  .studio .question { padding: 8px; font-size: 1.05rem; }
-  .studio > .center { display: none; }
+  .studio .tt-board.question { min-height: 0; padding-inline: 8px; font-size: 1.05rem; }
+  .studio .tt-head strong, .studio .tt-cat { display: none; }
+  .studio .tt-board { padding-block: 20px; }
+  .studio button.buzz { width: 130px; height: 130px; }
   .studio .quizopts button { min-height: 48px; }
   .play-teleturniej .page { padding-block: 6px; }
 }
@@ -768,3 +771,11 @@ button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem
 /* Emotki na kafelkach gier odcinają się od koloru. */
 .catalog .game-icon, .games .game .game-icon { box-shadow: 0 4px 10px rgb(0 0 0 / .35); }
 .emoji { box-shadow: 0 1px 4px rgb(0 0 0 / .28); }
+
+/* Państwa-Miasta: własna kategoria na samej górze ustawień. */
+.own-cat { border: 2px dashed var(--accent); border-radius: 16px; padding: 14px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.own-cat form { flex-wrap: nowrap; align-items: stretch; }
+.own-cat form input { flex: 1; min-width: 0; }
+.own-cat form button { background: var(--accent); color: #fff; border-color: var(--accent); }
+.own-cat form button:disabled { opacity: .5; }
+.own-cat .wrap:empty { display: none; }

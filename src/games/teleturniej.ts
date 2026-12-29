@@ -326,10 +326,10 @@ export class Teleturniej extends BasePlugin<Pub, Priv> {
 
 function view(): GameView {
   const desks = h('div', { class: 'desks' });
-  const head = h('p', { class: 'center muted' });
-  const question = h('div', { class: 'card question', 'aria-live': 'polite' });
+  const head = h('div', { class: 'tt-head' });
+  const question = h('div', { class: 'tt-board question', 'aria-live': 'polite' });
   const body = h('div', { class: 'stack' });
-  const el = h('div', { class: 'stack studio' }, desks, head, question, body, muteButton());
+  const el = h('div', { class: 'stack studio' }, head, question, body, desks, muteButton());
   let ctx: ViewContext;
   let last = '';
   let seen = { round: '', at: 0 };
@@ -373,16 +373,25 @@ function view(): GameView {
       }));
 
       const round = ROUNDS[pub.round];
-      head.textContent = `${round.name} · pytanie ${pub.no}/${pub.of} · ${pub.category} · ${'★'.repeat(pub.level)}`;
+      keyed(head, [pub.round, pub.no, pub.of, pub.category, pub.level], () => [
+        h('strong', {}, round.name),
+        h('span', { class: 'tt-cat' }, `${pub.category} ${'★'.repeat(pub.level)}`),
+        h('div', { class: 'tt-steps', role: 'img', 'aria-label': `Pytanie ${pub.no} z ${pub.of}` },
+          Array.from({ length: pub.of }, (_, i) => h('i', { class: i + 1 < pub.no ? 'done' : i + 1 === pub.no ? 'now' : '' })))
+      ]);
+      // Żarówki na planszy: po odsłonięciu świecą wynikiem tego gracza.
+      const mine = pub.stage === 'reveal' ? pub.desks.find((d) => d.id === ctx.me)?.delta ?? 0 : 0;
+      const missed = pub.stage === 'reveal' && priv.choice !== null && pub.options?.[priv.choice] !== pub.answer;
+      el.dataset.result = mine > 0 ? 'good' : mine < 0 || missed ? 'bad' : '';
       question.hidden = !pub.question;
       question.textContent = pub.question ?? '';
 
       // Nicki poza kluczem w trakcie pytania: inaczej czyjaś zmiana czyści wpisywaną odpowiedź.
       const typing = pub.stage === 'playing' || pub.stage === 'answer';
       keyed(body, [id, pub.stage, pub.buzzer, priv, pub.answer, typing ? null : names], () => {
-        if (pub.stage === 'intro') return [h('div', { class: 'card stack center title-card' }, h('p', { class: 'big' }, round.name), h('p', {}, round.rule))];
+        if (pub.stage === 'intro') return [h('div', { class: 'tt-board stack center title-card' }, h('p', { class: 'big' }, round.name), h('p', {}, round.rule))];
         if (pub.stage === 'podium') {
-          return [h('div', { class: 'card stack center title-card' }, h('p', { class: 'big' }, 'Po rundzie prowadzą:'),
+          return [h('div', { class: 'tt-board stack center title-card' }, h('p', { class: 'big' }, 'Po rundzie prowadzą:'),
             [...pub.desks].sort((a, b) => b.score - a.score).slice(0, 3).map((d, i) =>
               h('p', {}, `${'🥇🥈🥉'.slice(i * 2, i * 2 + 2)} ${nameOf(ctx.state, d.id)} — ${d.score} pkt`)))];
         }
@@ -400,7 +409,7 @@ function view(): GameView {
           out.push(h('button', { type: 'button', class: 'primary buzz', disabled: priv.locked, onClick: (e: Event) => {
             (e.target as HTMLButtonElement).disabled = true;
             ctx.action('buzz', { t: Math.round(performance.now() - seen.at) });
-          } }, priv.locked ? 'Już próbowałeś' : '🔔 ZGŁASZAM SIĘ'));
+          } }, priv.locked ? 'Już próbowałeś' : '🔔 Zgłaszam się'));
         }
         if (pub.round === 1 && pub.stage === 'answer') {
           if (pub.buzzer !== ctx.me) out.push(h('p', { class: 'center' }, `Odpowiada ${nameOf(ctx.state, pub.buzzer!)}…`));

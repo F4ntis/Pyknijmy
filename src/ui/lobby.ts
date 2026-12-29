@@ -91,12 +91,17 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
   const games = h('div', { class: 'grid games' });
   const options = h('div', { class: 'stack' });
   const custom = textInput({ maxlength: 30, placeholder: 'Własna kategoria…', 'aria-label': 'Własna kategoria', enterkeyhint: 'done' });
-  const customForm = h('form', { class: 'row' }, custom, h('button', { type: 'submit' }, 'Dodaj'));
+  const customAdd = h('button', { type: 'submit' }, 'Dodaj');
+  const customForm = h('form', { class: 'row' }, custom, customAdd);
+  const customHead = h('strong', {}, '✏️ Twoja własna kategoria');
+  const customChips = h('div', { class: 'wrap' });
+  const customBox = h('div', { class: 'own-cat stack' }, customHead, customForm, customChips);
   customForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = custom.value.trim();
     if (v) set({ selectedCategories: [...state.settings.selectedCategories, v] });
     custom.value = '';
+    custom.focus();
   });
   const start = h('div', { class: 'stack' });
 
@@ -120,7 +125,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           if (!isHost || confirm(t('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.'))) exit();
         } }, t('🚪 Wyjdź')))),
     h('div', { class: 'stack main' },
-      h('section', { class: 'card stack pick' }, h('h2', {}, isHost ? t('Wybierz grę') : t('Gra wybrana przez Hosta')), games, rules, options, customForm),
+      h('section', { class: 'card stack pick' }, h('h2', {}, isHost ? t('Wybierz grę') : t('Gra wybrana przez Hosta')), games, rules, options),
       start));
   start.className = 'startbar';
 
@@ -176,9 +181,14 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
             choice('Na telefonach', s.impostorPhoneVote, () => set({ impostorPhoneVote: true })))
         ];
       case 'panstwa-miasta': {
-        const custom = s.selectedCategories.filter((c) => !catalog.pm.some((x) => x.categories.includes(c)));
-        const all = [...new Set([...catalog.pm.flatMap((x) => x.categories), ...custom])];
+        const own = s.selectedCategories.filter((c) => !catalog.pm.some((x) => x.categories.includes(c)));
+        const all = [...new Set([...catalog.pm.flatMap((x) => x.categories), ...own])];
+        const full = s.selectedCategories.length >= 12;
+        custom.disabled = customAdd.disabled = full;
+        custom.placeholder = full ? 'Masz już 12 kategorii' : 'np. Coś w plecaku';
+        customChips.replaceChildren(...own.map((c) => choice(`${c} ✕`, true, () => set({ selectedCategories: toggleIn(s.selectedCategories, c) }))));
         return [
+          ...(isHost ? [customBox] : []),
           group('Zestawy', ...catalog.pm.map((x) => choice(x.name, x.categories.join() === s.selectedCategories.join(), () => set({ selectedCategories: x.categories })))),
           cats('Kategorie (maks. 12)', all.map((c) => ({ id: c, name: c }))),
           rounds([1, 3, 5, 10]),
@@ -299,7 +309,6 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
     keyed(rules, s.gameId, () => [h('details', {}, h('summary', {}, `Zasady: ${GAMES[s.gameId].name}`), h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r))))]);
     keyed(options, [s, catalog, ['szyfranci', 'kto-to', 'kopanka'].includes(s.gameId) ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
-    customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];
     el.className = `page lobby ${def.theme}`;
     const count = state.players.filter((p) => p.connected).length;
