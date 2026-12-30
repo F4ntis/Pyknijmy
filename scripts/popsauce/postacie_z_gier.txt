@@ -42,11 +42,11 @@
 1|Mega Man;megaman|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34800000-00310002
 0|Pac-Man;pacman|Obrazek się nie wczytał — kliknij Pomiń|amiibo:33400000-00320002
 1|Ryu|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c00000-02530002
-1|Ken|Obrazek się nie wczytał — kliknij Pomiń|amiibo:02a60001-01240502
+1|Ken|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c10000-03890002
 1|Chun-Li;chun li|Obrazek się nie wczytał — kliknij Pomiń|amiibo:34c50001-04b01d02
 1|Cloud;Cloud Strife|Obrazek się nie wczytał — kliknij Pomiń|amiibo:36000000-02590002
 1|Sephiroth|Obrazek się nie wczytał — kliknij Pomiń|amiibo:36010000-04210002
-1|Snake;Solid Snake|Obrazek się nie wczytał — kliknij Pomiń|amiibo:04970001-007a0502
+1|Snake;Solid Snake|Obrazek się nie wczytał — kliknij Pomiń|amiibo:37800000-038a0002
 1|Bayonetta|Obrazek się nie wczytał — kliknij Pomiń|amiibo:32400000-025b0002
 1|Joker|Obrazek się nie wczytał — kliknij Pomiń|amiibo:3a000000-03a10002
 0|Steve;Steve z Minecrafta|Obrazek się nie wczytał — kliknij Pomiń|amiibo:3dc00000-04220002
@@ -62,16 +62,16 @@
 1|Palutena|Obrazek się nie wczytał — kliknij Pomiń|amiibo:07420000-001f0002
 1|Marth|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21000000-000b0002
 1|Roy|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21040000-02520002
-1|Ike|Obrazek się nie wczytał — kliknij Pomiń|amiibo:021f0001-03170502
+1|Ike|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21010000-00180002
 1|Lucina|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21020000-00290002
-1|Robin|Obrazek się nie wczytał — kliknij Pomiń|amiibo:022e0001-01d30502
+1|Robin|Obrazek się nie wczytał — kliknij Pomiń|amiibo:21030000-002a0002
 1|Ness|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22800000-002c0002
 1|Lucas|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22810000-02510002
 1|Captain Falcon|Obrazek się nie wczytał — kliknij Pomiń|amiibo:06000000-00120002
 1|Olimar|Obrazek się nie wczytał — kliknij Pomiń|amiibo:06400100-001e0002
 1|Little Mac|Obrazek się nie wczytał — kliknij Pomiń|amiibo:06c00000-000f0002
 1|King K. Rool;k rool|Obrazek się nie wczytał — kliknij Pomiń|amiibo:00c00000-037b0002
-1|Simon|Obrazek się nie wczytał — kliknij Pomiń|amiibo:03fb0001-01cf0502
+1|Simon|Obrazek się nie wczytał — kliknij Pomiń|amiibo:37c00000-038b0002
 1|Richter|Obrazek się nie wczytał — kliknij Pomiń|amiibo:37c10000-038c0002
 1|Shulk|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22400000-002b0002
 1|Pyra|Obrazek się nie wczytał — kliknij Pomiń|amiibo:22410000-041e0002
