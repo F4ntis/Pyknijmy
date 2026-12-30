@@ -50,3 +50,76 @@ button.zr-shout { background: #ffc928; color: var(--ink); border: 3px solid var(
 .zr-ghost { position: fixed; z-index: 30; width: 48px; height: 68px; border: 3px solid var(--ink); border-radius: 10px; background: repeating-linear-gradient(45deg, #ff5c7a 0 6px, #ff8298 6px 12px); pointer-events: none; }
 @media (min-width: 900px) { .zr-felt { padding: 22px; min-height: 320px; justify-content: space-between; } }
 @media (prefers-reduced-motion: reduce) { .zr-hand .zk { transition: none; } }
+
+/* ===== Fortuna ===== */
+.fo { display: grid; gap: 12px; color: var(--ink); min-width: 0; }
+.t0 { --owner: #e5383b; } .t1 { --owner: #3a56d4; } .t2 { --owner: #2b9348; } .t3 { --owner: #b7791f; } .t4 { --owner: #7b2cbf; } .t5 { --owner: #d6337c; } .t6 { --owner: #0f766e; } .t7 { --owner: #475569; }
+.fo-side { display: flex; flex-direction: column; gap: 10px; }
+.fo-turn { padding: 10px 14px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 0 4px 0 var(--ink); text-align: center; }
+.fo-turn.mine { background: #fff1a8; }
+.fo-stage { position: relative; min-width: 0; display: grid; gap: 10px; }
+.fo-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; border: 3px solid var(--ink); border-radius: 22px; background: #fff7e8; box-shadow: 0 5px 0 var(--ink); text-align: center; min-width: 0; }
+.fo[data-theme="kosmos"] .fo-mid { background: #e9e7ff; } .fo[data-theme="net"] .fo-mid { background: #dcf7f2; } .fo[data-theme="polska"] .fo-mid { background: #ffe8ec; } .fo[data-theme="swiat"] .fo-mid { background: #e0f0ff; } .fo[data-theme="jedzenie"] .fo-mid { background: #ffeeda; } .fo[data-theme="gry"] .fo-mid { background: #f3e5ff; }
+.fo-title { font-size: 1.15rem; font-weight: 900; }
+.fo-deed { width: min(100%, 240px); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fff; font-size: .9rem; }
+.fo-deed header { padding: 5px 8px; border-bottom: 3px solid var(--ink); font-weight: 900; font-size: 1.1rem; }
+.fo-deed p { margin: 0; padding: 2px 8px; }
+.fo-log { list-style: none; margin: 0; padding: 0; font-size: .82rem; line-height: 1.35; }
+.fo-log li:not(:last-child) { opacity: .6; }
+
+/* Telefon: tor dużych pól przewijany za pionkiem i mała mapa obwodu. */
+.fo-board { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 12px; scroll-snap-type: x proximity; }
+button.fo-tile { position: relative; flex: 0 0 104px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-width: 0; min-height: 138px; padding: 0 3px 4px; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 4px 0 var(--ink); scroll-snap-align: center; font-weight: 800; }
+button.fo-tile.corner { background: #fff1c2; }
+button.fo-tile.owned { background: color-mix(in srgb, var(--owner) 16%, #fff); }
+button.fo-tile.shown { outline: 4px solid #ffc928; outline-offset: -1px; }
+.fo-band { flex: none; align-self: stretch; margin: 0 -3px; height: 14px; border-bottom: 2px solid var(--ink); background: #e9e7ff; }
+.fo-sign { display: inline-block; width: 38px; height: 38px; line-height: 0; }
+.fo-sign svg, .fo-house svg { width: 100%; height: 100%; }
+.fo-name { max-width: 100%; font-size: .9rem; line-height: 1.1; overflow-wrap: anywhere; }
+.fo-houses { display: flex; gap: 1px; }
+.fo-houses:empty { display: none; }
+.fo-house { display: inline-block; width: 17px; height: 17px; line-height: 0; }
+.fo-price { margin-top: auto; font-size: .78rem; font-weight: 700; }
+.owned .fo-price { align-self: stretch; margin: auto -3px -4px; padding: 1px 2px; background: var(--owner); color: #fff; white-space: nowrap; overflow: hidden; }
+.fo-here { position: absolute; left: 0; right: 0; bottom: 24px; display: flex; flex-wrap: wrap; justify-content: center; }
+.fo-pawn, .fo-token { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 3px solid #fff; border-radius: 50%; background: var(--owner); color: #fff; font-size: .8rem; font-weight: 900; text-decoration: none; box-shadow: 0 0 0 2px var(--ink); margin: 1px; }
+.fo-pawn.now { scale: 1.2; box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px #ffc928; z-index: 1; }
+.fo-mini { display: grid; grid-template: repeat(7, 11px) / repeat(7, 11px); gap: 2px; justify-content: center; }
+.fo-mini i { border-radius: 3px; background: #dcd9f5; }
+.fo-mini i.pawn { background: var(--ink); } .fo-mini i.now { background: #ff5c7a; box-shadow: 0 0 0 2px var(--ink); }
+
+.fo-money { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fo-money li { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 2px solid var(--ink); border-left: 8px solid var(--owner); border-radius: 14px; background: #fff; min-width: 0; }
+.fo-money li.out { opacity: .5; }
+.fo-money li > b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fo-money .chip { flex: none; max-width: 45%; }
+.fo-owned { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.fo-owned i, .fo-prop i { width: 10px; height: 14px; border: 1.5px solid var(--ink); border-radius: 3px; }
+.fo-prop { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; }
+.fo-cash { display: flex; align-items: center; gap: 8px; }
+.fo-cash input { width: 110px; }
+.fo-auction .big { margin: 0; }
+button.fo-roll { min-height: 56px; padding-inline: 28px; font-size: 1.15rem; }
+
+/* Komputer i tablet: plansza w kwadracie, środek na środku. */
+@media (min-width: 800px) {
+  .play.play-fortuna { grid-template-columns: minmax(0, 1fr); }
+  .play.play-fortuna > main { grid-column: 1; width: 100%; max-width: 1140px; margin: 0 auto; }
+  .play.play-fortuna > :not(main) { grid-column: 1; }
+  .fo-board { display: grid; grid-template: repeat(7, minmax(0, 1fr)) / repeat(7, minmax(0, 1fr)); gap: 6px; aspect-ratio: 1; overflow: visible; padding: 0; }
+  button.fo-tile { grid-column: var(--x); grid-row: var(--y); min-height: 0; gap: 1px; }
+  .fo-sign { width: 30px; height: 30px; }
+  .fo-name { font-size: .8rem; }
+  .fo-pawn { width: 22px; height: 22px; font-size: .7rem; }
+  .fo-here { bottom: 20px; }
+  .fo-mid { position: absolute; inset: calc(100% / 7 + 6px); justify-content: center; overflow: auto; }
+  .fo-mini { display: none; }
+  .fo-stage { width: 100%; max-width: min(760px, calc(100dvh - 110px)); margin: 0 auto; }
+}
+@media (min-width: 1100px) {
+  .fo { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; grid-template-rows: auto 1fr; }
+  .fo-stage { grid-column: 1; grid-row: 1 / span 2; }
+  .fo-side { grid-column: 2; grid-row: 1; }
+  .fo-money { grid-column: 2; grid-row: 2; align-content: start; }
+}

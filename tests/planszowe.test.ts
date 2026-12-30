@@ -149,15 +149,47 @@ describe('Literki', () => {
 });
 
 describe('Fortuna', () => {
-  it('kupno i czynsz', () => {
-    const dice = [1, 2, 1, 2]; // obaj na polu 3
+  const game = (dice: number[], n = 2) => {
     const g = new Fortuna(() => dice.shift() ?? 1);
-    g.init(players(2), settings({ roundsCount: 8 }), null);
+    g.init(players(n), settings({ roundsCount: 8 }), null);
+    return g;
+  };
+  it('kupno i czynsz', () => {
+    const g = game([1, 3, 1, 3]); // obaj na polu 4 (cena 100)
     g.onPlayerAction('p0', 'roll', null);
     expect(g.getPublicView().step).toBe('buy');
     g.onPlayerAction('p0', 'buy', null);
     g.onPlayerAction('p1', 'roll', null);
-    expect(g.getPublicView().seats.map((s) => s.cash)).toEqual([1500 - 60 + 6, 1500 - 6]);
+    expect(g.getPublicView().seats.map((s) => s.cash)).toEqual([1200 - 100 + 13, 1200 - 13]);
+  });
+  it('rezygnacja otwiera licytację, wygrywa najwyższa oferta', () => {
+    const g = game([1, 3], 3);
+    g.onPlayerAction('p0', 'roll', null);
+    g.onPlayerAction('p0', 'skip', null);
+    expect(g.getPublicView().step).toBe('auction');
+    expect(g.onPlayerAction('p1', 'bid', { amount: 5 })).toBe(false);
+    expect(g.onPlayerAction('p1', 'bid', { amount: 50 })).toBe(true);
+    expect(g.onPlayerAction('p2', 'bid', { amount: 5000 })).toBe(false);
+    g.onPlayerAction('p2', 'pass', null);
+    g.onPlayerAction('p0', 'pass', null);
+    const v = g.getPublicView();
+    expect([v.owners[4], v.seats[1].cash, v.step, v.turn]).toEqual(['p1', 1150, 'roll', 'p1']);
+  });
+  it('handel zamienia pole za gotówkę tylko po zgodzie drugiej strony', () => {
+    const g = game([1, 3, 2, 3]);
+    g.onPlayerAction('p0', 'roll', null);
+    g.onPlayerAction('p0', 'buy', null);
+    g.onPlayerAction('p1', 'roll', null);
+    g.onPlayerAction('p1', 'buy', null);
+    expect(g.onPlayerAction('p0', 'offer', { to: 'p1', give: [5], get: [] })).toBe(false); // nie twoje pole
+    expect(g.onPlayerAction('p0', 'offer', { to: 'p1', give: [], get: [5], giveCash: 300 })).toBe(true);
+    expect(g.onPlayerAction('p0', 'accept', null)).toBe(false);
+    const before = g.getPublicView().seats.map((s) => s.cash);
+    g.onPlayerAction('p1', 'accept', null);
+    const v = g.getPublicView();
+    expect(v.owners[5]).toBe('p0');
+    expect(v.seats.map((s) => s.cash)).toEqual([before[0] - 300, before[1] + 300]);
+    expect(v.step).toBe('roll');
   });
   it('gra zawsze się kończy, a gotówka nie schodzi poniżej zera', () => {
     for (let seed = 1; seed <= 20; seed++) {
@@ -165,11 +197,12 @@ describe('Fortuna', () => {
       const rnd = () => (n = (n * 48271) % 2147483647) / 2147483647;
       const g = new Fortuna(() => 1 + Math.floor(rnd() * 6), () => Math.floor(rnd() * 8));
       g.init(players(8), settings({ roundsCount: 15 }), null);
-      for (let i = 0; i < 4000 && g.getPhase() === 'playing'; i++) {
+      for (let i = 0; i < 6000 && g.getPhase() === 'playing'; i++) {
         const v = g.getPublicView();
-        if (v.step === 'buy') g.onPlayerAction(v.turn, 'buy', null);
+        if (v.step === 'auction') g.onPlayerAction(`p${Math.floor(rnd() * 8)}`, rnd() < 0.5 ? 'pass' : 'bid', { amount: v.auction!.bid + 50 });
+        if (v.step === 'buy') g.onPlayerAction(v.turn, rnd() < 0.7 ? 'buy' : 'skip', null);
         else if (v.buildable.length) g.onPlayerAction(v.turn, 'build', { i: v.buildable[0] });
-        else g.onTimerEnd();
+        else if (v.step !== 'auction' || rnd() < 0.2) g.onTimerEnd();
         for (const s of g.getPublicView().seats) expect(s.cash).toBeGreaterThanOrEqual(0);
       }
       expect(g.getPhase()).toBe('scoreboard');
@@ -229,7 +262,7 @@ describe('Pionki na planszy', () => {
   it('idą pole po polu, a zbicie i karta to jeden skok', () => {
     expect(hops(0, 2, 5, 0)).toHaveLength(3);
     expect(hops(0, 7, -1, 0)).toHaveLength(1);
-    expect(walk(30, 3, 5)).toEqual([31, 0, 1, 2, 3]);
+    expect(walk(22, 3, 5)).toEqual([23, 0, 1, 2, 3]);
     expect(walk(10, 8, 5)).toEqual([8]);
   });
 });
@@ -242,6 +275,6 @@ describe('Obrazki i motywy', () => {
       expect(new Set(cards.map((c) => c.name)).size, set).toBe(cards.length);
       expect(cards.every((c) => c.img && !c.emoji), set).toBe(true);
     }
-    for (const [theme] of FORTUNA_THEMES) for (let i = 0; i < 32; i++) expect(squareName(theme, i), `${theme} ${i}`).toBeTruthy();
+    for (const [theme] of FORTUNA_THEMES) for (let i = 0; i < 24; i++) expect(squareName(theme, i), `${theme} ${i}`).toBeTruthy();
   });
 });
