@@ -1,7 +1,7 @@
 // Uruchamiane przez .github/workflows/auto.yml: dokłada porcję treści z queue.json i sprawdza zdjęcia.
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { pageImages, take, wikidataCards, wikiFile } from './lib.mjs';
+import { pageImages, take, unseen, wikidataCards, wikiFile } from './lib.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const read = (p) => readFileSync(root + p, 'utf8');
@@ -91,17 +91,17 @@ const packs = JSON.parse(read('scripts/auto/queue.json')).popsauce;
 const refs = readdirSync(root + 'scripts/popsauce').filter((f) => f.endsWith('.txt'))
   .flatMap((f) => [...read(`scripts/popsauce/${f}`).matchAll(/\|wp:([^|\n]+)/g)].map((m) => m[1].trim()));
 const saved = existsSync(root + 'public/data/wp-img.json') ? JSON.parse(read('public/data/wp-img.json')) : {};
+// Flaga „fotografia” z nazwy pliku: wcześniejsze przebiegi zapisały wszędzie 0.
+for (const hit of Object.values(saved)) if (hit) hit[1] = /\.jpe?g$/i.test(wikiFile(hit[0])?.[1] ?? '') ? 1 : 0;
 await resolve([
   ...refs,
   ...Object.values(kto.sets).flat().filter((c) => c.img?.startsWith('wp:')).map((c) => c.img.slice(3)),
   ...Object.values(queue.kto).flat().map(([, article]) => article),
 ], saved);
-const known = new Set(Object.values(kto.sets).flat().map((c) => c.img));
 const fresh = {};
 for (const [set, rule] of Object.entries(DISCOVER)) {
   if (queue.kto[set]?.length) continue;
-  const names = new Set(kto.sets[set].map((c) => c.name.toLowerCase()));
-  const cards = (await discover(rule)).filter(([name, article]) => !names.has(name.toLowerCase()) && !known.has(`wp:${article}`));
+  const cards = unseen(await discover(rule), kto.sets[set]);
   await resolve(cards.map(([, article]) => article), saved);
   // Poza grami tylko fotografie (JPG), nie mapki i rysunki.
   fresh[set] = cards.filter(([, article]) => saved[article] && (rule.anyImage || saved[article][1])).slice(0, NEW_PER_SET);

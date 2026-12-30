@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageImages, take, wikidataCards, wikiFile } from '../scripts/auto/lib.mjs';
+import { pageImages, take, unseen, wikidataCards, wikiFile } from '../scripts/auto/lib.mjs';
 
 describe('automat treści', () => {
   it('dokłada limit nowych, pomija powtórki i zepsute, resztę zostawia w kolejce', async () => {
@@ -17,7 +17,7 @@ describe('adresy zdjęć', () => {
     const query = {
       redirects: [{ from: 'Orca', to: 'Killer whale' }],
       pages: [
-        { title: 'Killer whale', thumbnail: { source: 't' }, original: { source: 'x.JPG' } },
+        { title: 'Killer whale', thumbnail: { source: 't' }, original: { source: 'x.JPG?utm_source=a' } },
         { title: 'Pusta' },
       ],
     };
@@ -36,4 +36,10 @@ describe('nowe źródła', () => {
     expect(wikidataCards({ results: { bindings: [row('Pug', 'mops'), row('Pug', 'mops'), row('Hades (video game)'), row('X', 'a'.repeat(31))] } }))
       .toEqual([['Mops', 'Pug'], ['Hades', 'Hades (video game)']]);
   });
+});
+
+it('nie dodaje tej samej gry pod inną nazwą', () => {
+  const have = [{ name: 'Wiedźmin 3', img: 'https://x' }, { name: "Baldur's Gate 3", img: 'https://x' }, { name: 'Mops', img: 'wp:Pug' }];
+  const got = unseen([['Wiedźmin 3: Dziki Gon', 'The Witcher 3: Wild Hunt'], ['Baldur’s Gate III', "Baldur's Gate 3"], ['Piesek', 'Pug'], ['Hades', 'Hades (video game)']], have);
+  expect(got).toEqual([['Hades', 'Hades (video game)']]);
 });

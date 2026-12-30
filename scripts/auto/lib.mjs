@@ -21,7 +21,7 @@ export function pageImages(titles, query) {
     const name = step(query.redirects, step(query.normalized, title));
     const page = query.pages.find((p) => p.title === name);
     if (!page) continue;
-    out[title] = page.thumbnail ? [page.thumbnail.source, /\.jpe?g$/i.test(page.original?.source ?? '') ? 1 : 0] : null;
+    out[title] = page.thumbnail ? [page.thumbnail.source, /\.jpe?g($|\?)/i.test(page.original?.source ?? '') ? 1 : 0] : null;
   }
   return out;
 }
@@ -44,4 +44,12 @@ export function wikidataCards(json) {
     out.push([name[0].toLocaleUpperCase('pl') + name.slice(1), title]);
   }
   return out;
+}
+
+const plain = (s) => s.toLowerCase().replace(/\s*\(.*\)$/, '').replaceAll('’', "'").replace(/\biii\b/g, '3').replace(/\bii\b/g, '2');
+
+/** Odrzuca kandydatów, którzy już są: ta sama nazwa lub tytuł artykułu, także sam początek przed dwukropkiem. */
+export function unseen(candidates, cards) {
+  const have = new Set(cards.flatMap((c) => [c.name, c.img?.startsWith('wp:') ? c.img.slice(3) : c.name].map(plain)));
+  return candidates.filter(([name, article]) => [name, article].flatMap((s) => [plain(s), plain(s).split(':')[0]]).every((s) => !have.has(s)));
 }

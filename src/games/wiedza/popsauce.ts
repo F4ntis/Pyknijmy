@@ -192,7 +192,9 @@ async function getJson(url: string): Promise<unknown> {
   return res.json();
 }
 
-const PHOTO = /\.jpe?g$/i;
+const PHOTO = /\.jpe?g($|\?)/i; // Wikimedia dopisuje do adresów „?utm_…”
+/** Wikimedia podaje pliki z dwóch domen. */
+const WIKIMEDIA = /^https:\/\/(upload|thumb)\.wikimedia\.org\//;
 const ANY = /./;
 const photos = new Map<string, Promise<string[]>>();
 
@@ -204,7 +206,7 @@ async function articlePhoto(title: string, type = PHOTO): Promise<string[]> {
   // Wikipedia limituje zapytania, więc pytamy ją w grze tylko o to, czego nie ma w pliku.
   saved ??= fetchJson<Record<string, [string, number] | null>>('wp-img.json').catch(() => ({}));
   const hit = (await saved)[title];
-  if (hit !== undefined) return hit && (type === ANY || hit[1]) && hit[0].startsWith('https://upload.wikimedia.org/') ? [hit[0]] : [];
+  if (hit !== undefined) return hit && (type === ANY || hit[1]) && WIKIMEDIA.test(hit[0]) ? [hit[0]] : [];
   let found = photos.get(type.source + title);
   if (!found) {
     const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
@@ -212,7 +214,7 @@ async function articlePhoto(title: string, type = PHOTO): Promise<string[]> {
     found = getJson(url).catch(() => new Promise((done) => setTimeout(done, 1500)).then(() => getJson(url))).then((json) => {
       const page = json as { thumbnail?: { source?: string }; originalimage?: { source?: string } };
       const url = page.thumbnail?.source;
-      return url?.startsWith('https://upload.wikimedia.org/') && type.test(page.originalimage?.source ?? '') ? [url] : [];
+      return url && WIKIMEDIA.test(url) && type.test(page.originalimage?.source ?? '') ? [url] : [];
     });
     photos.set(type.source + title, found);
     found.catch(() => photos.delete(type.source + title));
