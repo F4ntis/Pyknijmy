@@ -96,3 +96,120 @@
 0|Odra|Rzeka, nad którą leży Wrocław
 0|Bałtyk;Morze Bałtyckie|Morze na północy Polski
 1|Canberra|Stolica Australii
+0|Warszawa|Stolica Polski
+0|Paryż|Stolica Francji
+0|Rzym|Stolica Włoch
+0|Londyn|Stolica Wielkiej Brytanii
+0|Berlin|Stolica Niemiec
+0|Madryt|Stolica Hiszpanii
+0|Siedem;7|Liczba dni w tygodniu
+0|Luty|Najkrótszy miesiąc w roku
+0|Niebieski|Kolor nieba w bezchmurny dzień
+0|Sześć;6|Liczba nóg u owada
+0|Osiem;8|Liczba ramion ośmiornicy
+0|Słońce|Gwiazda najbliższa Ziemi
+0|Woda|Substancja o wzorze H2O
+0|Serce|Narząd pompujący krew
+0|Pingwin|Ptak z Antarktydy, który nie lata, ale świetnie pływa
+0|Pszczoła;Pszczoły|Owad, który robi miód
+0|Bocian;Bocian biały|Czerwononogi ptak gnieżdżący się na polskich słupach
+0|Kraków|Dawna stolica Polski z Wawelem
+0|Gdańsk|Miasto z pomnikiem Neptuna na Długim Targu
+0|Toruń|Rodzinne miasto Kopernika
+0|Bałwan|Ulepisz go ze śniegu
+0|Tęcza|Kolorowy łuk po deszczu
+1|Tokio|Stolica Japonii
+1|Pekin|Stolica Chin
+1|Kair|Stolica Egiptu
+1|Ateny|Stolica Grecji
+1|Lizbona|Stolica Portugalii
+1|Wiedeń|Stolica Austrii
+1|Praga|Stolica Czech
+1|Budapeszt|Stolica Węgier
+1|Oslo|Stolica Norwegii
+1|Sztokholm|Stolica Szwecji
+1|Helsinki|Stolica Finlandii
+1|Kopenhaga|Stolica Danii
+1|Dublin|Stolica Irlandii
+1|Kijów|Stolica Ukrainy
+1|Wilno|Stolica Litwy
+1|Ryga|Stolica Łotwy
+1|Tallinn;Tallin|Stolica Estonii
+1|Ankara|Stolica Turcji
+1|Lima|Stolica Peru
+1|Hawana|Stolica Kuby
+1|Bangkok|Stolica Tajlandii
+1|Seul|Stolica Korei Południowej
+1|Rosja|Największe państwo świata pod względem powierzchni
+1|Australia|Kraj będący zarazem kontynentem
+1|Włochy|Kraj w kształcie buta
+1|Japonia|Kraj Kwitnącej Wiśni
+1|Norwegia|Kraj słynący z fiordów
+1|Egipt|Kraj piramid w Gizie
+1|Loara|Najdłuższa rzeka Francji
+1|Tamiza|Rzeka płynąca przez Londyn
+1|Sekwana|Rzeka płynąca przez Paryż
+1|Tybr|Rzeka płynąca przez Rzym
+1|Alpy|Najwyższe góry Europy Zachodniej z Mont Blanc
+1|Himalaje|Góry z najwyższym szczytem Ziemi
+1|Tatry|Najwyższe góry w Polsce
+1|Neptun|Najdalsza od Słońca planeta Układu Słonecznego
+1|Wątroba|Największy narząd wewnętrzny człowieka
+1|Dwutlenek węgla;CO2|Gaz pobierany przez rośliny w fotosyntezie
+1|Srebro|Pierwiastek o symbolu Ag
+1|Miedź|Pierwiastek o symbolu Cu
+1|Sód|Pierwiastek o symbolu Na
+1|Potas|Pierwiastek o symbolu K
+1|Węgiel|Pierwiastek o symbolu C
+1|Ołów|Pierwiastek o symbolu Pb
+1|Cyna|Pierwiastek o symbolu Sn
+1|Shakespeare;Szekspir;William Shakespeare|Autor „Hamleta”
+1|Leonardo da Vinci;da Vinci;Leonardo|Namalował Mona Lisę
+1|Van Gogh;Vincent van Gogh|Namalował „Gwiaździstą noc”
+1|Beethoven;Ludwig van Beethoven|Kompozytor, który tworzył mimo utraty słuchu
+1|Newton;Isaac Newton|Sformułował prawo powszechnego ciążenia
+1|Einstein;Albert Einstein|Twórca teorii względności
+1|Darwin;Charles Darwin;Karol Darwin|Autor teorii ewolucji przez dobór naturalny
+1|Kolumb;Krzysztof Kolumb|Dopłynął do Ameryki w 1492 roku
+1|Magellan;Ferdynand Magellan|Rozpoczął pierwszą wyprawę dookoła świata
+1|Lem;Stanisław Lem|Autor „Solaris”
+1|Szymborska;Wisława Szymborska|Polska poetka z Noblem z 1996 roku
+1|Tokarczuk;Olga Tokarczuk|Autorka „Ksiąg Jakubowych”
+1|Prus;Bolesław Prus|Autor „Lalki”
+1|Sapkowski;Andrzej Sapkowski|Stworzył wiedźmina Geralta
+2|966|Rok chrztu Polski
+2|1492|Rok pierwszej wyprawy Kolumba do Ameryki
+2|1918|Rok odzyskania niepodległości przez Polskę
+2|1939|Rok wybuchu drugiej wojny światowej
+2|1989|Rok upadku muru berlińskiego
+2|1791|Rok uchwalenia Konstytucji 3 maja
+2|2004|Rok wejścia Polski do Unii Europejskiej
+2|Mieszko I;Mieszko|Pierwszy historyczny władca Polski
+2|Bolesław Chrobry;Chrobry|Pierwszy król Polski
+2|Kazimierz Wielki|Zastał Polskę drewnianą, a zostawił murowaną
+2|Sobieski;Jan III Sobieski|Król spod Wiednia z 1683 roku
+2|Napoleon;Napoleon Bonaparte|Przegrał pod Waterloo
+2|Juliusz Cezar;Cezar|Powiedział „kości zostały rzucone”
+2|Aleksander Wielki;Aleksander Macedoński|Uczeń Arystotelesa, który podbił Persję
+2|Kleopatra|Ostatnia słynna królowa starożytnego Egiptu
+2|Kanberra;Canberra|Stolica kraju kangurów
+2|Brasília;Brasilia|Stolica Brazylii
+2|Wellington|Stolica Nowej Zelandii
+2|Nairobi|Stolica Kenii
+2|Buenos Aires|Stolica Argentyny
+2|Santiago|Stolica Chile
+2|Bogota;Bogotá|Stolica Kolumbii
+2|Rabat|Stolica Maroka
+2|Rejkiawik;Reykjavik|Stolica Islandii
+2|Bratysława|Stolica Słowacji
+2|Lublana;Ljubljana|Stolica Słowenii
+2|Zagrzeb|Stolica Chorwacji
+2|Sofia|Stolica Bułgarii
+2|Bukareszt|Stolica Rumunii
+2|Belgrad|Stolica Serbii
+2|Jangcy|Najdłuższa rzeka Azji
+2|Wołga|Najdłuższa rzeka Europy
+2|Morze Martwe;Martwe|Słone jezioro, w którym trudno utonąć
+2|Madagaskar|Wyspa lemurów u wybrzeży Afryki
+2|Rów Mariański;Mariański|Najgłębsze miejsce w oceanach
+2|Jupiter;Jowisz|Planeta z Wielką Czerwoną Plamą

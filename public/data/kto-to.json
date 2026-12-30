@@ -392,6 +392,630 @@
    {
     "name": "Zebra",
     "img": "wp:Plains zebra"
+   },
+   {
+    "name": "Jaguar",
+    "img": "wp:Jaguar"
+   },
+   {
+    "name": "Puma",
+    "img": "wp:Cougar"
+   },
+   {
+    "name": "Kojot",
+    "img": "wp:Coyote"
+   },
+   {
+    "name": "Szakal",
+    "img": "wp:Golden jackal"
+   },
+   {
+    "name": "Hiena",
+    "img": "wp:Spotted hyena"
+   },
+   {
+    "name": "Likaon",
+    "img": "wp:African wild dog"
+   },
+   {
+    "name": "Fenek",
+    "img": "wp:Fennec fox"
+   },
+   {
+    "name": "Lis polarny",
+    "img": "wp:Arctic fox"
+   },
+   {
+    "name": "Niedźwiedź polarny",
+    "img": "wp:Polar bear"
+   },
+   {
+    "name": "Pantera śnieżna",
+    "img": "wp:Snow leopard"
+   },
+   {
+    "name": "Karakal",
+    "img": "wp:Caracal"
+   },
+   {
+    "name": "Ocelot",
+    "img": "wp:Ocelot"
+   },
+   {
+    "name": "Manul",
+    "img": "wp:Pallas's cat"
+   },
+   {
+    "name": "Rosomak",
+    "img": "wp:Wolverine"
+   },
+   {
+    "name": "Łasica",
+    "img": "wp:Least weasel"
+   },
+   {
+    "name": "Gronostaj",
+    "img": "wp:Stoat"
+   },
+   {
+    "name": "Kuna",
+    "img": "wp:European pine marten"
+   },
+   {
+    "name": "Tchórz",
+    "img": "wp:European polecat"
+   },
+   {
+    "name": "Norka",
+    "img": "wp:American mink"
+   },
+   {
+    "name": "Mangusta",
+    "img": "wp:Mongoose"
+   },
+   {
+    "name": "Binturong",
+    "img": "wp:Binturong"
+   },
+   {
+    "name": "Ostronos",
+    "img": "wp:South American coati"
+   },
+   {
+    "name": "Kinkażu",
+    "img": "wp:Kinkajou"
+   },
+   {
+    "name": "Ratel",
+    "img": "wp:Honey badger"
+   },
+   {
+    "name": "Bizon",
+    "img": "wp:American bison"
+   },
+   {
+    "name": "Bawół afrykański",
+    "img": "wp:African buffalo"
+   },
+   {
+    "name": "Jak",
+    "img": "wp:Domestic yak"
+   },
+   {
+    "name": "Antylopa gnu",
+    "img": "wp:Blue wildebeest"
+   },
+   {
+    "name": "Impala",
+    "img": "wp:Impala"
+   },
+   {
+    "name": "Gazela",
+    "img": "wp:Thomson's gazelle"
+   },
+   {
+    "name": "Oryks",
+    "img": "wp:Arabian oryx"
+   },
+   {
+    "name": "Kozica",
+    "img": "wp:Chamois"
+   },
+   {
+    "name": "Koziorożec",
+    "img": "wp:Alpine ibex"
+   },
+   {
+    "name": "Muflon",
+    "img": "wp:Mouflon"
+   },
+   {
+    "name": "Renifer",
+    "img": "wp:Reindeer"
+   },
+   {
+    "name": "Sarna",
+    "img": "wp:Roe deer"
+   },
+   {
+    "name": "Alpaka",
+    "img": "wp:Alpaca"
+   },
+   {
+    "name": "Osioł",
+    "img": "wp:Donkey"
+   },
+   {
+    "name": "Guziec",
+    "img": "wp:Common warthog"
+   },
+   {
+    "name": "Pekari",
+    "img": "wp:Collared peccary"
+   },
+   {
+    "name": "Tapir malajski",
+    "img": "wp:Malayan tapir"
+   },
+   {
+    "name": "Gibon",
+    "img": "wp:Lar gibbon"
+   },
+   {
+    "name": "Pawian",
+    "img": "wp:Olive baboon"
+   },
+   {
+    "name": "Mandryl",
+    "img": "wp:Mandrill"
+   },
+   {
+    "name": "Kapucynka",
+    "img": "wp:White-faced capuchin"
+   },
+   {
+    "name": "Marmozeta",
+    "img": "wp:Common marmoset"
+   },
+   {
+    "name": "Wyrak",
+    "img": "wp:Tarsier"
+   },
+   {
+    "name": "Aj-aj",
+    "img": "wp:Aye-aye"
+   },
+   {
+    "name": "Lori",
+    "img": "wp:Slow loris"
+   },
+   {
+    "name": "Wombat",
+    "img": "wp:Common wombat"
+   },
+   {
+    "name": "Diabeł tasmański",
+    "img": "wp:Tasmanian devil"
+   },
+   {
+    "name": "Kuoka",
+    "img": "wp:Quokka"
+   },
+   {
+    "name": "Walabia",
+    "img": "wp:Wallaby"
+   },
+   {
+    "name": "Kolczatka",
+    "img": "wp:Short-beaked echidna"
+   },
+   {
+    "name": "Pancernik",
+    "img": "wp:Nine-banded armadillo"
+   },
+   {
+    "name": "Łuskowiec",
+    "img": "wp:Pangolin"
+   },
+   {
+    "name": "Mrównik",
+    "img": "wp:Aardvark"
+   },
+   {
+    "name": "Chomik",
+    "img": "wp:Golden hamster"
+   },
+   {
+    "name": "Świnka morska",
+    "img": "wp:Guinea pig"
+   },
+   {
+    "name": "Szynszyla",
+    "img": "wp:Chinchilla"
+   },
+   {
+    "name": "Jeżozwierz",
+    "img": "wp:Porcupine"
+   },
+   {
+    "name": "Świstak",
+    "img": "wp:Alpine marmot"
+   },
+   {
+    "name": "Piesek preriowy",
+    "img": "wp:Black-tailed prairie dog"
+   },
+   {
+    "name": "Mysz",
+    "img": "wp:House mouse"
+   },
+   {
+    "name": "Szczur",
+    "img": "wp:Brown rat"
+   },
+   {
+    "name": "Nornica",
+    "img": "wp:Bank vole"
+   },
+   {
+    "name": "Popielica",
+    "img": "wp:Edible dormouse"
+   },
+   {
+    "name": "Golec",
+    "img": "wp:Naked mole-rat"
+   },
+   {
+    "name": "Kret",
+    "img": "wp:European mole"
+   },
+   {
+    "name": "Ryjówka",
+    "img": "wp:Common shrew"
+   },
+   {
+    "name": "Nietoperz",
+    "img": "wp:Common pipistrelle"
+   },
+   {
+    "name": "Latający lis",
+    "img": "wp:Large flying fox"
+   },
+   {
+    "name": "Zając",
+    "img": "wp:European hare"
+   },
+   {
+    "name": "Szczekuszka",
+    "img": "wp:American pika"
+   },
+   {
+    "name": "Delfin",
+    "img": "wp:Common bottlenose dolphin"
+   },
+   {
+    "name": "Orka",
+    "img": "wp:Orca"
+   },
+   {
+    "name": "Kaszalot",
+    "img": "wp:Sperm whale"
+   },
+   {
+    "name": "Płetwal błękitny",
+    "img": "wp:Blue whale"
+   },
+   {
+    "name": "Narwal",
+    "img": "wp:Narwhal"
+   },
+   {
+    "name": "Białucha",
+    "img": "wp:Beluga whale"
+   },
+   {
+    "name": "Diugoń",
+    "img": "wp:Dugong"
+   },
+   {
+    "name": "Rekin młot",
+    "img": "wp:Great hammerhead"
+   },
+   {
+    "name": "Rekin wielorybi",
+    "img": "wp:Whale shark"
+   },
+   {
+    "name": "Manta",
+    "img": "wp:Giant oceanic manta ray"
+   },
+   {
+    "name": "Konik morski",
+    "img": "wp:Seahorse"
+   },
+   {
+    "name": "Błazenek",
+    "img": "wp:Ocellaris clownfish"
+   },
+   {
+    "name": "Rozdymka",
+    "img": "wp:Tetraodontidae"
+   },
+   {
+    "name": "Murena",
+    "img": "wp:Moray eel"
+   },
+   {
+    "name": "Łosoś",
+    "img": "wp:Atlantic salmon"
+   },
+   {
+    "name": "Szczupak",
+    "img": "wp:Northern pike"
+   },
+   {
+    "name": "Karp",
+    "img": "wp:Common carp"
+   },
+   {
+    "name": "Piranha",
+    "img": "wp:Red-bellied piranha"
+   },
+   {
+    "name": "Meduza",
+    "img": "wp:Moon jellyfish"
+   },
+   {
+    "name": "Rozgwiazda",
+    "img": "wp:Starfish"
+   },
+   {
+    "name": "Jeżowiec",
+    "img": "wp:Sea urchin"
+   },
+   {
+    "name": "Homar",
+    "img": "wp:American lobster"
+   },
+   {
+    "name": "Krab",
+    "img": "wp:Crab"
+   },
+   {
+    "name": "Krewetka",
+    "img": "wp:Shrimp"
+   },
+   {
+    "name": "Mątwa",
+    "img": "wp:Common cuttlefish"
+   },
+   {
+    "name": "Kałamarnica",
+    "img": "wp:Squid"
+   },
+   {
+    "name": "Struś",
+    "img": "wp:Common ostrich"
+   },
+   {
+    "name": "Emu",
+    "img": "wp:Emu"
+   },
+   {
+    "name": "Kazuar",
+    "img": "wp:Southern cassowary"
+   },
+   {
+    "name": "Kiwi",
+    "img": "wp:Kiwi (bird)"
+   },
+   {
+    "name": "Koliber",
+    "img": "wp:Hummingbird"
+   },
+   {
+    "name": "Zimorodek",
+    "img": "wp:Common kingfisher"
+   },
+   {
+    "name": "Dzięcioł",
+    "img": "wp:Great spotted woodpecker"
+   },
+   {
+    "name": "Kukułka",
+    "img": "wp:Common cuckoo"
+   },
+   {
+    "name": "Sikorka",
+    "img": "wp:Great tit"
+   },
+   {
+    "name": "Gil",
+    "img": "wp:Eurasian bullfinch"
+   },
+   {
+    "name": "Wróbel",
+    "img": "wp:House sparrow"
+   },
+   {
+    "name": "Jaskółka",
+    "img": "wp:Barn swallow"
+   },
+   {
+    "name": "Kruk",
+    "img": "wp:Common raven"
+   },
+   {
+    "name": "Sroka",
+    "img": "wp:Eurasian magpie"
+   },
+   {
+    "name": "Sójka",
+    "img": "wp:Eurasian jay"
+   },
+   {
+    "name": "Gołąb",
+    "img": "wp:Rock dove"
+   },
+   {
+    "name": "Łabędź",
+    "img": "wp:Mute swan"
+   },
+   {
+    "name": "Gęś",
+    "img": "wp:Greylag goose"
+   },
+   {
+    "name": "Czapla",
+    "img": "wp:Grey heron"
+   },
+   {
+    "name": "Żuraw",
+    "img": "wp:Common crane"
+   },
+   {
+    "name": "Ibis",
+    "img": "wp:Scarlet ibis"
+   },
+   {
+    "name": "Maskonur",
+    "img": "wp:Atlantic puffin"
+   },
+   {
+    "name": "Albatros",
+    "img": "wp:Wandering albatross"
+   },
+   {
+    "name": "Mewa",
+    "img": "wp:European herring gull"
+   },
+   {
+    "name": "Sęp",
+    "img": "wp:Griffon vulture"
+   },
+   {
+    "name": "Kondor",
+    "img": "wp:Andean condor"
+   },
+   {
+    "name": "Sokół",
+    "img": "wp:Peregrine falcon"
+   },
+   {
+    "name": "Jastrząb",
+    "img": "wp:Eurasian goshawk"
+   },
+   {
+    "name": "Puchacz śnieżny",
+    "img": "wp:Snowy owl"
+   },
+   {
+    "name": "Indyk",
+    "img": "wp:Wild turkey"
+   },
+   {
+    "name": "Bażant",
+    "img": "wp:Common pheasant"
+   },
+   {
+    "name": "Kobra",
+    "img": "wp:King cobra"
+   },
+   {
+    "name": "Pyton",
+    "img": "wp:Burmese python"
+   },
+   {
+    "name": "Boa",
+    "img": "wp:Boa constrictor"
+   },
+   {
+    "name": "Grzechotnik",
+    "img": "wp:Rattlesnake"
+   },
+   {
+    "name": "Legwan",
+    "img": "wp:Green iguana"
+   },
+   {
+    "name": "Gekon",
+    "img": "wp:Leopard gecko"
+   },
+   {
+    "name": "Waran z Komodo",
+    "img": "wp:Komodo dragon"
+   },
+   {
+    "name": "Aligator",
+    "img": "wp:American alligator"
+   },
+   {
+    "name": "Gawial",
+    "img": "wp:Gharial"
+   },
+   {
+    "name": "Żółw słoniowy",
+    "img": "wp:Galápagos tortoise"
+   },
+   {
+    "name": "Ropucha",
+    "img": "wp:Common toad"
+   },
+   {
+    "name": "Traszka",
+    "img": "wp:Smooth newt"
+   },
+   {
+    "name": "Salamandra",
+    "img": "wp:Fire salamander"
+   },
+   {
+    "name": "Pająk krzyżak",
+    "img": "wp:European garden spider"
+   },
+   {
+    "name": "Tarantula",
+    "img": "wp:Tarantula"
+   },
+   {
+    "name": "Skorpion",
+    "img": "wp:Scorpion"
+   },
+   {
+    "name": "Ważka",
+    "img": "wp:Dragonfly"
+   },
+   {
+    "name": "Biedronka",
+    "img": "wp:Coccinella septempunctata"
+   },
+   {
+    "name": "Mrówka",
+    "img": "wp:Ant"
+   },
+   {
+    "name": "Osa",
+    "img": "wp:Vespula vulgaris"
+   },
+   {
+    "name": "Trzmiel",
+    "img": "wp:Bumblebee"
+   },
+   {
+    "name": "Modliszka",
+    "img": "wp:European mantis"
+   },
+   {
+    "name": "Konik polny",
+    "img": "wp:Grasshopper"
+   },
+   {
+    "name": "Ślimak",
+    "img": "wp:Cornu aspersum"
+   },
+   {
+    "name": "Dżdżownica",
+    "img": "wp:Earthworm"
    }
   ],
   "flagi": [
@@ -976,6 +1600,486 @@
    {
     "name": "Westa",
     "img": "wp:4 Vesta"
+   },
+   {
+    "name": "Ceres",
+    "img": "wp:Ceres (dwarf planet)"
+   },
+   {
+    "name": "Eris",
+    "img": "wp:Eris (dwarf planet)"
+   },
+   {
+    "name": "Haumea",
+    "img": "wp:Haumea"
+   },
+   {
+    "name": "Makemake",
+    "img": "wp:Makemake"
+   },
+   {
+    "name": "Charon",
+    "img": "wp:Charon (moon)"
+   },
+   {
+    "name": "Tryton",
+    "img": "wp:Triton (moon)"
+   },
+   {
+    "name": "Kallisto",
+    "img": "wp:Callisto (moon)"
+   },
+   {
+    "name": "Deimos",
+    "img": "wp:Deimos (moon)"
+   },
+   {
+    "name": "Mimas",
+    "img": "wp:Mimas"
+   },
+   {
+    "name": "Tetyda",
+    "img": "wp:Tethys (moon)"
+   },
+   {
+    "name": "Dione",
+    "img": "wp:Dione (moon)"
+   },
+   {
+    "name": "Rea",
+    "img": "wp:Rhea (moon)"
+   },
+   {
+    "name": "Japet",
+    "img": "wp:Iapetus (moon)"
+   },
+   {
+    "name": "Hyperion",
+    "img": "wp:Hyperion (moon)"
+   },
+   {
+    "name": "Febe",
+    "img": "wp:Phoebe (moon)"
+   },
+   {
+    "name": "Miranda",
+    "img": "wp:Miranda (moon)"
+   },
+   {
+    "name": "Ariel",
+    "img": "wp:Ariel (moon)"
+   },
+   {
+    "name": "Tytania",
+    "img": "wp:Titania (moon)"
+   },
+   {
+    "name": "Oberon",
+    "img": "wp:Oberon (moon)"
+   },
+   {
+    "name": "Umbriel",
+    "img": "wp:Umbriel"
+   },
+   {
+    "name": "Proteusz",
+    "img": "wp:Proteus (moon)"
+   },
+   {
+    "name": "Amaltea",
+    "img": "wp:Amalthea (moon)"
+   },
+   {
+    "name": "Pallas",
+    "img": "wp:2 Pallas"
+   },
+   {
+    "name": "Eros",
+    "img": "wp:433 Eros"
+   },
+   {
+    "name": "Ida",
+    "img": "wp:243 Ida"
+   },
+   {
+    "name": "Bennu",
+    "img": "wp:101955 Bennu"
+   },
+   {
+    "name": "Ryugu",
+    "img": "wp:162173 Ryugu"
+   },
+   {
+    "name": "Itokawa",
+    "img": "wp:25143 Itokawa"
+   },
+   {
+    "name": "Kometa 67P",
+    "img": "wp:67P/Churyumov–Gerasimenko"
+   },
+   {
+    "name": "Kometa Hale’a-Boppa",
+    "img": "wp:Comet Hale–Bopp"
+   },
+   {
+    "name": "Kometa NEOWISE",
+    "img": "wp:C/2020 F3 (NEOWISE)"
+   },
+   {
+    "name": "Pierścienie Saturna",
+    "img": "wp:Rings of Saturn"
+   },
+   {
+    "name": "Wielka Czerwona Plama",
+    "img": "wp:Great Red Spot"
+   },
+   {
+    "name": "Olympus Mons",
+    "img": "wp:Olympus Mons"
+   },
+   {
+    "name": "Valles Marineris",
+    "img": "wp:Valles Marineris"
+   },
+   {
+    "name": "Droga Mleczna",
+    "img": "wp:Milky Way"
+   },
+   {
+    "name": "Galaktyka Trójkąta",
+    "img": "wp:Triangulum Galaxy"
+   },
+   {
+    "name": "Wielki Obłok Magellana",
+    "img": "wp:Large Magellanic Cloud"
+   },
+   {
+    "name": "Mały Obłok Magellana",
+    "img": "wp:Small Magellanic Cloud"
+   },
+   {
+    "name": "Centaurus A",
+    "img": "wp:Centaurus A"
+   },
+   {
+    "name": "Messier 87",
+    "img": "wp:Messier 87"
+   },
+   {
+    "name": "Galaktyka Cygaro",
+    "img": "wp:Messier 82"
+   },
+   {
+    "name": "Galaktyka Bodego",
+    "img": "wp:Messier 81"
+   },
+   {
+    "name": "Galaktyka Wiatraczek",
+    "img": "wp:Pinwheel Galaxy"
+   },
+   {
+    "name": "Galaktyki Czułki",
+    "img": "wp:Antennae Galaxies"
+   },
+   {
+    "name": "Kwintet Stephana",
+    "img": "wp:Stephan's Quintet"
+   },
+   {
+    "name": "Koło Wozu",
+    "img": "wp:Cartwheel Galaxy"
+   },
+   {
+    "name": "Plejady",
+    "img": "wp:Pleiades"
+   },
+   {
+    "name": "Hiady",
+    "img": "wp:Hyades (star cluster)"
+   },
+   {
+    "name": "Omega Centauri",
+    "img": "wp:Omega Centauri"
+   },
+   {
+    "name": "Gromada Herkulesa",
+    "img": "wp:Messier 13"
+   },
+   {
+    "name": "Mgławica Koński Łeb",
+    "img": "wp:Horsehead Nebula"
+   },
+   {
+    "name": "Mgławica Pierścień",
+    "img": "wp:Ring Nebula"
+   },
+   {
+    "name": "Mgławica Helisa",
+    "img": "wp:Helix Nebula"
+   },
+   {
+    "name": "Mgławica Carina",
+    "img": "wp:Carina Nebula"
+   },
+   {
+    "name": "Mgławica Orzeł",
+    "img": "wp:Eagle Nebula"
+   },
+   {
+    "name": "Mgławica Laguna",
+    "img": "wp:Lagoon Nebula"
+   },
+   {
+    "name": "Mgławica Rozeta",
+    "img": "wp:Rosette Nebula"
+   },
+   {
+    "name": "Mgławica Kocie Oko",
+    "img": "wp:Cat's Eye Nebula"
+   },
+   {
+    "name": "Mgławica Motyl",
+    "img": "wp:NGC 6302"
+   },
+   {
+    "name": "Mgławica Hantle",
+    "img": "wp:Dumbbell Nebula"
+   },
+   {
+    "name": "Mgławica Trójlistna",
+    "img": "wp:Trifid Nebula"
+   },
+   {
+    "name": "Mgławica Tarantula",
+    "img": "wp:Tarantula Nebula"
+   },
+   {
+    "name": "Mgławica Welon",
+    "img": "wp:Veil Nebula"
+   },
+   {
+    "name": "Syriusz",
+    "img": "wp:Sirius"
+   },
+   {
+    "name": "Betelgeza",
+    "img": "wp:Betelgeuse"
+   },
+   {
+    "name": "Gwiazda Polarna",
+    "img": "wp:Polaris"
+   },
+   {
+    "name": "Wega",
+    "img": "wp:Vega"
+   },
+   {
+    "name": "Aldebaran",
+    "img": "wp:Aldebaran"
+   },
+   {
+    "name": "Antares",
+    "img": "wp:Antares"
+   },
+   {
+    "name": "Orion",
+    "img": "wp:Orion (constellation)"
+   },
+   {
+    "name": "Wielki Wóz",
+    "img": "wp:Big Dipper"
+   },
+   {
+    "name": "Krzyż Południa",
+    "img": "wp:Crux"
+   },
+   {
+    "name": "Apollo 11",
+    "img": "wp:Apollo 11"
+   },
+   {
+    "name": "Lądownik księżycowy",
+    "img": "wp:Apollo Lunar Module"
+   },
+   {
+    "name": "Łazik księżycowy",
+    "img": "wp:Lunar Roving Vehicle"
+   },
+   {
+    "name": "Voyager",
+    "img": "wp:Voyager 1"
+   },
+   {
+    "name": "Pioneer",
+    "img": "wp:Pioneer 10"
+   },
+   {
+    "name": "Cassini",
+    "img": "wp:Cassini–Huygens"
+   },
+   {
+    "name": "Juno",
+    "img": "wp:Juno (spacecraft)"
+   },
+   {
+    "name": "Galileo",
+    "img": "wp:Galileo (spacecraft)"
+   },
+   {
+    "name": "New Horizons",
+    "img": "wp:New Horizons"
+   },
+   {
+    "name": "Rosetta",
+    "img": "wp:Rosetta (spacecraft)"
+   },
+   {
+    "name": "Łazik Perseverance",
+    "img": "wp:Perseverance (rover)"
+   },
+   {
+    "name": "Śmigłowiec Ingenuity",
+    "img": "wp:Ingenuity (helicopter)"
+   },
+   {
+    "name": "Łazik Opportunity",
+    "img": "wp:Opportunity (rover)"
+   },
+   {
+    "name": "Łazik Sojourner",
+    "img": "wp:Sojourner (rover)"
+   },
+   {
+    "name": "Sonda Viking",
+    "img": "wp:Viking program"
+   },
+   {
+    "name": "Parker",
+    "img": "wp:Parker Solar Probe"
+   },
+   {
+    "name": "SOHO",
+    "img": "wp:Solar and Heliospheric Observatory"
+   },
+   {
+    "name": "Kepler",
+    "img": "wp:Kepler space telescope"
+   },
+   {
+    "name": "Chandra",
+    "img": "wp:Chandra X-ray Observatory"
+   },
+   {
+    "name": "Spitzer",
+    "img": "wp:Spitzer Space Telescope"
+   },
+   {
+    "name": "Gaia",
+    "img": "wp:Gaia (spacecraft)"
+   },
+   {
+    "name": "Skylab",
+    "img": "wp:Skylab"
+   },
+   {
+    "name": "Mir",
+    "img": "wp:Mir"
+   },
+   {
+    "name": "Tiangong",
+    "img": "wp:Tiangong space station"
+   },
+   {
+    "name": "Sojuz",
+    "img": "wp:Soyuz (spacecraft)"
+   },
+   {
+    "name": "Falcon 9",
+    "img": "wp:Falcon 9"
+   },
+   {
+    "name": "Falcon Heavy",
+    "img": "wp:Falcon Heavy"
+   },
+   {
+    "name": "Starship",
+    "img": "wp:SpaceX Starship"
+   },
+   {
+    "name": "Ariane 5",
+    "img": "wp:Ariane 5"
+   },
+   {
+    "name": "SLS",
+    "img": "wp:Space Launch System"
+   },
+   {
+    "name": "Crew Dragon",
+    "img": "wp:SpaceX Dragon 2"
+   },
+   {
+    "name": "Kapsuła Orion",
+    "img": "wp:Orion (spacecraft)"
+   },
+   {
+    "name": "Gagarin",
+    "img": "wp:Yuri Gagarin"
+   },
+   {
+    "name": "Armstrong",
+    "img": "wp:Neil Armstrong"
+   },
+   {
+    "name": "Hermaszewski",
+    "img": "wp:Mirosław Hermaszewski"
+   },
+   {
+    "name": "Skafander",
+    "img": "wp:Space suit"
+   },
+   {
+    "name": "Teleskop VLT",
+    "img": "wp:Very Large Telescope"
+   },
+   {
+    "name": "ALMA",
+    "img": "wp:Atacama Large Millimeter Array"
+   },
+   {
+    "name": "Radioteleskop Arecibo",
+    "img": "wp:Arecibo Telescope"
+   },
+   {
+    "name": "Zaćmienie Słońca",
+    "img": "wp:Solar eclipse"
+   },
+   {
+    "name": "Zaćmienie Księżyca",
+    "img": "wp:Lunar eclipse"
+   },
+   {
+    "name": "Protuberancja",
+    "img": "wp:Solar prominence"
+   },
+   {
+    "name": "Plama słoneczna",
+    "img": "wp:Sunspot"
+   },
+   {
+    "name": "Rój meteorów",
+    "img": "wp:Meteor shower"
+   },
+   {
+    "name": "Supernowa",
+    "img": "wp:Supernova"
+   },
+   {
+    "name": "Kwazar",
+    "img": "wp:Quasar"
+   },
+   {
+    "name": "Pulsar",
+    "img": "wp:Pulsar"
    }
   ],
   "rasy": [
@@ -1106,6 +2210,434 @@
    {
     "name": "Dog niemiecki",
     "img": "wp:Great Dane"
+   },
+   {
+    "name": "Akita amerykańska",
+    "img": "wp:American Akita"
+   },
+   {
+    "name": "Alaskan malamute",
+    "img": "wp:Alaskan Malamute"
+   },
+   {
+    "name": "Amstaff",
+    "img": "wp:American Staffordshire Terrier"
+   },
+   {
+    "name": "Basenji",
+    "img": "wp:Basenji"
+   },
+   {
+    "name": "Basset",
+    "img": "wp:Basset Hound"
+   },
+   {
+    "name": "Bearded collie",
+    "img": "wp:Bearded Collie"
+   },
+   {
+    "name": "Bedlington terrier",
+    "img": "wp:Bedlington Terrier"
+   },
+   {
+    "name": "Owczarek belgijski",
+    "img": "wp:Belgian Shepherd"
+   },
+   {
+    "name": "Berneński pies pasterski",
+    "img": "wp:Bernese Mountain Dog"
+   },
+   {
+    "name": "Bichon frise",
+    "img": "wp:Bichon Frise"
+   },
+   {
+    "name": "Bloodhound",
+    "img": "wp:Bloodhound"
+   },
+   {
+    "name": "Boston terrier",
+    "img": "wp:Boston Terrier"
+   },
+   {
+    "name": "Borzoj",
+    "img": "wp:Borzoi"
+   },
+   {
+    "name": "Bouvier",
+    "img": "wp:Bouvier des Flandres"
+   },
+   {
+    "name": "Briard",
+    "img": "wp:Briard"
+   },
+   {
+    "name": "Brittany",
+    "img": "wp:Brittany dog"
+   },
+   {
+    "name": "Bulterier",
+    "img": "wp:Bull Terrier"
+   },
+   {
+    "name": "Bullmastiff",
+    "img": "wp:Bullmastiff"
+   },
+   {
+    "name": "Cairn terrier",
+    "img": "wp:Cairn Terrier"
+   },
+   {
+    "name": "Cane corso",
+    "img": "wp:Cane Corso"
+   },
+   {
+    "name": "Cavalier spaniel",
+    "img": "wp:Cavalier King Charles Spaniel"
+   },
+   {
+    "name": "Chart afgański",
+    "img": "wp:Afghan Hound"
+   },
+   {
+    "name": "Grzywacz chiński",
+    "img": "wp:Chinese Crested Dog"
+   },
+   {
+    "name": "Clumber spaniel",
+    "img": "wp:Clumber Spaniel"
+   },
+   {
+    "name": "Collie",
+    "img": "wp:Rough Collie"
+   },
+   {
+    "name": "Coton de tulear",
+    "img": "wp:Coton de Tulear"
+   },
+   {
+    "name": "Dandie dinmont",
+    "img": "wp:Dandie Dinmont Terrier"
+   },
+   {
+    "name": "Dog argentyński",
+    "img": "wp:Dogo Argentino"
+   },
+   {
+    "name": "Dog z Bordeaux",
+    "img": "wp:Dogue de Bordeaux"
+   },
+   {
+    "name": "Springer spaniel",
+    "img": "wp:English Springer Spaniel"
+   },
+   {
+    "name": "Seter angielski",
+    "img": "wp:English Setter"
+   },
+   {
+    "name": "Eurasier",
+    "img": "wp:Eurasier"
+   },
+   {
+    "name": "Fila brasileiro",
+    "img": "wp:Fila Brasileiro"
+   },
+   {
+    "name": "Szpic fiński",
+    "img": "wp:Finnish Spitz"
+   },
+   {
+    "name": "Foksterier",
+    "img": "wp:Fox Terrier"
+   },
+   {
+    "name": "Gończy polski",
+    "img": "wp:Polish Hunting Dog"
+   },
+   {
+    "name": "Chart polski",
+    "img": "wp:Polish Greyhound"
+   },
+   {
+    "name": "Owczarek nizinny",
+    "img": "wp:Polish Lowland Sheepdog"
+   },
+   {
+    "name": "Greyhound",
+    "img": "wp:English Greyhound"
+   },
+   {
+    "name": "Hawańczyk",
+    "img": "wp:Havanese dog"
+   },
+   {
+    "name": "Hovawart",
+    "img": "wp:Hovawart"
+   },
+   {
+    "name": "Wilczarz irlandzki",
+    "img": "wp:Irish Wolfhound"
+   },
+   {
+    "name": "Terier irlandzki",
+    "img": "wp:Irish Terrier"
+   },
+   {
+    "name": "Chart włoski",
+    "img": "wp:Italian Greyhound"
+   },
+   {
+    "name": "Jack Russell",
+    "img": "wp:Jack Russell Terrier"
+   },
+   {
+    "name": "Spaniel japoński",
+    "img": "wp:Japanese Chin"
+   },
+   {
+    "name": "Keeshond",
+    "img": "wp:Keeshond"
+   },
+   {
+    "name": "Komondor",
+    "img": "wp:Komondor"
+   },
+   {
+    "name": "Kuvasz",
+    "img": "wp:Kuvasz"
+   },
+   {
+    "name": "Leonberger",
+    "img": "wp:Leonberger"
+   },
+   {
+    "name": "Lhasa apso",
+    "img": "wp:Lhasa Apso"
+   },
+   {
+    "name": "Mastif angielski",
+    "img": "wp:English Mastiff"
+   },
+   {
+    "name": "Mastif tybetański",
+    "img": "wp:Tibetan Mastiff"
+   },
+   {
+    "name": "Sznaucer miniaturowy",
+    "img": "wp:Miniature Schnauzer"
+   },
+   {
+    "name": "Sznaucer olbrzym",
+    "img": "wp:Giant Schnauzer"
+   },
+   {
+    "name": "Norfolk terrier",
+    "img": "wp:Norfolk Terrier"
+   },
+   {
+    "name": "Owczarek staroangielski",
+    "img": "wp:Old English Sheepdog"
+   },
+   {
+    "name": "Papillon",
+    "img": "wp:Papillon dog"
+   },
+   {
+    "name": "Pekińczyk",
+    "img": "wp:Pekingese"
+   },
+   {
+    "name": "Faraon",
+    "img": "wp:Pharaoh Hound"
+   },
+   {
+    "name": "Pointer",
+    "img": "wp:Pointer (dog breed)"
+   },
+   {
+    "name": "Pomeranian",
+    "img": "wp:Pomeranian dog"
+   },
+   {
+    "name": "Puli",
+    "img": "wp:Puli dog"
+   },
+   {
+    "name": "Rhodesian",
+    "img": "wp:Rhodesian Ridgeback"
+   },
+   {
+    "name": "Saluki",
+    "img": "wp:Saluki"
+   },
+   {
+    "name": "Schipperke",
+    "img": "wp:Schipperke"
+   },
+   {
+    "name": "Szkocki terier",
+    "img": "wp:Scottish Terrier"
+   },
+   {
+    "name": "Shar pei",
+    "img": "wp:Shar Pei"
+   },
+   {
+    "name": "Owczarek szetlandzki",
+    "img": "wp:Shetland Sheepdog"
+   },
+   {
+    "name": "Silky terrier",
+    "img": "wp:Australian Silky Terrier"
+   },
+   {
+    "name": "Skye terrier",
+    "img": "wp:Skye Terrier"
+   },
+   {
+    "name": "Sloughi",
+    "img": "wp:Sloughi"
+   },
+   {
+    "name": "Staffik",
+    "img": "wp:Staffordshire Bull Terrier"
+   },
+   {
+    "name": "Wyżeł węgierski",
+    "img": "wp:Vizsla"
+   },
+   {
+    "name": "Wyżeł weimarski",
+    "img": "wp:Weimaraner"
+   },
+   {
+    "name": "Welsh terrier",
+    "img": "wp:Welsh Terrier"
+   },
+   {
+    "name": "West highland",
+    "img": "wp:West Highland White Terrier"
+   },
+   {
+    "name": "Whippet",
+    "img": "wp:Whippet"
+   },
+   {
+    "name": "Xoloitzcuintle",
+    "img": "wp:Xoloitzcuintle"
+   },
+   {
+    "name": "Kot abisyński",
+    "img": "wp:Abyssinian cat"
+   },
+   {
+    "name": "American curl",
+    "img": "wp:American Curl"
+   },
+   {
+    "name": "Kot balijski",
+    "img": "wp:Balinese cat"
+   },
+   {
+    "name": "Kot birmański",
+    "img": "wp:Birman"
+   },
+   {
+    "name": "Bombajski",
+    "img": "wp:Bombay cat"
+   },
+   {
+    "name": "Burmski",
+    "img": "wp:Burmese cat"
+   },
+   {
+    "name": "Chartreux",
+    "img": "wp:Chartreux"
+   },
+   {
+    "name": "Cornish rex",
+    "img": "wp:Cornish Rex"
+   },
+   {
+    "name": "Devon rex",
+    "img": "wp:Devon Rex"
+   },
+   {
+    "name": "Egipski mau",
+    "img": "wp:Egyptian Mau"
+   },
+   {
+    "name": "Egzotyczny",
+    "img": "wp:Exotic Shorthair"
+   },
+   {
+    "name": "Kot japoński bobtail",
+    "img": "wp:Japanese Bobtail"
+   },
+   {
+    "name": "Korat",
+    "img": "wp:Korat"
+   },
+   {
+    "name": "Manx",
+    "img": "wp:Manx cat"
+   },
+   {
+    "name": "Norweski leśny",
+    "img": "wp:Norwegian Forest cat"
+   },
+   {
+    "name": "Ocicat",
+    "img": "wp:Ocicat"
+   },
+   {
+    "name": "Orientalny",
+    "img": "wp:Oriental Shorthair"
+   },
+   {
+    "name": "Savannah",
+    "img": "wp:Savannah cat"
+   },
+   {
+    "name": "Szkocki zwisłouchy",
+    "img": "wp:Scottish Fold"
+   },
+   {
+    "name": "Selkirk rex",
+    "img": "wp:Selkirk Rex"
+   },
+   {
+    "name": "Singapura",
+    "img": "wp:Singapura cat"
+   },
+   {
+    "name": "Somalijski",
+    "img": "wp:Somali cat"
+   },
+   {
+    "name": "Tonkijski",
+    "img": "wp:Tonkinese cat"
+   },
+   {
+    "name": "Turecka angora",
+    "img": "wp:Turkish Angora"
+   },
+   {
+    "name": "Turecki van",
+    "img": "wp:Turkish Van"
+   },
+   {
+    "name": "Munchkin",
+    "img": "wp:Munchkin cat"
+   },
+   {
+    "name": "Amerykański krótkowłosy",
+    "img": "wp:American Shorthair"
+   },
+   {
+    "name": "Himalajski",
+    "img": "wp:Himalayan cat"
    }
   ],
   "dinozaury": [
@@ -1212,6 +2744,418 @@
    {
     "name": "Dodo",
     "img": "wp:Dodo"
+   },
+   {
+    "name": "Kompsognat",
+    "img": "wp:Compsognathus"
+   },
+   {
+    "name": "Apatozaur",
+    "img": "wp:Apatosaurus"
+   },
+   {
+    "name": "Brontozaur",
+    "img": "wp:Brontosaurus"
+   },
+   {
+    "name": "Barionyks",
+    "img": "wp:Baryonyx"
+   },
+   {
+    "name": "Gigantozaur",
+    "img": "wp:Giganotosaurus"
+   },
+   {
+    "name": "Karcharodontozaur",
+    "img": "wp:Carcharodontosaurus"
+   },
+   {
+    "name": "Ceratozaur",
+    "img": "wp:Ceratosaurus"
+   },
+   {
+    "name": "Megalozaur",
+    "img": "wp:Megalosaurus"
+   },
+   {
+    "name": "Albertozaur",
+    "img": "wp:Albertosaurus"
+   },
+   {
+    "name": "Tarbozaur",
+    "img": "wp:Tarbosaurus"
+   },
+   {
+    "name": "Daspletozaur",
+    "img": "wp:Daspletosaurus"
+   },
+   {
+    "name": "Gorgozaur",
+    "img": "wp:Gorgosaurus"
+   },
+   {
+    "name": "Juutyran",
+    "img": "wp:Yutyrannus"
+   },
+   {
+    "name": "Zuchomim",
+    "img": "wp:Suchomimus"
+   },
+   {
+    "name": "Utahraptor",
+    "img": "wp:Utahraptor"
+   },
+   {
+    "name": "Mikroraptor",
+    "img": "wp:Microraptor"
+   },
+   {
+    "name": "Owiraptor",
+    "img": "wp:Oviraptor"
+   },
+   {
+    "name": "Deinocheir",
+    "img": "wp:Deinocheirus"
+   },
+   {
+    "name": "Ornitomim",
+    "img": "wp:Ornithomimus"
+   },
+   {
+    "name": "Strutiomim",
+    "img": "wp:Struthiomimus"
+   },
+   {
+    "name": "Troodon",
+    "img": "wp:Troodon"
+   },
+   {
+    "name": "Koelofyz",
+    "img": "wp:Coelophysis"
+   },
+   {
+    "name": "Herrerazaur",
+    "img": "wp:Herrerasaurus"
+   },
+   {
+    "name": "Eoraptor",
+    "img": "wp:Eoraptor"
+   },
+   {
+    "name": "Plateozaur",
+    "img": "wp:Plateosaurus"
+   },
+   {
+    "name": "Massospondyl",
+    "img": "wp:Massospondylus"
+   },
+   {
+    "name": "Patagotytan",
+    "img": "wp:Patagotitan"
+   },
+   {
+    "name": "Dreadnought",
+    "img": "wp:Dreadnoughtus"
+   },
+   {
+    "name": "Kamarazaur",
+    "img": "wp:Camarasaurus"
+   },
+   {
+    "name": "Mamenchizaur",
+    "img": "wp:Mamenchisaurus"
+   },
+   {
+    "name": "Amargazaur",
+    "img": "wp:Amargasaurus"
+   },
+   {
+    "name": "Nigerzaur",
+    "img": "wp:Nigersaurus"
+   },
+   {
+    "name": "Saltazaur",
+    "img": "wp:Saltasaurus"
+   },
+   {
+    "name": "Europazaur",
+    "img": "wp:Europasaurus"
+   },
+   {
+    "name": "Kentrozaur",
+    "img": "wp:Kentrosaurus"
+   },
+   {
+    "name": "Huayangozaur",
+    "img": "wp:Huayangosaurus"
+   },
+   {
+    "name": "Euoplocefal",
+    "img": "wp:Euoplocephalus"
+   },
+   {
+    "name": "Zuul",
+    "img": "wp:Zuul"
+   },
+   {
+    "name": "Borealopelta",
+    "img": "wp:Borealopelta"
+   },
+   {
+    "name": "Sauropelta",
+    "img": "wp:Sauropelta"
+   },
+   {
+    "name": "Nodozaur",
+    "img": "wp:Nodosaurus"
+   },
+   {
+    "name": "Edmontonia",
+    "img": "wp:Edmontonia"
+   },
+   {
+    "name": "Gastonia",
+    "img": "wp:Gastonia (dinosaur)"
+   },
+   {
+    "name": "Styrakozaur",
+    "img": "wp:Styracosaurus"
+   },
+   {
+    "name": "Centrozaur",
+    "img": "wp:Centrosaurus"
+   },
+   {
+    "name": "Chasmozaur",
+    "img": "wp:Chasmosaurus"
+   },
+   {
+    "name": "Pentaceratops",
+    "img": "wp:Pentaceratops"
+   },
+   {
+    "name": "Torozaur",
+    "img": "wp:Torosaurus"
+   },
+   {
+    "name": "Protoceratops",
+    "img": "wp:Protoceratops"
+   },
+   {
+    "name": "Psittakozaur",
+    "img": "wp:Psittacosaurus"
+   },
+   {
+    "name": "Pachyrinozaur",
+    "img": "wp:Pachyrhinosaurus"
+   },
+   {
+    "name": "Kosmoceratops",
+    "img": "wp:Kosmoceratops"
+   },
+   {
+    "name": "Diabloceratops",
+    "img": "wp:Diabloceratops"
+   },
+   {
+    "name": "Nasutoceratops",
+    "img": "wp:Nasutoceratops"
+   },
+   {
+    "name": "Einiozaur",
+    "img": "wp:Einiosaurus"
+   },
+   {
+    "name": "Stygimoloch",
+    "img": "wp:Stygimoloch"
+   },
+   {
+    "name": "Stegoceras",
+    "img": "wp:Stegoceras"
+   },
+   {
+    "name": "Edmontozaur",
+    "img": "wp:Edmontosaurus"
+   },
+   {
+    "name": "Maiazaura",
+    "img": "wp:Maiasaura"
+   },
+   {
+    "name": "Korytozaur",
+    "img": "wp:Corythosaurus"
+   },
+   {
+    "name": "Lambeozaur",
+    "img": "wp:Lambeosaurus"
+   },
+   {
+    "name": "Szantungozaur",
+    "img": "wp:Shantungosaurus"
+   },
+   {
+    "name": "Uranozaur",
+    "img": "wp:Ouranosaurus"
+   },
+   {
+    "name": "Muttaburazaur",
+    "img": "wp:Muttaburrasaurus"
+   },
+   {
+    "name": "Tenontozaur",
+    "img": "wp:Tenontosaurus"
+   },
+   {
+    "name": "Hipsylofodon",
+    "img": "wp:Hypsilophodon"
+   },
+   {
+    "name": "Heterodontozaur",
+    "img": "wp:Heterodontosaurus"
+   },
+   {
+    "name": "Leaellynazaura",
+    "img": "wp:Leaellynasaura"
+   },
+   {
+    "name": "Sinozauropteryks",
+    "img": "wp:Sinosauropteryx"
+   },
+   {
+    "name": "Anchiornis",
+    "img": "wp:Anchiornis"
+   },
+   {
+    "name": "Cytipati",
+    "img": "wp:Citipati"
+   },
+   {
+    "name": "Gigantoraptor",
+    "img": "wp:Gigantoraptor"
+   },
+   {
+    "name": "Majungazaur",
+    "img": "wp:Majungasaurus"
+   },
+   {
+    "name": "Abelizaur",
+    "img": "wp:Abelisaurus"
+   },
+   {
+    "name": "Akrokantozaur",
+    "img": "wp:Acrocanthosaurus"
+   },
+   {
+    "name": "Monolofozaur",
+    "img": "wp:Monolophosaurus"
+   },
+   {
+    "name": "Kriolofozaur",
+    "img": "wp:Cryolophosaurus"
+   },
+   {
+    "name": "Skorpiowenator",
+    "img": "wp:Skorpiovenator"
+   },
+   {
+    "name": "Mapuzaur",
+    "img": "wp:Mapusaurus"
+   },
+   {
+    "name": "Silezaur",
+    "img": "wp:Silesaurus"
+   },
+   {
+    "name": "Kecalkoatl",
+    "img": "wp:Quetzalcoatlus"
+   },
+   {
+    "name": "Pterodaktyl",
+    "img": "wp:Pterodactylus"
+   },
+   {
+    "name": "Dimorfodon",
+    "img": "wp:Dimorphodon"
+   },
+   {
+    "name": "Ramforynch",
+    "img": "wp:Rhamphorhynchus"
+   },
+   {
+    "name": "Elasmozaur",
+    "img": "wp:Elasmosaurus"
+   },
+   {
+    "name": "Ichtiozaur",
+    "img": "wp:Ichthyosaurus"
+   },
+   {
+    "name": "Dimetrodon",
+    "img": "wp:Dimetrodon"
+   },
+   {
+    "name": "Postozuch",
+    "img": "wp:Postosuchus"
+   },
+   {
+    "name": "Deinozuch",
+    "img": "wp:Deinosuchus"
+   },
+   {
+    "name": "Sarkozuch",
+    "img": "wp:Sarcosuchus"
+   },
+   {
+    "name": "Tytanoboa",
+    "img": "wp:Titanoboa"
+   },
+   {
+    "name": "Megaloceros",
+    "img": "wp:Irish elk"
+   },
+   {
+    "name": "Nosorożec włochaty",
+    "img": "wp:Woolly rhinoceros"
+   },
+   {
+    "name": "Megaterium",
+    "img": "wp:Megatherium"
+   },
+   {
+    "name": "Gliptodont",
+    "img": "wp:Glyptodon"
+   },
+   {
+    "name": "Rugops",
+    "img": "wp:Rugops"
+   },
+   {
+    "name": "Afrovenator",
+    "img": "wp:Afrovenator"
+   },
+   {
+    "name": "Sinraptor",
+    "img": "wp:Sinraptor"
+   },
+   {
+    "name": "Gryposaurus",
+    "img": "wp:Gryposaurus"
+   },
+   {
+    "name": "Kritosaurus",
+    "img": "wp:Kritosaurus"
+   },
+   {
+    "name": "Saurolophus",
+    "img": "wp:Saurolophus"
+   },
+   {
+    "name": "Lesothosaurus",
+    "img": "wp:Lesothosaurus"
+   },
+   {
+    "name": "Scelidosaurus",
+    "img": "wp:Scelidosaurus"
    }
   ],
   "zabytki": [
@@ -1338,6 +3282,438 @@
    {
     "name": "Moai",
     "img": "wp:Moai"
+   },
+   {
+    "name": "Panteon",
+    "img": "wp:Pantheon, Rome"
+   },
+   {
+    "name": "Forum Romanum",
+    "img": "wp:Roman Forum"
+   },
+   {
+    "name": "Pompeje",
+    "img": "wp:Pompeii"
+   },
+   {
+    "name": "Bazylika św. Marka",
+    "img": "wp:St Mark's Basilica"
+   },
+   {
+    "name": "Katedra we Florencji",
+    "img": "wp:Florence Cathedral"
+   },
+   {
+    "name": "Katedra w Mediolanie",
+    "img": "wp:Milan Cathedral"
+   },
+   {
+    "name": "Most Rialto",
+    "img": "wp:Rialto Bridge"
+   },
+   {
+    "name": "Fontanna di Trevi",
+    "img": "wp:Trevi Fountain"
+   },
+   {
+    "name": "Zamek Świętego Anioła",
+    "img": "wp:Castel Sant'Angelo"
+   },
+   {
+    "name": "Partenon",
+    "img": "wp:Parthenon"
+   },
+   {
+    "name": "Pałac Buckingham",
+    "img": "wp:Buckingham Palace"
+   },
+   {
+    "name": "Tower of London",
+    "img": "wp:Tower of London"
+   },
+   {
+    "name": "Westminster",
+    "img": "wp:Westminster Abbey"
+   },
+   {
+    "name": "Katedra św. Pawła",
+    "img": "wp:St Paul's Cathedral"
+   },
+   {
+    "name": "London Eye",
+    "img": "wp:London Eye"
+   },
+   {
+    "name": "Zamek w Edynburgu",
+    "img": "wp:Edinburgh Castle"
+   },
+   {
+    "name": "Pałac Windsor",
+    "img": "wp:Windsor Castle"
+   },
+   {
+    "name": "Luwr",
+    "img": "wp:Louvre"
+   },
+   {
+    "name": "Pałac w Wersalu",
+    "img": "wp:Palace of Versailles"
+   },
+   {
+    "name": "Sacré-Cœur",
+    "img": "wp:Sacré-Cœur, Paris"
+   },
+   {
+    "name": "Zamek Chambord",
+    "img": "wp:Château de Chambord"
+   },
+   {
+    "name": "Pont du Gard",
+    "img": "wp:Pont du Gard"
+   },
+   {
+    "name": "Carcassonne",
+    "img": "wp:Cité de Carcassonne"
+   },
+   {
+    "name": "Park Güell",
+    "img": "wp:Park Güell"
+   },
+   {
+    "name": "Casa Batlló",
+    "img": "wp:Casa Batlló"
+   },
+   {
+    "name": "Mezquita",
+    "img": "wp:Mosque–Cathedral of Córdoba"
+   },
+   {
+    "name": "Santiago de Compostela",
+    "img": "wp:Santiago de Compostela Cathedral"
+   },
+   {
+    "name": "Akwedukt w Segowii",
+    "img": "wp:Aqueduct of Segovia"
+   },
+   {
+    "name": "Wieża Belém",
+    "img": "wp:Belém Tower"
+   },
+   {
+    "name": "Pałac Pena",
+    "img": "wp:Pena Palace"
+   },
+   {
+    "name": "Katedra w Kolonii",
+    "img": "wp:Cologne Cathedral"
+   },
+   {
+    "name": "Reichstag",
+    "img": "wp:Reichstag building"
+   },
+   {
+    "name": "Zamek Eltz",
+    "img": "wp:Eltz Castle"
+   },
+   {
+    "name": "Zamek Hohenzollern",
+    "img": "wp:Hohenzollern Castle"
+   },
+   {
+    "name": "Schönbrunn",
+    "img": "wp:Schönbrunn Palace"
+   },
+   {
+    "name": "Katedra św. Szczepana",
+    "img": "wp:St. Stephen's Cathedral, Vienna"
+   },
+   {
+    "name": "Most Karola",
+    "img": "wp:Charles Bridge"
+   },
+   {
+    "name": "Zamek na Hradczanach",
+    "img": "wp:Prague Castle"
+   },
+   {
+    "name": "Parlament w Budapeszcie",
+    "img": "wp:Hungarian Parliament Building"
+   },
+   {
+    "name": "Zamek Bran",
+    "img": "wp:Bran Castle"
+   },
+   {
+    "name": "Zamek Peleș",
+    "img": "wp:Peleș Castle"
+   },
+   {
+    "name": "Cerkiew Wasyla",
+    "img": "wp:Saint Basil's Cathedral"
+   },
+   {
+    "name": "Ermitaż",
+    "img": "wp:Winter Palace"
+   },
+   {
+    "name": "Błękitny Meczet",
+    "img": "wp:Sultan Ahmed Mosque"
+   },
+   {
+    "name": "Pałac Topkapi",
+    "img": "wp:Topkapı Palace"
+   },
+   {
+    "name": "Kopuła na Skale",
+    "img": "wp:Dome of the Rock"
+   },
+   {
+    "name": "Ściana Płaczu",
+    "img": "wp:Western Wall"
+   },
+   {
+    "name": "Świątynia Hatszepsut",
+    "img": "wp:Mortuary Temple of Hatshepsut"
+   },
+   {
+    "name": "Abu Simbel",
+    "img": "wp:Abu Simbel"
+   },
+   {
+    "name": "Sfinks w Gizie",
+    "img": "wp:Great Sphinx of Giza"
+   },
+   {
+    "name": "Karnak",
+    "img": "wp:Karnak"
+   },
+   {
+    "name": "Leptis Magna",
+    "img": "wp:Leptis Magna"
+   },
+   {
+    "name": "Persepolis",
+    "img": "wp:Persepolis"
+   },
+   {
+    "name": "Burdż al-Arab",
+    "img": "wp:Burj Al Arab"
+   },
+   {
+    "name": "Meczet Szejka Zajida",
+    "img": "wp:Sheikh Zayed Grand Mosque"
+   },
+   {
+    "name": "Złota Świątynia",
+    "img": "wp:Golden Temple"
+   },
+   {
+    "name": "Świątynia Lotosu",
+    "img": "wp:Lotus Temple"
+   },
+   {
+    "name": "Czerwony Fort",
+    "img": "wp:Red Fort"
+   },
+   {
+    "name": "Qutb Minar",
+    "img": "wp:Qutb Minar"
+   },
+   {
+    "name": "Hawa Mahal",
+    "img": "wp:Hawa Mahal"
+   },
+   {
+    "name": "Zakazane Miasto",
+    "img": "wp:Forbidden City"
+   },
+   {
+    "name": "Świątynia Nieba",
+    "img": "wp:Temple of Heaven"
+   },
+   {
+    "name": "Armia Terakotowa",
+    "img": "wp:Terracotta Army"
+   },
+   {
+    "name": "Potala",
+    "img": "wp:Potala Palace"
+   },
+   {
+    "name": "Fushimi Inari",
+    "img": "wp:Fushimi Inari-taisha"
+   },
+   {
+    "name": "Kinkaku-ji",
+    "img": "wp:Kinkaku-ji"
+   },
+   {
+    "name": "Zamek Himeji",
+    "img": "wp:Himeji Castle"
+   },
+   {
+    "name": "Borobudur",
+    "img": "wp:Borobudur"
+   },
+   {
+    "name": "Petronas Towers",
+    "img": "wp:Petronas Towers"
+   },
+   {
+    "name": "Marina Bay Sands",
+    "img": "wp:Marina Bay Sands"
+   },
+   {
+    "name": "Shwedagon",
+    "img": "wp:Shwedagon Pagoda"
+   },
+   {
+    "name": "Wat Arun",
+    "img": "wp:Wat Arun"
+   },
+   {
+    "name": "Taipei 101",
+    "img": "wp:Taipei 101"
+   },
+   {
+    "name": "Tokyo Skytree",
+    "img": "wp:Tokyo Skytree"
+   },
+   {
+    "name": "CN Tower",
+    "img": "wp:CN Tower"
+   },
+   {
+    "name": "Space Needle",
+    "img": "wp:Space Needle"
+   },
+   {
+    "name": "Biały Dom",
+    "img": "wp:White House"
+   },
+   {
+    "name": "Kapitol",
+    "img": "wp:United States Capitol"
+   },
+   {
+    "name": "Pomnik Waszyngtona",
+    "img": "wp:Washington Monument"
+   },
+   {
+    "name": "Pomnik Lincolna",
+    "img": "wp:Lincoln Memorial"
+   },
+   {
+    "name": "Most Brooklyński",
+    "img": "wp:Brooklyn Bridge"
+   },
+   {
+    "name": "Gateway Arch",
+    "img": "wp:Gateway Arch"
+   },
+   {
+    "name": "Hollywood Sign",
+    "img": "wp:Hollywood Sign"
+   },
+   {
+    "name": "Teotihuacan",
+    "img": "wp:Teotihuacan"
+   },
+   {
+    "name": "Tikal",
+    "img": "wp:Tikal"
+   },
+   {
+    "name": "Kanał Panamski",
+    "img": "wp:Panama Canal"
+   },
+   {
+    "name": "Harbour Bridge",
+    "img": "wp:Sydney Harbour Bridge"
+   },
+   {
+    "name": "Zamek Królewski w Warszawie",
+    "img": "wp:Royal Castle, Warsaw"
+   },
+   {
+    "name": "Pałac w Wilanowie",
+    "img": "wp:Wilanów Palace"
+   },
+   {
+    "name": "Łazienki",
+    "img": "wp:Łazienki Palace"
+   },
+   {
+    "name": "Kościół Mariacki",
+    "img": "wp:St. Mary's Basilica, Kraków"
+   },
+   {
+    "name": "Barbakan",
+    "img": "wp:Kraków Barbican"
+   },
+   {
+    "name": "Jasna Góra",
+    "img": "wp:Jasna Góra Monastery"
+   },
+   {
+    "name": "Zamek Czocha",
+    "img": "wp:Czocha Castle"
+   },
+   {
+    "name": "Zamek w Niedzicy",
+    "img": "wp:Niedzica Castle"
+   },
+   {
+    "name": "Ogrodzieniec",
+    "img": "wp:Ogrodzieniec Castle"
+   },
+   {
+    "name": "Zamek w Łańcucie",
+    "img": "wp:Łańcut Castle"
+   },
+   {
+    "name": "Ratusz w Poznaniu",
+    "img": "wp:Poznań Town Hall"
+   },
+   {
+    "name": "Fontanna Neptuna",
+    "img": "wp:Neptune's Fountain, Gdańsk"
+   },
+   {
+    "name": "Kościół Pokoju w Świdnicy",
+    "img": "wp:Churches of Peace"
+   },
+   {
+    "name": "Świątynia Wang",
+    "img": "wp:Vang Stave Church"
+   },
+   {
+    "name": "Stadion Narodowy",
+    "img": "wp:National Stadium, Warsaw"
+   },
+   {
+    "name": "Katedra w Gnieźnie",
+    "img": "wp:Gniezno Cathedral"
+   },
+   {
+    "name": "Biskupin",
+    "img": "wp:Biskupin"
+   },
+   {
+    "name": "Zamek w Baranowie",
+    "img": "wp:Baranów Sandomierski Castle"
+   },
+   {
+    "name": "Zamek w Będzinie",
+    "img": "wp:Będzin Castle"
+   },
+   {
+    "name": "Zamek w Pszczynie",
+    "img": "wp:Pszczyna Castle"
+   },
+   {
+    "name": "Radiostacja Gliwice",
+    "img": "wp:Gliwice Radio Tower"
    }
   ],
   "gry": [
@@ -1808,6 +4184,534 @@
    {
     "name": "Hotline Miami",
     "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/219150/header.jpg"
+   },
+   {
+    "name": "Tetris",
+    "img": "wp:Tetris"
+   },
+   {
+    "name": "Pac-Man",
+    "img": "wp:Pac-Man"
+   },
+   {
+    "name": "Valorant",
+    "img": "wp:Valorant"
+   },
+   {
+    "name": "League of Legends",
+    "img": "wp:League of Legends"
+   },
+   {
+    "name": "World of Warcraft",
+    "img": "wp:World of Warcraft"
+   },
+   {
+    "name": "Diablo",
+    "img": "wp:Diablo (video game)"
+   },
+   {
+    "name": "StarCraft",
+    "img": "wp:StarCraft (video game)"
+   },
+   {
+    "name": "Warcraft III",
+    "img": "wp:Warcraft III: Reign of Chaos"
+   },
+   {
+    "name": "Hearthstone",
+    "img": "wp:Hearthstone"
+   },
+   {
+    "name": "Heroes III",
+    "img": "wp:Heroes of Might and Magic III"
+   },
+   {
+    "name": "Age of Empires II",
+    "img": "wp:Age of Empires II"
+   },
+   {
+    "name": "Command & Conquer",
+    "img": "wp:Command & Conquer (1995 video game)"
+   },
+   {
+    "name": "The Legend of Zelda: Breath of the Wild",
+    "img": "wp:The Legend of Zelda: Breath of the Wild"
+   },
+   {
+    "name": "Super Mario Bros.",
+    "img": "wp:Super Mario Bros."
+   },
+   {
+    "name": "Super Mario Odyssey",
+    "img": "wp:Super Mario Odyssey"
+   },
+   {
+    "name": "Mario Kart 8",
+    "img": "wp:Mario Kart 8"
+   },
+   {
+    "name": "Super Smash Bros. Ultimate",
+    "img": "wp:Super Smash Bros. Ultimate"
+   },
+   {
+    "name": "Animal Crossing: New Horizons",
+    "img": "wp:Animal Crossing: New Horizons"
+   },
+   {
+    "name": "Splatoon",
+    "img": "wp:Splatoon"
+   },
+   {
+    "name": "Metroid Prime",
+    "img": "wp:Metroid Prime"
+   },
+   {
+    "name": "Kirby and the Forgotten Land",
+    "img": "wp:Kirby and the Forgotten Land"
+   },
+   {
+    "name": "Pokémon Legends: Arceus",
+    "img": "wp:Pokémon Legends: Arceus"
+   },
+   {
+    "name": "Donkey Kong Country",
+    "img": "wp:Donkey Kong Country"
+   },
+   {
+    "name": "Sonic the Hedgehog",
+    "img": "wp:Sonic the Hedgehog (1991 video game)"
+   },
+   {
+    "name": "Street Fighter II",
+    "img": "wp:Street Fighter II"
+   },
+   {
+    "name": "Mortal Kombat",
+    "img": "wp:Mortal Kombat (1992 video game)"
+   },
+   {
+    "name": "Tekken 3",
+    "img": "wp:Tekken 3"
+   },
+   {
+    "name": "Metal Gear Solid",
+    "img": "wp:Metal Gear Solid (1998 video game)"
+   },
+   {
+    "name": "Silent Hill 2",
+    "img": "wp:Silent Hill 2"
+   },
+   {
+    "name": "Final Fantasy VII",
+    "img": "wp:Final Fantasy VII"
+   },
+   {
+    "name": "Kingdom Hearts",
+    "img": "wp:Kingdom Hearts (video game)"
+   },
+   {
+    "name": "Persona 5",
+    "img": "wp:Persona 5"
+   },
+   {
+    "name": "Yakuza 0",
+    "img": "wp:Yakuza 0"
+   },
+   {
+    "name": "Nier: Automata",
+    "img": "wp:Nier: Automata"
+   },
+   {
+    "name": "Shadow of the Colossus",
+    "img": "wp:Shadow of the Colossus"
+   },
+   {
+    "name": "Bloodborne",
+    "img": "wp:Bloodborne"
+   },
+   {
+    "name": "Uncharted 4",
+    "img": "wp:Uncharted 4: A Thief's End"
+   },
+   {
+    "name": "Ratchet & Clank: Rift Apart",
+    "img": "wp:Ratchet & Clank: Rift Apart"
+   },
+   {
+    "name": "Gran Turismo 7",
+    "img": "wp:Gran Turismo 7"
+   },
+   {
+    "name": "Halo",
+    "img": "wp:Halo: Combat Evolved"
+   },
+   {
+    "name": "Gears of War",
+    "img": "wp:Gears of War (video game)"
+   },
+   {
+    "name": "Psychonauts 2",
+    "img": "wp:Psychonauts 2"
+   },
+   {
+    "name": "Half-Life 2",
+    "img": "wp:Half-Life 2"
+   },
+   {
+    "name": "Portal 2",
+    "img": "wp:Portal 2"
+   },
+   {
+    "name": "Deus Ex",
+    "img": "wp:Deus Ex (video game)"
+   },
+   {
+    "name": "System Shock 2",
+    "img": "wp:System Shock 2"
+   },
+   {
+    "name": "Thief",
+    "img": "wp:Thief: The Dark Project"
+   },
+   {
+    "name": "Quake",
+    "img": "wp:Quake (video game)"
+   },
+   {
+    "name": "Unreal Tournament",
+    "img": "wp:Unreal Tournament"
+   },
+   {
+    "name": "Duke Nukem 3D",
+    "img": "wp:Duke Nukem 3D"
+   },
+   {
+    "name": "Wolfenstein 3D",
+    "img": "wp:Wolfenstein 3D"
+   },
+   {
+    "name": "Doom Eternal",
+    "img": "wp:Doom Eternal"
+   },
+   {
+    "name": "Prey",
+    "img": "wp:Prey (2017 video game)"
+   },
+   {
+    "name": "Control",
+    "img": "wp:Control (video game)"
+   },
+   {
+    "name": "Alan Wake",
+    "img": "wp:Alan Wake"
+   },
+   {
+    "name": "Max Payne",
+    "img": "wp:Max Payne (video game)"
+   },
+   {
+    "name": "Mafia",
+    "img": "wp:Mafia (video game)"
+   },
+   {
+    "name": "L.A. Noire",
+    "img": "wp:L.A. Noire"
+   },
+   {
+    "name": "Bully",
+    "img": "wp:Bully (video game)"
+   },
+   {
+    "name": "Sleeping Dogs",
+    "img": "wp:Sleeping Dogs (video game)"
+   },
+   {
+    "name": "Watch Dogs",
+    "img": "wp:Watch Dogs (video game)"
+   },
+   {
+    "name": "Just Cause 3",
+    "img": "wp:Just Cause 3"
+   },
+   {
+    "name": "Saints Row IV",
+    "img": "wp:Saints Row IV"
+   },
+   {
+    "name": "Borderlands 2",
+    "img": "wp:Borderlands 2"
+   },
+   {
+    "name": "Titanfall 2",
+    "img": "wp:Titanfall 2"
+   },
+   {
+    "name": "Destiny 2",
+    "img": "wp:Destiny 2"
+   },
+   {
+    "name": "Warframe",
+    "img": "wp:Warframe"
+   },
+   {
+    "name": "Path of Exile",
+    "img": "wp:Path of Exile"
+   },
+   {
+    "name": "Diablo IV",
+    "img": "wp:Diablo IV"
+   },
+   {
+    "name": "Genshin Impact",
+    "img": "wp:Genshin Impact"
+   },
+   {
+    "name": "Honkai: Star Rail",
+    "img": "wp:Honkai: Star Rail"
+   },
+   {
+    "name": "Zenless Zone Zero",
+    "img": "wp:Zenless Zone Zero"
+   },
+   {
+    "name": "Brawl Stars",
+    "img": "wp:Brawl Stars"
+   },
+   {
+    "name": "Clash of Clans",
+    "img": "wp:Clash of Clans"
+   },
+   {
+    "name": "Clash Royale",
+    "img": "wp:Clash Royale"
+   },
+   {
+    "name": "Angry Birds",
+    "img": "wp:Angry Birds (video game)"
+   },
+   {
+    "name": "Candy Crush Saga",
+    "img": "wp:Candy Crush Saga"
+   },
+   {
+    "name": "Subway Surfers",
+    "img": "wp:Subway Surfers"
+   },
+   {
+    "name": "FIFA 23",
+    "img": "wp:FIFA 23"
+   },
+   {
+    "name": "EA Sports FC 25",
+    "img": "wp:EA Sports FC 25"
+   },
+   {
+    "name": "NBA 2K24",
+    "img": "wp:NBA 2K24"
+   },
+   {
+    "name": "Need for Speed: Most Wanted",
+    "img": "wp:Need for Speed: Most Wanted (2005 video game)"
+   },
+   {
+    "name": "Burnout Paradise",
+    "img": "wp:Burnout Paradise"
+   },
+   {
+    "name": "Assetto Corsa",
+    "img": "wp:Assetto Corsa"
+   },
+   {
+    "name": "F1 24",
+    "img": "wp:F1 24"
+   },
+   {
+    "name": "SimCity 4",
+    "img": "wp:SimCity 4"
+   },
+   {
+    "name": "The Sims 4",
+    "img": "wp:The Sims 4"
+   },
+   {
+    "name": "Spore",
+    "img": "wp:Spore (2008 video game)"
+   },
+   {
+    "name": "Black & White",
+    "img": "wp:Black & White (video game)"
+   },
+   {
+    "name": "Theme Hospital",
+    "img": "wp:Theme Hospital"
+   },
+   {
+    "name": "RollerCoaster Tycoon",
+    "img": "wp:RollerCoaster Tycoon (video game)"
+   },
+   {
+    "name": "Zoo Tycoon",
+    "img": "wp:Zoo Tycoon"
+   },
+   {
+    "name": "Planet Coaster",
+    "img": "wp:Planet Coaster"
+   },
+   {
+    "name": "Two Point Hospital",
+    "img": "wp:Two Point Hospital"
+   },
+   {
+    "name": "Anno 1800",
+    "img": "wp:Anno 1800"
+   },
+   {
+    "name": "Total War: Warhammer III",
+    "img": "wp:Total War: Warhammer III"
+   },
+   {
+    "name": "Crusader Kings III",
+    "img": "wp:Crusader Kings III"
+   },
+   {
+    "name": "Europa Universalis IV",
+    "img": "wp:Europa Universalis IV"
+   },
+   {
+    "name": "Hearts of Iron IV",
+    "img": "wp:Hearts of Iron IV"
+   },
+   {
+    "name": "Stellaris",
+    "img": "wp:Stellaris (video game)"
+   },
+   {
+    "name": "XCOM 2",
+    "img": "wp:XCOM 2"
+   },
+   {
+    "name": "Into the Breach",
+    "img": "wp:Into the Breach"
+   },
+   {
+    "name": "FTL: Faster Than Light",
+    "img": "wp:FTL: Faster Than Light"
+   },
+   {
+    "name": "Darkest Dungeon",
+    "img": "wp:Darkest Dungeon"
+   },
+   {
+    "name": "Enter the Gungeon",
+    "img": "wp:Enter the Gungeon"
+   },
+   {
+    "name": "The Binding of Isaac: Rebirth",
+    "img": "wp:The Binding of Isaac: Rebirth"
+   },
+   {
+    "name": "Spelunky",
+    "img": "wp:Spelunky"
+   },
+   {
+    "name": "Super Meat Boy",
+    "img": "wp:Super Meat Boy"
+   },
+   {
+    "name": "Braid",
+    "img": "wp:Braid (video game)"
+   },
+   {
+    "name": "Fez",
+    "img": "wp:Fez (video game)"
+   },
+   {
+    "name": "The Witness",
+    "img": "wp:The Witness (2016 video game)"
+   },
+   {
+    "name": "Return of the Obra Dinn",
+    "img": "wp:Return of the Obra Dinn"
+   },
+   {
+    "name": "Journey",
+    "img": "wp:Journey (2012 video game)"
+   },
+   {
+    "name": "What Remains of Edith Finch",
+    "img": "wp:What Remains of Edith Finch"
+   },
+   {
+    "name": "Gone Home",
+    "img": "wp:Gone Home"
+   },
+   {
+    "name": "Night in the Woods",
+    "img": "wp:Night in the Woods"
+   },
+   {
+    "name": "A Short Hike",
+    "img": "wp:A Short Hike"
+   },
+   {
+    "name": "Unpacking",
+    "img": "wp:Unpacking (video game)"
+   },
+   {
+    "name": "Townscaper",
+    "img": "wp:Townscaper"
+   },
+   {
+    "name": "Mini Metro",
+    "img": "wp:Mini Metro (video game)"
+   },
+   {
+    "name": "Baba Is You",
+    "img": "wp:Baba Is You"
+   },
+   {
+    "name": "Katana Zero",
+    "img": "wp:Katana Zero"
+   },
+   {
+    "name": "Shovel Knight",
+    "img": "wp:Shovel Knight"
+   },
+   {
+    "name": "Ori and the Blind Forest",
+    "img": "wp:Ori and the Blind Forest"
+   },
+   {
+    "name": "Gris",
+    "img": "wp:Gris (video game)"
+   },
+   {
+    "name": "Spiritfarer",
+    "img": "wp:Spiritfarer"
+   },
+   {
+    "name": "Tunic",
+    "img": "wp:Tunic (video game)"
+   },
+   {
+    "name": "Sea of Stars",
+    "img": "wp:Sea of Stars"
+   },
+   {
+    "name": "Chained Echoes",
+    "img": "wp:Chained Echoes"
+   },
+   {
+    "name": "Pizza Tower",
+    "img": "wp:Pizza Tower"
+   },
+   {
+    "name": "Neon White",
+    "img": "wp:Neon White"
+   },
+   {
+    "name": "Cocoon",
+    "img": "wp:Cocoon (video game)"
    }
   ],
   "lol": [
