@@ -61,7 +61,7 @@ async function discover({ min, where, anyName }) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return wikidataCards(await res.json());
   } catch (e) {
-    console.log(`Wikidata: ${e.message}`);
+    report.push(`Wikidata: ${e.message}`);
     return [];
   }
 }
@@ -106,6 +106,7 @@ for (const [set, rule] of Object.entries(DISCOVER)) {
   // Poza grami tylko fotografie (JPG), nie mapki i rysunki.
   fresh[set] = cards.filter(([, article]) => saved[article] && (rule.anyImage || saved[article][1])).slice(0, NEW_PER_SET);
   queue.kto[set] = fresh[set];
+  report.push(`Wikidata ${set}: nowych kandydatów ${cards.length}, ze zdjęciem ${fresh[set].length}`);
 }
 const found = (article) => (saved[article] === undefined ? null : Boolean(saved[article]));
 
@@ -163,4 +164,6 @@ for (const [set, cards] of Object.entries(kto.sets)) {
 report.push(dead.length ? `Niedziałające zdjęcia (${dead.length}):\n${dead.join('\n')}` : 'Nie znaleziono martwych zdjęć.');
 if (unknown) report.push(`Nie udało się sprawdzić: ${unknown}.`);
 console.log(report.join('\n'));
+// Logów Actions nie widać bez logowania, więc ostatni raport zostaje też w repozytorium.
+writeFileSync(root + 'scripts/auto/report.txt', `${report.join('\n')}\n`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${report.join('\n\n')}\n`);
