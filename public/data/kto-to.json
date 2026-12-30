@@ -2080,6 +2080,182 @@
    {
     "name": "Pulsar",
     "img": "wp:Pulsar"
+   },
+   {
+    "name": "Metis",
+    "img": "wp:Metis (moon)"
+   },
+   {
+    "name": "Adrastea",
+    "img": "wp:Adrastea (moon)"
+   },
+   {
+    "name": "Tebe",
+    "img": "wp:Thebe (moon)"
+   },
+   {
+    "name": "Nereida",
+    "img": "wp:Nereid (moon)"
+   },
+   {
+    "name": "Nix",
+    "img": "wp:Nix (moon)"
+   },
+   {
+    "name": "Dysnomia",
+    "img": "wp:Dysnomia (moon)"
+   },
+   {
+    "name": "Galatea",
+    "img": "wp:Galatea (moon)"
+   },
+   {
+    "name": "Leda",
+    "img": "wp:Leda (moon)"
+   },
+   {
+    "name": "Styx",
+    "img": "wp:Styx (moon)"
+   },
+   {
+    "name": "Larissa",
+    "img": "wp:Larissa (moon)"
+   },
+   {
+    "name": "Temisto",
+    "img": "wp:Themisto (moon)"
+   },
+   {
+    "name": "Pandora",
+    "img": "wp:Pandora (moon)"
+   },
+   {
+    "name": "Despoina",
+    "img": "wp:Despina (moon)"
+   },
+   {
+    "name": "Prometeusz",
+    "img": "wp:Prometheus (moon)"
+   },
+   {
+    "name": "Kerberos",
+    "img": "wp:Kerberos (moon)"
+   },
+   {
+    "name": "Talassa",
+    "img": "wp:Thalassa (moon)"
+   },
+   {
+    "name": "Pazyfae",
+    "img": "wp:Pasiphae (moon)"
+   },
+   {
+    "name": "Epimeteusz",
+    "img": "wp:Epimetheus (moon)"
+   },
+   {
+    "name": "Helena",
+    "img": "wp:Helene (moon)"
+   },
+   {
+    "name": "Ananke",
+    "img": "wp:Ananke (moon)"
+   },
+   {
+    "name": "Sinope",
+    "img": "wp:Sinope (moon)"
+   },
+   {
+    "name": "Karme",
+    "img": "wp:Carme (moon)"
+   },
+   {
+    "name": "Porcja",
+    "img": "wp:Portia (moon)"
+   },
+   {
+    "name": "Janus",
+    "img": "wp:Janus (moon)"
+   },
+   {
+    "name": "Daphnis",
+    "img": "wp:Daphnis (moon)"
+   },
+   {
+    "name": "Kalipso",
+    "img": "wp:Calypso (moon)"
+   },
+   {
+    "name": "Hippokamp",
+    "img": "wp:Hippocamp (moon)"
+   },
+   {
+    "name": "Mneme",
+    "img": "wp:Mneme (moon)"
+   },
+   {
+    "name": "Perdyta",
+    "img": "wp:Perdita (moon)"
+   },
+   {
+    "name": "Callirrhoe",
+    "img": "wp:Callirrhoe (moon)"
+   },
+   {
+    "name": "Albioriks",
+    "img": "wp:Albiorix (moon)"
+   },
+   {
+    "name": "Prospero",
+    "img": "wp:Prospero (moon)"
+   },
+   {
+    "name": "Stefano",
+    "img": "wp:Stephano (moon)"
+   },
+   {
+    "name": "Setebos",
+    "img": "wp:Setebos (moon)"
+   },
+   {
+    "name": "Methone",
+    "img": "wp:Methone (moon)"
+   },
+   {
+    "name": "Anthe",
+    "img": "wp:Anthe (moon)"
+   },
+   {
+    "name": "Imir",
+    "img": "wp:Ymir (moon)"
+   },
+   {
+    "name": "Paaliaq",
+    "img": "wp:Paaliaq"
+   },
+   {
+    "name": "Narvi",
+    "img": "wp:Narvi (moon)"
+   },
+   {
+    "name": "Aegaeon",
+    "img": "wp:Aegaeon (moon)"
+   },
+   {
+    "name": "S/2015 (136472) 1",
+    "img": "wp:S/2015 (136472) 1"
+   },
+   {
+    "name": "S/2004 S 6",
+    "img": "wp:S/2004 S 6"
+   },
+   {
+    "name": "Daktyl",
+    "img": "wp:Dactyl (moon)"
+   },
+   {
+    "name": "Czarny Rycerz",
+    "img": "wp:Black Knight satellite conspiracy theory"
    }
   ],
   "rasy": [
@@ -2638,6 +2814,206 @@
    {
     "name": "Himalajski",
     "img": "wp:Himalayan cat"
+   },
+   {
+    "name": "Dingo australijski",
+    "img": "wp:Dingo"
+   },
+   {
+    "name": "Buldog angielski",
+    "img": "wp:Bulldog"
+   },
+   {
+    "name": "Tosa",
+    "img": "wp:Tosa (dog breed)"
+   },
+   {
+    "name": "Shih tzu",
+    "img": "wp:Shih Tzu"
+   },
+   {
+    "name": "Nowofundland",
+    "img": "wp:Newfoundland dog"
+   },
+   {
+    "name": "Maltańczyk",
+    "img": "wp:Maltese dog"
+   },
+   {
+    "name": "Airedale terrier",
+    "img": "wp:Airedale Terrier"
+   },
+   {
+    "name": "Owczarek kaukaski",
+    "img": "wp:Caucasian Shepherd Dog"
+   },
+   {
+    "name": "Owczarek australijski",
+    "img": "wp:Australian Shepherd"
+   },
+   {
+    "name": "Owczarek środkowoazjatycki",
+    "img": "wp:Central Asian Shepherd Dog"
+   },
+   {
+    "name": "Landseer",
+    "img": "wp:Landseer (dog breed)"
+   },
+   {
+    "name": "Australian Cattle Dog",
+    "img": "wp:Australian Cattle Dog"
+   },
+   {
+    "name": "Seter irlandzki",
+    "img": "wp:Irish Setter"
+   },
+   {
+    "name": "Amerykański pitbulterier",
+    "img": "wp:American Pit Bull Terrier"
+   },
+   {
+    "name": "Cocker spaniel amerykański",
+    "img": "wp:American Cocker Spaniel"
+   },
+   {
+    "name": "Pinczer miniaturowy",
+    "img": "wp:Miniature Pinscher"
+   },
+   {
+    "name": "Wilczak czechosłowacki",
+    "img": "wp:Czechoslovakian Wolfdog"
+   },
+   {
+    "name": "Chart afrykański",
+    "img": "wp:Azawakh"
+   },
+   {
+    "name": "Pinczer małpi",
+    "img": "wp:Affenpinscher"
+   },
+   {
+    "name": "Wyżeł niemiecki krótkowłosy",
+    "img": "wp:German Shorthaired Pointer"
+   },
+   {
+    "name": "Mastif neapolitański",
+    "img": "wp:Neapolitan Mastiff"
+   },
+   {
+    "name": "Seter szkocki",
+    "img": "wp:Gordon Setter"
+   },
+   {
+    "name": "Border terrier",
+    "img": "wp:Border Terrier"
+   },
+   {
+    "name": "Canaan Dog",
+    "img": "wp:Canaan Dog"
+   },
+   {
+    "name": "Owczarek z Bergamo",
+    "img": "wp:Bergamasco Shepherd Dog"
+   },
+   {
+    "name": "Owczarek francuski beauceron",
+    "img": "wp:Beauceron"
+   },
+   {
+    "name": "Wyżeł niemiecki szorstkowłosy",
+    "img": "wp:German Wirehaired Pointer"
+   },
+   {
+    "name": "Épagneul breton",
+    "img": "wp:Brittany Spaniel"
+   },
+   {
+    "name": "Islandzki szpic pasterski",
+    "img": "wp:Icelandic Sheepdog"
+   },
+   {
+    "name": "Terier tybetański",
+    "img": "wp:Tibetan Terrier"
+   },
+   {
+    "name": "Buldog amerykański",
+    "img": "wp:American Bulldog"
+   },
+   {
+    "name": "Bolończyk",
+    "img": "wp:Bolognese (dog breed)"
+   },
+   {
+    "name": "Malinois",
+    "img": "wp:Malinois dog"
+   },
+   {
+    "name": "Owczarek maremma",
+    "img": "wp:Maremmano-Abruzzese Sheepdog"
+   },
+   {
+    "name": "Pies grenlandzki",
+    "img": "wp:Greenland Dog"
+   },
+   {
+    "name": "Kelpie",
+    "img": "wp:Australian Kelpie"
+   },
+   {
+    "name": "Kerry blue terrier",
+    "img": "wp:Kerry Blue Terrier"
+   },
+   {
+    "name": "Szpic japoński",
+    "img": "wp:Japanese Spitz"
+   },
+   {
+    "name": "Biały owczarek szwajcarski",
+    "img": "wp:White Swiss Shepherd Dog"
+   },
+   {
+    "name": "Retriever z Nowej Szkocji",
+    "img": "wp:Nova Scotia Duck Tolling Retriever"
+   },
+   {
+    "name": "Anatolian",
+    "img": "wp:Anatolian Shepherd"
+   },
+   {
+    "name": "Śpiewający pies z Nowej Gwinei",
+    "img": "wp:New Guinea singing dog"
+   },
+   {
+    "name": "Niemiecki terier myśliwski",
+    "img": "wp:Jagdterrier"
+   },
+   {
+    "name": "Aidi",
+    "img": "wp:Aidi"
+   },
+   {
+    "name": "Shikoku",
+    "img": "wp:Shikoku dog"
+   },
+   {
+    "name": "Sarplaninac",
+    "img": "wp:Šarplaninac"
+   },
+   {
+    "name": "Pumi",
+    "img": "wp:Pumi dog"
+   },
+   {
+    "name": "American eskimo dog",
+    "img": "wp:American Eskimo Dog"
+   },
+   {
+    "name": "Portugalski pies dowodny",
+    "img": "wp:Portuguese Water Dog"
+   },
+   {
+    "name": "Pinczer średni",
+    "img": "wp:German Pinscher"
    }
   ],
   "dinozaury": [
@@ -3714,6 +4090,206 @@
    {
     "name": "Radiostacja Gliwice",
     "img": "wp:Gliwice Radio Tower"
+   },
+   {
+    "name": "Brasília",
+    "img": "wp:Brasília"
+   },
+   {
+    "name": "Rabat",
+    "img": "wp:Rabat"
+   },
+   {
+    "name": "Bajkał",
+    "img": "wp:Lake Baikal"
+   },
+   {
+    "name": "Quito",
+    "img": "wp:Quito"
+   },
+   {
+    "name": "Valletta",
+    "img": "wp:Valletta"
+   },
+   {
+    "name": "Wielka Rafa Koralowa",
+    "img": "wp:Great Barrier Reef"
+   },
+   {
+    "name": "Jaipur",
+    "img": "wp:Jaipur"
+   },
+   {
+    "name": "Werona",
+    "img": "wp:Verona"
+   },
+   {
+    "name": "Salvador",
+    "img": "wp:Salvador, Bahia"
+   },
+   {
+    "name": "Galapagos",
+    "img": "wp:Galápagos Islands"
+   },
+   {
+    "name": "Timbuktu",
+    "img": "wp:Timbuktu"
+   },
+   {
+    "name": "Auschwitz-Birkenau",
+    "img": "wp:Auschwitz concentration camp"
+   },
+   {
+    "name": "Troja",
+    "img": "wp:Troy"
+   },
+   {
+    "name": "Cuzco",
+    "img": "wp:Cusco"
+   },
+   {
+    "name": "Park Narodowy Yellowstone",
+    "img": "wp:Yellowstone National Park"
+   },
+   {
+    "name": "Bath",
+    "img": "wp:Bath, Somerset"
+   },
+   {
+    "name": "Olimp",
+    "img": "wp:Mount Olympus"
+   },
+   {
+    "name": "Wodospady Wiktorii",
+    "img": "wp:Victoria Falls"
+   },
+   {
+    "name": "Chichén Itzá",
+    "img": "wp:Chichen Itza"
+   },
+   {
+    "name": "Palmyra",
+    "img": "wp:Palmyra"
+   },
+   {
+    "name": "Prefektura Kioto",
+    "img": "wp:Kyoto Prefecture"
+   },
+   {
+    "name": "Akka",
+    "img": "wp:Acre, Israel"
+   },
+   {
+    "name": "Meczet Al-Aksa w Jerozolimie",
+    "img": "wp:Al-Aqsa Mosque"
+   },
+   {
+    "name": "Derbent",
+    "img": "wp:Derbent"
+   },
+   {
+    "name": "Mohendżo-Daro",
+    "img": "wp:Mohenjo-daro"
+   },
+   {
+    "name": "Wyspy Heard i McDonalda",
+    "img": "wp:Heard Island and McDonald Islands"
+   },
+   {
+    "name": "Samarra",
+    "img": "wp:Samarra"
+   },
+   {
+    "name": "Louangphrabang",
+    "img": "wp:Luang Prabang"
+   },
+   {
+    "name": "Olimpia",
+    "img": "wp:Olympia, Greece"
+   },
+   {
+    "name": "Kandy",
+    "img": "wp:Kandy"
+   },
+   {
+    "name": "Aksum",
+    "img": "wp:Axum"
+   },
+   {
+    "name": "Baalbek",
+    "img": "wp:Baalbek"
+   },
+   {
+    "name": "San Cristóbal de La Laguna",
+    "img": "wp:San Cristóbal de La Laguna"
+   },
+   {
+    "name": "Hạ Long",
+    "img": "wp:Hạ Long Bay"
+   },
+   {
+    "name": "Fatehpur Sikri",
+    "img": "wp:Fatehpur Sikri"
+   },
+   {
+    "name": "Park Narodowy Yosemite",
+    "img": "wp:Yosemite National Park"
+   },
+   {
+    "name": "Potosí",
+    "img": "wp:Potosí"
+   },
+   {
+    "name": "Byblos",
+    "img": "wp:Byblos"
+   },
+   {
+    "name": "Ghaty Zachodnie",
+    "img": "wp:Western Ghats"
+   },
+   {
+    "name": "Shahrisabz",
+    "img": "wp:Shahrisabz"
+   },
+   {
+    "name": "Adżanta",
+    "img": "wp:Ajanta Caves"
+   },
+   {
+    "name": "Pagan",
+    "img": "wp:Bagan"
+   },
+   {
+    "name": "Aszur",
+    "img": "wp:Assur"
+   },
+   {
+    "name": "Anuradhapura",
+    "img": "wp:Anuradhapura"
+   },
+   {
+    "name": "Göbekli Tepe",
+    "img": "wp:Göbekli Tepe"
+   },
+   {
+    "name": "Delos",
+    "img": "wp:Delos"
+   },
+   {
+    "name": "Suza",
+    "img": "wp:Susa"
+   },
+   {
+    "name": "Park Narodowy Wirunga",
+    "img": "wp:Virunga National Park"
+   },
+   {
+    "name": "Czerwony Fort w Agrze",
+    "img": "wp:Agra Fort"
+   },
+   {
+    "name": "Park Narodowy Serengeti",
+    "img": "wp:Serengeti National Park"
    }
   ],
   "gry": [

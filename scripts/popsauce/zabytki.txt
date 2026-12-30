@@ -40,3 +40,52 @@
 2|Zamek w Mosznej;Moszna|🇵🇱🏰|wp:Moszna Castle
 2|Spodek;Katowicki Spodek|🇵🇱🛸|wp:Spodek
 2|Hala Stulecia|🇵🇱|wp:Centennial Hall
+1|Brasília|🏛️|wp:Brasília
+1|Rabat|🏛️|wp:Rabat
+1|Bajkał|🏛️|wp:Lake Baikal
+1|Quito|🏛️|wp:Quito
+1|Valletta|🏛️|wp:Valletta
+1|Wielka Rafa Koralowa|🏛️|wp:Great Barrier Reef
+1|Jaipur|🏛️|wp:Jaipur
+1|Werona|🏛️|wp:Verona
+1|Salvador|🏛️|wp:Salvador, Bahia
+1|Galapagos|🏛️|wp:Galápagos Islands
+1|Timbuktu|🏛️|wp:Timbuktu
+1|Auschwitz-Birkenau|🏛️|wp:Auschwitz concentration camp
+1|Troja|🏛️|wp:Troy
+1|Cuzco|🏛️|wp:Cusco
+1|Park Narodowy Yellowstone|🏛️|wp:Yellowstone National Park
+1|Bath|🏛️|wp:Bath, Somerset
+1|Olimp|🏛️|wp:Mount Olympus
+1|Wodospady Wiktorii|🏛️|wp:Victoria Falls
+1|Palmyra|🏛️|wp:Palmyra
+1|Prefektura Kioto|🏛️|wp:Kyoto Prefecture
+1|Akka|🏛️|wp:Acre, Israel
+1|Meczet Al-Aksa w Jerozolimie|🏛️|wp:Al-Aqsa Mosque
+1|Derbent|🏛️|wp:Derbent
+1|Mohendżo-Daro|🏛️|wp:Mohenjo-daro
+1|Wyspy Heard i McDonalda|🏛️|wp:Heard Island and McDonald Islands
+1|Samarra|🏛️|wp:Samarra
+1|Louangphrabang|🏛️|wp:Luang Prabang
+1|Olimpia|🏛️|wp:Olympia, Greece
+1|Kandy|🏛️|wp:Kandy
+1|Aksum|🏛️|wp:Axum
+1|Baalbek|🏛️|wp:Baalbek
+1|San Cristóbal de La Laguna|🏛️|wp:San Cristóbal de La Laguna
+1|Hạ Long|🏛️|wp:Hạ Long Bay
+1|Fatehpur Sikri|🏛️|wp:Fatehpur Sikri
+1|Park Narodowy Yosemite|🏛️|wp:Yosemite National Park
+1|Potosí|🏛️|wp:Potosí
+1|Byblos|🏛️|wp:Byblos
+1|Ghaty Zachodnie|🏛️|wp:Western Ghats
+1|Shahrisabz|🏛️|wp:Shahrisabz
+1|Adżanta|🏛️|wp:Ajanta Caves
+1|Pagan|🏛️|wp:Bagan
+1|Aszur|🏛️|wp:Assur
+1|Anuradhapura|🏛️|wp:Anuradhapura
+1|Göbekli Tepe|🏛️|wp:Göbekli Tepe
+1|Delos|🏛️|wp:Delos
+1|Suza|🏛️|wp:Susa
+1|Park Narodowy Wirunga|🏛️|wp:Virunga National Park
+1|Czerwony Fort w Agrze|🏛️|wp:Agra Fort
+1|Park Narodowy Serengeti|🏛️|wp:Serengeti National Park
