@@ -196,8 +196,15 @@ const PHOTO = /\.jpe?g$/i;
 const ANY = /./;
 const photos = new Map<string, Promise<string[]>>();
 
+/** Adresy miniatur zapisane z góry przez scripts/auto/run.mjs: tytuł → [adres, czy to fotografia] lub null. */
+let saved: Promise<Record<string, [string, number] | null>> | undefined;
+
 /** Zdjęcie z artykułu angielskiej Wikipedii. Loga, mapy i flagi (svg/png) pomijamy, bo zdradzają odpowiedź. */
-function articlePhoto(title: string, type = PHOTO): Promise<string[]> {
+async function articlePhoto(title: string, type = PHOTO): Promise<string[]> {
+  // Wikipedia limituje zapytania, więc pytamy ją w grze tylko o to, czego nie ma w pliku.
+  saved ??= fetchJson<Record<string, [string, number] | null>>('wp-img.json').catch(() => ({}));
+  const hit = (await saved)[title];
+  if (hit !== undefined) return hit && (type === ANY || hit[1]) && hit[0].startsWith('https://upload.wikimedia.org/') ? [hit[0]] : [];
   let found = photos.get(type.source + title);
   if (!found) {
     const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replaceAll(' ', '_'))}`;

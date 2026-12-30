@@ -30,10 +30,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet; then echo 'Brak nowych treści.'; exit 0; fi
+          if [ -z "$(git status --porcelain public scripts)" ]; then echo 'Brak nowych treści.'; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am 'Automat: nowe zdjęcia i pytania'
+          git add -A public scripts
+          git commit -m 'Automat: nowe zdjęcia i pytania'
           git push origin HEAD:main
           # Push z GITHUB_TOKEN sam nie uruchamia publikacji.
           gh workflow run deploy.yml --ref main

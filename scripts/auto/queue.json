@@ -2,181 +2,3242 @@
  "kto": {
   "zwierzaki": [
    [
-    "Kangur",
-    "Red kangaroo"
+    "Jaguar",
+    "Jaguar"
    ],
    [
-    "Koala",
-    "Koala"
+    "Puma",
+    "Cougar"
    ],
    [
-    "Leniwiec",
-    "Sloth"
+    "Kojot",
+    "Coyote"
    ],
    [
-    "Flaming",
-    "American flamingo"
+    "Szakal",
+    "Golden jackal"
    ],
    [
-    "Wilk",
-    "Wolf"
+    "Hiena",
+    "Spotted hyena"
    ],
    [
-    "Wiewiórka",
-    "Red squirrel"
+    "Likaon",
+    "African wild dog"
    ],
    [
-    "Żubr",
-    "European bison"
+    "Fenek",
+    "Fennec fox"
    ],
    [
-    "Kameleon",
-    "Chameleon"
+    "Lis polarny",
+    "Arctic fox"
    ],
    [
-    "Okapi",
-    "Okapi"
+    "Niedźwiedź polarny",
+    "Polar bear"
    ],
    [
-    "Aksolotl",
-    "Axolotl"
+    "Pantera śnieżna",
+    "Snow leopard"
    ],
    [
-    "Tapir",
-    "South American tapir"
+    "Serwal",
+    "Serwal"
    ],
    [
-    "Lemur",
-    "Ring-tailed lemur"
+    "Karakal",
+    "Caracal"
    ],
    [
-    "Orangutan",
-    "Bornean orangutan"
+    "Ocelot",
+    "Ocelot"
    ],
    [
-    "Borsuk",
-    "European badger"
-   ],
-   [
-    "Ryś",
-    "Eurasian lynx"
+    "Manul",
+    "Pallas's cat"
    ],
    [
     "Rosomak",
     "Wolverine"
    ],
    [
-    "Panda czerwona",
-    "Red panda"
+    "Łasica",
+    "Least weasel"
    ],
    [
-    "Mrówkojad",
-    "Giant anteater"
+    "Gronostaj",
+    "Stoat"
    ],
    [
-    "Tukan",
-    "Toco toucan"
+    "Kuna",
+    "European pine marten"
    ],
    [
-    "Manat",
-    "Manatee"
+    "Tchórz",
+    "European polecat"
+   ],
+   [
+    "Norka",
+    "American mink"
+   ],
+   [
+    "Mangusta",
+    "Mongoose"
+   ],
+   [
+    "Binturong",
+    "Binturong"
+   ],
+   [
+    "Ostronos",
+    "South American coati"
+   ],
+   [
+    "Kinkażu",
+    "Kinkajou"
+   ],
+   [
+    "Ratel",
+    "Honey badger"
+   ],
+   [
+    "Bizon",
+    "American bison"
+   ],
+   [
+    "Bawół afrykański",
+    "African buffalo"
+   ],
+   [
+    "Jak",
+    "Domestic yak"
+   ],
+   [
+    "Antylopa gnu",
+    "Blue wildebeest"
+   ],
+   [
+    "Impala",
+    "Impala"
+   ],
+   [
+    "Gazela",
+    "Thomson's gazelle"
+   ],
+   [
+    "Oryks",
+    "Arabian oryx"
+   ],
+   [
+    "Kozica",
+    "Chamois"
+   ],
+   [
+    "Koziorożec",
+    "Alpine ibex"
+   ],
+   [
+    "Muflon",
+    "Mouflon"
+   ],
+   [
+    "Renifer",
+    "Reindeer"
+   ],
+   [
+    "Sarna",
+    "Roe deer"
+   ],
+   [
+    "Alpaka",
+    "Alpaca"
+   ],
+   [
+    "Osioł",
+    "Donkey"
+   ],
+   [
+    "Guziec",
+    "Common warthog"
+   ],
+   [
+    "Pekari",
+    "Collared peccary"
+   ],
+   [
+    "Tapir malajski",
+    "Malayan tapir"
+   ],
+   [
+    "Gibon",
+    "Lar gibbon"
+   ],
+   [
+    "Pawian",
+    "Olive baboon"
+   ],
+   [
+    "Mandryl",
+    "Mandrill"
+   ],
+   [
+    "Kapucynka",
+    "White-faced capuchin"
+   ],
+   [
+    "Marmozeta",
+    "Common marmoset"
+   ],
+   [
+    "Wyrak",
+    "Tarsier"
+   ],
+   [
+    "Aj-aj",
+    "Aye-aye"
+   ],
+   [
+    "Lori",
+    "Slow loris"
+   ],
+   [
+    "Wombat",
+    "Common wombat"
+   ],
+   [
+    "Diabeł tasmański",
+    "Tasmanian devil"
+   ],
+   [
+    "Kuoka",
+    "Quokka"
+   ],
+   [
+    "Walabia",
+    "Wallaby"
+   ],
+   [
+    "Kolczatka",
+    "Short-beaked echidna"
+   ],
+   [
+    "Pancernik",
+    "Nine-banded armadillo"
+   ],
+   [
+    "Łuskowiec",
+    "Pangolin"
+   ],
+   [
+    "Mrównik",
+    "Aardvark"
+   ],
+   [
+    "Chomik",
+    "Golden hamster"
+   ],
+   [
+    "Świnka morska",
+    "Guinea pig"
+   ],
+   [
+    "Szynszyla",
+    "Chinchilla"
+   ],
+   [
+    "Jeżozwierz",
+    "Porcupine"
+   ],
+   [
+    "Świstak",
+    "Alpine marmot"
+   ],
+   [
+    "Piesek preriowy",
+    "Black-tailed prairie dog"
+   ],
+   [
+    "Mysz",
+    "House mouse"
+   ],
+   [
+    "Szczur",
+    "Brown rat"
+   ],
+   [
+    "Nornica",
+    "Bank vole"
+   ],
+   [
+    "Popielica",
+    "Edible dormouse"
+   ],
+   [
+    "Golec",
+    "Naked mole-rat"
+   ],
+   [
+    "Kret",
+    "European mole"
+   ],
+   [
+    "Ryjówka",
+    "Common shrew"
+   ],
+   [
+    "Nietoperz",
+    "Common pipistrelle"
+   ],
+   [
+    "Latający lis",
+    "Large flying fox"
+   ],
+   [
+    "Zając",
+    "European hare"
+   ],
+   [
+    "Szczekuszka",
+    "American pika"
+   ],
+   [
+    "Delfin",
+    "Common bottlenose dolphin"
+   ],
+   [
+    "Orka",
+    "Orca"
+   ],
+   [
+    "Kaszalot",
+    "Sperm whale"
+   ],
+   [
+    "Płetwal błękitny",
+    "Blue whale"
+   ],
+   [
+    "Narwal",
+    "Narwhal"
+   ],
+   [
+    "Białucha",
+    "Beluga whale"
+   ],
+   [
+    "Diugoń",
+    "Dugong"
+   ],
+   [
+    "Rekin młot",
+    "Great hammerhead"
+   ],
+   [
+    "Rekin wielorybi",
+    "Whale shark"
+   ],
+   [
+    "Manta",
+    "Giant oceanic manta ray"
+   ],
+   [
+    "Konik morski",
+    "Seahorse"
+   ],
+   [
+    "Błazenek",
+    "Ocellaris clownfish"
+   ],
+   [
+    "Rozdymka",
+    "Tetraodontidae"
+   ],
+   [
+    "Murena",
+    "Moray eel"
+   ],
+   [
+    "Łosoś",
+    "Atlantic salmon"
+   ],
+   [
+    "Szczupak",
+    "Northern pike"
+   ],
+   [
+    "Karp",
+    "Common carp"
+   ],
+   [
+    "Jesiotr",
+    "Sturgeon"
+   ],
+   [
+    "Piranha",
+    "Red-bellied piranha"
+   ],
+   [
+    "Meduza",
+    "Moon jellyfish"
+   ],
+   [
+    "Rozgwiazda",
+    "Starfish"
+   ],
+   [
+    "Jeżowiec",
+    "Sea urchin"
+   ],
+   [
+    "Homar",
+    "American lobster"
+   ],
+   [
+    "Krab",
+    "Crab"
+   ],
+   [
+    "Krewetka",
+    "Shrimp"
+   ],
+   [
+    "Mątwa",
+    "Common cuttlefish"
+   ],
+   [
+    "Kałamarnica",
+    "Squid"
+   ],
+   [
+    "Struś",
+    "Common ostrich"
+   ],
+   [
+    "Emu",
+    "Emu"
+   ],
+   [
+    "Kazuar",
+    "Southern cassowary"
+   ],
+   [
+    "Kiwi",
+    "Kiwi (bird)"
+   ],
+   [
+    "Koliber",
+    "Hummingbird"
+   ],
+   [
+    "Zimorodek",
+    "Common kingfisher"
+   ],
+   [
+    "Dzięcioł",
+    "Great spotted woodpecker"
+   ],
+   [
+    "Kukułka",
+    "Common cuckoo"
+   ],
+   [
+    "Sikorka",
+    "Great tit"
+   ],
+   [
+    "Gil",
+    "Eurasian bullfinch"
+   ],
+   [
+    "Wróbel",
+    "House sparrow"
+   ],
+   [
+    "Jaskółka",
+    "Barn swallow"
+   ],
+   [
+    "Kruk",
+    "Common raven"
+   ],
+   [
+    "Sroka",
+    "Eurasian magpie"
+   ],
+   [
+    "Sójka",
+    "Eurasian jay"
+   ],
+   [
+    "Gołąb",
+    "Rock dove"
+   ],
+   [
+    "Łabędź",
+    "Mute swan"
+   ],
+   [
+    "Gęś",
+    "Greylag goose"
+   ],
+   [
+    "Czapla",
+    "Grey heron"
+   ],
+   [
+    "Żuraw",
+    "Common crane"
+   ],
+   [
+    "Ibis",
+    "Scarlet ibis"
+   ],
+   [
+    "Maskonur",
+    "Atlantic puffin"
+   ],
+   [
+    "Albatros",
+    "Wandering albatross"
+   ],
+   [
+    "Mewa",
+    "European herring gull"
+   ],
+   [
+    "Sęp",
+    "Griffon vulture"
+   ],
+   [
+    "Kondor",
+    "Andean condor"
+   ],
+   [
+    "Sokół",
+    "Peregrine falcon"
+   ],
+   [
+    "Jastrząb",
+    "Eurasian goshawk"
+   ],
+   [
+    "Puchacz śnieżny",
+    "Snowy owl"
+   ],
+   [
+    "Indyk",
+    "Wild turkey"
+   ],
+   [
+    "Bażant",
+    "Common pheasant"
+   ],
+   [
+    "Kobra",
+    "King cobra"
+   ],
+   [
+    "Pyton",
+    "Burmese python"
+   ],
+   [
+    "Boa",
+    "Boa constrictor"
+   ],
+   [
+    "Grzechotnik",
+    "Rattlesnake"
+   ],
+   [
+    "Legwan",
+    "Green iguana"
+   ],
+   [
+    "Gekon",
+    "Leopard gecko"
+   ],
+   [
+    "Waran z Komodo",
+    "Komodo dragon"
+   ],
+   [
+    "Aligator",
+    "American alligator"
+   ],
+   [
+    "Gawial",
+    "Gharial"
+   ],
+   [
+    "Żółw słoniowy",
+    "Galápagos tortoise"
+   ],
+   [
+    "Ropucha",
+    "Common toad"
+   ],
+   [
+    "Traszka",
+    "Smooth newt"
+   ],
+   [
+    "Salamandra",
+    "Fire salamander"
+   ],
+   [
+    "Pająk krzyżak",
+    "European garden spider"
+   ],
+   [
+    "Tarantula",
+    "Tarantula"
+   ],
+   [
+    "Skorpion",
+    "Scorpion"
+   ],
+   [
+    "Ważka",
+    "Dragonfly"
+   ],
+   [
+    "Biedronka",
+    "Coccinella septempunctata"
+   ],
+   [
+    "Mrówka",
+    "Ant"
+   ],
+   [
+    "Osa",
+    "Vespula vulgaris"
+   ],
+   [
+    "Trzmiel",
+    "Bumblebee"
+   ],
+   [
+    "Modliszka",
+    "European mantis"
+   ],
+   [
+    "Konik polny",
+    "Grasshopper"
+   ],
+   [
+    "Ślimak",
+    "Cornu aspersum"
+   ],
+   [
+    "Dżdżownica",
+    "Earthworm"
+   ]
+  ],
+  "rasy": [
+   [
+    "Akita amerykańska",
+    "American Akita"
+   ],
+   [
+    "Alaskan malamute",
+    "Alaskan Malamute"
+   ],
+   [
+    "Amstaff",
+    "American Staffordshire Terrier"
+   ],
+   [
+    "Basenji",
+    "Basenji"
+   ],
+   [
+    "Basset",
+    "Basset Hound"
+   ],
+   [
+    "Bearded collie",
+    "Bearded Collie"
+   ],
+   [
+    "Bedlington terrier",
+    "Bedlington Terrier"
+   ],
+   [
+    "Owczarek belgijski",
+    "Belgian Shepherd"
+   ],
+   [
+    "Berneński pies pasterski",
+    "Bernese Mountain Dog"
+   ],
+   [
+    "Bichon frise",
+    "Bichon Frise"
+   ],
+   [
+    "Bloodhound",
+    "Bloodhound"
+   ],
+   [
+    "Boston terrier",
+    "Boston Terrier"
+   ],
+   [
+    "Borzoj",
+    "Borzoi"
+   ],
+   [
+    "Bouvier",
+    "Bouvier des Flandres"
+   ],
+   [
+    "Briard",
+    "Briard"
+   ],
+   [
+    "Brittany",
+    "Brittany dog"
+   ],
+   [
+    "Bulterier",
+    "Bull Terrier"
+   ],
+   [
+    "Bullmastiff",
+    "Bullmastiff"
+   ],
+   [
+    "Cairn terrier",
+    "Cairn Terrier"
+   ],
+   [
+    "Cane corso",
+    "Cane Corso"
+   ],
+   [
+    "Cavalier spaniel",
+    "Cavalier King Charles Spaniel"
+   ],
+   [
+    "Chart afgański",
+    "Afghan Hound"
+   ],
+   [
+    "Grzywacz chiński",
+    "Chinese Crested Dog"
+   ],
+   [
+    "Clumber spaniel",
+    "Clumber Spaniel"
+   ],
+   [
+    "Collie",
+    "Rough Collie"
+   ],
+   [
+    "Coton de tulear",
+    "Coton de Tulear"
+   ],
+   [
+    "Dandie dinmont",
+    "Dandie Dinmont Terrier"
+   ],
+   [
+    "Dog argentyński",
+    "Dogo Argentino"
+   ],
+   [
+    "Dog z Bordeaux",
+    "Dogue de Bordeaux"
+   ],
+   [
+    "Springer spaniel",
+    "English Springer Spaniel"
+   ],
+   [
+    "Seter angielski",
+    "English Setter"
+   ],
+   [
+    "Eurasier",
+    "Eurasier"
+   ],
+   [
+    "Fila brasileiro",
+    "Fila Brasileiro"
+   ],
+   [
+    "Szpic fiński",
+    "Finnish Spitz"
+   ],
+   [
+    "Foksterier",
+    "Fox Terrier"
+   ],
+   [
+    "Gończy polski",
+    "Polish Hunting Dog"
+   ],
+   [
+    "Chart polski",
+    "Polish Greyhound"
+   ],
+   [
+    "Owczarek nizinny",
+    "Polish Lowland Sheepdog"
+   ],
+   [
+    "Greyhound",
+    "English Greyhound"
+   ],
+   [
+    "Hawańczyk",
+    "Havanese dog"
+   ],
+   [
+    "Hovawart",
+    "Hovawart"
+   ],
+   [
+    "Wilczarz irlandzki",
+    "Irish Wolfhound"
+   ],
+   [
+    "Terier irlandzki",
+    "Irish Terrier"
+   ],
+   [
+    "Chart włoski",
+    "Italian Greyhound"
+   ],
+   [
+    "Jack Russell",
+    "Jack Russell Terrier"
+   ],
+   [
+    "Spaniel japoński",
+    "Japanese Chin"
+   ],
+   [
+    "Keeshond",
+    "Keeshond"
+   ],
+   [
+    "Komondor",
+    "Komondor"
+   ],
+   [
+    "Kuvasz",
+    "Kuvasz"
+   ],
+   [
+    "Leonberger",
+    "Leonberger"
+   ],
+   [
+    "Lhasa apso",
+    "Lhasa Apso"
+   ],
+   [
+    "Mastif angielski",
+    "English Mastiff"
+   ],
+   [
+    "Mastif tybetański",
+    "Tibetan Mastiff"
+   ],
+   [
+    "Sznaucer miniaturowy",
+    "Miniature Schnauzer"
+   ],
+   [
+    "Sznaucer olbrzym",
+    "Giant Schnauzer"
+   ],
+   [
+    "Norfolk terrier",
+    "Norfolk Terrier"
+   ],
+   [
+    "Owczarek staroangielski",
+    "Old English Sheepdog"
+   ],
+   [
+    "Papillon",
+    "Papillon dog"
+   ],
+   [
+    "Pekińczyk",
+    "Pekingese"
+   ],
+   [
+    "Faraon",
+    "Pharaoh Hound"
+   ],
+   [
+    "Pointer",
+    "Pointer (dog breed)"
+   ],
+   [
+    "Pomeranian",
+    "Pomeranian dog"
+   ],
+   [
+    "Puli",
+    "Puli dog"
+   ],
+   [
+    "Rhodesian",
+    "Rhodesian Ridgeback"
+   ],
+   [
+    "Saluki",
+    "Saluki"
+   ],
+   [
+    "Schipperke",
+    "Schipperke"
+   ],
+   [
+    "Szkocki terier",
+    "Scottish Terrier"
+   ],
+   [
+    "Shar pei",
+    "Shar Pei"
+   ],
+   [
+    "Owczarek szetlandzki",
+    "Shetland Sheepdog"
+   ],
+   [
+    "Silky terrier",
+    "Australian Silky Terrier"
+   ],
+   [
+    "Skye terrier",
+    "Skye Terrier"
+   ],
+   [
+    "Sloughi",
+    "Sloughi"
+   ],
+   [
+    "Staffik",
+    "Staffordshire Bull Terrier"
+   ],
+   [
+    "Wyżeł węgierski",
+    "Vizsla"
+   ],
+   [
+    "Wyżeł weimarski",
+    "Weimaraner"
+   ],
+   [
+    "Welsh terrier",
+    "Welsh Terrier"
+   ],
+   [
+    "West highland",
+    "West Highland White Terrier"
+   ],
+   [
+    "Whippet",
+    "Whippet"
+   ],
+   [
+    "Xoloitzcuintle",
+    "Xoloitzcuintle"
+   ],
+   [
+    "Kot abisyński",
+    "Abyssinian cat"
+   ],
+   [
+    "American curl",
+    "American Curl"
+   ],
+   [
+    "Kot balijski",
+    "Balinese cat"
+   ],
+   [
+    "Kot birmański",
+    "Birman"
+   ],
+   [
+    "Bombajski",
+    "Bombay cat"
+   ],
+   [
+    "Burmski",
+    "Burmese cat"
+   ],
+   [
+    "Chartreux",
+    "Chartreux"
+   ],
+   [
+    "Cornish rex",
+    "Cornish Rex"
+   ],
+   [
+    "Devon rex",
+    "Devon Rex"
+   ],
+   [
+    "Egipski mau",
+    "Egyptian Mau"
+   ],
+   [
+    "Egzotyczny",
+    "Exotic Shorthair"
+   ],
+   [
+    "Kot japoński bobtail",
+    "Japanese Bobtail"
+   ],
+   [
+    "Korat",
+    "Korat"
+   ],
+   [
+    "Manx",
+    "Manx cat"
+   ],
+   [
+    "Norweski leśny",
+    "Norwegian Forest cat"
+   ],
+   [
+    "Ocicat",
+    "Ocicat"
+   ],
+   [
+    "Orientalny",
+    "Oriental Shorthair"
+   ],
+   [
+    "Savannah",
+    "Savannah cat"
+   ],
+   [
+    "Szkocki zwisłouchy",
+    "Scottish Fold"
+   ],
+   [
+    "Selkirk rex",
+    "Selkirk Rex"
+   ],
+   [
+    "Singapura",
+    "Singapura cat"
+   ],
+   [
+    "Somalijski",
+    "Somali cat"
+   ],
+   [
+    "Tonkijski",
+    "Tonkinese cat"
+   ],
+   [
+    "Turecka angora",
+    "Turkish Angora"
+   ],
+   [
+    "Turecki van",
+    "Turkish Van"
+   ],
+   [
+    "Munchkin",
+    "Munchkin cat"
+   ],
+   [
+    "Amerykański krótkowłosy",
+    "American Shorthair"
+   ],
+   [
+    "Himalajski",
+    "Himalayan cat"
    ]
   ],
   "zabytki": [
-   [
-    "Chichén Itzá",
-    "Chichen Itza"
-   ],
-   [
-    "Tower Bridge",
-    "Tower Bridge"
-   ],
-   [
-    "Hala Stulecia",
-    "Centennial Hall"
-   ],
-   [
-    "Spodek",
-    "Spodek"
-   ],
-   [
-    "Kreml",
-    "Moscow Kremlin"
-   ],
-   [
-    "Katedra Notre-Dame",
-    "Notre-Dame de Paris"
-   ],
-   [
-    "Łuk Triumfalny",
-    "Arc de Triomphe"
-   ],
-   [
-    "Bazylika św. Piotra",
-    "St. Peter's Basilica"
-   ],
-   [
-    "Empire State Building",
-    "Empire State Building"
-   ],
    [
     "Panteon",
     "Pantheon, Rome"
    ],
    [
-    "Zamek Książ",
-    "Książ Castle"
+    "Forum Romanum",
+    "Roman Forum"
    ],
    [
-    "Zamek w Mosznej",
-    "Moszna Castle"
+    "Pompeje",
+    "Pompeii"
+   ],
+   [
+    "Bazylika św. Marka",
+    "St Mark's Basilica"
+   ],
+   [
+    "Katedra we Florencji",
+    "Florence Cathedral"
+   ],
+   [
+    "Katedra w Mediolanie",
+    "Milan Cathedral"
+   ],
+   [
+    "Most Rialto",
+    "Rialto Bridge"
+   ],
+   [
+    "Fontanna di Trevi",
+    "Trevi Fountain"
+   ],
+   [
+    "Zamek Świętego Anioła",
+    "Castel Sant'Angelo"
+   ],
+   [
+    "Partenon",
+    "Parthenon"
+   ],
+   [
+    "Pałac Buckingham",
+    "Buckingham Palace"
+   ],
+   [
+    "Tower of London",
+    "Tower of London"
+   ],
+   [
+    "Westminster",
+    "Westminster Abbey"
+   ],
+   [
+    "Katedra św. Pawła",
+    "St Paul's Cathedral"
+   ],
+   [
+    "London Eye",
+    "London Eye"
+   ],
+   [
+    "Zamek w Edynburgu",
+    "Edinburgh Castle"
+   ],
+   [
+    "Pałac Windsor",
+    "Windsor Castle"
+   ],
+   [
+    "Luwr",
+    "Louvre"
+   ],
+   [
+    "Pałac w Wersalu",
+    "Palace of Versailles"
+   ],
+   [
+    "Sacré-Cœur",
+    "Sacré-Cœur, Paris"
+   ],
+   [
+    "Zamek Chambord",
+    "Château de Chambord"
+   ],
+   [
+    "Pont du Gard",
+    "Pont du Gard"
+   ],
+   [
+    "Carcassonne",
+    "Cité de Carcassonne"
+   ],
+   [
+    "Park Güell",
+    "Park Güell"
+   ],
+   [
+    "Casa Batlló",
+    "Casa Batlló"
+   ],
+   [
+    "Mezquita",
+    "Mosque–Cathedral of Córdoba"
+   ],
+   [
+    "Santiago de Compostela",
+    "Santiago de Compostela Cathedral"
+   ],
+   [
+    "Akwedukt w Segowii",
+    "Aqueduct of Segovia"
+   ],
+   [
+    "Wieża Belém",
+    "Belém Tower"
+   ],
+   [
+    "Pałac Pena",
+    "Pena Palace"
+   ],
+   [
+    "Atomium",
+    "Atomium"
+   ],
+   [
+    "Katedra w Kolonii",
+    "Cologne Cathedral"
+   ],
+   [
+    "Reichstag",
+    "Reichstag building"
+   ],
+   [
+    "Zamek Eltz",
+    "Eltz Castle"
+   ],
+   [
+    "Zamek Hohenzollern",
+    "Hohenzollern Castle"
+   ],
+   [
+    "Schönbrunn",
+    "Schönbrunn Palace"
+   ],
+   [
+    "Katedra św. Szczepana",
+    "St. Stephen's Cathedral, Vienna"
+   ],
+   [
+    "Most Karola",
+    "Charles Bridge"
+   ],
+   [
+    "Zamek na Hradczanach",
+    "Prague Castle"
+   ],
+   [
+    "Parlament w Budapeszcie",
+    "Hungarian Parliament Building"
+   ],
+   [
+    "Zamek Bran",
+    "Bran Castle"
+   ],
+   [
+    "Zamek Peleș",
+    "Peleș Castle"
+   ],
+   [
+    "Cerkiew Wasyla",
+    "Saint Basil's Cathedral"
+   ],
+   [
+    "Ermitaż",
+    "Winter Palace"
+   ],
+   [
+    "Błękitny Meczet",
+    "Sultan Ahmed Mosque"
+   ],
+   [
+    "Pałac Topkapi",
+    "Topkapı Palace"
+   ],
+   [
+    "Kopuła na Skale",
+    "Dome of the Rock"
+   ],
+   [
+    "Ściana Płaczu",
+    "Western Wall"
+   ],
+   [
+    "Świątynia Hatszepsut",
+    "Mortuary Temple of Hatshepsut"
+   ],
+   [
+    "Abu Simbel",
+    "Abu Simbel"
+   ],
+   [
+    "Sfinks w Gizie",
+    "Great Sphinx of Giza"
+   ],
+   [
+    "Karnak",
+    "Karnak"
+   ],
+   [
+    "Leptis Magna",
+    "Leptis Magna"
+   ],
+   [
+    "Persepolis",
+    "Persepolis"
+   ],
+   [
+    "Burdż al-Arab",
+    "Burj Al Arab"
+   ],
+   [
+    "Meczet Szejka Zajida",
+    "Sheikh Zayed Grand Mosque"
+   ],
+   [
+    "Złota Świątynia",
+    "Golden Temple"
+   ],
+   [
+    "Świątynia Lotosu",
+    "Lotus Temple"
+   ],
+   [
+    "Czerwony Fort",
+    "Red Fort"
+   ],
+   [
+    "Qutb Minar",
+    "Qutb Minar"
+   ],
+   [
+    "Hawa Mahal",
+    "Hawa Mahal"
+   ],
+   [
+    "Zakazane Miasto",
+    "Forbidden City"
+   ],
+   [
+    "Świątynia Nieba",
+    "Temple of Heaven"
+   ],
+   [
+    "Armia Terakotowa",
+    "Terracotta Army"
+   ],
+   [
+    "Potala",
+    "Potala Palace"
+   ],
+   [
+    "Fushimi Inari",
+    "Fushimi Inari-taisha"
+   ],
+   [
+    "Kinkaku-ji",
+    "Kinkaku-ji"
+   ],
+   [
+    "Zamek Himeji",
+    "Himeji Castle"
+   ],
+   [
+    "Borobudur",
+    "Borobudur"
+   ],
+   [
+    "Petronas Towers",
+    "Petronas Towers"
+   ],
+   [
+    "Marina Bay Sands",
+    "Marina Bay Sands"
+   ],
+   [
+    "Shwedagon",
+    "Shwedagon Pagoda"
+   ],
+   [
+    "Wat Arun",
+    "Wat Arun"
+   ],
+   [
+    "Taipei 101",
+    "Taipei 101"
+   ],
+   [
+    "Tokyo Skytree",
+    "Tokyo Skytree"
+   ],
+   [
+    "CN Tower",
+    "CN Tower"
+   ],
+   [
+    "Space Needle",
+    "Space Needle"
+   ],
+   [
+    "Biały Dom",
+    "White House"
+   ],
+   [
+    "Kapitol",
+    "United States Capitol"
+   ],
+   [
+    "Pomnik Waszyngtona",
+    "Washington Monument"
+   ],
+   [
+    "Pomnik Lincolna",
+    "Lincoln Memorial"
+   ],
+   [
+    "Chrysler Building",
+    "Chrysler Building"
+   ],
+   [
+    "Most Brooklyński",
+    "Brooklyn Bridge"
+   ],
+   [
+    "Gateway Arch",
+    "Gateway Arch"
+   ],
+   [
+    "Hollywood Sign",
+    "Hollywood Sign"
+   ],
+   [
+    "Teotihuacan",
+    "Teotihuacan"
+   ],
+   [
+    "Tikal",
+    "Tikal"
+   ],
+   [
+    "Kanał Panamski",
+    "Panama Canal"
+   ],
+   [
+    "Harbour Bridge",
+    "Sydney Harbour Bridge"
+   ],
+   [
+    "Zamek Królewski w Warszawie",
+    "Royal Castle, Warsaw"
+   ],
+   [
+    "Pałac w Wilanowie",
+    "Wilanów Palace"
+   ],
+   [
+    "Łazienki",
+    "Łazienki Palace"
+   ],
+   [
+    "Kościół Mariacki",
+    "St. Mary's Basilica, Kraków"
+   ],
+   [
+    "Barbakan",
+    "Kraków Barbican"
+   ],
+   [
+    "Jasna Góra",
+    "Jasna Góra Monastery"
+   ],
+   [
+    "Zamek Czocha",
+    "Czocha Castle"
+   ],
+   [
+    "Zamek w Niedzicy",
+    "Niedzica Castle"
+   ],
+   [
+    "Ogrodzieniec",
+    "Ogrodzieniec Castle"
+   ],
+   [
+    "Zamek w Łańcucie",
+    "Łańcut Castle"
+   ],
+   [
+    "Ratusz w Poznaniu",
+    "Poznań Town Hall"
+   ],
+   [
+    "Żuraw gdański",
+    "Crane (Gdańsk)"
+   ],
+   [
+    "Fontanna Neptuna",
+    "Neptune's Fountain, Gdańsk"
+   ],
+   [
+    "Kościół Pokoju w Świdnicy",
+    "Churches of Peace"
+   ],
+   [
+    "Świątynia Wang",
+    "Vang Stave Church"
+   ],
+   [
+    "Krzywy Domek",
+    "Crooked House (Sopot)"
+   ],
+   [
+    "Stadion Narodowy",
+    "National Stadium, Warsaw"
+   ],
+   [
+    "Katedra w Gnieźnie",
+    "Gniezno Cathedral"
+   ],
+   [
+    "Biskupin",
+    "Biskupin"
+   ],
+   [
+    "Zamek w Baranowie",
+    "Baranów Sandomierski Castle"
+   ],
+   [
+    "Zamek w Będzinie",
+    "Będzin Castle"
+   ],
+   [
+    "Zamek w Pszczynie",
+    "Pszczyna Castle"
+   ],
+   [
+    "Radiostacja Gliwice",
+    "Gliwice Radio Tower"
    ]
   ],
-  "rasy": [
+  "kosmos": [
    [
-    "Shih tzu",
-    "Shih Tzu"
+    "Ceres",
+    "Ceres (dwarf planet)"
    ],
    [
-    "Owczarek australijski",
-    "Australian Shepherd"
+    "Eris",
+    "Eris (dwarf planet)"
    ],
    [
-    "Buldog angielski",
-    "Bulldog"
+    "Haumea",
+    "Haumea"
    ],
    [
-    "Maltańczyk",
-    "Maltese dog"
+    "Makemake",
+    "Makemake"
    ],
    [
-    "Nowofundland",
-    "Newfoundland dog"
+    "Charon",
+    "Charon (moon)"
    ],
    [
-    "Seter irlandzki",
-    "Irish Setter"
+    "Tryton",
+    "Triton (moon)"
    ],
    [
-    "Kot syberyjski",
-    "Siberian cat"
+    "Kallisto",
+    "Callisto (moon)"
    ],
    [
-    "Kot rosyjski niebieski",
-    "Russian Blue"
+    "Deimos",
+    "Deimos (moon)"
+   ],
+   [
+    "Mimas",
+    "Mimas"
+   ],
+   [
+    "Tetyda",
+    "Tethys (moon)"
+   ],
+   [
+    "Dione",
+    "Dione (moon)"
+   ],
+   [
+    "Rea",
+    "Rhea (moon)"
+   ],
+   [
+    "Japet",
+    "Iapetus (moon)"
+   ],
+   [
+    "Hyperion",
+    "Hyperion (moon)"
+   ],
+   [
+    "Febe",
+    "Phoebe (moon)"
+   ],
+   [
+    "Miranda",
+    "Miranda (moon)"
+   ],
+   [
+    "Ariel",
+    "Ariel (moon)"
+   ],
+   [
+    "Tytania",
+    "Titania (moon)"
+   ],
+   [
+    "Oberon",
+    "Oberon (moon)"
+   ],
+   [
+    "Umbriel",
+    "Umbriel"
+   ],
+   [
+    "Proteusz",
+    "Proteus (moon)"
+   ],
+   [
+    "Amaltea",
+    "Amalthea (moon)"
+   ],
+   [
+    "Pallas",
+    "2 Pallas"
+   ],
+   [
+    "Eros",
+    "433 Eros"
+   ],
+   [
+    "Ida",
+    "243 Ida"
+   ],
+   [
+    "Bennu",
+    "101955 Bennu"
+   ],
+   [
+    "Ryugu",
+    "162173 Ryugu"
+   ],
+   [
+    "Itokawa",
+    "25143 Itokawa"
+   ],
+   [
+    "Kometa 67P",
+    "67P/Churyumov–Gerasimenko"
+   ],
+   [
+    "Kometa Hale’a-Boppa",
+    "Comet Hale–Bopp"
+   ],
+   [
+    "Kometa NEOWISE",
+    "C/2020 F3 (NEOWISE)"
+   ],
+   [
+    "Pierścienie Saturna",
+    "Rings of Saturn"
+   ],
+   [
+    "Wielka Czerwona Plama",
+    "Great Red Spot"
+   ],
+   [
+    "Olympus Mons",
+    "Olympus Mons"
+   ],
+   [
+    "Valles Marineris",
+    "Valles Marineris"
+   ],
+   [
+    "Droga Mleczna",
+    "Milky Way"
+   ],
+   [
+    "Galaktyka Trójkąta",
+    "Triangulum Galaxy"
+   ],
+   [
+    "Wielki Obłok Magellana",
+    "Large Magellanic Cloud"
+   ],
+   [
+    "Mały Obłok Magellana",
+    "Small Magellanic Cloud"
+   ],
+   [
+    "Centaurus A",
+    "Centaurus A"
+   ],
+   [
+    "Messier 87",
+    "Messier 87"
+   ],
+   [
+    "Galaktyka Cygaro",
+    "Messier 82"
+   ],
+   [
+    "Galaktyka Bodego",
+    "Messier 81"
+   ],
+   [
+    "Galaktyka Wiatraczek",
+    "Pinwheel Galaxy"
+   ],
+   [
+    "Galaktyki Czułki",
+    "Antennae Galaxies"
+   ],
+   [
+    "Kwintet Stephana",
+    "Stephan's Quintet"
+   ],
+   [
+    "Koło Wozu",
+    "Cartwheel Galaxy"
+   ],
+   [
+    "Plejady",
+    "Pleiades"
+   ],
+   [
+    "Hiady",
+    "Hyades (star cluster)"
+   ],
+   [
+    "Omega Centauri",
+    "Omega Centauri"
+   ],
+   [
+    "Gromada Herkulesa",
+    "Messier 13"
+   ],
+   [
+    "Mgławica Koński Łeb",
+    "Horsehead Nebula"
+   ],
+   [
+    "Mgławica Pierścień",
+    "Ring Nebula"
+   ],
+   [
+    "Mgławica Helisa",
+    "Helix Nebula"
+   ],
+   [
+    "Mgławica Carina",
+    "Carina Nebula"
+   ],
+   [
+    "Mgławica Orzeł",
+    "Eagle Nebula"
+   ],
+   [
+    "Mgławica Laguna",
+    "Lagoon Nebula"
+   ],
+   [
+    "Mgławica Rozeta",
+    "Rosette Nebula"
+   ],
+   [
+    "Mgławica Kocie Oko",
+    "Cat's Eye Nebula"
+   ],
+   [
+    "Mgławica Motyl",
+    "NGC 6302"
+   ],
+   [
+    "Mgławica Hantle",
+    "Dumbbell Nebula"
+   ],
+   [
+    "Mgławica Trójlistna",
+    "Trifid Nebula"
+   ],
+   [
+    "Mgławica Tarantula",
+    "Tarantula Nebula"
+   ],
+   [
+    "Mgławica Welon",
+    "Veil Nebula"
+   ],
+   [
+    "Syriusz",
+    "Sirius"
+   ],
+   [
+    "Betelgeza",
+    "Betelgeuse"
+   ],
+   [
+    "Gwiazda Polarna",
+    "Polaris"
+   ],
+   [
+    "Wega",
+    "Vega"
+   ],
+   [
+    "Aldebaran",
+    "Aldebaran"
+   ],
+   [
+    "Antares",
+    "Antares"
+   ],
+   [
+    "Orion",
+    "Orion (constellation)"
+   ],
+   [
+    "Wielki Wóz",
+    "Big Dipper"
+   ],
+   [
+    "Krzyż Południa",
+    "Crux"
+   ],
+   [
+    "Apollo 11",
+    "Apollo 11"
+   ],
+   [
+    "Lądownik księżycowy",
+    "Apollo Lunar Module"
+   ],
+   [
+    "Łazik księżycowy",
+    "Lunar Roving Vehicle"
+   ],
+   [
+    "Voyager",
+    "Voyager 1"
+   ],
+   [
+    "Pioneer",
+    "Pioneer 10"
+   ],
+   [
+    "Cassini",
+    "Cassini–Huygens"
+   ],
+   [
+    "Juno",
+    "Juno (spacecraft)"
+   ],
+   [
+    "Galileo",
+    "Galileo (spacecraft)"
+   ],
+   [
+    "New Horizons",
+    "New Horizons"
+   ],
+   [
+    "Rosetta",
+    "Rosetta (spacecraft)"
+   ],
+   [
+    "Łazik Perseverance",
+    "Perseverance (rover)"
+   ],
+   [
+    "Śmigłowiec Ingenuity",
+    "Ingenuity (helicopter)"
+   ],
+   [
+    "Łazik Opportunity",
+    "Opportunity (rover)"
+   ],
+   [
+    "Łazik Sojourner",
+    "Sojourner (rover)"
+   ],
+   [
+    "Sonda Viking",
+    "Viking program"
+   ],
+   [
+    "Parker",
+    "Parker Solar Probe"
+   ],
+   [
+    "SOHO",
+    "Solar and Heliospheric Observatory"
+   ],
+   [
+    "Kepler",
+    "Kepler space telescope"
+   ],
+   [
+    "Chandra",
+    "Chandra X-ray Observatory"
+   ],
+   [
+    "Spitzer",
+    "Spitzer Space Telescope"
+   ],
+   [
+    "Gaia",
+    "Gaia (spacecraft)"
+   ],
+   [
+    "Skylab",
+    "Skylab"
+   ],
+   [
+    "Mir",
+    "Mir"
+   ],
+   [
+    "Tiangong",
+    "Tiangong space station"
+   ],
+   [
+    "Sojuz",
+    "Soyuz (spacecraft)"
+   ],
+   [
+    "Falcon 9",
+    "Falcon 9"
+   ],
+   [
+    "Falcon Heavy",
+    "Falcon Heavy"
+   ],
+   [
+    "Starship",
+    "SpaceX Starship"
+   ],
+   [
+    "Ariane 5",
+    "Ariane 5"
+   ],
+   [
+    "SLS",
+    "Space Launch System"
+   ],
+   [
+    "Crew Dragon",
+    "SpaceX Dragon 2"
+   ],
+   [
+    "Kapsuła Orion",
+    "Orion (spacecraft)"
+   ],
+   [
+    "Gagarin",
+    "Yuri Gagarin"
+   ],
+   [
+    "Armstrong",
+    "Neil Armstrong"
+   ],
+   [
+    "Hermaszewski",
+    "Mirosław Hermaszewski"
+   ],
+   [
+    "Skafander",
+    "Space suit"
+   ],
+   [
+    "Teleskop VLT",
+    "Very Large Telescope"
+   ],
+   [
+    "ALMA",
+    "Atacama Large Millimeter Array"
+   ],
+   [
+    "Radioteleskop Arecibo",
+    "Arecibo Telescope"
+   ],
+   [
+    "Zaćmienie Słońca",
+    "Solar eclipse"
+   ],
+   [
+    "Zaćmienie Księżyca",
+    "Lunar eclipse"
+   ],
+   [
+    "Protuberancja",
+    "Solar prominence"
+   ],
+   [
+    "Plama słoneczna",
+    "Sunspot"
+   ],
+   [
+    "Rój meteorów",
+    "Meteor shower"
+   ],
+   [
+    "Supernowa",
+    "Supernova"
+   ],
+   [
+    "Kwazar",
+    "Quasar"
+   ],
+   [
+    "Pulsar",
+    "Pulsar"
+   ]
+  ],
+  "dinozaury": [
+   [
+    "Triceratops",
+    "Triceratops"
+   ],
+   [
+    "Welociraptor",
+    "Velociraptor"
+   ],
+   [
+    "Stegozaur",
+    "Stegosaurus"
+   ],
+   [
+    "Brachiozaur",
+    "Brachiosaurus"
+   ],
+   [
+    "Diplodok",
+    "Diplodocus"
+   ],
+   [
+    "Spinozaur",
+    "Spinosaurus"
+   ],
+   [
+    "Ankylozaur",
+    "Ankylosaurus"
+   ],
+   [
+    "Allozaur",
+    "Allosaurus"
+   ],
+   [
+    "Iguanodon",
+    "Iguanodon"
+   ],
+   [
+    "Parazaurolof",
+    "Parasaurolophus"
+   ],
+   [
+    "Pachycefalozaur",
+    "Pachycephalosaurus"
+   ],
+   [
+    "Karnotaur",
+    "Carnotaurus"
+   ],
+   [
+    "Dilofozaur",
+    "Dilophosaurus"
+   ],
+   [
+    "Kompsognat",
+    "Compsognathus"
+   ],
+   [
+    "Archeopteryks",
+    "Archaeopteryx"
+   ],
+   [
+    "Apatozaur",
+    "Apatosaurus"
+   ],
+   [
+    "Brontozaur",
+    "Brontosaurus"
+   ],
+   [
+    "Gallimim",
+    "Gallimimus"
+   ],
+   [
+    "Deinonych",
+    "Deinonychus"
+   ],
+   [
+    "Barionyks",
+    "Baryonyx"
+   ],
+   [
+    "Gigantozaur",
+    "Giganotosaurus"
+   ],
+   [
+    "Karcharodontozaur",
+    "Carcharodontosaurus"
+   ],
+   [
+    "Ceratozaur",
+    "Ceratosaurus"
+   ],
+   [
+    "Megalozaur",
+    "Megalosaurus"
+   ],
+   [
+    "Albertozaur",
+    "Albertosaurus"
+   ],
+   [
+    "Tarbozaur",
+    "Tarbosaurus"
+   ],
+   [
+    "Daspletozaur",
+    "Daspletosaurus"
+   ],
+   [
+    "Gorgozaur",
+    "Gorgosaurus"
+   ],
+   [
+    "Juutyran",
+    "Yutyrannus"
+   ],
+   [
+    "Zuchomim",
+    "Suchomimus"
+   ],
+   [
+    "Utahraptor",
+    "Utahraptor"
+   ],
+   [
+    "Mikroraptor",
+    "Microraptor"
+   ],
+   [
+    "Owiraptor",
+    "Oviraptor"
+   ],
+   [
+    "Terizinozaur",
+    "Therizinosaurus"
+   ],
+   [
+    "Deinocheir",
+    "Deinocheirus"
+   ],
+   [
+    "Ornitomim",
+    "Ornithomimus"
+   ],
+   [
+    "Strutiomim",
+    "Struthiomimus"
+   ],
+   [
+    "Troodon",
+    "Troodon"
+   ],
+   [
+    "Koelofyz",
+    "Coelophysis"
+   ],
+   [
+    "Herrerazaur",
+    "Herrerasaurus"
+   ],
+   [
+    "Eoraptor",
+    "Eoraptor"
+   ],
+   [
+    "Plateozaur",
+    "Plateosaurus"
+   ],
+   [
+    "Massospondyl",
+    "Massospondylus"
+   ],
+   [
+    "Argentynozaur",
+    "Argentinosaurus"
+   ],
+   [
+    "Patagotytan",
+    "Patagotitan"
+   ],
+   [
+    "Dreadnought",
+    "Dreadnoughtus"
+   ],
+   [
+    "Kamarazaur",
+    "Camarasaurus"
+   ],
+   [
+    "Mamenchizaur",
+    "Mamenchisaurus"
+   ],
+   [
+    "Amargazaur",
+    "Amargasaurus"
+   ],
+   [
+    "Nigerzaur",
+    "Nigersaurus"
+   ],
+   [
+    "Saltazaur",
+    "Saltasaurus"
+   ],
+   [
+    "Europazaur",
+    "Europasaurus"
+   ],
+   [
+    "Kentrozaur",
+    "Kentrosaurus"
+   ],
+   [
+    "Huayangozaur",
+    "Huayangosaurus"
+   ],
+   [
+    "Euoplocefal",
+    "Euoplocephalus"
+   ],
+   [
+    "Zuul",
+    "Zuul"
+   ],
+   [
+    "Borealopelta",
+    "Borealopelta"
+   ],
+   [
+    "Sauropelta",
+    "Sauropelta"
+   ],
+   [
+    "Nodozaur",
+    "Nodosaurus"
+   ],
+   [
+    "Edmontonia",
+    "Edmontonia"
+   ],
+   [
+    "Gastonia",
+    "Gastonia (dinosaur)"
+   ],
+   [
+    "Styrakozaur",
+    "Styracosaurus"
+   ],
+   [
+    "Centrozaur",
+    "Centrosaurus"
+   ],
+   [
+    "Chasmozaur",
+    "Chasmosaurus"
+   ],
+   [
+    "Pentaceratops",
+    "Pentaceratops"
+   ],
+   [
+    "Torozaur",
+    "Torosaurus"
+   ],
+   [
+    "Protoceratops",
+    "Protoceratops"
+   ],
+   [
+    "Psittakozaur",
+    "Psittacosaurus"
+   ],
+   [
+    "Pachyrinozaur",
+    "Pachyrhinosaurus"
+   ],
+   [
+    "Kosmoceratops",
+    "Kosmoceratops"
+   ],
+   [
+    "Diabloceratops",
+    "Diabloceratops"
+   ],
+   [
+    "Nasutoceratops",
+    "Nasutoceratops"
+   ],
+   [
+    "Einiozaur",
+    "Einiosaurus"
+   ],
+   [
+    "Stygimoloch",
+    "Stygimoloch"
+   ],
+   [
+    "Stegoceras",
+    "Stegoceras"
+   ],
+   [
+    "Edmontozaur",
+    "Edmontosaurus"
+   ],
+   [
+    "Maiazaura",
+    "Maiasaura"
+   ],
+   [
+    "Korytozaur",
+    "Corythosaurus"
+   ],
+   [
+    "Lambeozaur",
+    "Lambeosaurus"
+   ],
+   [
+    "Olorotytan",
+    "Olorotytan"
+   ],
+   [
+    "Szantungozaur",
+    "Shantungosaurus"
+   ],
+   [
+    "Uranozaur",
+    "Ouranosaurus"
+   ],
+   [
+    "Muttaburazaur",
+    "Muttaburrasaurus"
+   ],
+   [
+    "Tenontozaur",
+    "Tenontosaurus"
+   ],
+   [
+    "Hipsylofodon",
+    "Hypsilophodon"
+   ],
+   [
+    "Heterodontozaur",
+    "Heterodontosaurus"
+   ],
+   [
+    "Leaellynazaura",
+    "Leaellynasaura"
+   ],
+   [
+    "Sinozauropteryks",
+    "Sinosauropteryx"
+   ],
+   [
+    "Anchiornis",
+    "Anchiornis"
+   ],
+   [
+    "Cytipati",
+    "Citipati"
+   ],
+   [
+    "Gigantoraptor",
+    "Gigantoraptor"
+   ],
+   [
+    "Majungazaur",
+    "Majungasaurus"
+   ],
+   [
+    "Abelizaur",
+    "Abelisaurus"
+   ],
+   [
+    "Akrokantozaur",
+    "Acrocanthosaurus"
+   ],
+   [
+    "Monolofozaur",
+    "Monolophosaurus"
+   ],
+   [
+    "Kriolofozaur",
+    "Cryolophosaurus"
+   ],
+   [
+    "Skorpiowenator",
+    "Skorpiovenator"
+   ],
+   [
+    "Mapuzaur",
+    "Mapusaurus"
+   ],
+   [
+    "Silezaur",
+    "Silesaurus"
+   ],
+   [
+    "Pteranodon",
+    "Pteranodon"
+   ],
+   [
+    "Kecalkoatl",
+    "Quetzalcoatlus"
+   ],
+   [
+    "Pterodaktyl",
+    "Pterodactylus"
+   ],
+   [
+    "Dimorfodon",
+    "Dimorphodon"
+   ],
+   [
+    "Ramforynch",
+    "Rhamphorhynchus"
+   ],
+   [
+    "Mozazaur",
+    "Mosasaurus"
+   ],
+   [
+    "Plezjozaur",
+    "Plesiosaurus"
+   ],
+   [
+    "Elasmozaur",
+    "Elasmosaurus"
+   ],
+   [
+    "Liopleurodon",
+    "Liopleurodon"
+   ],
+   [
+    "Ichtiozaur",
+    "Ichthyosaurus"
+   ],
+   [
+    "Dimetrodon",
+    "Dimetrodon"
+   ],
+   [
+    "Postozuch",
+    "Postosuchus"
+   ],
+   [
+    "Deinozuch",
+    "Deinosuchus"
+   ],
+   [
+    "Sarkozuch",
+    "Sarcosuchus"
+   ],
+   [
+    "Mamut",
+    "Woolly mammoth"
+   ],
+   [
+    "Tygrys szablozębny",
+    "Smilodon"
+   ],
+   [
+    "Megalodon",
+    "Megalodon"
+   ],
+   [
+    "Dodo",
+    "Dodo"
+   ],
+   [
+    "Tytanoboa",
+    "Titanoboa"
+   ],
+   [
+    "Megaloceros",
+    "Irish elk"
+   ],
+   [
+    "Nosorożec włochaty",
+    "Woolly rhinoceros"
+   ],
+   [
+    "Megaterium",
+    "Megatherium"
+   ],
+   [
+    "Gliptodont",
+    "Glyptodon"
+   ],
+   [
+    "Rugops",
+    "Rugops"
+   ],
+   [
+    "Afrovenator",
+    "Afrovenator"
+   ],
+   [
+    "Sinraptor",
+    "Sinraptor"
+   ],
+   [
+    "Gryposaurus",
+    "Gryposaurus"
+   ],
+   [
+    "Kritosaurus",
+    "Kritosaurus"
+   ],
+   [
+    "Saurolophus",
+    "Saurolophus"
+   ],
+   [
+    "Lesothosaurus",
+    "Lesothosaurus"
+   ],
+   [
+    "Scelidosaurus",
+    "Scelidosaurus"
+   ]
+  ],
+  "gry": [
+   [
+    "Minecraft",
+    "Minecraft"
+   ],
+   [
+    "Fortnite",
+    "Fortnite"
+   ],
+   [
+    "Roblox",
+    "Roblox"
+   ],
+   [
+    "Tetris",
+    "Tetris"
+   ],
+   [
+    "Pac-Man",
+    "Pac-Man"
+   ],
+   [
+    "Valorant",
+    "Valorant"
+   ],
+   [
+    "League of Legends",
+    "League of Legends"
+   ],
+   [
+    "World of Warcraft",
+    "World of Warcraft"
+   ],
+   [
+    "Overwatch",
+    "Overwatch (video game)"
+   ],
+   [
+    "Diablo",
+    "Diablo (video game)"
+   ],
+   [
+    "StarCraft",
+    "StarCraft (video game)"
+   ],
+   [
+    "Warcraft III",
+    "Warcraft III: Reign of Chaos"
+   ],
+   [
+    "Hearthstone",
+    "Hearthstone"
+   ],
+   [
+    "Heroes III",
+    "Heroes of Might and Magic III"
+   ],
+   [
+    "Age of Empires II",
+    "Age of Empires II"
+   ],
+   [
+    "Command & Conquer",
+    "Command & Conquer (1995 video game)"
+   ],
+   [
+    "The Legend of Zelda: Breath of the Wild",
+    "The Legend of Zelda: Breath of the Wild"
+   ],
+   [
+    "Super Mario Bros.",
+    "Super Mario Bros."
+   ],
+   [
+    "Super Mario Odyssey",
+    "Super Mario Odyssey"
+   ],
+   [
+    "Mario Kart 8",
+    "Mario Kart 8"
+   ],
+   [
+    "Super Smash Bros. Ultimate",
+    "Super Smash Bros. Ultimate"
+   ],
+   [
+    "Animal Crossing: New Horizons",
+    "Animal Crossing: New Horizons"
+   ],
+   [
+    "Splatoon",
+    "Splatoon"
+   ],
+   [
+    "Metroid Prime",
+    "Metroid Prime"
+   ],
+   [
+    "Kirby and the Forgotten Land",
+    "Kirby and the Forgotten Land"
+   ],
+   [
+    "Pokémon Legends: Arceus",
+    "Pokémon Legends: Arceus"
+   ],
+   [
+    "Donkey Kong Country",
+    "Donkey Kong Country"
+   ],
+   [
+    "Sonic the Hedgehog",
+    "Sonic the Hedgehog (1991 video game)"
+   ],
+   [
+    "Street Fighter II",
+    "Street Fighter II"
+   ],
+   [
+    "Mortal Kombat",
+    "Mortal Kombat (1992 video game)"
+   ],
+   [
+    "Tekken 3",
+    "Tekken 3"
+   ],
+   [
+    "Metal Gear Solid",
+    "Metal Gear Solid (1998 video game)"
+   ],
+   [
+    "Silent Hill 2",
+    "Silent Hill 2"
+   ],
+   [
+    "Final Fantasy VII",
+    "Final Fantasy VII"
+   ],
+   [
+    "Kingdom Hearts",
+    "Kingdom Hearts (video game)"
+   ],
+   [
+    "Persona 5",
+    "Persona 5"
+   ],
+   [
+    "Yakuza 0",
+    "Yakuza 0"
+   ],
+   [
+    "Nier: Automata",
+    "Nier: Automata"
+   ],
+   [
+    "Shadow of the Colossus",
+    "Shadow of the Colossus"
+   ],
+   [
+    "Bloodborne",
+    "Bloodborne"
+   ],
+   [
+    "The Last of Us",
+    "The Last of Us"
+   ],
+   [
+    "Uncharted 4",
+    "Uncharted 4: A Thief's End"
+   ],
+   [
+    "Ratchet & Clank: Rift Apart",
+    "Ratchet & Clank: Rift Apart"
+   ],
+   [
+    "Gran Turismo 7",
+    "Gran Turismo 7"
+   ],
+   [
+    "Halo",
+    "Halo: Combat Evolved"
+   ],
+   [
+    "Gears of War",
+    "Gears of War (video game)"
+   ],
+   [
+    "Psychonauts 2",
+    "Psychonauts 2"
+   ],
+   [
+    "Half-Life 2",
+    "Half-Life 2"
+   ],
+   [
+    "Portal 2",
+    "Portal 2"
+   ],
+   [
+    "Deus Ex",
+    "Deus Ex (video game)"
+   ],
+   [
+    "System Shock 2",
+    "System Shock 2"
+   ],
+   [
+    "Thief",
+    "Thief: The Dark Project"
+   ],
+   [
+    "Quake",
+    "Quake (video game)"
+   ],
+   [
+    "Unreal Tournament",
+    "Unreal Tournament"
+   ],
+   [
+    "Duke Nukem 3D",
+    "Duke Nukem 3D"
+   ],
+   [
+    "Wolfenstein 3D",
+    "Wolfenstein 3D"
+   ],
+   [
+    "Doom Eternal",
+    "Doom Eternal"
+   ],
+   [
+    "Prey",
+    "Prey (2017 video game)"
+   ],
+   [
+    "Control",
+    "Control (video game)"
+   ],
+   [
+    "Alan Wake",
+    "Alan Wake"
+   ],
+   [
+    "Max Payne",
+    "Max Payne (video game)"
+   ],
+   [
+    "Mafia",
+    "Mafia (video game)"
+   ],
+   [
+    "L.A. Noire",
+    "L.A. Noire"
+   ],
+   [
+    "Bully",
+    "Bully (video game)"
+   ],
+   [
+    "Sleeping Dogs",
+    "Sleeping Dogs (video game)"
+   ],
+   [
+    "Watch Dogs",
+    "Watch Dogs (video game)"
+   ],
+   [
+    "Just Cause 3",
+    "Just Cause 3"
+   ],
+   [
+    "Saints Row IV",
+    "Saints Row IV"
+   ],
+   [
+    "Borderlands 2",
+    "Borderlands 2"
+   ],
+   [
+    "Titanfall 2",
+    "Titanfall 2"
+   ],
+   [
+    "Destiny 2",
+    "Destiny 2"
+   ],
+   [
+    "Warframe",
+    "Warframe"
+   ],
+   [
+    "Path of Exile",
+    "Path of Exile"
+   ],
+   [
+    "Diablo IV",
+    "Diablo IV"
+   ],
+   [
+    "Lost Ark",
+    "Lost Ark"
+   ],
+   [
+    "Genshin Impact",
+    "Genshin Impact"
+   ],
+   [
+    "Honkai: Star Rail",
+    "Honkai: Star Rail"
+   ],
+   [
+    "Zenless Zone Zero",
+    "Zenless Zone Zero"
+   ],
+   [
+    "Brawl Stars",
+    "Brawl Stars"
+   ],
+   [
+    "Clash of Clans",
+    "Clash of Clans"
+   ],
+   [
+    "Clash Royale",
+    "Clash Royale"
+   ],
+   [
+    "Angry Birds",
+    "Angry Birds (video game)"
+   ],
+   [
+    "Candy Crush Saga",
+    "Candy Crush Saga"
+   ],
+   [
+    "Subway Surfers",
+    "Subway Surfers"
+   ],
+   [
+    "Among Us",
+    "Among Us"
+   ],
+   [
+    "Fall Guys",
+    "Fall Guys"
+   ],
+   [
+    "Rocket League",
+    "Rocket League"
+   ],
+   [
+    "FIFA 23",
+    "FIFA 23"
+   ],
+   [
+    "EA Sports FC 25",
+    "EA Sports FC 25"
+   ],
+   [
+    "NBA 2K24",
+    "NBA 2K24"
+   ],
+   [
+    "Need for Speed: Most Wanted",
+    "Need for Speed: Most Wanted (2005 video game)"
+   ],
+   [
+    "Burnout Paradise",
+    "Burnout Paradise"
+   ],
+   [
+    "TrackMania",
+    "TrackMania"
+   ],
+   [
+    "Assetto Corsa",
+    "Assetto Corsa"
+   ],
+   [
+    "F1 24",
+    "F1 24"
+   ],
+   [
+    "SimCity 4",
+    "SimCity 4"
+   ],
+   [
+    "The Sims 4",
+    "The Sims 4"
+   ],
+   [
+    "Spore",
+    "Spore (2008 video game)"
+   ],
+   [
+    "Black & White",
+    "Black & White (video game)"
+   ],
+   [
+    "Theme Hospital",
+    "Theme Hospital"
+   ],
+   [
+    "RollerCoaster Tycoon",
+    "RollerCoaster Tycoon (video game)"
+   ],
+   [
+    "Zoo Tycoon",
+    "Zoo Tycoon"
+   ],
+   [
+    "Planet Coaster",
+    "Planet Coaster"
+   ],
+   [
+    "Two Point Hospital",
+    "Two Point Hospital"
+   ],
+   [
+    "Anno 1800",
+    "Anno 1800"
+   ],
+   [
+    "Total War: Warhammer III",
+    "Total War: Warhammer III"
+   ],
+   [
+    "Crusader Kings III",
+    "Crusader Kings III"
+   ],
+   [
+    "Europa Universalis IV",
+    "Europa Universalis IV"
+   ],
+   [
+    "Hearts of Iron IV",
+    "Hearts of Iron IV"
+   ],
+   [
+    "Stellaris",
+    "Stellaris (video game)"
+   ],
+   [
+    "XCOM 2",
+    "XCOM 2"
+   ],
+   [
+    "Into the Breach",
+    "Into the Breach"
+   ],
+   [
+    "FTL: Faster Than Light",
+    "FTL: Faster Than Light"
+   ],
+   [
+    "Darkest Dungeon",
+    "Darkest Dungeon"
+   ],
+   [
+    "Enter the Gungeon",
+    "Enter the Gungeon"
+   ],
+   [
+    "The Binding of Isaac: Rebirth",
+    "The Binding of Isaac: Rebirth"
+   ],
+   [
+    "Spelunky",
+    "Spelunky"
+   ],
+   [
+    "Super Meat Boy",
+    "Super Meat Boy"
+   ],
+   [
+    "Braid",
+    "Braid (video game)"
+   ],
+   [
+    "Fez",
+    "Fez (video game)"
+   ],
+   [
+    "The Witness",
+    "The Witness (2016 video game)"
+   ],
+   [
+    "Return of the Obra Dinn",
+    "Return of the Obra Dinn"
+   ],
+   [
+    "Outer Wilds",
+    "Outer Wilds"
+   ],
+   [
+    "Journey",
+    "Journey (2012 video game)"
+   ],
+   [
+    "What Remains of Edith Finch",
+    "What Remains of Edith Finch"
+   ],
+   [
+    "Gone Home",
+    "Gone Home"
+   ],
+   [
+    "Oxenfree",
+    "Oxenfree"
+   ],
+   [
+    "Night in the Woods",
+    "Night in the Woods"
+   ],
+   [
+    "A Short Hike",
+    "A Short Hike"
+   ],
+   [
+    "Unpacking",
+    "Unpacking (video game)"
+   ],
+   [
+    "Townscaper",
+    "Townscaper"
+   ],
+   [
+    "Mini Metro",
+    "Mini Metro (video game)"
+   ],
+   [
+    "Baba Is You",
+    "Baba Is You"
+   ],
+   [
+    "Hotline Miami",
+    "Hotline Miami"
+   ],
+   [
+    "Katana Zero",
+    "Katana Zero"
+   ],
+   [
+    "Celeste",
+    "Celeste (video game)"
+   ],
+   [
+    "Shovel Knight",
+    "Shovel Knight"
+   ],
+   [
+    "Ori and the Blind Forest",
+    "Ori and the Blind Forest"
+   ],
+   [
+    "Gris",
+    "Gris (video game)"
+   ],
+   [
+    "Spiritfarer",
+    "Spiritfarer"
+   ],
+   [
+    "Tunic",
+    "Tunic (video game)"
+   ],
+   [
+    "Sea of Stars",
+    "Sea of Stars"
+   ],
+   [
+    "Chained Echoes",
+    "Chained Echoes"
+   ],
+   [
+    "Pizza Tower",
+    "Pizza Tower"
+   ],
+   [
+    "Neon White",
+    "Neon White"
+   ],
+   [
+    "Dredge",
+    "Dredge (video game)"
+   ],
+   [
+    "Cocoon",
+    "Cocoon (video game)"
+   ],
+   [
+    "Venba",
+    "Venba"
+   ],
+   [
+    "Balatro",
+    "Balatro"
    ]
   ]
  },
  "popsauce": {
   "ciekawostki": [
-   "1|Maria Skłodowska-Curie;Skłodowska;Curie|Jedyna Polka z dwiema Nagrodami Nobla",
-   "1|Saturn|Planeta słynąca z pierścieni",
-   "2|Gibraltar;Cieśnina Gibraltarska|Cieśnina oddzielająca Europę od Afryki",
-   "2|Kość udowa;udowa|Najdłuższa kość człowieka",
-   "2|1410|Rok bitwy pod Grunwaldem",
-   "1|1969|Rok pierwszego lądowania ludzi na Księżycu",
-   "2|Brazylia|Największe państwo Ameryki Południowej",
-   "2|Dunaj|Rzeka płynąca przez Wiedeń i Budapeszt"
+   "0|Warszawa|Stolica Polski",
+   "0|Paryż|Stolica Francji",
+   "0|Rzym|Stolica Włoch",
+   "0|Londyn|Stolica Wielkiej Brytanii",
+   "0|Berlin|Stolica Niemiec",
+   "0|Madryt|Stolica Hiszpanii",
+   "0|Siedem;7|Liczba dni w tygodniu",
+   "0|Luty|Najkrótszy miesiąc w roku",
+   "0|Niebieski|Kolor nieba w bezchmurny dzień",
+   "0|Sześć;6|Liczba nóg u owada",
+   "0|Osiem;8|Liczba ramion ośmiornicy",
+   "0|Słońce|Gwiazda najbliższa Ziemi",
+   "0|Woda|Substancja o wzorze H2O",
+   "0|Serce|Narząd pompujący krew",
+   "0|Pingwin|Ptak z Antarktydy, który nie lata, ale świetnie pływa",
+   "0|Pszczoła;Pszczoły|Owad, który robi miód",
+   "0|Bocian;Bocian biały|Czerwononogi ptak gnieżdżący się na polskich słupach",
+   "0|Kraków|Dawna stolica Polski z Wawelem",
+   "0|Gdańsk|Miasto z pomnikiem Neptuna na Długim Targu",
+   "0|Toruń|Rodzinne miasto Kopernika",
+   "0|Bałwan|Ulepisz go ze śniegu",
+   "0|Tęcza|Kolorowy łuk po deszczu",
+   "1|Tokio|Stolica Japonii",
+   "1|Pekin|Stolica Chin",
+   "1|Kair|Stolica Egiptu",
+   "1|Ateny|Stolica Grecji",
+   "1|Lizbona|Stolica Portugalii",
+   "1|Wiedeń|Stolica Austrii",
+   "1|Praga|Stolica Czech",
+   "1|Budapeszt|Stolica Węgier",
+   "1|Oslo|Stolica Norwegii",
+   "1|Sztokholm|Stolica Szwecji",
+   "1|Helsinki|Stolica Finlandii",
+   "1|Kopenhaga|Stolica Danii",
+   "1|Dublin|Stolica Irlandii",
+   "1|Kijów|Stolica Ukrainy",
+   "1|Wilno|Stolica Litwy",
+   "1|Ryga|Stolica Łotwy",
+   "1|Tallinn;Tallin|Stolica Estonii",
+   "1|Ankara|Stolica Turcji",
+   "1|Lima|Stolica Peru",
+   "1|Hawana|Stolica Kuby",
+   "1|Bangkok|Stolica Tajlandii",
+   "1|Seul|Stolica Korei Południowej",
+   "1|Rosja|Największe państwo świata pod względem powierzchni",
+   "1|Australia|Kraj będący zarazem kontynentem",
+   "1|Włochy|Kraj w kształcie buta",
+   "1|Japonia|Kraj Kwitnącej Wiśni",
+   "1|Norwegia|Kraj słynący z fiordów",
+   "1|Egipt|Kraj piramid w Gizie",
+   "1|Loara|Najdłuższa rzeka Francji",
+   "1|Tamiza|Rzeka płynąca przez Londyn",
+   "1|Sekwana|Rzeka płynąca przez Paryż",
+   "1|Tybr|Rzeka płynąca przez Rzym",
+   "1|Alpy|Najwyższe góry Europy Zachodniej z Mont Blanc",
+   "1|Himalaje|Góry z najwyższym szczytem Ziemi",
+   "1|Tatry|Najwyższe góry w Polsce",
+   "1|Neptun|Najdalsza od Słońca planeta Układu Słonecznego",
+   "1|Wątroba|Największy narząd wewnętrzny człowieka",
+   "1|Dwutlenek węgla;CO2|Gaz pobierany przez rośliny w fotosyntezie",
+   "1|Srebro|Pierwiastek o symbolu Ag",
+   "1|Miedź|Pierwiastek o symbolu Cu",
+   "1|Sód|Pierwiastek o symbolu Na",
+   "1|Potas|Pierwiastek o symbolu K",
+   "1|Węgiel|Pierwiastek o symbolu C",
+   "1|Ołów|Pierwiastek o symbolu Pb",
+   "1|Cyna|Pierwiastek o symbolu Sn",
+   "1|Shakespeare;Szekspir;William Shakespeare|Autor „Hamleta”",
+   "1|Leonardo da Vinci;da Vinci;Leonardo|Namalował Mona Lisę",
+   "1|Van Gogh;Vincent van Gogh|Namalował „Gwiaździstą noc”",
+   "1|Beethoven;Ludwig van Beethoven|Kompozytor, który tworzył mimo utraty słuchu",
+   "1|Newton;Isaac Newton|Sformułował prawo powszechnego ciążenia",
+   "1|Einstein;Albert Einstein|Twórca teorii względności",
+   "1|Darwin;Charles Darwin;Karol Darwin|Autor teorii ewolucji przez dobór naturalny",
+   "1|Kolumb;Krzysztof Kolumb|Dopłynął do Ameryki w 1492 roku",
+   "1|Magellan;Ferdynand Magellan|Rozpoczął pierwszą wyprawę dookoła świata",
+   "1|Lem;Stanisław Lem|Autor „Solaris”",
+   "1|Szymborska;Wisława Szymborska|Polska poetka z Noblem z 1996 roku",
+   "1|Tokarczuk;Olga Tokarczuk|Autorka „Ksiąg Jakubowych”",
+   "1|Prus;Bolesław Prus|Autor „Lalki”",
+   "1|Sapkowski;Andrzej Sapkowski|Stworzył wiedźmina Geralta",
+   "2|966|Rok chrztu Polski",
+   "2|1492|Rok pierwszej wyprawy Kolumba do Ameryki",
+   "2|1918|Rok odzyskania niepodległości przez Polskę",
+   "2|1939|Rok wybuchu drugiej wojny światowej",
+   "2|1989|Rok upadku muru berlińskiego",
+   "2|1791|Rok uchwalenia Konstytucji 3 maja",
+   "2|2004|Rok wejścia Polski do Unii Europejskiej",
+   "2|Mieszko I;Mieszko|Pierwszy historyczny władca Polski",
+   "2|Bolesław Chrobry;Chrobry|Pierwszy król Polski",
+   "2|Kazimierz Wielki|Zastał Polskę drewnianą, a zostawił murowaną",
+   "2|Sobieski;Jan III Sobieski|Król spod Wiednia z 1683 roku",
+   "2|Napoleon;Napoleon Bonaparte|Przegrał pod Waterloo",
+   "2|Juliusz Cezar;Cezar|Powiedział „kości zostały rzucone”",
+   "2|Aleksander Wielki;Aleksander Macedoński|Uczeń Arystotelesa, który podbił Persję",
+   "2|Kleopatra|Ostatnia słynna królowa starożytnego Egiptu",
+   "2|Kanberra;Canberra|Stolica kraju kangurów",
+   "2|Brasília;Brasilia|Stolica Brazylii",
+   "2|Ottawa|Stolica kraju z liściem klonu we fladze",
+   "2|Wellington|Stolica Nowej Zelandii",
+   "2|Nairobi|Stolica Kenii",
+   "2|Buenos Aires|Stolica Argentyny",
+   "2|Santiago|Stolica Chile",
+   "2|Bogota;Bogotá|Stolica Kolumbii",
+   "2|Rabat|Stolica Maroka",
+   "2|Rejkiawik;Reykjavik|Stolica Islandii",
+   "2|Bratysława|Stolica Słowacji",
+   "2|Lublana;Ljubljana|Stolica Słowenii",
+   "2|Zagrzeb|Stolica Chorwacji",
+   "2|Sofia|Stolica Bułgarii",
+   "2|Bukareszt|Stolica Rumunii",
+   "2|Belgrad|Stolica Serbii",
+   "2|Jangcy|Najdłuższa rzeka Azji",
+   "2|Wołga|Najdłuższa rzeka Europy",
+   "2|Bajkał|Najgłębsze jezioro świata",
+   "2|Morze Martwe;Martwe|Słone jezioro, w którym trudno utonąć",
+   "2|Madagaskar|Wyspa lemurów u wybrzeży Afryki",
+   "2|Rów Mariański;Mariański|Najgłębsze miejsce w oceanach",
+   "2|Jupiter;Jowisz|Planeta z Wielką Czerwoną Plamą"
   ]
  }
 }

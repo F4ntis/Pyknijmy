@@ -12,3 +12,16 @@ export async function take(queue, target, limit, key, check) {
   target.push(...added);
   return { added, rest };
 }
+
+/** Z odpowiedzi API Wikipedii (formatversion=2) robi wpisy { tytuł: [miniatura, fotografia?] | null }. */
+export function pageImages(titles, query) {
+  const step = (list, t) => list?.find((r) => r.from === t)?.to ?? t;
+  const out = {};
+  for (const title of titles) {
+    const name = step(query.redirects, step(query.normalized, title));
+    const page = query.pages.find((p) => p.title === name);
+    if (!page) continue;
+    out[title] = page.thumbnail ? [page.thumbnail.source, /\.jpe?g$/i.test(page.original?.source ?? '') ? 1 : 0] : null;
+  }
+  return out;
+}

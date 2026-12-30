@@ -1,26 +1,42 @@
 // Uruchamiane przez .github/workflows/auto.yml: dokłada porcję treści z queue.json i sprawdza zdjęcia.
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { take } from './lib.mjs';
+import { pageImages, take } from './lib.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const read = (p) => readFileSync(root + p, 'utf8');
 const UA = { 'User-Agent': 'PyknijmyBot/1.0 (https://github.com/F4ntis/Pyknijmy)' };
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-const PER_SET = 2, QUESTIONS = 3;
+const PER_SET = 200, QUESTIONS = 200;
+// Zwierzęta i zabytki z kolejki trafiają też do PopSauce.
+const ALSO_POPSAUCE = { zwierzaki: ['zwierzeta', '🐾'], zabytki: ['zabytki', '🏛️'] };
 
 /** true: działa, false: na pewno nie ma, null: chwilowy błąd. */
-async function alive(img) {
+async function alive(url) {
   await sleep(250); // bez zasypywania serwerów
   try {
-    const wp = img.startsWith('wp:');
-    const url = wp ? `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(img.slice(3).replaceAll(' ', '_'))}` : img;
-    const res = await fetch(url, { method: wp ? 'GET' : 'HEAD', headers: UA, signal: AbortSignal.timeout(15000) });
-    if (res.status === 404) return false;
-    if (!res.ok) return null;
-    return wp ? Boolean((await res.json()).thumbnail?.source) : true;
+    const res = await fetch(url, { method: 'HEAD', headers: UA, signal: AbortSignal.timeout(15000) });
+    return res.status === 404 ? false : res.ok ? true : null;
   } catch {
     return null;
+  }
+}
+
+/** Uzupełnia `saved` o brakujące tytuły, po 40 w jednym zapytaniu. */
+async function resolve(titles, saved) {
+  const todo = [...new Set(titles)].filter((t) => saved[t] === undefined);
+  for (let i = 0; i < todo.length; i += 40) {
+    const batch = todo.slice(i, i + 40);
+    const params = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', redirects: '1', prop: 'pageimages', piprop: 'thumbnail|original', pithumbsize: '330', pilicense: 'any', pilimit: '50', titles: batch.join('|') });
+    for (let attempt = 0; attempt < 4; attempt++) {
+      await sleep(1000);
+      const res = await fetch(`https://en.wikipedia.org/w/api.php?${params}`, { headers: UA, signal: AbortSignal.timeout(30000) }).catch(() => null);
+      if (res?.ok) {
+        Object.assign(saved, pageImages(batch, (await res.json()).query));
+        break;
+      }
+      await sleep(Number(res?.headers.get('retry-after') ?? 15) * 1000);
+    }
   }
 }
 
@@ -28,12 +44,33 @@ const queue = JSON.parse(read('scripts/auto/queue.json'));
 const kto = JSON.parse(read('public/data/kto-to.json'));
 const report = [];
 
+const packs = JSON.parse(read('scripts/auto/queue.json')).popsauce;
+const refs = readdirSync(root + 'scripts/popsauce').filter((f) => f.endsWith('.txt'))
+  .flatMap((f) => [...read(`scripts/popsauce/${f}`).matchAll(/\|wp:([^|\n]+)/g)].map((m) => m[1].trim()));
+const saved = existsSync(root + 'public/data/wp-img.json') ? JSON.parse(read('public/data/wp-img.json')) : {};
+await resolve([
+  ...refs,
+  ...Object.values(kto.sets).flat().filter((c) => c.img?.startsWith('wp:')).map((c) => c.img.slice(3)),
+  ...Object.values(queue.kto).flat().map(([, article]) => article),
+], saved);
+const found = (article) => (saved[article] === undefined ? null : Boolean(saved[article]));
+
+// Karty bez zdjęcia w artykule pokazywałyby literę — wypadają.
+for (const [set, cards] of Object.entries(kto.sets)) {
+  const kept = cards.filter((c) => !(c.img?.startsWith('wp:') && saved[c.img.slice(3)] === null));
+  if (kept.length < cards.length) report.push(`- ${set}: bez zdjęcia: ${cards.filter((c) => !kept.includes(c)).map((c) => c.name).join(', ')}`);
+  kto.sets[set] = kept;
+}
+
 for (const [set, entries] of Object.entries(queue.kto)) {
   const cards = entries.map(([name, article]) => ({ name, img: `wp:${article}` }));
-  const { added, rest } = await take(cards, kto.sets[set], PER_SET, (c) => c.name, (c) => alive(c.img));
+  const { added, rest } = await take(cards, kto.sets[set], PER_SET, (c) => c.name, (c) => found(c.img.slice(3)));
   queue.kto[set] = rest.map((c) => [c.name, c.img.slice(3)]);
-  if (added.length) report.push(`+ ${set}: ${added.map((c) => c.name).join(', ')}`);
+  if (added.length) report.push(`+ ${set}: ${added.length}`);
+  const [pack, emoji] = ALSO_POPSAUCE[set] ?? [];
+  if (pack) (packs[pack] ??= []).push(...added.filter((c) => saved[c.img.slice(3)][1]).map((c) => `1|${c.name}|${emoji}|${c.img}`));
 }
+queue.popsauce = packs;
 
 let popsauce = false;
 for (const [pack, entries] of Object.entries(queue.popsauce)) {
@@ -44,11 +81,12 @@ for (const [pack, entries] of Object.entries(queue.popsauce)) {
   queue.popsauce[pack] = rest;
   if (added.length) {
     writeFileSync(root + path, `${lines.join('\n')}\n`);
-    report.push(`+ ${pack}: ${added.map(answer).join(', ')}`);
+    report.push(`+ PopSauce ${pack}: ${added.length}`);
     popsauce = true;
   }
 }
 
+writeFileSync(root + 'public/data/wp-img.json', `${JSON.stringify(saved)}\n`);
 writeFileSync(root + 'public/data/kto-to.json', `${JSON.stringify(kto, null, 1)}\n`);
 writeFileSync(root + 'scripts/auto/queue.json', `${JSON.stringify(queue, null, 1)}\n`);
 if (popsauce) execSync('npm run -s data:popsauce', { cwd: root, stdio: 'inherit' });
@@ -58,7 +96,7 @@ const dead = [];
 let unknown = 0;
 for (const [set, cards] of Object.entries(kto.sets)) {
   for (const card of cards) {
-    if (!/^(wp:|https:)/.test(card.img ?? '')) continue;
+    if (!card.img?.startsWith('https:')) continue;
     const ok = await alive(card.img);
     if (ok === false) dead.push(`- ${set}: ${card.name} (${card.img})`);
     if (ok === null) unknown++;
