@@ -3014,6 +3014,206 @@
    {
     "name": "Pinczer średni",
     "img": "wp:German Pinscher"
+   },
+   {
+    "name": "Owczarek kataloński",
+    "img": "wp:Catalan Sheepdog"
+   },
+   {
+    "name": "Terier australijski",
+    "img": "wp:Australian Terrier"
+   },
+   {
+    "name": "Foxhound amerykański",
+    "img": "wp:American Foxhound"
+   },
+   {
+    "name": "Spaniel tybetański",
+    "img": "wp:Tibetan spaniel"
+   },
+   {
+    "name": "Dog kanaryjski",
+    "img": "wp:Presa Canario"
+   },
+   {
+    "name": "Hokkaido",
+    "img": "wp:Hokkaido (dog breed)"
+   },
+   {
+    "name": "Amerykański spaniel dowodny",
+    "img": "wp:American Water Spaniel"
+   },
+   {
+    "name": "Elkhund szary",
+    "img": "wp:Norwegian Elkhound"
+   },
+   {
+    "name": "Saarlooswolfhond",
+    "img": "wp:Saarloos wolfdog"
+   },
+   {
+    "name": "Chart szkocki",
+    "img": "wp:Scottish Deerhound"
+   },
+   {
+    "name": "Mastif hiszpański",
+    "img": "wp:Spanish Mastiff"
+   },
+   {
+    "name": "Karelski pies na niedźwiedzie",
+    "img": "wp:Karelian Bear Dog"
+   },
+   {
+    "name": "Gryfonik brukselski",
+    "img": "wp:Griffon Bruxellois"
+   },
+   {
+    "name": "Buhund norweski",
+    "img": "wp:Norwegian Buhund"
+   },
+   {
+    "name": "Czarny terier rosyjski",
+    "img": "wp:Black Russian Terrier"
+   },
+   {
+    "name": "Foxhound angielski",
+    "img": "wp:English Foxhound"
+   },
+   {
+    "name": "Akbash dog",
+    "img": "wp:Akbash"
+   },
+   {
+    "name": "Field Spaniel",
+    "img": "wp:Field Spaniel"
+   },
+   {
+    "name": "Wyżeł włoski krótkowłosy",
+    "img": "wp:Bracco Italiano"
+   },
+   {
+    "name": "Mudi",
+    "img": "wp:Mudi"
+   },
+   {
+    "name": "Fiński lapphund",
+    "img": "wp:Finnish Lapphund"
+   },
+   {
+    "name": "Chart hiszpański",
+    "img": "wp:Galgo Español"
+   },
+   {
+    "name": "Manchester terrier",
+    "img": "wp:Manchester Terrier"
+   },
+   {
+    "name": "Mastif pirenejski",
+    "img": "wp:Pyrenean Mastiff"
+   },
+   {
+    "name": "Podenco z Ibizy",
+    "img": "wp:Ibizan Hound"
+   },
+   {
+    "name": "Alaskan klee kai",
+    "img": "wp:Alaskan Klee Kai"
+   },
+   {
+    "name": "Lakeland terrier",
+    "img": "wp:Lakeland Terrier"
+   },
+   {
+    "name": "Terier brazylijski",
+    "img": "wp:Brazilian Terrier"
+   },
+   {
+    "name": "Chesapeake Bay retriever",
+    "img": "wp:Chesapeake Bay Retriever"
+   },
+   {
+    "name": "Sealyham terrier",
+    "img": "wp:Sealyham Terrier"
+   },
+   {
+    "name": "Kai",
+    "img": "wp:Kai Ken"
+   },
+   {
+    "name": "Flat coated retriever",
+    "img": "wp:Flat-coated Retriever"
+   },
+   {
+    "name": "Kishu",
+    "img": "wp:Kishu"
+   },
+   {
+    "name": "Pinczer austriacki",
+    "img": "wp:Austrian Pinscher"
+   },
+   {
+    "name": "Łajka jakucka",
+    "img": "wp:Yakutian Laika"
+   },
+   {
+    "name": "Broholmer",
+    "img": "wp:Broholmer"
+   },
+   {
+    "name": "Alano español",
+    "img": "wp:Alano Español"
+   },
+   {
+    "name": "Owczarek holenderski",
+    "img": "wp:Dutch Shepherd"
+   },
+   {
+    "name": "Irlandzki spaniel wodny",
+    "img": "wp:Irish Water Spaniel"
+   },
+   {
+    "name": "Tornjak",
+    "img": "wp:Tornjak"
+   },
+   {
+    "name": "Groenendael",
+    "img": "wp:Groenendael dog"
+   },
+   {
+    "name": "Sznaucer średni",
+    "img": "wp:Standard Schnauzer"
+   },
+   {
+    "name": "Owczarek pikardyjski",
+    "img": "wp:Berger Picard"
+   },
+   {
+    "name": "Lwi piesek",
+    "img": "wp:Löwchen"
+   },
+   {
+    "name": "Norwich Terrier",
+    "img": "wp:Norwich Terrier"
+   },
+   {
+    "name": "Szpic włoski",
+    "img": "wp:Volpino Italiano"
+   },
+   {
+    "name": "Västgötaspets",
+    "img": "wp:Swedish Vallhund"
+   },
+   {
+    "name": "Jindo",
+    "img": "wp:Korean Jindo"
+   },
+   {
+    "name": "Płochacz niemiecki",
+    "img": "wp:German Spaniel"
+   },
+   {
+    "name": "Wyżeł włoski szorstkowłosy",
+    "img": "wp:Spinone Italiano"
    }
   ],
   "dinozaury": [
@@ -4290,6 +4490,206 @@
    {
     "name": "Park Narodowy Serengeti",
     "img": "wp:Serengeti National Park"
+   },
+   {
+    "name": "Park Narodowy Kaziranga",
+    "img": "wp:Kaziranga National Park"
+   },
+   {
+    "name": "Lumbini",
+    "img": "wp:Lumbini"
+   },
+   {
+    "name": "Altamira",
+    "img": "wp:Cave of Altamira"
+   },
+   {
+    "name": "Grobla Olbrzyma",
+    "img": "wp:Giant's Causeway"
+   },
+   {
+    "name": "Wielkie Zimbabwe",
+    "img": "wp:Great Zimbabwe"
+   },
+   {
+    "name": "Taksila",
+    "img": "wp:Taxila"
+   },
+   {
+    "name": "Wyspy Liparyjskie",
+    "img": "wp:Aeolian Islands"
+   },
+   {
+    "name": "Portovenere",
+    "img": "wp:Porto Venere"
+   },
+   {
+    "name": "Cyrena",
+    "img": "wp:Cyrene, Libya"
+   },
+   {
+    "name": "Prambanan",
+    "img": "wp:Prambanan"
+   },
+   {
+    "name": "Katedra w Chartres",
+    "img": "wp:Chartres Cathedral"
+   },
+   {
+    "name": "Çatalhöyük",
+    "img": "wp:Çatalhöyük"
+   },
+   {
+    "name": "Tai Shan",
+    "img": "wp:Mount Tai"
+   },
+   {
+    "name": "Nalanda",
+    "img": "wp:Nalanda mahavihara"
+   },
+   {
+    "name": "Itsukushima Jinja",
+    "img": "wp:Itsukushima Shrine"
+   },
+   {
+    "name": "Park Narodowy Everglades",
+    "img": "wp:Everglades National Park"
+   },
+   {
+    "name": "Robbeneiland",
+    "img": "wp:Robben Island"
+   },
+   {
+    "name": "Antiochia Margiańska",
+    "img": "wp:Merv"
+   },
+   {
+    "name": "Masada",
+    "img": "wp:Masada"
+   },
+   {
+    "name": "Kopuła Bomby Atomowej",
+    "img": "wp:Hiroshima Peace Memorial"
+   },
+   {
+    "name": "Tasili Wan Ahdżar",
+    "img": "wp:Tassili n'Ajjer"
+   },
+   {
+    "name": "Dessau",
+    "img": "wp:Dessau"
+   },
+   {
+    "name": "Hampi",
+    "img": "wp:Hampi"
+   },
+   {
+    "name": "Meteory",
+    "img": "wp:Meteora"
+   },
+   {
+    "name": "Dżerba",
+    "img": "wp:Djerba"
+   },
+   {
+    "name": "Grobowiec Humajuna",
+    "img": "wp:Humayun's tomb"
+   },
+   {
+    "name": "Tiahuanaco",
+    "img": "wp:Tiwanaku"
+   },
+   {
+    "name": "Szibam",
+    "img": "wp:Shibam"
+   },
+   {
+    "name": "Świątynia Mahabodhi",
+    "img": "wp:Mahabodhi Temple"
+   },
+   {
+    "name": "Wielki Kanał",
+    "img": "wp:Grand Canal (China)"
+   },
+   {
+    "name": "Bam",
+    "img": "wp:Bam, Iran"
+   },
+   {
+    "name": "Plac Imama",
+    "img": "wp:Naqsh-e Jahan Square"
+   },
+   {
+    "name": "Ajt Bin Haddu",
+    "img": "wp:Aït Benhaddou"
+   },
+   {
+    "name": "Czoga Zanbil",
+    "img": "wp:Chogha Zanbil"
+   },
+   {
+    "name": "Selimiye",
+    "img": "wp:Selimiye Mosque, Edirne"
+   },
+   {
+    "name": "Delta Dunaju",
+    "img": "wp:Danube Delta"
+   },
+   {
+    "name": "Kotlina Katmandu",
+    "img": "wp:Kathmandu Valley"
+   },
+   {
+    "name": "Ngorongoro",
+    "img": "wp:Ngorongoro Conservation Area"
+   },
+   {
+    "name": "Rysunki z Nazca",
+    "img": "wp:Nazca lines"
+   },
+   {
+    "name": "Południk Struvego",
+    "img": "wp:Struve Geodetic Arc"
+   },
+   {
+    "name": "Park Narodowy Komodo",
+    "img": "wp:Komodo National Park"
+   },
+   {
+    "name": "Mierzeja Kurońska",
+    "img": "wp:Curonian Spit"
+   },
+   {
+    "name": "Delta Okawango",
+    "img": "wp:Okavango Delta"
+   },
+   {
+    "name": "Palenque",
+    "img": "wp:Palenque"
+   },
+   {
+    "name": "Pasargady",
+    "img": "wp:Pasargadae"
+   },
+   {
+    "name": "Huang Shan",
+    "img": "wp:Huangshan"
+   },
+   {
+    "name": "Macquarie",
+    "img": "wp:Macquarie Island"
+   },
+   {
+    "name": "Park Narodowy Kakadu",
+    "img": "wp:Kakadu National Park"
+   },
+   {
+    "name": "Sigirija",
+    "img": "wp:Sigiriya"
+   },
+   {
+    "name": "Park Narodowy Lorentz",
+    "img": "wp:Lorentz National Park"
    }
   ],
   "gry": [

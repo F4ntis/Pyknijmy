@@ -89,3 +89,53 @@
 1|Park Narodowy Wirunga|🏛️|wp:Virunga National Park
 1|Czerwony Fort w Agrze|🏛️|wp:Agra Fort
 1|Park Narodowy Serengeti|🏛️|wp:Serengeti National Park
+1|Park Narodowy Kaziranga|🏛️|wp:Kaziranga National Park
+1|Lumbini|🏛️|wp:Lumbini
+1|Altamira|🏛️|wp:Cave of Altamira
+1|Grobla Olbrzyma|🏛️|wp:Giant's Causeway
+1|Wielkie Zimbabwe|🏛️|wp:Great Zimbabwe
+1|Taksila|🏛️|wp:Taxila
+1|Wyspy Liparyjskie|🏛️|wp:Aeolian Islands
+1|Portovenere|🏛️|wp:Porto Venere
+1|Cyrena|🏛️|wp:Cyrene, Libya
+1|Prambanan|🏛️|wp:Prambanan
+1|Katedra w Chartres|🏛️|wp:Chartres Cathedral
+1|Çatalhöyük|🏛️|wp:Çatalhöyük
+1|Tai Shan|🏛️|wp:Mount Tai
+1|Nalanda|🏛️|wp:Nalanda mahavihara
+1|Itsukushima Jinja|🏛️|wp:Itsukushima Shrine
+1|Park Narodowy Everglades|🏛️|wp:Everglades National Park
+1|Robbeneiland|🏛️|wp:Robben Island
+1|Antiochia Margiańska|🏛️|wp:Merv
+1|Masada|🏛️|wp:Masada
+1|Kopuła Bomby Atomowej|🏛️|wp:Hiroshima Peace Memorial
+1|Tasili Wan Ahdżar|🏛️|wp:Tassili n'Ajjer
+1|Dessau|🏛️|wp:Dessau
+1|Hampi|🏛️|wp:Hampi
+1|Meteory|🏛️|wp:Meteora
+1|Dżerba|🏛️|wp:Djerba
+1|Grobowiec Humajuna|🏛️|wp:Humayun's tomb
+1|Tiahuanaco|🏛️|wp:Tiwanaku
+1|Szibam|🏛️|wp:Shibam
+1|Świątynia Mahabodhi|🏛️|wp:Mahabodhi Temple
+1|Wielki Kanał|🏛️|wp:Grand Canal (China)
+1|Bam|🏛️|wp:Bam, Iran
+1|Plac Imama|🏛️|wp:Naqsh-e Jahan Square
+1|Ajt Bin Haddu|🏛️|wp:Aït Benhaddou
+1|Czoga Zanbil|🏛️|wp:Chogha Zanbil
+1|Selimiye|🏛️|wp:Selimiye Mosque, Edirne
+1|Delta Dunaju|🏛️|wp:Danube Delta
+1|Kotlina Katmandu|🏛️|wp:Kathmandu Valley
+1|Ngorongoro|🏛️|wp:Ngorongoro Conservation Area
+1|Rysunki z Nazca|🏛️|wp:Nazca lines
+1|Południk Struvego|🏛️|wp:Struve Geodetic Arc
+1|Park Narodowy Komodo|🏛️|wp:Komodo National Park
+1|Mierzeja Kurońska|🏛️|wp:Curonian Spit
+1|Delta Okawango|🏛️|wp:Okavango Delta
+1|Palenque|🏛️|wp:Palenque
+1|Pasargady|🏛️|wp:Pasargadae
+1|Huang Shan|🏛️|wp:Huangshan
+1|Macquarie|🏛️|wp:Macquarie Island
+1|Park Narodowy Kakadu|🏛️|wp:Kakadu National Park
+1|Sigirija|🏛️|wp:Sigiriya
+1|Park Narodowy Lorentz|🏛️|wp:Lorentz National Park
