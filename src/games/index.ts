@@ -41,3 +41,12 @@ export const GAMES: Record<GameId, GameDef> = {
   chinczyk,
   blackjack
 };
+
+/** Kolejność i filtry kafli w lobby; każda gra należy do dokładnie jednej grupy. */
+export const GROUPS: { id: string; name: string; games: GameId[] }[] = [
+  { id: 'imprezowe', name: 'Imprezowe', games: ['czolko', 'impostor', 'mafia', 'kto-to', 'bazgroly'] },
+  { id: 'slowne', name: 'Słowne', games: ['panstwa-miasta', 'bomba-jklm', 'szyfranci', 'jedno-slowo', 'literki'] },
+  { id: 'wiedza', name: 'Wiedza', games: ['popsauce-jklm', 'teleturniej', 'prawda-falsz'] },
+  { id: 'karty', name: 'Karty', games: ['poker-holdem', 'blackjack', 'zrzutka'] },
+  { id: 'plansze', name: 'Planszowe', games: ['chinczyk', 'fortuna', 'kopanka'] }
+];

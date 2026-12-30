@@ -25,7 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
+      - run: npm test
       - run: npm run build
+        env: # opcjonalny własny przekaźnik (README, „Łączenie graczy”)
+          VITE_TURN_URLS: ${{ vars.TURN_URLS }}
+          VITE_TURN_USERNAME: ${{ vars.TURN_USERNAME }}
+          VITE_TURN_CREDENTIAL: ${{ vars.TURN_CREDENTIAL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

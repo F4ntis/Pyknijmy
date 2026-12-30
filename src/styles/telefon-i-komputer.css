@@ -12,10 +12,8 @@
 
 .lobby { display: flex; flex-direction: column; }
 .pick details { background: transparent; }
-.lobby .pick .wrap > button { padding: 6px 12px; font-size: .9rem; }
 .member-card { padding: 2px 2px 2px 0; min-height: 44px; }
 .member-card > button { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); }
-.games .game.selected:disabled { grid-column: 1 / -1; }
 
 @media (max-width: 899px) {
   /* Telefon: kod, gracze i od razu wybór gry; wygląd i wyjście na końcu. */
@@ -26,11 +24,6 @@
   .lobby .profile { order: 4; }
   .lobby .tools { order: 5; }
   .lobby .startbar { order: 6; }
-}
-@media (max-width: 599px) {
-  .games .game.selected:disabled { flex-direction: row; text-align: left; }
-  .games .game.selected:disabled .game-text { align-items: flex-start; }
-  .games .game.selected:disabled .game-text > span { display: block; }
 }
 
 @media (min-width: 900px) {
@@ -46,7 +39,6 @@
   .lobby > .side { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; padding-bottom: 8px; }
   #about { max-width: 1120px; }
 }
-@media (min-width: 1100px) { .grid.games { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Bez :where wygrałoby to z ustawieniem „Wielkość tekstu”. */
 @media (min-width: 1280px) and (min-height: 760px) { :where(html) { font-size: 112.5%; } }

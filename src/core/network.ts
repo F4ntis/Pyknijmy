@@ -1,11 +1,20 @@
 import Peer, { type DataConnection, type PeerOptions } from 'peerjs';
 
+/** Własny przekaźnik z ustawień repozytorium; publiczny PeerJS zostaje jako zapas. */
+export function ownTurn(env: Record<string, string | undefined>): RTCIceServer[] {
+  const urls = env.VITE_TURN_URLS?.split(',').map((u) => u.trim()).filter(Boolean);
+  return urls?.length && env.VITE_TURN_USERNAME && env.VITE_TURN_CREDENTIAL
+    ? [{ urls, username: env.VITE_TURN_USERNAME, credential: env.VITE_TURN_CREDENTIAL }]
+    : [];
+}
+
 export const RTC_CONFIG: RTCConfiguration = {
   iceTransportPolicy: 'all', // kandydaty LAN: wielu graczy w jednym Wi-Fi
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
     { urls: 'stun:global.stun.twilio.com:3478' },
+    ...ownTurn(import.meta.env as unknown as Record<string, string | undefined>),
     // Przekaźniki PeerJS (domyślne w bibliotece). Potrzebne, gdy router w jednym Wi-Fi
     // blokuje ruch między urządzeniami albo nie wraca na własny adres publiczny.
     { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }

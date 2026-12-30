@@ -122,3 +122,13 @@ Nikt nie zagwarantuje miejsca w TOP3. Pomaga: zgłoszenie `sitemap.xml` w Search
 - Zdjęcia i opisy z [Wikipedii / Wikimedia](https://pl.wikipedia.org/) na licencjach autorów. PopSauce: flag-icons (MIT), Simple Icons (CC0, znaki towarowe należą do właścicieli), Natural Earth (domena publiczna), GroceryStoreDataset (MIT, Marcus Klasson), akabab/superhero-api, jacebrowning/memegen, libretro-thumbnails, Steam, TVmaze (CC BY-SA), PokeAPI/sprites (© Nintendo / Game Freak), [Mammonopedia](https://mammonopedia.pl/) (CC BY-SA 4.0; kategoria „Mammonologia”). Obrazki postaci, gier, memów i Pokémonów należą do ich właścicieli i są wczytywane w trakcie gry.
 - Screeny z gier (jeśli dodane): [RAWG](https://rawg.io/), prawa mają wydawcy gier.
 - Font: Nunito (OFL).
+
+## Łączenie graczy (przekaźnik TURN)
+
+Gdy dwa urządzenia nie mogą połączyć się bezpośrednio, ruch idzie przez przekaźnik. Domyślnie to publiczny serwer PeerJS. Własny (np. darmowe konto Open Relay) dodaje się w GitHubie: Settings → Secrets and variables → Actions → **Variables**:
+
+- `TURN_URLS` — adresy po przecinku, np. `turn:host:80,turn:host:443`
+- `TURN_USERNAME`
+- `TURN_CREDENTIAL`
+
+Potem wystarczy uruchomić publikację („Deploy to GitHub Pages” → Run workflow). Te dane trafiają do kodu strony i każdy może je odczytać, więc używaj wyłącznie konta z darmowym limitem, bez podpiętej karty.

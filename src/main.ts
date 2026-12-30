@@ -5,6 +5,7 @@ import './styles/uklad.css';
 import './styles/telefon-i-komputer.css';
 import './styles/styl.css';
 import './styles/komputer.css';
+import './styles/lobby.css';
 import '@fontsource/nunito/latin-500.css';
 import '@fontsource/nunito/latin-700.css';
 import '@fontsource/nunito/latin-800.css';

@@ -58,7 +58,7 @@ button.what { padding: 4px 8px; min-height: 40px; }
 .seat .kto-img { width: 100%; max-height: 110px; object-fit: contain; }
 .seat.solved { opacity: .7; }
 /* Prawda czy fałsz */
-.g-pf { --accent: #0f766e; --primary: #0f766e; }
+.g-pf { --accent: #0369a1; --primary: #0369a1; }
 .tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 button.tf { min-height: 76px; font-size: 1.3rem; font-weight: 800; }
 button.tf.yes { border: 2px solid #15803d; }
@@ -77,7 +77,7 @@ button.tf.selected { outline: 4px solid var(--primary); outline-offset: 2px; }
 .g-bj { --accent: #065f46; --primary: #065f46; }
 .g-ch { --accent: #9a3412; --primary: #9a3412; }
 .g-zr { --accent: #be123c; --primary: #be123c; }
-.g-lit { --accent: #854d0e; --primary: #854d0e; }
+.g-lit { --accent: #4338ca; --primary: #4338ca; }
 .lit-board { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 1px; width: 100%; max-width: 600px; margin: 0 auto; padding: 3px; background: #a8a29e; border-radius: 8px; }
 button.lit { position: relative; min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; background: #f5f5f4; color: #57534e; font-size: clamp(.5rem, 2.2vw, .7rem); box-shadow: none; overflow: hidden; }
 button.lit.b3W { background: #fca5a5; } button.lit.b2W { background: #fecdd3; } button.lit.b3L { background: #93c5fd; } button.lit.b2L { background: #bfdbfe; }
@@ -90,7 +90,7 @@ button.lit sub { position: absolute; right: 1px; bottom: 0; font-size: .5rem; li
 .g-fo { --accent: #166534; --primary: #166534; }
 u.token { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
 u.t0 { background: #b91c1c; } u.t1 { background: #1d4ed8; } u.t2 { background: #15803d; } u.t3 { background: #a16207; } u.t4 { background: #7e22ce; } u.t5 { background: #be185d; } u.t6 { background: #0f766e; } u.t7 { background: #334155; }
-.g-ko { --accent: #166534; --primary: #166534; }
+.g-ko { --accent: #3f6212; --primary: #3f6212; }
 .pitch { width: 100%; max-width: 720px; height: auto; margin: 0 auto; display: block; border-radius: 10px; touch-action: none; }
 .controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; user-select: none; -webkit-user-select: none; }
 .stick { width: 130px; height: 130px; border-radius: 50%; background: #e7e5e4; display: flex; align-items: center; justify-content: center; touch-action: none; }
