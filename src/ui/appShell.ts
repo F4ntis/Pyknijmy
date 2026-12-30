@@ -131,7 +131,8 @@ export function startApp(root: HTMLElement): void {
           h('strong', {}, g.name), h('span', {}, g.blurb), h('small', {}, t('od {n} graczy', g.minPlayers))))),
       h('footer', { class: 'muted center' }, 'Słownik: ',
         h('a', { href: 'https://sjp.pl/sl/growy/', target: '_blank', rel: 'noopener' }, 'SJP.PL'),
-        ' (CC BY 4.0) · Font: Nunito (OFL) · © 2026 F4ntis'));
+        ' (CC BY 4.0) · Font: Nunito (OFL) · ',
+        h('a', { href: `${import.meta.env.BASE_URL}zrodla/` }, t('Źródła i autorzy zdjęć')), ' · © 2026 F4ntis'));
   }
 
   async function createRoom(password: string, snapshot?: RoomSnapshot): Promise<void> {

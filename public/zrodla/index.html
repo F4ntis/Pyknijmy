@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Źródła i autorzy zdjęć | Pyknijmy</title>
+<meta name="description" content="Skąd pochodzą zdjęcia, słownik i dane w grach Pyknijmy.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0 auto; max-width: 760px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; color: #111827; background: #fff; }
+  a { color: #5b21b6; }
+  input { box-sizing: border-box; width: 100%; padding: 10px; font: inherit; border: 2px solid #ddd6fe; border-radius: 12px; }
+  li { overflow-wrap: anywhere; margin-bottom: 4px; }
+  small { color: #4b5563; }
+</style>
+</head>
+<body>
+<p><a href="../">← Wróć do gier</a></p>
+<h1>Źródła i autorzy zdjęć</h1>
+<p>Pyknijmy to niekomercyjny, hobbystyczny projekt. Okładki i grafiki gier, postacie, Pokémony, Minecraft i znaki towarowe należą do ich właścicieli. Jeśli jesteś autorem i chcesz usunięcia lub poprawki, <a href="https://github.com/F4ntis/Pyknijmy/issues">zgłoś to na GitHubie</a>.</p>
+<h2>Dane i grafiki</h2>
+<ul>
+  <li>Słownik Bomby: <a href="https://sjp.pl/sl/growy/">SJP.PL</a>, CC BY 4.0</li>
+  <li>Miasta: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0</li>
+  <li>Flagi: flag-icons (MIT). Logotypy: Simple Icons (CC0). Mapy: Natural Earth (domena publiczna)</li>
+  <li>Warzywa i owoce: GroceryStoreDataset (MIT, Marcus Klasson)</li>
+  <li>Gry: Steam (Valve i wydawcy). League of Legends: Riot Games. Dota 2: Valve</li>
+  <li>Superbohaterowie: akabab/superhero-api. Memy: jacebrowning/memegen. Okładki retro: libretro-thumbnails</li>
+  <li>Seriale: TVmaze (CC BY-SA). Pokémony: PokeAPI/sprites (© Nintendo / Game Freak)</li>
+  <li>Mammonologia: <a href="https://mammonopedia.pl/">Mammonopedia</a>, CC BY-SA 4.0</li>
+  <li>Czcionka: Nunito (OFL)</li>
+</ul>
+<h2>Zdjęcia z Wikipedii i Wikimedia Commons</h2>
+<p>Każda pozycja prowadzi do strony pliku z pełnym opisem autora i licencji. Zdjęcia są pomniejszone.</p>
+<input id="q" type="search" placeholder="Szukaj (nazwa albo autor)" aria-label="Szukaj">
+<p><small id="n" role="status">Wczytywanie…</small></p>
+<ul id="list"></ul>
+<script>
+(async () => {
+  const get = (p) => fetch(p).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [saved, credits] = await Promise.all([get('../data/wp-img.json'), get('../data/credits.json')]);
+  const rows = new Map();
+  for (const [title, value] of Object.entries(saved)) {
+    const m = value && /\/wikipedia\/(\w+)\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/.exec(value[0]);
+    if (!m) continue;
+    const file = decodeURIComponent(m[2]);
+    const [artist, license] = credits[file] || [];
+    const host = m[1] === 'commons' ? 'commons.wikimedia.org' : m[1] + '.wikipedia.org';
+    rows.set(file, { title, href: 'https://' + host + '/wiki/File:' + encodeURIComponent(file), info: [artist, license].filter(Boolean).join(', ') });
+  }
+  const list = document.getElementById('list');
+  const q = document.getElementById('q');
+  const render = () => {
+    const needle = q.value.toLowerCase();
+    const hits = [...rows.values()].filter((r) => (r.title + ' ' + r.info).toLowerCase().includes(needle));
+    document.getElementById('n').textContent = 'Zdjęć: ' + hits.length + (hits.length > 200 ? ' (pokazano 200, zawęź wyszukiwanie)' : '');
+    list.replaceChildren(...hits.slice(0, 200).map((r) => {
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: r.href, textContent: r.title, rel: 'noopener', target: '_blank' });
+      li.append(a, r.info ? ' — ' + r.info : '');
+      return li;
+    }));
+  };
+  q.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

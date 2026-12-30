@@ -25,3 +25,23 @@ export function pageImages(titles, query) {
   }
   return out;
 }
+
+/** Projekt i nazwa pliku z adresu zdjęcia Wikimedia, np. ['commons', 'Chess.jpg']. */
+export function wikiFile(url) {
+  const m = /\/wikipedia\/(\w+)\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/.exec(url);
+  return m ? [m[1], decodeURIComponent(m[2])] : null;
+}
+
+/** Z odpowiedzi Wikidata (SPARQL JSON) robi karty [polska nazwa, tytuł w angielskiej Wikipedii]. */
+export function wikidataCards(json) {
+  const seen = new Set();
+  const out = [];
+  for (const { pl, article } of json.results.bindings) {
+    const title = article.value;
+    const name = (pl?.value ?? title).replace(/\s*\(.*\)$/, '');
+    if (name.length > 30 || seen.has(title)) continue;
+    seen.add(title);
+    out.push([name[0].toLocaleUpperCase('pl') + name.slice(1), title]);
+  }
+  return out;
+}

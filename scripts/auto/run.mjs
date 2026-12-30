@@ -1,7 +1,7 @@
 // Uruchamiane przez .github/workflows/auto.yml: dokłada porcję treści z queue.json i sprawdza zdjęcia.
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { pageImages, take } from './lib.mjs';
+import { pageImages, take, wikidataCards, wikiFile } from './lib.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const read = (p) => readFileSync(root + p, 'utf8');
@@ -40,6 +40,49 @@ async function resolve(titles, saved) {
   }
 }
 
+// Gdy kolejka zestawu jest pusta, nowe pozycje podpowiada Wikidata: od najbardziej znanych
+// (liczba wersji językowych). `min` odcina rzeczy, których nikt przy stole nie rozpozna.
+const DISCOVER = {
+  rasy: { min: 15, where: '?item wdt:P31 wd:Q39367.' },
+  zabytki: { min: 40, where: '?item wdt:P1435 wd:Q9259.' },
+  kosmos: { min: 30, where: '?item wdt:P31/wdt:P279* wd:Q2537.' },
+  gry: { min: 25, where: '?item wdt:P31 wd:Q7889; wdt:P577 ?date. FILTER(YEAR(?date) >= 2020)', anyName: true, anyImage: true },
+};
+const NEW_PER_SET = 50;
+
+async function discover({ min, where, anyName }) {
+  const pl = '?item rdfs:label ?pl. FILTER(LANG(?pl) = "pl")';
+  const query = `SELECT DISTINCT ?pl ?article ?n WHERE { ${where} ?item wikibase:sitelinks ?n. FILTER(?n >= ${min})
+    ${anyName ? `OPTIONAL { ${pl} }` : pl}
+    ?page schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?article. } ORDER BY DESC(?n) LIMIT 400`;
+  await sleep(2000);
+  try {
+    const res = await fetch(`https://query.wikidata.org/sparql?${new URLSearchParams({ query, format: 'json' })}`, { headers: UA, signal: AbortSignal.timeout(70000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return wikidataCards(await res.json());
+  } catch (e) {
+    console.log(`Wikidata: ${e.message}`);
+    return [];
+  }
+}
+
+/** Autor i licencja każdego zdjęcia z Wikimedia, dla strony /zrodla/. */
+async function credit(saved, credits) {
+  const files = [...new Set(Object.values(saved).filter(Boolean).map(([url]) => wikiFile(url)?.[1]))]
+    .filter((f) => f && !credits[f]);
+  const text = (field) => (field?.value ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 120);
+  for (let i = 0; i < files.length; i += 40) {
+    const params = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo', iiprop: 'extmetadata', iiextmetadatafilter: 'Artist|LicenseShortName', titles: files.slice(i, i + 40).map((f) => `File:${f}`).join('|') });
+    await sleep(1000);
+    const res = await fetch(`https://en.wikipedia.org/w/api.php?${params}`, { headers: UA, signal: AbortSignal.timeout(30000) }).catch(() => null);
+    if (!res?.ok) { await sleep(Number(res?.headers.get('retry-after') ?? 15) * 1000); continue; }
+    for (const page of (await res.json()).query.pages) {
+      const meta = page.imageinfo?.[0]?.extmetadata;
+      if (meta) credits[page.title.replace(/^File:/, '').replaceAll(' ', '_')] = [text(meta.Artist), text(meta.LicenseShortName)];
+    }
+  }
+}
+
 const queue = JSON.parse(read('scripts/auto/queue.json'));
 const kto = JSON.parse(read('public/data/kto-to.json'));
 const report = [];
@@ -53,6 +96,17 @@ await resolve([
   ...Object.values(kto.sets).flat().filter((c) => c.img?.startsWith('wp:')).map((c) => c.img.slice(3)),
   ...Object.values(queue.kto).flat().map(([, article]) => article),
 ], saved);
+const known = new Set(Object.values(kto.sets).flat().map((c) => c.img));
+const fresh = {};
+for (const [set, rule] of Object.entries(DISCOVER)) {
+  if (queue.kto[set]?.length) continue;
+  const names = new Set(kto.sets[set].map((c) => c.name.toLowerCase()));
+  const cards = (await discover(rule)).filter(([name, article]) => !names.has(name.toLowerCase()) && !known.has(`wp:${article}`));
+  await resolve(cards.map(([, article]) => article), saved);
+  // Poza grami tylko fotografie (JPG), nie mapki i rysunki.
+  fresh[set] = cards.filter(([, article]) => saved[article] && (rule.anyImage || saved[article][1])).slice(0, NEW_PER_SET);
+  queue.kto[set] = fresh[set];
+}
 const found = (article) => (saved[article] === undefined ? null : Boolean(saved[article]));
 
 // Karty bez zdjęcia w artykule pokazywałyby literę — wypadają.
@@ -86,6 +140,10 @@ for (const [pack, entries] of Object.entries(queue.popsauce)) {
   }
 }
 
+const creditsPath = 'public/data/credits.json';
+const credits = existsSync(root + creditsPath) ? JSON.parse(read(creditsPath)) : {};
+await credit(saved, credits);
+writeFileSync(root + creditsPath, `${JSON.stringify(credits)}\n`);
 writeFileSync(root + 'public/data/wp-img.json', `${JSON.stringify(saved)}\n`);
 writeFileSync(root + 'public/data/kto-to.json', `${JSON.stringify(kto, null, 1)}\n`);
 writeFileSync(root + 'scripts/auto/queue.json', `${JSON.stringify(queue, null, 1)}\n`);

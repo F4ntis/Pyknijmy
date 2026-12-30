@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageImages, take } from '../scripts/auto/lib.mjs';
+import { pageImages, take, wikidataCards, wikiFile } from '../scripts/auto/lib.mjs';
 
 describe('automat treści', () => {
   it('dokłada limit nowych, pomija powtórki i zepsute, resztę zostawia w kolejce', async () => {
@@ -22,5 +22,18 @@ describe('adresy zdjęć', () => {
       ],
     };
     expect(pageImages(['Orca', 'Pusta', 'Nieznana'], query)).toEqual({ Orca: ['t', 1], Pusta: null });
+  });
+});
+
+describe('nowe źródła', () => {
+  it('czyta nazwę pliku z adresu miniatury i oryginału', () => {
+    expect(wikiFile('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Chess%2C_set.jpg/330px-x.jpg?a=1')).toEqual(['commons', 'Chess,_set.jpg']);
+    expect(wikiFile('https://upload.wikimedia.org/wikipedia/en/a/ab/Cover.png')).toEqual(['en', 'Cover.png']);
+    expect(wikiFile('images/a.webp')).toBeNull();
+  });
+  it('robi karty z Wikidata: polska nazwa albo tytuł, bez dopisków i powtórek', () => {
+    const row = (article: string, pl?: string) => ({ article: { value: article }, ...(pl ? { pl: { value: pl } } : {}) });
+    expect(wikidataCards({ results: { bindings: [row('Pug', 'mops'), row('Pug', 'mops'), row('Hades (video game)'), row('X', 'a'.repeat(31))] } }))
+      .toEqual([['Mops', 'Pug'], ['Hades', 'Hades (video game)']]);
   });
 });
