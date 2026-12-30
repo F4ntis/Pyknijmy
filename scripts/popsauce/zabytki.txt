@@ -136,3 +136,53 @@
 1|Park Narodowy Kakadu|🏛️|wp:Kakadu National Park
 1|Sigirija|🏛️|wp:Sigiriya
 1|Park Narodowy Lorentz|🏛️|wp:Lorentz National Park
+1|Jaskinie Mogao|🏛️|wp:Mogao Caves
+1|Pustynia Lut|🏛️|wp:Lut Desert
+1|Sobór Mądrości Bożej w Kijowie|🏛️|wp:Saint Sophia Cathedral, Kyiv
+1|Hatra|🏛️|wp:Hatra
+1|Bazylika Narodzenia Pańskiego|🏛️|wp:Church of the Nativity
+1|Katedra w Akwizgranie|🏛️|wp:Aachen Cathedral
+1|Abu Mena|🏛️|wp:Abu Mena
+1|Hội An|🏛️|wp:Hội An (city)
+1|Via Appia|🏛️|wp:Appian Way
+1|Bosra|🏛️|wp:Bosra
+1|Puszcza Białowieska|🏛️|wp:Białowieża Forest
+1|Park Narodowy Okapi|🏛️|wp:Okapi Wildlife Reserve
+1|Surtsey|🏛️|wp:Surtsey
+1|Köneürgenç|🏛️|wp:Konye-Urgench
+1|Yiheyuan|🏛️|wp:Summer Palace
+1|Nesebyr|🏛️|wp:Nesebar
+1|Þingvellir|🏛️|wp:Þingvellir
+1|Sarnath|🏛️|wp:Sarnath
+1|K’gari|🏛️|wp:K'gari
+1|Nemrut|🏛️|wp:Mount Nemrut
+1|Yakushima|🏛️|wp:Yakushima
+1|Butrint|🏛️|wp:Butrint
+1|Wadi Rum|🏛️|wp:Wadi Rum
+1|Park Narodowy Ćitwan|🏛️|wp:Chitwan National Park
+1|Omo|🏛️|wp:Omo River
+1|M'banza-Kongo|🏛️|wp:M'banza-Kongo
+1|Park Narodowy Los Glaciares|🏛️|wp:Los Glaciares National Park
+1|Park Narodowy Mesa Verde|🏛️|wp:Mesa Verde National Park
+1|Park Narodowy Garamba|🏛️|wp:Garamba National Park
+1|Park Narodowy Komoé|🏛️|wp:Comoé National Park
+1|Pałac Golestan|🏛️|wp:Golestan Palace
+1|Lake District|🏛️|wp:Lake District
+1|Timgad|🏛️|wp:Timgad
+1|Park Narodowy Kinabalu|🏛️|wp:Kinabalu Park
+1|Park Narodowy Sagarmatha|🏛️|wp:Sagarmatha National Park
+1|Jiuzhaigou|🏛️|wp:Jiuzhaigou
+1|Park Narodowy Salonga|🏛️|wp:Salonga National Park
+1|Mozambik|🏛️|wp:Island of Mozambique
+1|Bhimbetka|🏛️|wp:Bhimbetka rock shelters
+1|Drottningholm|🏛️|wp:Drottningholm Palace
+1|Wartburg|🏛️|wp:Wartburg
+1|Zabid|🏛️|wp:Zabid
+1|Jaskinia Chauveta|🏛️|wp:Chauvet Cave
+1|Ani|🏛️|wp:Ani
+1|Beemster|🏛️|wp:Beemster
+1|Kanał Południowy|🏛️|wp:Canal du Midi
+1|Wyspa Wolności|🏛️|wp:Liberty Island
+1|Park Narodowy Sundarban|🏛️|wp:Sundarbans National Park
+1|Wyspa Muzeów|🏛️|wp:Museum Island
+1|Wyspy Sołowieckie|🏛️|wp:Solovetsky Islands
