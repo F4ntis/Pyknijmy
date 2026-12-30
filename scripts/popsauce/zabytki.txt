@@ -51,7 +51,6 @@
 1|Salvador|🏛️|wp:Salvador, Bahia
 1|Galapagos|🏛️|wp:Galápagos Islands
 1|Timbuktu|🏛️|wp:Timbuktu
-1|Auschwitz-Birkenau|🏛️|wp:Auschwitz concentration camp
 1|Troja|🏛️|wp:Troy
 1|Cuzco|🏛️|wp:Cusco
 1|Park Narodowy Yellowstone|🏛️|wp:Yellowstone National Park
@@ -105,10 +104,8 @@
 1|Nalanda|🏛️|wp:Nalanda mahavihara
 1|Itsukushima Jinja|🏛️|wp:Itsukushima Shrine
 1|Park Narodowy Everglades|🏛️|wp:Everglades National Park
-1|Robbeneiland|🏛️|wp:Robben Island
 1|Antiochia Margiańska|🏛️|wp:Merv
 1|Masada|🏛️|wp:Masada
-1|Kopuła Bomby Atomowej|🏛️|wp:Hiroshima Peace Memorial
 1|Tasili Wan Ahdżar|🏛️|wp:Tassili n'Ajjer
 1|Dessau|🏛️|wp:Dessau
 1|Hampi|🏛️|wp:Hampi

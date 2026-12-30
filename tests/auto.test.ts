@@ -33,7 +33,7 @@ describe('nowe źródła', () => {
   });
   it('robi karty z Wikidata: polska nazwa albo tytuł, bez dopisków i powtórek', () => {
     const row = (article: string, pl?: string) => ({ article: { value: article }, ...(pl ? { pl: { value: pl } } : {}) });
-    expect(wikidataCards({ results: { bindings: [row('Pug', 'mops'), row('Pug', 'mops'), row('Hades (video game)'), row('X', 'a'.repeat(31))] } }))
+    expect(wikidataCards({ results: { bindings: [row('Pug', 'mops'), row('Pug', 'mops'), row('Hades (video game)'), row('X', 'a'.repeat(31)), row('Auschwitz concentration camp', 'Auschwitz-Birkenau'), row('S/2004 S 6')] } }))
       .toEqual([['Mops', 'Pug'], ['Hades', 'Hades (video game)']]);
   });
 });

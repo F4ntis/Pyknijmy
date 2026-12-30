@@ -32,6 +32,9 @@ export function wikiFile(url) {
   return m ? [m[1], decodeURIComponent(m[2])] : null;
 }
 
+// Nie na karty w grze imprezowej: miejsca pamięci, teorie spiskowe, numery katalogowe.
+const SKIP = /auschwitz|majdanek|treblinka|hiroshima|genbaku|robben island|gorée|black knight|^S\/\d/i;
+
 /** Z odpowiedzi Wikidata (SPARQL JSON) robi karty [polska nazwa, tytuł w angielskiej Wikipedii]. */
 export function wikidataCards(json) {
   const seen = new Set();
@@ -39,7 +42,7 @@ export function wikidataCards(json) {
   for (const { pl, article } of json.results.bindings) {
     const title = article.value;
     const name = (pl?.value ?? title).replace(/\s*\(.*\)$/, '');
-    if (name.length > 30 || seen.has(title)) continue;
+    if (name.length > 30 || seen.has(title) || SKIP.test(title) || SKIP.test(name)) continue;
     seen.add(title);
     out.push([name[0].toLocaleUpperCase('pl') + name.slice(1), title]);
   }
