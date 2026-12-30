@@ -83,36 +83,6 @@ u.token { display: inline-block; width: 18px; height: 18px; border-radius: 50%; 
 .money li.out { opacity: .5; }
 .money .chip { flex: none; max-width: 55%; } .money small { min-width: 0; } .deed p:empty { display: none; }
 
-/* Zrzutka: stół z filcem w drewnianej ramie. */
-.zr-table { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 10px 16px; border: 12px solid #8a5424; border-radius: 80px / 60px; background: radial-gradient(ellipse at 50% 45%, #2f8a57, #14532d 75%); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .18), inset 0 8px 24px rgb(0 0 0 / .45), 0 16px 28px rgb(40 20 5 / .35); color: #fff; }
-.rivals { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
-.rival { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 16px; }
-.rival.now { background: rgb(255 255 255 / .16); box-shadow: 0 0 0 2px #fde047; }
-.backs { position: relative; width: 90px; height: 42px; }
-.backs i { position: absolute; left: 33px; top: 2px; width: 24px; height: 36px; border-radius: 4px; border: 2px solid #fff; background: repeating-linear-gradient(45deg, #9d174d 0 4px, #be185d 4px 8px); transform: translateX(calc(var(--i) * 9px)) rotate(calc(var(--i) * 8deg)); box-shadow: 0 1px 3px rgb(0 0 0 / .4); }
-.piles { display: flex; gap: 22px; align-items: center; padding: 14px 22px; border-radius: 24px; box-shadow: 0 0 0 4px var(--suit), 0 0 26px var(--suit); }
-.piles.z0 { --suit: #fb7185; } .piles.z1 { --suit: #a5b4fc; } .piles.z2 { --suit: #bef264; } .piles.z3 { --suit: #fde047; }
-.zr-note { margin: 0; text-align: center; font-weight: 700; }
-.zhand { display: flex; flex-wrap: wrap; justify-content: center; padding: 14px 6px 4px 22px; row-gap: 8px; }
-.zcard { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 62px; height: 92px; min-height: 0; padding: 0; border-radius: 10px; border: 4px solid #fff; color: #fff; font-size: 1.45rem; font-weight: 800; text-shadow: 0 1px 2px rgb(0 0 0 / .5); box-shadow: -2px 3px 8px rgb(0 0 0 / .35); }
-.zcard::after { content: ''; position: absolute; inset: 14% 8%; border-radius: 50%; background: rgb(255 255 255 / .16); transform: rotate(28deg); }
-.zcard span { position: static; }
-.zcard small { position: absolute; top: 2px; left: 4px; font-size: .6rem; }
-.zcard small:last-child { top: auto; left: auto; bottom: 2px; right: 4px; rotate: 180deg; }
-.zhand .zcard { margin-left: -14px; transition: translate .15s; }
-.zhand .zcard:not(:disabled):hover, .zhand .zcard:not(:disabled):focus-visible { translate: 0 -12px; z-index: 1; }
-.zhand .zcard:not(:disabled) { translate: 0 -8px; }
-.zcard.z0 { background: #be123c; } .zcard.z1 { background: #3730a3; } .zcard.z2 { background: #3f6212; } .zcard.z3 { background: #a16207; } .zcard.z4 { background: conic-gradient(#be123c 25%, #3730a3 0 50%, #3f6212 0 75%, #a16207 0); }
-button.zcard:disabled { opacity: 1; filter: brightness(.55) saturate(.7); }
-.big-card { width: 88px; height: 128px; font-size: 2.2rem; }
-.big-card.back { background: repeating-linear-gradient(45deg, #9d174d 0 7px, #be185d 7px 14px); box-shadow: 3px 3px 0 #fff, 6px 6px 0 #7f1d4a, 8px 10px 14px rgb(0 0 0 / .45); }
-button.zcard.back:disabled { filter: none; cursor: default; }
-button.zcard.back:not(:disabled) { outline: 3px solid #fde047; outline-offset: 7px; }
-.landed { rotate: 6deg; animation: land .38s ease-out; }
-@keyframes land { from { translate: 0 -60px; scale: 1.35; rotate: -18deg; } }
-@media (prefers-reduced-motion: reduce) { .landed { animation: none; } .zhand .zcard { transition: none; } }
-.zcard span { text-align: center; line-height: 1.1; }
-
 /* Teleturniej: granatowa plansza z żarówkami, pod nią przyciski-klocki i pulpity graczy. */
 .studio { gap: 14px; }
 .tt-head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; }

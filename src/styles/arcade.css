@@ -1,0 +1,52 @@
+/* Wspólny styl Zrzutki, Fortuny i Kopanki: jasny, gruby kontur, twardy cień. */
+:root { --ink: #1f2147; }
+.art, .zk-big, .zk-mini, .zk-fruit { display: inline-block; line-height: 0; }
+.art svg, .zk-big svg, .zk-mini svg, .zk-fruit svg { width: 100%; height: 100%; }
+
+/* ===== Zrzutka ===== */
+.zr { position: relative; }
+.zr .k0 { --c: #ff5c7a; --soft: #ffe3e8; } .zr .k1 { --c: #6c7bff; --soft: #e4e7ff; } .zr .k2 { --c: #6ccf4f; --soft: #e5f8dd; } .zr .k3 { --c: #ffc928; --soft: #fff3c9; } .zr .k4 { --c: #2f2b5f; --soft: #e9e7ff; }
+.zr-felt { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 10px; border: 3px solid var(--ink); border-radius: 28px; background: #fff7e8 radial-gradient(#f0dfbd 1.5px, transparent 2px) 0 0 / 18px 18px; box-shadow: 0 6px 0 var(--ink); color: var(--ink); }
+.zr-rivals { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.zr-rival { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+.zr-rival.now { background: #fff1a8; box-shadow: 0 3px 0 var(--ink); translate: 0 -3px; }
+.zr-count { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; }
+.zr-count i { width: 14px; height: 20px; border: 2px solid var(--ink); border-radius: 4px; background: #ff5c7a; rotate: -8deg; }
+.zr-centre { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 12px 24px; }
+.zr-suit { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; gap: 8px; padding: 4px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--soft); font-size: 1.05rem; }
+.zr-suit .zk-fruit { width: 28px; height: 28px; }
+.zr-status { margin: 0; font-weight: 800; text-align: center; min-height: 1.5em; }
+.zr-status.mine { padding: 2px 14px; border-radius: 999px; background: var(--ink); color: #fff; }
+
+.zk { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 84px; height: 124px; min-height: 0; padding: 6px 4px 8px; border: 3px solid var(--ink); border-radius: 14px; background: var(--c); color: #fff; box-shadow: 0 4px 0 var(--ink); }
+.zk::before { content: ''; position: absolute; inset: 24px 9px 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); rotate: -12deg; }
+.zk.k4::before { background: conic-gradient(#ff5c7a 25%, #6c7bff 0 50%, #6ccf4f 0 75%, #ffc928 0); }
+.zk-corner { position: relative; align-self: flex-start; display: flex; align-items: center; gap: 2px; font-weight: 900; font-size: 1rem; line-height: 1; text-shadow: 0 1px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink); }
+.zk-mini { width: 20px; height: 20px; }
+.zk-num { position: relative; font-size: 2.7rem; line-height: 1; font-weight: 900; color: var(--ink); }
+.zk .zk-big { position: relative; width: 46px; height: 46px; }
+.zk-foot { position: relative; height: 24px; font-size: .72rem; font-weight: 900; line-height: 24px; text-shadow: 0 1px 2px var(--ink); }
+.zk-foot .zk-fruit { width: 26px; height: 26px; }
+
+.zr-deck { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 84px; height: 124px; padding: 0; border: 3px solid var(--ink); border-radius: 14px; background: repeating-linear-gradient(45deg, #ff5c7a 0 9px, #ff8298 9px 18px); color: #fff; box-shadow: 4px 4px 0 #fff, 5px 5px 0 2px var(--ink); font-weight: 900; text-shadow: 0 1px 2px var(--ink); }
+.zr-deck .zk-big { width: 48px; height: 48px; }
+button.zr-deck:disabled { opacity: 1; cursor: default; }
+button.zr-deck:not(:disabled) { outline: 4px solid #ffc928; outline-offset: 8px; }
+.zr-top { rotate: 4deg; }
+
+/* Ręka: jeden rząd, przewijany palcem; im więcej kart, tym mocniej na siebie zachodzą. */
+.zr-hand { display: flex; overflow-x: auto; padding: 30px 14px 40px; scroll-snap-type: x proximity; justify-content: safe center; container-type: inline-size; }
+.zr-hand .zk { scroll-snap-align: center; margin-left: clamp(-40px, calc((100cqw - 30px) / max(var(--n), 1) - 84px), 6px); rotate: calc(var(--r) * 1deg); translate: 0 calc(var(--r) * var(--r) * .25px); transition: translate .15s, filter .15s; }
+.zr-hand .zk:first-child { margin-left: 0; }
+.zr-hand .zk.can { translate: 0 calc(var(--r) * var(--r) * .25px - 18px); cursor: pointer; }
+.zr-hand .zk.can:hover, .zr-hand .zk.can:focus-visible { translate: 0 -26px; z-index: 2; }
+.zr-hand .zk:not(.can) { filter: saturate(.35) brightness(.9); cursor: default; }
+
+.zr-colors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.zr-colors button { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--c); color: var(--ink); border: 3px solid var(--ink); font-weight: 900; }
+.zr-colors .zk-fruit { width: 34px; height: 34px; background: #fff; border-radius: 50%; padding: 2px; }
+.zr-picker:empty { display: none; }
+button.zr-shout { background: #ffc928; color: var(--ink); border: 3px solid var(--ink); font-weight: 900; }
+.zr-ghost { position: fixed; z-index: 30; width: 48px; height: 68px; border: 3px solid var(--ink); border-radius: 10px; background: repeating-linear-gradient(45deg, #ff5c7a 0 6px, #ff8298 6px 12px); pointer-events: none; }
+@media (min-width: 900px) { .zr-felt { padding: 22px; min-height: 320px; justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) { .zr-hand .zk { transition: none; } }

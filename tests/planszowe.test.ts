@@ -63,8 +63,8 @@ describe('Chińczyk', () => {
 });
 
 describe('Zrzutka', () => {
-  it('talia ma 108 kart, a ręce są prywatne', () => {
-    expect(deck()).toHaveLength(108);
+  it('talia ma 116 kart, a ręce są prywatne', () => {
+    expect(deck()).toHaveLength(116);
     const g = new Zrzutka();
     g.init(players(3), settings(), null);
     expect(g.getPrivateView('p0').hand).toHaveLength(7);
@@ -77,10 +77,47 @@ describe('Zrzutka', () => {
     for (let i = 0; i < 3000 && g.getPhase() === 'playing'; i++) {
       const turn = g.getPublicView().turn;
       const priv = g.getPrivateView(turn);
-      if (priv.playable.length) g.onPlayerAction(turn, 'play', { id: priv.playable[0], color: 1 });
+      if (priv.playable.length) g.onPlayerAction(turn, 'play', { id: priv.playable[0], color: 1, target: ids(3).find((id) => id !== turn) });
       else g.onPlayerAction(turn, priv.drew ? 'pass' : 'draw', null);
     }
     expect(g.getPublicView().winner).not.toBeNull();
+  });
+});
+
+describe('Zrzutka — nowe zasady', () => {
+  const card = (id: number, color: number, v: string) => ({ id, color, v });
+  /** Ustawia ręce i stos na sztywno. */
+  const rig = (hands: ReturnType<typeof card>[][]) => {
+    const g = new Zrzutka();
+    g.init(players(hands.length), settings(), null);
+    const inner = g as unknown as { hands: Map<string, unknown>; used: unknown[]; color: number; turn: number };
+    inner.hands = new Map(hands.map((cards, i) => [`p${i}`, [...cards]]));
+    inner.used = [card(999, 0, '5')];
+    inner.color = 0;
+    inner.turn = 0;
+    return g;
+  };
+  it('dobieranie się kumuluje, a bez przebicia bierze się wszystko', () => {
+    const g = rig([[card(1, 0, '+2'), card(2, 1, '1')], [card(3, 1, '+2'), card(4, 1, '1')], [card(5, 0, '9'), card(6, 0, '8')]]);
+    g.onPlayerAction('p0', 'play', { id: 1 });
+    g.onPlayerAction('p1', 'play', { id: 3 });
+    expect(g.getPublicView().pending).toBe(4);
+    expect(g.getPrivateView('p2').playable).toEqual([]); // zwykła karta nie przebija
+    g.onPlayerAction('p2', 'draw', null);
+    expect(g.getPrivateView('p2').hand).toHaveLength(6);
+    expect(g.getPublicView()).toMatchObject({ pending: 0, turn: 'p0' });
+  });
+  it('zrzut wyrzuca cały kolor i może wygrać', () => {
+    const g = rig([[card(1, 0, 'dump'), card(2, 0, '1'), card(3, 0, '+2')], [card(4, 1, '1')]]);
+    g.onPlayerAction('p0', 'play', { id: 1 });
+    expect(g.getPublicView()).toMatchObject({ winner: 'p0', pending: 0 });
+  });
+  it('zamiana wymaga celu i wymienia ręce', () => {
+    const g = rig([[card(1, 4, 'swap'), card(2, 1, '1'), card(3, 1, '2')], [card(4, 2, '3')]]);
+    expect(g.onPlayerAction('p0', 'play', { id: 1, color: 2 })).toBe(false);
+    expect(g.onPlayerAction('p0', 'play', { id: 1, color: 2, target: 'p1' })).toBe(true);
+    expect(g.getPrivateView('p0').hand.map((c) => c.id)).toEqual([4]);
+    expect(g.getPrivateView('p1').hand).toHaveLength(2);
   });
 });
 
