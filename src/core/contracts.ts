@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 13;
+export const PROTOCOL_VERSION = 14;
 export const MAX_PLAYERS = 15;
 
 export type GameId =

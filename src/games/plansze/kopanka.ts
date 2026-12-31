@@ -2,7 +2,7 @@ import { chip, h, keyed } from '../../ui/dom';
 import '../../styles/arcade.css';
 import { BasePlugin, playerOf, type GameDef, type GameView, type ViewContext } from '../common';
 import { TEAM_NAMES, teamsOf } from '../teams';
-import { BR, botInput, DT, H, mover, step, unstick, W, type Ball, type Mover } from './kopankaEngine';
+import { BR, botInput, DT, H, mover, movePlayer, step, unstick, W, type Ball, type Mover } from './kopankaEngine';
 import { drawPitch, type Scene } from './kopankaDraw';
 import type { RoomSettings } from '../../core/contracts';
 
@@ -46,6 +46,7 @@ export class Kopanka extends BasePlugin<Pub, null> {
   private nextBoost = BOOST_EVERY;
   private stall = { x: 0, y: 0, t: 0 };
   private last = 0;
+  private due = 0;
   private sent = 0;
   private now: () => number;
   private rnd: () => number;
@@ -130,11 +131,12 @@ export class Kopanka extends BasePlugin<Pub, null> {
     if (this.phase !== 'playing') return false;
     const now = this.now();
     // Przy uśpionej karcie Hosta czas fizyki zwalnia, zamiast przeskakiwać.
-    let left = Math.min(0.25, (now - this.last) / 1000);
+    this.due += Math.min(0.25, (now - this.last) / 1000);
     this.last = now;
     const state = () => `${this.score}:${this.cheer > 0}:${this.ready > 0}:${this.boost}`;
     const before = state();
-    for (; left >= DT / 2; left -= DT) {
+    // Niepełny krok czeka na następny tick, więc gra nie przyspiesza ani nie zwalnia.
+    for (; this.due >= DT - 1e-9; this.due -= DT) {
       if (this.cheer > 0) {
         if ((this.cheer -= DT) <= 0) {
           this.kickoff();
@@ -162,8 +164,8 @@ export class Kopanka extends BasePlugin<Pub, null> {
         return true;
       }
     }
-    // Stan do graczy najwyżej 10 razy na sekundę.
-    if (now - this.sent < 95) return false;
+    // Stan do graczy 20 razy na sekundę.
+    if (now - this.sent < 45) return false;
     this.sent = now;
     // Zmiana wyniku lub bonusu idzie pełnym stanem, zwykły ruch lekką klatką.
     return before === state() ? 'frame' : true;
@@ -209,6 +211,19 @@ function view(): GameView {
   /* Własny pionek liczony na miejscu, żeby reagował od razu, i łagodnie dociągany do stanu Hosta. */
   let me: Mover | null = null;
   let carry = 0;
+  let trail: { t: number; x: number; y: number }[] = [];
+  /* Pozostałe obiekty doganiają płynnie, zamiast przeskakiwać przy każdym pakiecie. */
+  const shown = new Map<string, { x: number; y: number }>();
+  const smooth = (key: string, x: number, y: number, vx: number, vy: number, dt: number) => {
+    let s = shown.get(key);
+    if (!s || Math.hypot(s.x - x, s.y - y) > 10) shown.set(key, (s = { x, y }));
+    const k = 1 - Math.exp(-dt * 15);
+    s.x += vx * dt;
+    s.y += vy * dt;
+    s.x += (x - s.x) * k;
+    s.y += (y - s.y) * k;
+    return s;
+  };
 
   const canvas = h('canvas', { class: 'ko-pitch', width: 1120, height: 600, 'aria-label': 'Boisko' });
   const board = h('div', { class: 'ko-score', role: 'status' });
@@ -231,8 +246,8 @@ function view(): GameView {
   const send = () => {
     const next = Object.values(input()).join();
     if (next === sentKey) return;
-    // Najwyżej 10 wiadomości na sekundę (limit Hosta to 12).
-    const wait = 100 - (performance.now() - sentAt);
+    // Najwyżej 20 wiadomości na sekundę (limit Hosta to 40).
+    const wait = 50 - (performance.now() - sentAt);
     clearTimeout(timer);
     if (wait > 0) {
       timer = window.setTimeout(send, wait);
@@ -306,27 +321,41 @@ function view(): GameView {
     // Między pakietami przesuwamy obiekty po ich prędkości.
     const live = pub.stage === 'playing' && !pub.cheer && !pub.ready;
     const t = live ? Math.min(0.15, (performance.now() - at) / 1000) : 0;
+    const move = live ? 1 : 0;
+    const ball = smooth('', pub.ball[0] + pub.ball[2] * t, pub.ball[1] + pub.ball[3] * t, pub.ball[2] * move, pub.ball[3] * move, dt);
     const scene: Scene = {
-      ball: { x: pub.ball[0] + pub.ball[2] * t, y: pub.ball[1] + pub.ball[3] * t, angle: (spun += Math.hypot(pub.ball[2], pub.ball[3]) * dt / BR) },
+      ball: { x: ball.x, y: ball.y, angle: (spun += Math.hypot(pub.ball[2], pub.ball[3]) * dt / BR) },
       boost: pub.boost,
       time: time / 1000,
       players: pub.players.map(([id, team, x, y, vx, vy, stamina, flags], i) => {
         const mine = id === ctx.me;
-        let px = x + vx * t;
-        let py = y + vy * t;
-        if (mine) {
-          const far = me ? Math.hypot(me.x - px, me.y - py) : Infinity;
-          if (!me || far > 8 || !live) me = { ...mover(id), x: px, y: py, vx, vy, stamina: stamina / 100 };
-          else {
+        let px: number;
+        let py: number;
+        if (!mine) ({ x: px, y: py } = smooth(id, x + vx * t, y + vy * t, vx * move, vy * move, dt));
+        else {
+          if (!me || !live || Math.hypot(me.x - x, me.y - y) > 14) {
+            me = { ...mover(id), x, y, vx, vy, stamina: stamina / 100 };
+            trail = [];
+          } else {
             me.turbo = flags & 1 ? 1 : 0;
             me.ice = flags & 4 ? 1 : 0;
-            for (carry += dt; carry >= DT; carry -= DT) step([Object.assign(me, { input: { ...input(), kick: false } })], { x: -99, y: -99, vx: 0, vy: 0 });
-            const pull = 1 - Math.exp(-dt * 5);
-            me.x += (px - me.x) * pull;
-            me.y += (py - me.y) * pull;
+            for (carry += dt; carry >= DT; carry -= DT) movePlayer(me, input());
+            /* Stan Hosta jest spóźniony: jeśli leży na naszym niedawnym torze, to tylko opóźnienie.
+               Korygujemy wyłącznie odchyłkę od toru (np. zderzenie), więc nic nie ciągnie wstecz. */
+            trail = [...trail.filter((p) => time - p.t < 800), { t: time, x: me.x, y: me.y }];
+            const near = trail.reduce((a, b) => (Math.hypot(b.x - x, b.y - y) < Math.hypot(a.x - x, a.y - y) ? b : a));
+            const pull = 1 - Math.exp(-dt * 6);
+            const ex = (x - near.x) * pull;
+            const ey = (y - near.y) * pull;
+            me.x += ex;
+            me.y += ey;
+            for (const p of trail) {
+              p.x += ex;
+              p.y += ey;
+            }
           }
-          px = me.x;
-          py = me.y;
+          px = me.x + me.vx * carry;
+          py = me.y + me.vy * carry;
         }
         return {
           x: px, y: py, team, mine, flags,
@@ -348,8 +377,8 @@ function view(): GameView {
     el,
     update(next) {
       ctx = next;
+      if (pub !== ctx.state.gamePublic) at = performance.now();
       pub = ctx.state.gamePublic as Pub;
-      at = performance.now();
       end.hidden = !ctx.isHost;
       keyed(board, [pub.score, pub.cheer, pub.ready, pub.stage, pub.golden, pub.scorer], () => {
         const scorer = pub.scorer?.startsWith('bot') ? 'Bot' : playerOf(ctx.state, pub.scorer ?? '')?.nick;

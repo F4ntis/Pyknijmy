@@ -8,7 +8,8 @@ import { shuffle, type BasePlugin } from '../games/common';
 
 const RECONNECT_GRACE_MS = 90_000;
 const SILENCE_LIMIT_MS = 20_000;
-const RATE_LIMIT_PER_S = 12;
+// Kopanka i rysowanie wysyłają do ok. 20 wiadomości na sekundę.
+const RATE_LIMIT_PER_S = 40;
 
 /** To, co przeżywa odświeżenie karty Hosta (bez trwającej gry). */
 export interface RoomSnapshot {
@@ -100,7 +101,7 @@ export class RoomHost {
     private password = ''
   ) {
     this.settings.passwordRequired = password.length > 0;
-    this.stopTicker = startTicker(() => this.tick(), 100);
+    this.stopTicker = startTicker(() => this.tick(), 25);
   }
 
   snapshot(): RoomSnapshot {

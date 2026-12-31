@@ -10,7 +10,7 @@ const COLORS = ['#111827', '#ffffff', '#dc2626', '#f97316', '#facc15', '#16a34a'
 const WIDTHS = [6, 16, 40];
 const ERASER = -1;
 const MAX_POINTS = 30_000;
-const BATCH_MS = 150;
+const BATCH_MS = 60;
 
 interface Pub {
   stage: 'preload' | 'playing' | 'reveal' | 'scoreboard';
