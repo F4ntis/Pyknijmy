@@ -1,5 +1,5 @@
-Wikidata rasy: nowych kandydatów 147, ze zdjęciem 50
-Wikidata zabytki: nowych kandydatów 206, ze zdjęciem 50
+Wikidata rasy: nowych kandydatów 97, ze zdjęciem 50
+Wikidata zabytki: nowych kandydatów 156, ze zdjęciem 50
 Wikidata kosmos: nowych kandydatów 93, ze zdjęciem 0
 Wikidata gry: nowych kandydatów 4, ze zdjęciem 0
 + rasy: 50

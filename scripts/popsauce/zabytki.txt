@@ -236,3 +236,53 @@
 1|Cidade Velha|🏛️|wp:Cidade Velha
 1|Preah Vihear|🏛️|wp:Preah Vihear
 1|Monastyr Gelati|🏛️|wp:Gelati Monastery
+1|Klasztor Hieronimitów|🏛️|wp:Jerónimos Monastery
+1|Calakmul|🏛️|wp:Calakmul
+1|Chan Chan|🏛️|wp:Chan Chan
+1|Cytadela dynastii Hồ|🏛️|wp:Citadel of the Hồ Dynasty
+1|Prehistoryczne osady na palach|🏛️|wp:Prehistoric pile dwellings around the Alps
+1|Park Narodowy Taï|🏛️|wp:Taï National Park
+1|Iczan Kala|🏛️|wp:Itchan Kala
+1|Volubilis|🏛️|wp:Volubilis
+1|St Kilda|🏛️|wp:St Kilda, Scotland
+1|Park Narodowy Pirinu|🏛️|wp:Pirin National Park
+1|Tsodilo|🏛️|wp:Tsodilo
+1|Park Narodowy Doñana|🏛️|wp:Doñana National Park
+1|Nan Madol|🏛️|wp:Nan Madol
+1|Aldabra|🏛️|wp:Aldabra
+1|Park Narodowy Gunung Mulu|🏛️|wp:Gunung Mulu National Park
+1|Willa Hadriana|🏛️|wp:Hadrian's Villa
+1|Park Narodowy Carlsbad Caverns|🏛️|wp:Carlsbad Caverns National Park
+1|Groty Yungang|🏛️|wp:Yungang Grottoes
+1|Park Narodowy Jaú|🏛️|wp:Jaú National Park
+1|Reichenau|🏛️|wp:Reichenau Island
+1|Hollókő|🏛️|wp:Hollókő
+1|Henderson|🏛️|wp:Henderson Island (Pitcairn Islands)
+1|Skellig Michael|🏛️|wp:Skellig Michael
+1|Most Mehmeda Paszy Sokolovicia|🏛️|wp:Mehmed Paša Sokolović Bridge
+1|Kew Gardens|🏛️|wp:Kew Gardens
+1|Rocas|🏛️|wp:Rocas Atoll
+1|Park Narodowy Iguazú|🏛️|wp:Iguazú National Park
+1|Kalat Bani Hammad|🏛️|wp:Qal'at Bani Hammad
+1|Park Narodowy Qobustan|🏛️|wp:Gobustan State Historical and Cultural Reserve
+1|Park Narodowy Manas|🏛️|wp:Manas National Park
+1|Quiriguá|🏛️|wp:Quiriguá
+1|Park Narodowy Banc d'Arguin|🏛️|wp:Banc d'Arguin National Park
+1|Filippi|🏛️|wp:Philippi
+1|Kalat al-Bahrajn|🏛️|wp:Qal'at al-Bahrain
+1|Stare Miasto|🏛️|wp:Old Town (Prague)
+1|Qhapac Ñan|🏛️|wp:Inca road system
+1|Szahr-e Suchte|🏛️|wp:Shahr-e Sukhteh
+1|Cerkiew Bojańska|🏛️|wp:Boyana Church
+1|Wutai Shan|🏛️|wp:Mount Wutai
+1|Katedra Notre-Dame w Tournai|🏛️|wp:Tournai Cathedral
+1|Dziewicze lasy Komi|🏛️|wp:Virgin Komi Forests
+1|Vlkolínec|🏛️|wp:Vlkolínec
+1|Ekbatana|🏛️|wp:Ecbatana
+1|Quebrada de Humahuaca|🏛️|wp:Quebrada de Humahuaca
+1|Piazza del Duomo w Pizie|🏛️|wp:Piazza dei Miracoli
+1|Park Narodowy Uluru-Kata Tjuta|🏛️|wp:Uluṟu-Kata Tjuṯa National Park
+1|Linia kolejowa Semmering|🏛️|wp:Semmering Railway
+1|Mauzoleum Ahmeda Chodży Jesewi|🏛️|wp:Mausoleum of Khoja Ahmed Yasawi
+1|Nisa|🏛️|wp:Nisa, Turkmenistan
+1|Putorana|🏛️|wp:Putorana Plateau

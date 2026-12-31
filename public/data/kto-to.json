@@ -3402,6 +3402,206 @@
    {
     "name": "Łajka rosyjsko-europejska",
     "img": "wp:Russo-European Laika"
+   },
+   {
+    "name": "Thai ridgeback",
+    "img": "wp:Thai Ridgeback"
+   },
+   {
+    "name": "Owczarek z Majorki",
+    "img": "wp:Ca de Bestiar"
+   },
+   {
+    "name": "Foksterier krótkowłosy",
+    "img": "wp:Smooth Fox Terrier"
+   },
+   {
+    "name": "Dog z Majorki",
+    "img": "wp:Ca de Bou"
+   },
+   {
+    "name": "Chinook",
+    "img": "wp:Chinook (dog breed)"
+   },
+   {
+    "name": "Moskiewski stróżujący",
+    "img": "wp:Moscow Watchdog"
+   },
+   {
+    "name": "Gończy fiński",
+    "img": "wp:Finnish Hound"
+   },
+   {
+    "name": "Harrier",
+    "img": "wp:Harrier (dog breed)"
+   },
+   {
+    "name": "Wyżeł portugalski",
+    "img": "wp:Portuguese Pointer"
+   },
+   {
+    "name": "Tervueren",
+    "img": "wp:Tervuren dog"
+   },
+   {
+    "name": "Ogar polski",
+    "img": "wp:Polish Hound"
+   },
+   {
+    "name": "Szwedzki lapphund",
+    "img": "wp:Swedish Lapphund"
+   },
+   {
+    "name": "Hiszpański pies dowodny",
+    "img": "wp:Spanish Water Dog"
+   },
+   {
+    "name": "Amerykański toy terier",
+    "img": "wp:Toy Fox Terrier"
+   },
+   {
+    "name": "Gończy Hamiltona",
+    "img": "wp:Hamiltonstövare"
+   },
+   {
+    "name": "Wyżeł duński",
+    "img": "wp:Old Danish Pointer"
+   },
+   {
+    "name": "Kromfohrländer",
+    "img": "wp:Kromfohrländer"
+   },
+   {
+    "name": "Catahoula Leopard Dog",
+    "img": "wp:Catahoula Leopard Dog"
+   },
+   {
+    "name": "Ratler praski",
+    "img": "wp:Prague Ratter"
+   },
+   {
+    "name": "Bouvier des Ardennes",
+    "img": "wp:Bouvier des Ardennes"
+   },
+   {
+    "name": "Chodsky pes",
+    "img": "wp:Bohemian Shepherd"
+   },
+   {
+    "name": "Braque d'Auvergne",
+    "img": "wp:Braque d'Auvergne"
+   },
+   {
+    "name": "Owczarek wschodnioeuropejski",
+    "img": "wp:East European Shepherd"
+   },
+   {
+    "name": "Duży gończy gaskoński",
+    "img": "wp:Grand Bleu de Gascogne"
+   },
+   {
+    "name": "Spaniel pikardyjski",
+    "img": "wp:Picardy Spaniel"
+   },
+   {
+    "name": "Posokowiec hanowerski",
+    "img": "wp:Hanover Hound"
+   },
+   {
+    "name": "Niebieski spaniel pikardyjski",
+    "img": "wp:Blue Picardy Spaniel"
+   },
+   {
+    "name": "Drentse patrijshond",
+    "img": "wp:Drentse Patrijshond"
+   },
+   {
+    "name": "Podengo portugalski",
+    "img": "wp:Portuguese Podengo"
+   },
+   {
+    "name": "Gończy słowacki",
+    "img": "wp:Slovenský kopov"
+   },
+   {
+    "name": "Portugalski pies stróżujący",
+    "img": "wp:Rafeiro do Alentejo"
+   },
+   {
+    "name": "Gończy hiszpański",
+    "img": "wp:Sabueso Español"
+   },
+   {
+    "name": "Bulterier miniaturowy",
+    "img": "wp:Miniature Bull Terrier"
+   },
+   {
+    "name": "Billy",
+    "img": "wp:Billy (dog breed)"
+   },
+   {
+    "name": "Ariégeois",
+    "img": "wp:Ariégeois"
+   },
+   {
+    "name": "Braque du Bourbonnais",
+    "img": "wp:Braque du Bourbonnais"
+   },
+   {
+    "name": "Gryfon Korthalsa",
+    "img": "wp:Wirehaired Pointing Griffon"
+   },
+   {
+    "name": "Szpic nordycki",
+    "img": "wp:Norrbottenspets"
+   },
+   {
+    "name": "Chortaj",
+    "img": "wp:Chortai"
+   },
+   {
+    "name": "Czeski fousek",
+    "img": "wp:Český Fousek"
+   },
+   {
+    "name": "Chien d'Artois",
+    "img": "wp:Artois Hound"
+   },
+   {
+    "name": "Gończy niemiecki",
+    "img": "wp:German Hound"
+   },
+   {
+    "name": "Pies z Castro Laboreiro",
+    "img": "wp:Castro Laboreiro Dog"
+   },
+   {
+    "name": "Spaniel francuski",
+    "img": "wp:French Spaniel"
+   },
+   {
+    "name": "Haldenstovare",
+    "img": "wp:Halden Hound"
+   },
+   {
+    "name": "Briquet Griffon Vendéen",
+    "img": "wp:Briquet Griffon Vendéen"
+   },
+   {
+    "name": "Phalene",
+    "img": "wp:Phalène"
+   },
+   {
+    "name": "Basset gaskoński",
+    "img": "wp:Basset Bleu de Gascogne"
+   },
+   {
+    "name": "Owczarek szkocki krótkowłosy",
+    "img": "wp:Smooth Collie"
+   },
+   {
+    "name": "Elkhund czarny",
+    "img": "wp:Black Norwegian Elkhound"
    }
   ],
   "dinozaury": [
@@ -5266,6 +5466,206 @@
    {
     "name": "Monastyr Gelati",
     "img": "wp:Gelati Monastery"
+   },
+   {
+    "name": "Klasztor Hieronimitów",
+    "img": "wp:Jerónimos Monastery"
+   },
+   {
+    "name": "Calakmul",
+    "img": "wp:Calakmul"
+   },
+   {
+    "name": "Chan Chan",
+    "img": "wp:Chan Chan"
+   },
+   {
+    "name": "Cytadela dynastii Hồ",
+    "img": "wp:Citadel of the Hồ Dynasty"
+   },
+   {
+    "name": "Prehistoryczne osady na palach",
+    "img": "wp:Prehistoric pile dwellings around the Alps"
+   },
+   {
+    "name": "Park Narodowy Taï",
+    "img": "wp:Taï National Park"
+   },
+   {
+    "name": "Iczan Kala",
+    "img": "wp:Itchan Kala"
+   },
+   {
+    "name": "Volubilis",
+    "img": "wp:Volubilis"
+   },
+   {
+    "name": "St Kilda",
+    "img": "wp:St Kilda, Scotland"
+   },
+   {
+    "name": "Park Narodowy Pirinu",
+    "img": "wp:Pirin National Park"
+   },
+   {
+    "name": "Tsodilo",
+    "img": "wp:Tsodilo"
+   },
+   {
+    "name": "Park Narodowy Doñana",
+    "img": "wp:Doñana National Park"
+   },
+   {
+    "name": "Nan Madol",
+    "img": "wp:Nan Madol"
+   },
+   {
+    "name": "Aldabra",
+    "img": "wp:Aldabra"
+   },
+   {
+    "name": "Park Narodowy Gunung Mulu",
+    "img": "wp:Gunung Mulu National Park"
+   },
+   {
+    "name": "Willa Hadriana",
+    "img": "wp:Hadrian's Villa"
+   },
+   {
+    "name": "Park Narodowy Carlsbad Caverns",
+    "img": "wp:Carlsbad Caverns National Park"
+   },
+   {
+    "name": "Groty Yungang",
+    "img": "wp:Yungang Grottoes"
+   },
+   {
+    "name": "Park Narodowy Jaú",
+    "img": "wp:Jaú National Park"
+   },
+   {
+    "name": "Reichenau",
+    "img": "wp:Reichenau Island"
+   },
+   {
+    "name": "Hollókő",
+    "img": "wp:Hollókő"
+   },
+   {
+    "name": "Henderson",
+    "img": "wp:Henderson Island (Pitcairn Islands)"
+   },
+   {
+    "name": "Skellig Michael",
+    "img": "wp:Skellig Michael"
+   },
+   {
+    "name": "Most Mehmeda Paszy Sokolovicia",
+    "img": "wp:Mehmed Paša Sokolović Bridge"
+   },
+   {
+    "name": "Kew Gardens",
+    "img": "wp:Kew Gardens"
+   },
+   {
+    "name": "Rocas",
+    "img": "wp:Rocas Atoll"
+   },
+   {
+    "name": "Park Narodowy Iguazú",
+    "img": "wp:Iguazú National Park"
+   },
+   {
+    "name": "Kalat Bani Hammad",
+    "img": "wp:Qal'at Bani Hammad"
+   },
+   {
+    "name": "Park Narodowy Qobustan",
+    "img": "wp:Gobustan State Historical and Cultural Reserve"
+   },
+   {
+    "name": "Park Narodowy Manas",
+    "img": "wp:Manas National Park"
+   },
+   {
+    "name": "Quiriguá",
+    "img": "wp:Quiriguá"
+   },
+   {
+    "name": "Park Narodowy Banc d'Arguin",
+    "img": "wp:Banc d'Arguin National Park"
+   },
+   {
+    "name": "Filippi",
+    "img": "wp:Philippi"
+   },
+   {
+    "name": "Kalat al-Bahrajn",
+    "img": "wp:Qal'at al-Bahrain"
+   },
+   {
+    "name": "Stare Miasto",
+    "img": "wp:Old Town (Prague)"
+   },
+   {
+    "name": "Qhapac Ñan",
+    "img": "wp:Inca road system"
+   },
+   {
+    "name": "Szahr-e Suchte",
+    "img": "wp:Shahr-e Sukhteh"
+   },
+   {
+    "name": "Cerkiew Bojańska",
+    "img": "wp:Boyana Church"
+   },
+   {
+    "name": "Wutai Shan",
+    "img": "wp:Mount Wutai"
+   },
+   {
+    "name": "Katedra Notre-Dame w Tournai",
+    "img": "wp:Tournai Cathedral"
+   },
+   {
+    "name": "Dziewicze lasy Komi",
+    "img": "wp:Virgin Komi Forests"
+   },
+   {
+    "name": "Vlkolínec",
+    "img": "wp:Vlkolínec"
+   },
+   {
+    "name": "Ekbatana",
+    "img": "wp:Ecbatana"
+   },
+   {
+    "name": "Quebrada de Humahuaca",
+    "img": "wp:Quebrada de Humahuaca"
+   },
+   {
+    "name": "Piazza del Duomo w Pizie",
+    "img": "wp:Piazza dei Miracoli"
+   },
+   {
+    "name": "Park Narodowy Uluru-Kata Tjuta",
+    "img": "wp:Uluṟu-Kata Tjuṯa National Park"
+   },
+   {
+    "name": "Linia kolejowa Semmering",
+    "img": "wp:Semmering Railway"
+   },
+   {
+    "name": "Mauzoleum Ahmeda Chodży Jesewi",
+    "img": "wp:Mausoleum of Khoja Ahmed Yasawi"
+   },
+   {
+    "name": "Nisa",
+    "img": "wp:Nisa, Turkmenistan"
+   },
+   {
+    "name": "Putorana",
+    "img": "wp:Putorana Plateau"
    }
   ],
   "gry": [
