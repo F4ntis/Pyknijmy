@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 12;
+export const PROTOCOL_VERSION = 13;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -102,6 +102,8 @@ export interface RoomSettings {
   bzMaxTurns: 0 | 6 | 10;
   mafiaTalkSec: 60 | 120 | 180;
   ktoSet: string;
+  /** Kopanka: drużyny dopełniane botami do tylu zawodników; 0 = bez botów. */
+  kopankaBots: 0 | 1 | 2 | 3;
   fortunaTheme: 'slask' | 'kosmos' | 'net' | 'polska' | 'swiat' | 'jedzenie' | 'gry';
 }
 

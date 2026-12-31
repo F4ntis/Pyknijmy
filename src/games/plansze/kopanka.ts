@@ -1,21 +1,34 @@
 import { chip, h, keyed } from '../../ui/dom';
+import '../../styles/arcade.css';
 import { BasePlugin, playerOf, type GameDef, type GameView, type ViewContext } from '../common';
-import { BR, DT, GOAL, H, PR, W, step, type Body, type Input } from './kopankaEngine';
 import { TEAM_NAMES, teamsOf } from '../teams';
+import { BR, botInput, DT, H, mover, step, unstick, W, type Ball, type Mover } from './kopankaEngine';
+import { drawPitch, type Scene } from './kopankaDraw';
+import type { RoomSettings } from '../../core/contracts';
 
 const MATCH = 180_000;
-const FREEZE = 1.5;
-const TEAM_COLORS = ['#ea580c', '#2563eb'];
+const GOLDEN = 60_000;
+const CHEER = 1.6;
+const READY = 1.5;
+const BOOST_EVERY = 11;
+export const BOOSTS = ['turbo', 'strong', 'freeze'] as const;
+export type Boost = (typeof BOOSTS)[number];
 
-type Kicker = Body & { id: string; team: 0 | 1; input: Input };
+type Kicker = Mover & { team: 0 | 1; bot: boolean };
 
-interface Pub {
+export interface Pub {
   stage: 'preload' | 'playing' | 'scoreboard';
   score: [number, number];
-  /** [id, drużyna, x, y, vx, vy] */
-  players: [string, 0 | 1, number, number, number, number][];
-  ball: [number, number, number, number];
-  frozen: boolean;
+  /** [id, drużyna, x, y, vx, vy, kondycja 0–100, flagi: 1 turbo, 2 mocny strzał, 4 zamrożony] */
+  players: [string, 0 | 1, number, number, number, number, number, number][];
+  ball: [number, number, number, number, number];
+  /** Świętowanie gola; `scorer` to id strzelca. */
+  cheer: boolean;
+  scorer: string | null;
+  /** Odliczanie przed wznowieniem. */
+  ready: boolean;
+  golden: boolean;
+  boost: [Boost, number, number] | null;
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -23,45 +36,94 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 export class Kopanka extends BasePlugin<Pub, null> {
   id = 'kopanka' as const;
   private kickers: Kicker[] = [];
-  private ball: Body = { x: 0, y: 0, vx: 0, vy: 0 };
+  private ball: Ball = { x: 0, y: 0, vx: 0, vy: 0 };
   private score: [number, number] = [0, 0];
-  private freeze = 0;
+  private cheer = 0;
+  private ready = 0;
+  private golden = false;
+  private scorer: string | null = null;
+  private boost: Pub['boost'] = null;
+  private nextBoost = BOOST_EVERY;
+  private stall = { x: 0, y: 0, t: 0 };
   private last = 0;
   private sent = 0;
   private now: () => number;
+  private rnd: () => number;
 
-  constructor(now: () => number = () => performance.now()) {
+  constructor(now: () => number = () => performance.now(), rnd: () => number = Math.random) {
     super();
     this.now = now;
+    this.rnd = rnd;
   }
 
   protected setup(): void {
     const { teams } = teamsOf(this.ids, this.settings);
-    this.kickers = teams.flatMap((ids, team) => ids.map((id) => ({ id, team: team as 0 | 1, x: 0, y: 0, vx: 0, vy: 0, input: { x: 0, y: 0, kick: false } })));
+    const size = this.settings.kopankaBots ? Math.max(this.settings.kopankaBots, teams[0].length, teams[1].length) : 0;
+    this.kickers = teams.flatMap((ids, team) => {
+      const bots = Array.from({ length: Math.max(0, size - ids.length) }, (_, i) => `bot${team}${i}`);
+      return [...ids, ...bots].map((id) => ({ ...mover(id), team: team as 0 | 1, bot: bots.includes(id) }));
+    });
     this.roundNo = 1;
     this.kickoff();
     this.setPhase('preload', 2500);
   }
 
   private kickoff(): void {
-    Object.assign(this.ball, { x: W / 2, y: H / 2, vx: 0, vy: 0 });
+    Object.assign(this.ball, { x: W / 2, y: H / 2, vx: 0, vy: 0, spin: 0, by: undefined });
     for (const team of [0, 1] as const) {
       const mates = this.kickers.filter((k) => k.team === team);
-      mates.forEach((k, i) => Object.assign(k, { x: team ? W * 0.75 : W * 0.25, y: (H * (i + 1)) / (mates.length + 1), vx: 0, vy: 0 }));
+      mates.forEach((k, i) => Object.assign(k, { x: team ? W * 0.75 : W * 0.25, y: (H * (i + 1)) / (mates.length + 1), vx: 0, vy: 0, stamina: 1, turbo: 0, power: 0, ice: 0 }));
     }
+    this.boost = null;
+    this.nextBoost = BOOST_EVERY;
   }
 
   onTimerEnd(): void {
     if (this.phase === 'preload') {
       this.last = this.now();
       this.setPhase('playing', MATCH);
+    } else if (!this.golden && this.score[0] === this.score[1]) {
+      this.golden = true;
+      this.setPhase('playing', GOLDEN);
     } else this.finish();
   }
 
   private finish(): void {
     const [a, b] = this.score;
-    if (a !== b) for (const k of this.kickers) if (k.team === (a > b ? 0 : 1)) this.award(k.id, { wins: 1 });
+    if (a !== b) for (const k of this.kickers) if (!k.bot && k.team === (a > b ? 0 : 1)) this.award(k.id, { wins: 1 });
     this.setPhase('scoreboard');
+  }
+
+  private playing(): Kicker[] {
+    return this.kickers.filter((k) => !this.away.has(k.id));
+  }
+
+  private think(players: Kicker[]): void {
+    const near = (k: Kicker) => Math.hypot(k.x - this.ball.x, k.y - this.ball.y);
+    for (const team of [0, 1] as const) {
+      const bots = players.filter((k) => k.team === team && k.bot).sort((a, b) => near(a) - near(b));
+      // Bot goni piłkę, jeśli jest bliżej niż ludzie z jego drużyny (z zapasem).
+      const human = Math.min(Infinity, ...players.filter((k) => k.team === team && !k.bot).map(near));
+      bots.forEach((b, i) => (b.input = botInput(b, team, i === 0 && near(b) < human + 8, i, this.ball)));
+    }
+  }
+
+  private boosts(players: Kicker[]): void {
+    if (!this.boost) {
+      if ((this.nextBoost -= DT) > 0) return;
+      this.boost = [BOOSTS[Math.floor(this.rnd() * BOOSTS.length)], r1(W * (0.2 + this.rnd() * 0.6)), r1(H * (0.12 + this.rnd() * 0.76))];
+      return;
+    }
+    const [kind, x, y] = this.boost;
+    const taker = players.find((k) => Math.hypot(k.x - x, k.y - y) < 4.4);
+    if (!taker) return;
+    if (kind === 'turbo') {
+      taker.turbo = 6;
+      taker.stamina = 1;
+    } else if (kind === 'strong') taker.power = 8;
+    else for (const k of players) if (k.team !== taker.team) k.ice = 1.6;
+    this.boost = null;
+    this.nextBoost = BOOST_EVERY;
   }
 
   override tick(): boolean | 'frame' {
@@ -70,18 +132,32 @@ export class Kopanka extends BasePlugin<Pub, null> {
     // Przy uśpionej karcie Hosta czas fizyki zwalnia, zamiast przeskakiwać.
     let left = Math.min(0.25, (now - this.last) / 1000);
     this.last = now;
-    const before = `${this.score}:${this.freeze > 0}`;
+    const state = () => `${this.score}:${this.cheer > 0}:${this.ready > 0}:${this.boost}`;
+    const before = state();
     for (; left >= DT / 2; left -= DT) {
-      if (this.freeze > 0) {
-        this.freeze -= DT;
-        if (this.freeze <= 0) this.kickoff();
+      if (this.cheer > 0) {
+        if ((this.cheer -= DT) <= 0) {
+          this.kickoff();
+          this.ready = READY;
+        }
         continue;
       }
-      const goal = step(this.kickers.filter((k) => !this.away.has(k.id)), this.ball);
-      if (goal === null) continue;
+      if (this.ready > 0) {
+        this.ready -= DT;
+        continue;
+      }
+      const players = this.playing();
+      this.think(players);
+      this.boosts(players);
+      const goal = step(players, this.ball);
+      if (goal === null) {
+        unstick(this.ball, this.stall);
+        continue;
+      }
       this.score[goal]++;
-      this.freeze = FREEZE;
-      if (this.score[goal] >= this.rounds) {
+      this.scorer = this.ball.by ?? null;
+      this.cheer = CHEER;
+      if (this.golden || this.score[goal] >= this.rounds) {
         this.finish();
         return true;
       }
@@ -89,16 +165,16 @@ export class Kopanka extends BasePlugin<Pub, null> {
     // Stan do graczy najwyżej 10 razy na sekundę.
     if (now - this.sent < 95) return false;
     this.sent = now;
-    // Gol i wznowienie idą pełnym stanem, zwykły ruch lekką klatką.
-    return before === `${this.score}:${this.freeze > 0}` ? 'frame' : true;
+    // Zmiana wyniku lub bonusu idzie pełnym stanem, zwykły ruch lekką klatką.
+    return before === state() ? 'frame' : true;
   }
 
   onPlayerAction(playerId: string, action: string, payload: unknown): boolean {
-    const k = this.kickers.find((x) => x.id === playerId);
+    const k = this.kickers.find((x) => x.id === playerId && !x.bot);
     if (!k || action !== 'move') return false;
-    const p = (payload ?? {}) as { x?: unknown; y?: unknown; kick?: unknown };
+    const p = (payload ?? {}) as { x?: unknown; y?: unknown; kick?: unknown; sprint?: unknown };
     const axis = (v: unknown) => Math.max(-1, Math.min(1, Number(v) || 0));
-    k.input = { x: axis(p.x), y: axis(p.y), kick: !!p.kick };
+    k.input = { x: axis(p.x), y: axis(p.y), kick: !!p.kick, sprint: !!p.sprint };
     // Bez rozsyłania: pozycje pójdą z najbliższym tickiem.
     return false;
   }
@@ -108,9 +184,13 @@ export class Kopanka extends BasePlugin<Pub, null> {
     return {
       stage: this.phase as Pub['stage'],
       score: this.score,
-      players: this.kickers.filter((k) => !this.away.has(k.id)).map((k) => [k.id, k.team, r1(k.x), r1(k.y), r1(k.vx), r1(k.vy)]),
-      ball: [r1(b.x), r1(b.y), r1(b.vx), r1(b.vy)],
-      frozen: this.freeze > 0
+      players: this.playing().map((k) => [k.id, k.team, r1(k.x), r1(k.y), r1(k.vx), r1(k.vy), Math.round(k.stamina * 100), (k.turbo ? 1 : 0) | (k.power ? 2 : 0) | (k.ice ? 4 : 0)]),
+      ball: [r1(b.x), r1(b.y), r1(b.vx), r1(b.vy), r1(b.spin ?? 0)],
+      cheer: this.cheer > 0,
+      scorer: this.scorer,
+      ready: this.ready > 0,
+      golden: this.golden,
+      boost: this.boost
     };
   }
 
@@ -124,21 +204,32 @@ function view(): GameView {
   let pub: Pub;
   let at = 0;
   let frame = 0;
-  const canvas = h('canvas', { class: 'pitch', width: 1000, height: 600, 'aria-label': 'Boisko' });
-  const board = h('div', { class: 'center' });
+  let prev = 0;
+  let spun = 0;
+  /* Własny pionek liczony na miejscu, żeby reagował od razu, i łagodnie dociągany do stanu Hosta. */
+  let me: Mover | null = null;
+  let carry = 0;
+
+  const canvas = h('canvas', { class: 'ko-pitch', width: 1120, height: 600, 'aria-label': 'Boisko' });
+  const board = h('div', { class: 'ko-score', role: 'status' });
   const keys = new Set<string>();
   let stick = { x: 0, y: 0 };
-  let kicking = false;
-  let sentKey = '0,0,false';
+  const held = { kick: false, sprint: false };
+  let sentKey = '0,0,false,false';
   let sentAt = 0;
   let timer = 0;
 
+  const input = () => {
+    const key = (...names: string[]) => (names.some((n) => keys.has(n)) ? 1 : 0);
+    return {
+      x: stick.x || key('ArrowRight', 'KeyD') - key('ArrowLeft', 'KeyA'),
+      y: stick.y || key('ArrowDown', 'KeyS') - key('ArrowUp', 'KeyW'),
+      kick: held.kick || keys.has('Space'),
+      sprint: held.sprint || keys.has('ShiftLeft') || keys.has('ShiftRight')
+    };
+  };
   const send = () => {
-    const held = (...names: string[]) => (names.some((n) => keys.has(n)) ? 1 : 0);
-    const x = stick.x || held('ArrowRight', 'KeyD') - held('ArrowLeft', 'KeyA');
-    const y = stick.y || held('ArrowDown', 'KeyS') - held('ArrowUp', 'KeyW');
-    const kick = kicking || keys.has('Space');
-    const next = `${x},${y},${kick}`;
+    const next = Object.values(input()).join();
     if (next === sentKey) return;
     // Najwyżej 10 wiadomości na sekundę (limit Hosta to 12).
     const wait = 100 - (performance.now() - sentAt);
@@ -149,11 +240,11 @@ function view(): GameView {
     }
     sentKey = next;
     sentAt = performance.now();
-    ctx?.action('move', { x, y, kick });
+    ctx?.action('move', input());
   };
 
   const onKey = (e: KeyboardEvent) => {
-    if (e.target instanceof HTMLInputElement || !/^(Arrow|Key[WASD]$|Space$)/.test(e.code)) return;
+    if (e.target instanceof HTMLInputElement || !/^(Arrow|Key[WASD]$|Space$|Shift)/.test(e.code)) return;
     e.preventDefault();
     if (e.type === 'keydown') keys.add(e.code);
     else keys.delete(e.code);
@@ -162,8 +253,8 @@ function view(): GameView {
   window.addEventListener('keydown', onKey);
   window.addEventListener('keyup', onKey);
 
-  const knob = h('span', { class: 'knob' });
-  const pad = h('div', { class: 'stick', 'aria-label': 'Joystick' }, knob);
+  const knob = h('span', { class: 'ko-knob' });
+  const pad = h('div', { class: 'ko-stick', 'aria-label': 'Joystick' }, knob);
   const drag = (e: PointerEvent) => {
     const box = pad.getBoundingClientRect();
     let x = (e.clientX - box.left) / box.width * 2 - 1;
@@ -171,13 +262,14 @@ function view(): GameView {
     const len = Math.max(1, Math.hypot(x, y));
     x /= len;
     y /= len;
-    knob.style.transform = `translate(${x * 40}px, ${y * 40}px)`;
-    // Trzy stany na oś, żeby nie wysyłać każdego drgnięcia palca.
-    stick = { x: Math.abs(x) > 0.35 ? Math.sign(x) : 0, y: Math.abs(y) > 0.35 ? Math.sign(y) : 0 };
+    knob.style.translate = `${x * 45}px ${y * 45}px`;
+    // Martwa strefa w środku, dalej ćwierci: płynnie, a bez wysyłania każdego drgnięcia.
+    const snap = (v: number) => Math.round(Math.max(-1, Math.min(1, v * 1.3)) * 4) / 4;
+    stick = Math.hypot(x, y) < 0.2 ? { x: 0, y: 0 } : { x: snap(x), y: snap(y) };
     send();
   };
   const release = () => {
-    knob.style.transform = '';
+    knob.style.translate = '';
     stick = { x: 0, y: 0 };
     send();
   };
@@ -185,98 +277,124 @@ function view(): GameView {
   pad.addEventListener('pointermove', (e) => { if (pad.hasPointerCapture(e.pointerId)) drag(e); });
   pad.addEventListener('pointerup', release);
   pad.addEventListener('pointercancel', release);
-  const kick = h('button', { type: 'button', class: 'primary kick' }, 'Strzał');
-  const setKick = (on: boolean) => () => { kicking = on; send(); };
-  kick.addEventListener('pointerdown', setKick(true));
-  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) kick.addEventListener(type, setKick(false));
 
-  const draw = () => {
+  const button = (name: 'kick' | 'sprint', label: string) => {
+    const b = h('button', { type: 'button', class: `ko-btn ko-${name}` }, label);
+    const set = (on: boolean) => () => { held[name] = on; send(); };
+    b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); set(true)(); });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(type, set(false));
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    return b;
+  };
+
+  const full = document.documentElement.requestFullscreen
+    ? h('button', { type: 'button', class: 'small ko-full', onClick: async () => {
+      if (document.fullscreenElement) return void document.exitFullscreen();
+      await document.documentElement.requestFullscreen().catch(() => undefined);
+      await (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.('landscape').catch(() => undefined);
+    } }, '⛶ Pełny ekran')
+    : null;
+
+  const draw = (time: number) => {
     frame = requestAnimationFrame(draw);
     const g = canvas.getContext('2d');
     if (!g || !pub) return;
+    const dt = Math.min(0.1, (time - prev) / 1000 || 0);
+    prev = time;
     // Między pakietami przesuwamy obiekty po ich prędkości.
-    const t = pub.frozen || pub.stage !== 'playing' ? 0 : Math.min(0.15, (performance.now() - at) / 1000);
-    const k = 10;
-    g.fillStyle = '#15803d';
-    g.fillRect(0, 0, W * k, H * k);
-    g.strokeStyle = '#ffffffaa';
-    g.lineWidth = 4;
-    g.strokeRect(2, 2, W * k - 4, H * k - 4);
-    g.beginPath();
-    g.moveTo((W / 2) * k, 0);
-    g.lineTo((W / 2) * k, H * k);
-    g.moveTo((W / 2 + 9) * k, (H / 2) * k);
-    g.arc((W / 2) * k, (H / 2) * k, 90, 0, Math.PI * 2);
-    g.stroke();
-    for (const team of [0, 1]) {
-      g.fillStyle = TEAM_COLORS[team];
-      g.fillRect(team ? W * k - 10 : 0, (H / 2 - GOAL / 2) * k, 10, GOAL * k);
-    }
-    const circle = (x: number, y: number, radius: number, color: string) => {
-      g.beginPath();
-      g.arc(x * k, y * k, radius * k, 0, Math.PI * 2);
-      g.fillStyle = color;
-      g.fill();
-      g.stroke();
+    const live = pub.stage === 'playing' && !pub.cheer && !pub.ready;
+    const t = live ? Math.min(0.15, (performance.now() - at) / 1000) : 0;
+    const scene: Scene = {
+      ball: { x: pub.ball[0] + pub.ball[2] * t, y: pub.ball[1] + pub.ball[3] * t, angle: (spun += Math.hypot(pub.ball[2], pub.ball[3]) * dt / BR) },
+      boost: pub.boost,
+      time: time / 1000,
+      players: pub.players.map(([id, team, x, y, vx, vy, stamina, flags], i) => {
+        const mine = id === ctx.me;
+        let px = x + vx * t;
+        let py = y + vy * t;
+        if (mine) {
+          const far = me ? Math.hypot(me.x - px, me.y - py) : Infinity;
+          if (!me || far > 8 || !live) me = { ...mover(id), x: px, y: py, vx, vy, stamina: stamina / 100 };
+          else {
+            me.turbo = flags & 1 ? 1 : 0;
+            me.ice = flags & 4 ? 1 : 0;
+            for (carry += dt; carry >= DT; carry -= DT) step([Object.assign(me, { input: { ...input(), kick: false } })], { x: -99, y: -99, vx: 0, vy: 0 });
+            const pull = 1 - Math.exp(-dt * 5);
+            me.x += (px - me.x) * pull;
+            me.y += (py - me.y) * pull;
+          }
+          px = me.x;
+          py = me.y;
+        }
+        return {
+          x: px, y: py, team, mine, flags,
+          stamina: stamina / 100,
+          number: pub.players.slice(0, i + 1).filter((p) => p[1] === team).length,
+          name: id.startsWith('bot') ? 'Bot' : (playerOf(ctx.state, id)?.nick ?? '').slice(0, 9)
+        };
+      })
     };
-    g.strokeStyle = '#fff';
-    g.font = 'bold 20px sans-serif';
-    g.textAlign = 'center';
-    for (const [id, team, x, y, vx, vy] of pub.players) {
-      const px = x + vx * t;
-      const py = y + vy * t;
-      circle(px, py, PR, TEAM_COLORS[team]);
-      g.fillStyle = '#fff';
-      g.fillText((playerOf(ctx.state, id)?.nick ?? '').slice(0, 8), px * k, (py + PR) * k + 20);
-      if (id === ctx.me) {
-        g.beginPath();
-        g.arc(px * k, py * k, (PR + 0.8) * k, 0, Math.PI * 2);
-        g.strokeStyle = '#fde047';
-        g.stroke();
-        g.strokeStyle = '#fff';
-      }
-    }
-    circle(pub.ball[0] + pub.ball[2] * t, pub.ball[1] + pub.ball[3] * t, BR, '#f8fafc');
+    drawPitch(g, scene);
   };
-  draw();
+  frame = requestAnimationFrame(draw);
 
-  const el = h('div', { class: 'stack' }, board, canvas, h('div', { class: 'controls' }, pad, kick),
-    h('p', { class: 'center muted' }, 'Klawiatura: strzałki lub WASD, spacja = strzał.'));
+  const el = h('div', { class: 'ko' }, board, canvas,
+    h('div', { class: 'ko-left' }, pad),
+    h('div', { class: 'ko-right' }, button('sprint', 'Sprint'), button('kick', 'Strzał')),
+    h('div', { class: 'ko-help' }, full, h('span', { class: 'ko-rotate' }, 'Obróć telefon poziomo, żeby mieć duże boisko.'), h('span', { class: 'ko-keys' }, 'Strzałki lub WASD, spacja to strzał, Shift to sprint.')));
   return {
     el,
     update(next) {
       ctx = next;
       pub = ctx.state.gamePublic as Pub;
       at = performance.now();
-      keyed(board, [pub.score, pub.frozen, pub.stage], () => [
-        h('p', { class: 'big' }, `${TEAM_NAMES[0]} ${pub.score[0]} : ${pub.score[1]} ${TEAM_NAMES[1]}`),
-        pub.frozen ? h('strong', {}, '⚽ GOL!') : null,
-        pub.stage === 'preload' ? h('p', {}, 'Ustawcie się! Twój pionek ma żółtą obwódkę. ', chip(playerOf(ctx.state, ctx.me))) : null
-      ]);
+      keyed(board, [pub.score, pub.cheer, pub.ready, pub.stage, pub.golden, pub.scorer], () => {
+        const scorer = pub.scorer?.startsWith('bot') ? 'Bot' : playerOf(ctx.state, pub.scorer ?? '')?.nick;
+        const note = pub.cheer ? `⚽ GOL!${scorer ? ` ${scorer}` : ''}` : pub.ready ? 'Gotowi…' : pub.golden ? 'Złoty gol: następna bramka wygrywa' : null;
+        return [
+          h('div', { class: 'ko-result', 'aria-label': `${TEAM_NAMES[0]} ${pub.score[0]}, ${TEAM_NAMES[1]} ${pub.score[1]}` },
+            h('span', { class: 'ko-team a' }, '▲'), h('b', {}, `${pub.score[0]} : ${pub.score[1]}`), h('span', { class: 'ko-team b' }, '●')),
+          note ? h('strong', {}, note) : null,
+          pub.stage === 'preload' ? h('span', {}, 'Twój pionek ma żółtą obwódkę. ', chip(playerOf(ctx.state, ctx.me))) : null
+        ];
+      });
     },
     destroy() {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKey);
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
     }
   };
+}
+
+/** Z botami wystarczy jedna osoba; bez nich w obu drużynach ktoś musi być. */
+function canStart(ids: string[], s: RoomSettings): string | null {
+  if (ids.length > 8) return 'Kopanka jest dla 2–8 graczy.';
+  if (!s.kopankaBots && teamsOf(ids, s).teams.some((t) => !t.length)) return 'W każdej drużynie musi być ktoś (albo włącz boty).';
+  return null;
 }
 
 export const kopanka: GameDef = {
   id: 'kopanka',
   name: 'Kopanka',
-  blurb: 'Piłka z góry: dwie drużyny i jedna kulka.',
+  blurb: 'Piłka z góry: sprint, podkręcane strzały i bonusy.',
   icon: '⚽',
   theme: 'g-ko',
   score: { value: (s) => s.wins ?? 0, format: (s) => `${s.wins ?? 0} wygr.` },
-  rules: ['Wbij piłkę do bramki przeciwnika. Mecz trwa 3 minuty albo do ustalonej liczby goli.', 'Komputer: strzałki lub WASD, spacja to strzał. Telefon: joystick i przycisk.', 'Mecz liczy przeglądarka Hosta: jej karta musi być widoczna, a opóźnienie zależy od łącza.'],
-  minPlayers: 2,
+  rules: [
+    'Wbij piłkę do bramki przeciwnika. Mecz trwa 3 minuty albo do ustalonej liczby goli; przy remisie gra się złotego gola.',
+    'Sprint zużywa kondycję. Strzał w biegu w bok podkręca piłkę.',
+    'Bonusy na boisku: błyskawica to turbo, płomień to mocny strzał, śnieżka zamraża przeciwników.',
+    'Komputer: strzałki lub WASD, spacja to strzał, Shift to sprint. Telefon: joystick i przyciski, najlepiej poziomo.',
+    'Mecz liczy przeglądarka Hosta: jej karta musi być widoczna, a opóźnienie zależy od łącza.'
+  ],
+  minPlayers: 1,
   defaultRounds: 3,
   defaultCategories: [],
   load: async () => null,
-  canStart: (ids, s) =>
-    ids.length > 8 ? 'Kopanka jest dla 2–8 graczy.' : teamsOf(ids, s).teams.some((t) => !t.length) ? 'W każdej drużynie musi być ktoś.' : null,
+  canStart,
   create: () => new Kopanka(),
   view
 };

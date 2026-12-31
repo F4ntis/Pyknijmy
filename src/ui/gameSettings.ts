@@ -153,7 +153,11 @@ export function gameSettings(session: Session): (state: PublicRoomState, catalog
       case 'fortuna':
         return [group('Motyw planszy', ...FORTUNA_THEMES.map(([v, l]) => choice(l, s.fortunaTheme === v, () => set({ fortunaTheme: v })))), group('Liczba okrążeń', ...[6, 10, 15].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
       case 'kopanka':
-        return [group('Do ilu goli', ...[3, 5, 7].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n })))), ...teamPicker(s, false)];
+        return [
+          group('Do ilu goli', ...[3, 5, 7].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n })))),
+          group('Boty dopełniają drużyny', ...([0, 1, 2, 3] as const).map((n) => choice(n ? `${n} na ${n}` : 'Bez botów', s.kopankaBots === n, () => set({ kopankaBots: n })))),
+          ...teamPicker(s, false)
+        ];
       case 'prawda-falsz':
         return [
           group('Zdania', choice('Piszecie sami', s.pfOwn, () => set({ pfOwn: true, roundsCount: 1 })), choice('Gotowe', !s.pfOwn, () => set({ pfOwn: false, roundsCount: 10 }))),

@@ -38,6 +38,7 @@ export const defaultSettings = (): RoomSettings => ({
   czolkoMode: 'live',
   czolkoImages: false,
   pfOwn: true,
+  kopankaBots: 0,
   fortunaTheme: 'slask',
   szTeams: {},
   szBosses: ['', ''],
@@ -412,6 +413,7 @@ export class RoomHost {
     if ([0, 6, 10].includes(patch.bzMaxTurns!)) s.bzMaxTurns = patch.bzMaxTurns!;
     if ([60, 120, 180].includes(patch.mafiaTalkSec!)) s.mafiaTalkSec = patch.mafiaTalkSec!;
     if (KTO_SETS.some(([id]) => id === patch.ktoSet)) s.ktoSet = patch.ktoSet!;
+    if ([0, 1, 2, 3].includes(patch.kopankaBots as number)) s.kopankaBots = patch.kopankaBots!;
     if (['slask', 'kosmos', 'net', 'polska', 'swiat', 'jedzenie', 'gry'].includes(patch.fortunaTheme as string)) s.fortunaTheme = patch.fortunaTheme!;
   }
 

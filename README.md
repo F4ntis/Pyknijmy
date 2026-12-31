@@ -35,7 +35,7 @@
 | Zrzutka | 2–10 | Owocowe karty: kolory, znaki i okrzyk „Ostatnia!”. |
 | Literki | 2–4 | Słowa na planszy 15×15 z premiami, słownik SJP.PL. |
 | Fortuna | 2–8 | Planszówka z kupowaniem, licytacjami, handlem i budowaniem; 7 motywów. |
-| Kopanka | 2–8 | Piłka z góry w czasie rzeczywistym, dwie drużyny. |
+| Kopanka | 1–8 | Piłka z góry: sprint, podkręcane strzały, bonusy, boty i tryb poziomy na telefonie. |
 
 ## Jak zacząć
 1. Wejdź na stronę, wpisz nick i kliknij **Załóż pokój**.
@@ -78,7 +78,7 @@ W trybie dev każda karta to osobny gracz, więc pokój sprawdzisz w dwóch kart
 Brak kont, reklam i analityki w kodzie gry. Nick, wygląd i ustawienia zostają w przeglądarce. Gracze łączą się przez WebRTC, więc widzą wzajemnie swoje adresy IP na poziomie połączenia. Serwer sygnałowy PeerJS pośredniczy w zestawieniu, a obrazki i opisy słów pobierane są z zewnętrznych serwisów (m.in. Wikipedia). W repozytorium nie ma sekretów ani plików `.env`.
 
 ## Plan rozwoju
-Gry z trzech zaplanowanych etapów są gotowe w pierwszej wersji. Dalej: testy z prawdziwymi graczami i poprawki po nich. Czego jeszcze nie ma: rozdzielania kart w Blackjacku, przewidywania ruchu po stronie gracza w Kopance.
+Gry z trzech zaplanowanych etapów są gotowe w pierwszej wersji. Dalej: testy z prawdziwymi graczami i poprawki po nich. Czego jeszcze nie ma: rozdzielania kart w Blackjacku.
 
 ## Dodawanie haseł
 | Co | Gdzie |

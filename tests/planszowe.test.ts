@@ -5,7 +5,7 @@ import { deck, Zrzutka } from '../src/games/karty/zrzutka';
 import { judge, Literki } from '../src/games/slowne/literki';
 import { Fortuna, FORTUNA_THEMES, squareName, walk } from '../src/games/plansze/fortuna';
 import { Kopanka } from '../src/games/plansze/kopanka';
-import { step } from '../src/games/plansze/kopankaEngine';
+import { botInput, mover, movePlayer, step } from '../src/games/plansze/kopankaEngine';
 import type { PlayerPublic, RoomSettings } from '../src/core/contracts';
 import { defaultSettings } from '../src/core/roomState';
 import { PrawdaFalsz } from '../src/games/wiedza/prawdaFalsz';
@@ -235,6 +235,48 @@ describe('Kopanka', () => {
     }
     expect(g.getPublicView().score).toEqual([1, 0]);
     expect(g.getPhase()).toBe('scoreboard');
+  });
+  it('sprint zużywa kondycję i jest szybszy', () => {
+    const run = (sprint: boolean) => {
+      const p = { ...mover('a'), x: 10, y: 30 };
+      for (let i = 0; i < 60; i++) movePlayer(p, { x: 1, y: 0, kick: false, sprint });
+      return p;
+    };
+    expect(run(true).x).toBeGreaterThan(run(false).x + 4);
+    expect(run(true).stamina).toBeLessThan(0.6);
+  });
+  it('strzał w biegu w bok podkręca piłkę w stronę biegu', () => {
+    const p = { ...mover('a'), x: 30, y: 30, vy: 20, input: { x: 0, y: 1, kick: true, sprint: false } };
+    const ball = { x: 33.6, y: 30.6, vx: 0, vy: 0, spin: 0 };
+    step([p], ball);
+    expect(ball.spin).toBeGreaterThan(0);
+  });
+  it('słupek odbija piłkę', () => {
+    const ball = { x: 97, y: 19, vx: 60, vy: 0 };
+    for (let i = 0; i < 10; i++) step([], ball);
+    expect(ball.vx).toBeLessThan(0);
+  });
+  it('bot za piłką biegnie do niej, przed piłką ją obchodzi', () => {
+    const at = (x: number) => botInput({ ...mover('bot'), x, y: 30 }, 0, true, 0, { x: 50, y: 30, vx: 0, vy: 0 });
+    expect(at(30).x).toBeGreaterThan(0);
+    expect(Math.abs(at(60).y)).toBeGreaterThan(0.3);
+  });
+  it('sam gracz z botami: boty grają i mecz się kończy, przy remisie złoty gol', () => {
+    let now = 0;
+    const g = new Kopanka(() => now, () => 0.5);
+    g.init(players(1), settings({ roundsCount: 3, kopankaBots: 2 }), null);
+    g.onTimerEnd();
+    expect(g.getPublicView().players).toHaveLength(4);
+    for (let i = 0; i < 1800 && g.getPhase() === 'playing'; i++) {
+      now += 100;
+      g.tick();
+    }
+    const [a, b] = g.getPublicView().score;
+    expect(a + b).toBeGreaterThan(0);
+    if (g.getPhase() === 'playing') {
+      g.onTimerEnd();
+      expect(g.getPhase()).toBe(a === b ? 'playing' : 'scoreboard');
+    }
   });
 });
 

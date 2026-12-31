@@ -165,7 +165,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
     drawerTitle.textContent = `${def.icon} ${def.name}`;
     keyed(rules, s.gameId, () => [h('p', { class: 'blurb' }, def.blurb), h('details', {}, h('summary', {}, 'Zasady'), h('ul', {}, def.rules.map((r) => h('li', {}, r))))]);
     keyed(options, [s, catalog, ['szyfranci', 'kto-to', 'kopanka'].includes(s.gameId) ? state.players.map((p) => [p.id, p.nick]) : null], () => controls(state, catalog));
-    const blocked = count < def.minPlayers ? t('Potrzeba min. {n} graczy', def.minPlayers) : def.canStart?.(connected.map((p) => p.id), s) ? t('Potrzeba min. {n} graczy', 2) : null;
+    const blocked = count < def.minPlayers ? t('Potrzeba min. {n} graczy', def.minPlayers) : (def.canStart?.(connected.map((p) => p.id), s) ?? null);
     const startButton = () => isHost
       ? h('button', { type: 'button', class: 'primary go', disabled: Boolean(blocked), onClick: () => session.send({ type: 'START_GAME' }) }, blocked ?? `Start! ${def.icon}`)
       : h('p', { class: 'center muted' }, t('Czekamy, aż Host wystartuje grę…'));

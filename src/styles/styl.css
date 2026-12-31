@@ -91,11 +91,6 @@ button.lit sub { position: absolute; right: 1px; bottom: 0; font-size: .5rem; li
 u.token { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
 u.t0 { background: #b91c1c; } u.t1 { background: #1d4ed8; } u.t2 { background: #15803d; } u.t3 { background: #a16207; } u.t4 { background: #7e22ce; } u.t5 { background: #be185d; } u.t6 { background: #0f766e; } u.t7 { background: #334155; }
 .g-ko { --accent: #3f6212; --primary: #3f6212; }
-.pitch { width: 100%; max-width: 720px; height: auto; margin: 0 auto; display: block; border-radius: 10px; touch-action: none; }
-.controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; user-select: none; -webkit-user-select: none; }
-.stick { width: 130px; height: 130px; border-radius: 50%; background: #e7e5e4; display: flex; align-items: center; justify-content: center; touch-action: none; }
-.knob { width: 56px; height: 56px; border-radius: 50%; background: var(--primary); pointer-events: none; }
-button.kick { width: 110px; height: 110px; border-radius: 50%; font-size: 1.2rem; touch-action: none; }
 /* Plansze mieszczą się w wysokości okna na laptopie. */
 @media (min-width: 900px) { .lit-board { max-width: min(600px, 68vh); } }
 
