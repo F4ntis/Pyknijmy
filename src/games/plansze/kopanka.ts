@@ -1,3 +1,4 @@
+import { play } from '../../core/sound';
 import { chip, h, keyed } from '../../ui/dom';
 import '../../styles/arcade.css';
 import { BasePlugin, playerOf, type GameDef, type GameView, type ViewContext } from '../common';
@@ -225,6 +226,8 @@ function view(): GameView {
     return s;
   };
 
+  let trailBall: { x: number; y: number }[] = [];
+  let goal: { at: number; side: 0 | 1 } | null = null;
   const canvas = h('canvas', { class: 'ko-pitch', width: 1120, height: 600, 'aria-label': 'Boisko' });
   const board = h('div', { class: 'ko-score', role: 'status' });
   const keys = new Set<string>();
@@ -327,6 +330,8 @@ function view(): GameView {
       ball: { x: ball.x, y: ball.y, angle: (spun += Math.hypot(pub.ball[2], pub.ball[3]) * dt / BR) },
       boost: pub.boost,
       time: time / 1000,
+      trail: (trailBall = live && Math.hypot(pub.ball[2], pub.ball[3]) > 28 ? [...trailBall, { x: ball.x, y: ball.y }].slice(-7) : trailBall.slice(1)),
+      burst: goal && { age: (time - goal.at) / 1000, side: goal.side },
       players: pub.players.map(([id, team, x, y, vx, vy, stamina, flags], i) => {
         const mine = id === ctx.me;
         let px: number;
@@ -377,8 +382,21 @@ function view(): GameView {
     el,
     update(next) {
       ctx = next;
+      const before = pub as Pub | undefined;
       if (pub !== ctx.state.gamePublic) at = performance.now();
       pub = ctx.state.gamePublic as Pub;
+      /* Dźwięki i efekty wynikają z różnicy między dwoma stanami, więc Host nie musi nic dosyłać. */
+      if (before && before !== pub) {
+        if (pub.cheer && !before.cheer) {
+          const side = pub.score[0] > before.score[0] ? 1 : 0;
+          goal = { at: performance.now(), side };
+          play('whistle');
+          play('good');
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) canvas.animate?.([{ translate: '0 0' }, { translate: '-9px 4px' }, { translate: '8px -5px' }, { translate: '-5px 2px' }, { translate: '0 0' }], { duration: 420 });
+        } else if (!pub.cheer && Math.hypot(pub.ball[2], pub.ball[3]) - Math.hypot(before.ball[2], before.ball[3]) > 14) play('kick');
+        if (before.boost && !pub.boost && !pub.cheer && !pub.ready) play('coin');
+        if ((before.stage === 'preload' && pub.stage === 'playing') || (before.ready && !pub.ready)) play('whistle');
+      }
       end.hidden = !ctx.isHost;
       keyed(board, [pub.score, pub.cheer, pub.ready, pub.stage, pub.golden, pub.scorer], () => {
         const scorer = pub.scorer?.startsWith('bot') ? 'Bot' : playerOf(ctx.state, pub.scorer ?? '')?.nick;

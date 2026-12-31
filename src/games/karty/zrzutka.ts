@@ -1,3 +1,4 @@
+import { play } from '../../core/sound';
 import { chip, h, keyed } from '../../ui/dom';
 import { art, BASKET_ART, FRUIT_ART } from '../../ui/art';
 import { BasePlugin, nameOf, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from '../common';
@@ -419,6 +420,10 @@ function view(): GameView {
       turnKey = key;
       render();
       if (seen !== pub.move.n) {
+        if (seen >= 0) {
+          play(pub.move.kind === 'swap' || pub.move.kind === 'catch' ? 'bad' : 'card');
+          if (pub.turn === ctx.me && !pub.winner) window.setTimeout(() => play('turn'), 180);
+        }
         // Po odświeżeniu strony nie odtwarzamy starego ruchu.
         if (seen >= 0 || pub.move.kind === 'deal') requestAnimationFrame(() => animate(pub.move));
         seen = pub.move.n;

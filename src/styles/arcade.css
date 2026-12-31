@@ -159,3 +159,8 @@ button.ko-btn:active { translate: 0 3px; box-shadow: 0 2px 0 var(--ink); }
 
 /* Pionek w locie wychodzi poza swoje pole. */
 @media (min-width: 800px) { button.fo-tile { overflow: visible; } .fo-band { border-radius: 10px 10px 0 0; } .owned .fo-price { border-radius: 0 0 10px 10px; } .fo-pawn { position: relative; z-index: 3; } }
+
+.fo-money li { position: relative; }
+.fo-delta { position: absolute; right: 10px; top: -10px; z-index: 4; padding: 0 8px; border: 2px solid var(--ink); border-radius: 99px; font-style: normal; font-weight: 900; font-size: .85rem; background: #fff; pointer-events: none; animation: fo-delta 1.6s ease-out forwards; }
+.fo-delta.plus { background: #b7f0a8; } .fo-delta.minus { background: #ffc2c2; }
+@keyframes fo-delta { from { opacity: 0; translate: 0 8px; } 15% { opacity: 1; translate: 0 0; } 75% { opacity: 1; } to { opacity: 0; translate: 0 -12px; } }

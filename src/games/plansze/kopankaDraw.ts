@@ -6,6 +6,10 @@ export interface Scene {
   ball: { x: number; y: number; angle: number };
   boost: [Boost, number, number] | null;
   time: number;
+  /** Ostatnie pozycje szybkiej piłki. */
+  trail: { x: number; y: number }[];
+  /** Konfetti po golu: sekundy od gola i strona bramki (0 = lewa). */
+  burst: { age: number; side: 0 | 1 } | null;
   players: { x: number; y: number; team: 0 | 1; mine: boolean; flags: number; stamina: number; number: number; name: string }[];
 }
 
@@ -108,6 +112,13 @@ export function drawPitch(g: CanvasRenderingContext2D, scene: Scene): void {
     }
   }
 
+  scene.trail.forEach((p, i) => {
+    g.fillStyle = `rgb(255 255 255 / ${(i + 1) / scene.trail.length / 3})`;
+    g.beginPath();
+    g.arc(p.x * K, p.y * K, BR * K * (0.4 + (0.6 * i) / scene.trail.length), 0, Math.PI * 2);
+    g.fill();
+  });
+
   const { x, y, angle } = scene.ball;
   g.fillStyle = '#00000033';
   g.beginPath();
@@ -120,6 +131,22 @@ export function drawPitch(g: CanvasRenderingContext2D, scene: Scene): void {
   g.rotate(angle);
   shape(g, [[0, -6], [6, -2], [4, 5], [-4, 5], [-6, -2]]);
   g.restore();
+
+  if (scene.burst && scene.burst.age < 1.6) {
+    const { age, side } = scene.burst;
+    const from = side ? W * K : 0;
+    for (let i = 0; i < 70; i++) {
+      // Rozrzut z numeru kawałka: bez losowania w każdej klatce.
+      const angle = ((i * 137.5) % 140 - 70) * (Math.PI / 180);
+      const speed = 220 + ((i * 53) % 380);
+      const cx = from + (side ? -1 : 1) * Math.cos(angle) * speed * age;
+      const cy = (H / 2) * K + Math.sin(angle) * speed * age + 260 * age * age;
+      g.globalAlpha = Math.max(0, 1 - age / 1.6);
+      g.fillStyle = ['#ffc928', '#ff6b6b', '#4f7cff', '#fff', '#ff8fc7'][i % 5];
+      g.fillRect(cx, cy, 12, 8);
+    }
+    g.globalAlpha = 1;
+  }
 }
 
 function shape(g: CanvasRenderingContext2D, points: [number, number][]): void {

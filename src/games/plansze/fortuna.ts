@@ -1,3 +1,4 @@
+import { play } from '../../core/sound';
 import { dice } from '../../ui/board';
 import { art } from '../../ui/art';
 import { chip, h, keyed } from '../../ui/dom';
@@ -669,6 +670,26 @@ function view(): GameView {
     placePawns();
   }
 
+  /* Zmiany gotówki: kwota wyskakuje przy graczu i brzęczy. */
+  const cash = new Map<string, number>();
+  let wasTurn = '';
+  function effects(): void {
+    let paid = false;
+    pub.seats.forEach((s, n) => {
+      const before = cash.get(s.id);
+      cash.set(s.id, s.cash);
+      if (before === undefined || before === s.cash) return;
+      paid = true;
+      const delta = s.cash - before;
+      const tag = h('em', { class: `fo-delta ${delta > 0 ? 'plus' : 'minus'}`, 'aria-hidden': 'true' }, `${delta > 0 ? '+' : '−'}${Math.abs(delta)}`);
+      list.children[n]?.append(tag);
+      window.setTimeout(() => tag.remove(), 1600);
+    });
+    if (paid) play('coin');
+    if (wasTurn && wasTurn !== pub.turn && pub.turn === ctx.me) play('turn');
+    wasTurn = pub.turn;
+  }
+
   return {
     el,
     update(next) {
@@ -694,6 +715,7 @@ function view(): GameView {
       const first = !board.dataset.ready;
       board.dataset.ready = '1';
       render();
+      effects();
       if (first) requestAnimationFrame(() => follow(pawns.get(pub.turn)?.at ?? 0));
       else walkPawns();
     },

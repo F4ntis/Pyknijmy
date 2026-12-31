@@ -2,7 +2,7 @@
 import { getPrefs } from './profile';
 import { load, save } from './storage';
 
-export type Sound = 'tick' | 'good' | 'bad' | 'boom' | 'turn';
+export type Sound = 'tick' | 'good' | 'bad' | 'boom' | 'turn' | 'kick' | 'whistle' | 'card' | 'coin';
 const KEY = 'pyknijmy_muted';
 
 let audio: AudioContext | null = null;
@@ -69,6 +69,12 @@ function noise(length: number, volume: number): void {
 export function play(sound: Sound): void {
   if (muted || !getPrefs().volume || !audio || audio.state !== 'running') return;
   if (sound === 'tick') tone(1100, 0, 0.04, 'square', 0.05);
+  else if (sound === 'kick') {
+    noise(0.08, 0.35);
+    tone(180, 0, 0.09, 'sine', 0.3, 60);
+  } else if (sound === 'whistle') [0, 0.16].forEach((at) => tone(2300, at, 0.13, 'square', 0.05, 2150));
+  else if (sound === 'card') noise(0.11, 0.18);
+  else if (sound === 'coin') [988, 1319].forEach((f, i) => tone(f, i * 0.07, 0.14, 'square', 0.05));
   else if (sound === 'good') [660, 880].forEach((f, i) => tone(f, i * 0.09, 0.15));
   else if (sound === 'bad') tone(220, 0, 0.25, 'sawtooth', 0.1, 110);
   else if (sound === 'boom') {
