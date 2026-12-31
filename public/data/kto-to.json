@@ -3202,6 +3202,206 @@
    {
     "name": "Wyżeł włoski szorstkowłosy",
     "img": "wp:Spinone Italiano"
+   },
+   {
+    "name": "Kooikerhondje",
+    "img": "wp:Kooikerhondje"
+   },
+   {
+    "name": "Barbet",
+    "img": "wp:Barbet (dog breed)"
+   },
+   {
+    "name": "Boerboel",
+    "img": "wp:Boerboel"
+   },
+   {
+    "name": "Parson Russell terrier",
+    "img": "wp:Parson Russell Terrier"
+   },
+   {
+    "name": "Lagotto romagnolo",
+    "img": "wp:Lagotto Romagnolo"
+   },
+   {
+    "name": "Cirneco dell'Etna",
+    "img": "wp:Cirneco dell'Etna"
+   },
+   {
+    "name": "Norsk Lundehund",
+    "img": "wp:Norwegian Lundehund"
+   },
+   {
+    "name": "Duży Münsterländer",
+    "img": "wp:Large Münsterländer"
+   },
+   {
+    "name": "Łajka zachodniosyberyjska",
+    "img": "wp:West Siberian Laika"
+   },
+   {
+    "name": "Foksterier szorstkowłosy",
+    "img": "wp:Wire Fox Terrier"
+   },
+   {
+    "name": "Owczarek chorwacki",
+    "img": "wp:Croatian Shepherd Dog"
+   },
+   {
+    "name": "Pies nierasowy",
+    "img": "wp:Mongrel"
+   },
+   {
+    "name": "Czuwacz słowacki",
+    "img": "wp:Slovak Cuvac"
+   },
+   {
+    "name": "Appenzeller",
+    "img": "wp:Appenzeller Sennenhund"
+   },
+   {
+    "name": "English toy terrier",
+    "img": "wp:English Toy Terrier (Black & Tan)"
+   },
+   {
+    "name": "Owczarek pirenejski",
+    "img": "wp:Pyrenean Sheepdog"
+   },
+   {
+    "name": "Terier czeski",
+    "img": "wp:Cesky Terrier"
+   },
+   {
+    "name": "Irish glen of imaal terrier",
+    "img": "wp:Glen of Imaal Terrier"
+   },
+   {
+    "name": "King charles spaniel",
+    "img": "wp:King Charles Spaniel"
+   },
+   {
+    "name": "Alpejski gończy krótkonożny",
+    "img": "wp:Alpine Dachsbracke"
+   },
+   {
+    "name": "Otterhound",
+    "img": "wp:Otterhound"
+   },
+   {
+    "name": "Sussex Spaniel",
+    "img": "wp:Sussex Spaniel"
+   },
+   {
+    "name": "Nagi pies peruwiański",
+    "img": "wp:Peruvian Hairless Dog"
+   },
+   {
+    "name": "American bully",
+    "img": "wp:American Bully"
+   },
+   {
+    "name": "Pudelpointer",
+    "img": "wp:Pudelpointer"
+   },
+   {
+    "name": "Laekenois",
+    "img": "wp:Laekenois dog"
+   },
+   {
+    "name": "Pies górski z Estrela",
+    "img": "wp:Estrela Mountain Dog"
+   },
+   {
+    "name": "Wyżeł niemiecki długowłosy",
+    "img": "wp:German Longhaired Pointer"
+   },
+   {
+    "name": "Jämthund",
+    "img": "wp:Jämthund"
+   },
+   {
+    "name": "Black and tan coonhound",
+    "img": "wp:Black and Tan Coonhound"
+   },
+   {
+    "name": "Curly coated retriever",
+    "img": "wp:Curly-coated Retriever"
+   },
+   {
+    "name": "Lapinporokoira",
+    "img": "wp:Lapponian Herder"
+   },
+   {
+    "name": "Posokowiec bawarski",
+    "img": "wp:Bavarian Mountain Hound"
+   },
+   {
+    "name": "Nihon teria",
+    "img": "wp:Japanese Terrier"
+   },
+   {
+    "name": "Owczarek kraski",
+    "img": "wp:Karst Shepherd"
+   },
+   {
+    "name": "Ciobanesc Romanesc Carpatin",
+    "img": "wp:Carpathian Shepherd Dog"
+   },
+   {
+    "name": "Dunker",
+    "img": "wp:Dunker"
+   },
+   {
+    "name": "Chart węgierski",
+    "img": "wp:Magyar Agár"
+   },
+   {
+    "name": "Łajka wschodniosyberyjska",
+    "img": "wp:East Siberian Laika"
+   },
+   {
+    "name": "Rosyjski toy",
+    "img": "wp:Russian Toy"
+   },
+   {
+    "name": "Drever",
+    "img": "wp:Drever"
+   },
+   {
+    "name": "Mały Münsterländer",
+    "img": "wp:Small Münsterländer"
+   },
+   {
+    "name": "Fryzyjski pies wodny",
+    "img": "wp:Wetterhoun"
+   },
+   {
+    "name": "Owczarek portugalski",
+    "img": "wp:Portuguese Sheepdog"
+   },
+   {
+    "name": "Porcelaine",
+    "img": "wp:Porcelaine"
+   },
+   {
+    "name": "Springer spaniel walijski",
+    "img": "wp:Welsh Springer Spaniel"
+   },
+   {
+    "name": "Entlebucher",
+    "img": "wp:Entlebucher Mountain Dog"
+   },
+   {
+    "name": "Gończy węgierski",
+    "img": "wp:Transylvanian Hound"
+   },
+   {
+    "name": "Wyżeł fryzyjski",
+    "img": "wp:Stabyhoun"
+   },
+   {
+    "name": "Łajka rosyjsko-europejska",
+    "img": "wp:Russo-European Laika"
    }
   ],
   "dinozaury": [
@@ -4866,6 +5066,206 @@
    {
     "name": "Wyspy Sołowieckie",
     "img": "wp:Solovetsky Islands"
+   },
+   {
+    "name": "Wybrzeże Amalfitańskie",
+    "img": "wp:Amalfi Coast"
+   },
+   {
+    "name": "Castel del Monte",
+    "img": "wp:Castel del Monte, Apulia"
+   },
+   {
+    "name": "Półwysep Valdés",
+    "img": "wp:Valdés Peninsula"
+   },
+   {
+    "name": "Wachau",
+    "img": "wp:Wachau"
+   },
+   {
+    "name": "Katedra w Amiens",
+    "img": "wp:Amiens Cathedral"
+   },
+   {
+    "name": "Kasubi",
+    "img": "wp:Kasubi Tombs"
+   },
+   {
+    "name": "Park Narodowy Ujung Kulon",
+    "img": "wp:Ujung Kulon National Park"
+   },
+   {
+    "name": "Park Narodowy Olympic",
+    "img": "wp:Olympic National Park"
+   },
+   {
+    "name": "Copán",
+    "img": "wp:Copán"
+   },
+   {
+    "name": "Polonnaruwa",
+    "img": "wp:Polonnaruwa"
+   },
+   {
+    "name": "Park Narodowy Kahuzi-Biéga",
+    "img": "wp:Kahuzi-Biéga National Park"
+   },
+   {
+    "name": "Groty w Elefancie",
+    "img": "wp:Elephanta Caves"
+   },
+   {
+    "name": "Katedra w Spirze",
+    "img": "wp:Speyer Cathedral"
+   },
+   {
+    "name": "Park Narodowy Canaima",
+    "img": "wp:Canaima National Park"
+   },
+   {
+    "name": "Świątynia Słońca w Konarku",
+    "img": "wp:Konark Sun Temple"
+   },
+   {
+    "name": "Selous",
+    "img": "wp:Selous Game Reserve"
+   },
+   {
+    "name": "Park Narodowy Wulkany Hawai'i",
+    "img": "wp:Hawaiʻi Volcanoes National Park"
+   },
+   {
+    "name": "Park Narodowy Simien",
+    "img": "wp:Simien Mountains National Park"
+   },
+   {
+    "name": "Wulingyuan",
+    "img": "wp:Wulingyuan"
+   },
+   {
+    "name": "Grand Place",
+    "img": "wp:Grand-Place"
+   },
+   {
+    "name": "Dżamila",
+    "img": "wp:Djémila"
+   },
+   {
+    "name": "Mỹ Sơn",
+    "img": "wp:Mỹ Sơn Sanctuary"
+   },
+   {
+    "name": "Cueva de las Manos",
+    "img": "wp:Cueva de las Manos"
+   },
+   {
+    "name": "Andżar",
+    "img": "wp:Anjar, Lebanon"
+   },
+   {
+    "name": "Forth Bridge",
+    "img": "wp:Forth Bridge"
+   },
+   {
+    "name": "L'Anse aux Meadows",
+    "img": "wp:L'Anse aux Meadows"
+   },
+   {
+    "name": "Kronborg",
+    "img": "wp:Kronborg"
+   },
+   {
+    "name": "Park Narodowy Hortobágy",
+    "img": "wp:Hortobágy National Park"
+   },
+   {
+    "name": "Tadrart Akakus",
+    "img": "wp:Acacus Mountains"
+   },
+   {
+    "name": "Góry Shirakami",
+    "img": "wp:Shirakami-Sanchi"
+   },
+   {
+    "name": "Grobowiec Askii",
+    "img": "wp:Tomb of Askia"
+   },
+   {
+    "name": "Wuyi Shan",
+    "img": "wp:Wuyi Mountains"
+   },
+   {
+    "name": "Park Narodowy Jaskini Mamuciej",
+    "img": "wp:Mammoth Cave National Park"
+   },
+   {
+    "name": "Sańći",
+    "img": "wp:Sanchi Stupa"
+   },
+   {
+    "name": "Santa Maria delle Grazie",
+    "img": "wp:Santa Maria delle Grazie, Milan"
+   },
+   {
+    "name": "Katedra w Burgos",
+    "img": "wp:Burgos Cathedral"
+   },
+   {
+    "name": "Stone Town",
+    "img": "wp:Stone Town"
+   },
+   {
+    "name": "Changdeokgung",
+    "img": "wp:Changdeokgung"
+   },
+   {
+    "name": "Park Narodowy Garajonay",
+    "img": "wp:Garajonay National Park"
+   },
+   {
+    "name": "Soltanije",
+    "img": "wp:Soltaniyeh"
+   },
+   {
+    "name": "Pałac Blenheim",
+    "img": "wp:Blenheim Palace"
+   },
+   {
+    "name": "Cahokia",
+    "img": "wp:Cahokia"
+   },
+   {
+    "name": "Park Narodowy Bizona Leśnego",
+    "img": "wp:Wood Buffalo National Park"
+   },
+   {
+    "name": "Mistra",
+    "img": "wp:Mystras"
+   },
+   {
+    "name": "Wielki Meczet w Isfahanie",
+    "img": "wp:Jameh Mosque of Isfahan"
+   },
+   {
+    "name": "Suomenlinna",
+    "img": "wp:Suomenlinna"
+   },
+   {
+    "name": "Wieża Herkulesa",
+    "img": "wp:Tower of Hercules"
+   },
+   {
+    "name": "Cidade Velha",
+    "img": "wp:Cidade Velha"
+   },
+   {
+    "name": "Preah Vihear",
+    "img": "wp:Preah Vihear"
+   },
+   {
+    "name": "Monastyr Gelati",
+    "img": "wp:Gelati Monastery"
    }
   ],
   "gry": [

@@ -186,3 +186,53 @@
 1|Park Narodowy Sundarban|🏛️|wp:Sundarbans National Park
 1|Wyspa Muzeów|🏛️|wp:Museum Island
 1|Wyspy Sołowieckie|🏛️|wp:Solovetsky Islands
+1|Wybrzeże Amalfitańskie|🏛️|wp:Amalfi Coast
+1|Castel del Monte|🏛️|wp:Castel del Monte, Apulia
+1|Półwysep Valdés|🏛️|wp:Valdés Peninsula
+1|Wachau|🏛️|wp:Wachau
+1|Katedra w Amiens|🏛️|wp:Amiens Cathedral
+1|Kasubi|🏛️|wp:Kasubi Tombs
+1|Park Narodowy Ujung Kulon|🏛️|wp:Ujung Kulon National Park
+1|Park Narodowy Olympic|🏛️|wp:Olympic National Park
+1|Copán|🏛️|wp:Copán
+1|Polonnaruwa|🏛️|wp:Polonnaruwa
+1|Park Narodowy Kahuzi-Biéga|🏛️|wp:Kahuzi-Biéga National Park
+1|Groty w Elefancie|🏛️|wp:Elephanta Caves
+1|Katedra w Spirze|🏛️|wp:Speyer Cathedral
+1|Park Narodowy Canaima|🏛️|wp:Canaima National Park
+1|Świątynia Słońca w Konarku|🏛️|wp:Konark Sun Temple
+1|Selous|🏛️|wp:Selous Game Reserve
+1|Park Narodowy Wulkany Hawai'i|🏛️|wp:Hawaiʻi Volcanoes National Park
+1|Park Narodowy Simien|🏛️|wp:Simien Mountains National Park
+1|Wulingyuan|🏛️|wp:Wulingyuan
+1|Grand Place|🏛️|wp:Grand-Place
+1|Dżamila|🏛️|wp:Djémila
+1|Mỹ Sơn|🏛️|wp:Mỹ Sơn Sanctuary
+1|Cueva de las Manos|🏛️|wp:Cueva de las Manos
+1|Andżar|🏛️|wp:Anjar, Lebanon
+1|Forth Bridge|🏛️|wp:Forth Bridge
+1|L'Anse aux Meadows|🏛️|wp:L'Anse aux Meadows
+1|Kronborg|🏛️|wp:Kronborg
+1|Park Narodowy Hortobágy|🏛️|wp:Hortobágy National Park
+1|Tadrart Akakus|🏛️|wp:Acacus Mountains
+1|Góry Shirakami|🏛️|wp:Shirakami-Sanchi
+1|Grobowiec Askii|🏛️|wp:Tomb of Askia
+1|Wuyi Shan|🏛️|wp:Wuyi Mountains
+1|Park Narodowy Jaskini Mamuciej|🏛️|wp:Mammoth Cave National Park
+1|Sańći|🏛️|wp:Sanchi Stupa
+1|Santa Maria delle Grazie|🏛️|wp:Santa Maria delle Grazie, Milan
+1|Katedra w Burgos|🏛️|wp:Burgos Cathedral
+1|Stone Town|🏛️|wp:Stone Town
+1|Changdeokgung|🏛️|wp:Changdeokgung
+1|Park Narodowy Garajonay|🏛️|wp:Garajonay National Park
+1|Soltanije|🏛️|wp:Soltaniyeh
+1|Pałac Blenheim|🏛️|wp:Blenheim Palace
+1|Cahokia|🏛️|wp:Cahokia
+1|Park Narodowy Bizona Leśnego|🏛️|wp:Wood Buffalo National Park
+1|Mistra|🏛️|wp:Mystras
+1|Wielki Meczet w Isfahanie|🏛️|wp:Jameh Mosque of Isfahan
+1|Suomenlinna|🏛️|wp:Suomenlinna
+1|Wieża Herkulesa|🏛️|wp:Tower of Hercules
+1|Cidade Velha|🏛️|wp:Cidade Velha
+1|Preah Vihear|🏛️|wp:Preah Vihear
+1|Monastyr Gelati|🏛️|wp:Gelati Monastery
