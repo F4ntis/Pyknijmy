@@ -287,6 +287,8 @@ function view(): GameView {
     return b;
   };
 
+  // W poziomie boisko zasłania górny pasek, więc Host kończy grę stąd (ten sam przycisk i pytanie).
+  const end = h('button', { type: 'button', class: 'small ko-end', hidden: true, onClick: () => document.querySelector<HTMLButtonElement>('.end-game')?.click() }, '✕ Zakończ');
   const full = document.documentElement.requestFullscreen
     ? h('button', { type: 'button', class: 'small ko-full', onClick: async () => {
       if (document.fullscreenElement) return void document.exitFullscreen();
@@ -338,7 +340,7 @@ function view(): GameView {
   };
   frame = requestAnimationFrame(draw);
 
-  const el = h('div', { class: 'ko' }, board, canvas,
+  const el = h('div', { class: 'ko' }, board, canvas, end,
     h('div', { class: 'ko-left' }, pad),
     h('div', { class: 'ko-right' }, button('sprint', 'Sprint'), button('kick', 'Strzał')),
     h('div', { class: 'ko-help' }, full, h('span', { class: 'ko-rotate' }, 'Obróć telefon poziomo, żeby mieć duże boisko.'), h('span', { class: 'ko-keys' }, 'Strzałki lub WASD, spacja to strzał, Shift to sprint.')));
@@ -348,6 +350,7 @@ function view(): GameView {
       ctx = next;
       pub = ctx.state.gamePublic as Pub;
       at = performance.now();
+      end.hidden = !ctx.isHost;
       keyed(board, [pub.score, pub.cheer, pub.ready, pub.stage, pub.golden, pub.scorer], () => {
         const scorer = pub.scorer?.startsWith('bot') ? 'Bot' : playerOf(ctx.state, pub.scorer ?? '')?.nick;
         const note = pub.cheer ? `⚽ GOL!${scorer ? ` ${scorer}` : ''}` : pub.ready ? 'Gotowi…' : pub.golden ? 'Złoty gol: następna bramka wygrywa' : null;

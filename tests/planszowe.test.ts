@@ -160,7 +160,7 @@ describe('Fortuna', () => {
     expect(g.getPublicView().step).toBe('buy');
     g.onPlayerAction('p0', 'buy', null);
     g.onPlayerAction('p1', 'roll', null);
-    expect(g.getPublicView().seats.map((s) => s.cash)).toEqual([1200 - 100 + 13, 1200 - 13]);
+    expect(g.getPublicView().seats.map((s) => s.cash)).toEqual([1200 - 100 + 20, 1200 - 20]);
   });
   it('rezygnacja otwiera licytację, wygrywa najwyższa oferta', () => {
     const g = game([1, 3], 3);
@@ -250,6 +250,14 @@ describe('Kopanka', () => {
     const ball = { x: 33.6, y: 30.6, vx: 0, vy: 0, spin: 0 };
     step([p], ball);
     expect(ball.spin).toBeGreaterThan(0);
+  });
+  it('jednoczesny strzał z dwóch stron nie faworyzuje nikogo', () => {
+    const at = (id: string, x: number) => ({ ...mover(id), x, y: 30, input: { x: 0, y: 0, kick: true, sprint: false } });
+    for (const list of [[at('a', 46.2), at('b', 53.8)], [at('b', 53.8), at('a', 46.2)]]) {
+      const ball = { x: 50, y: 30, vx: 0, vy: 0, spin: 0 };
+      step(list, ball);
+      expect(Math.abs(ball.vx)).toBeLessThan(1);
+    }
   });
   it('słupek odbija piłkę', () => {
     const ball = { x: 97, y: 19, vx: 60, vy: 0 };

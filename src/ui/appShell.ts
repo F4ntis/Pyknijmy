@@ -285,7 +285,7 @@ export function startApp(root: HTMLElement): void {
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
       h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       h('div', { class: 'top-actions' }, settingsButton(),
-        s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ', h('span', { class: 'wide' }, ' grę')))
+        s.isHost && h('button', { class: 'small end-game', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ', h('span', { class: 'wide' }, ' grę')))
     ]);
     g.board.update(state.players, s.playerId, id);
     // Stan prywatny musi pochodzić z tej samej rundy co publiczny.

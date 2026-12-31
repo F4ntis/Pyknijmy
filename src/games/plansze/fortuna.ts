@@ -60,6 +60,7 @@ interface Pub {
 
 const groupOf = (i: number) => GROUPS.findIndex((g) => g.includes(i));
 const houseCost = (i: number) => priceOf(i) / 2;
+const baseRent = (price: number) => Math.round(price / 5);
 
 export class Fortuna extends BasePlugin<Pub, null> {
   id = 'fortuna' as const;
@@ -125,7 +126,7 @@ export class Fortuna extends BasePlugin<Pub, null> {
     const owner = this.owners.get(i);
     if (!owner) return 0;
     if (STATIONS.includes(i)) return STATIONS.every((x) => this.owners.get(x) === owner) ? 150 : 50;
-    const base = Math.round(priceOf(i) / 8);
+    const base = baseRent(priceOf(i));
     const level = this.houses.get(i) ?? 0;
     return level ? base * [0, 4, 9, 16][level] : this.fullGroup(owner, i) ? base * 2 : base;
   }
@@ -615,7 +616,7 @@ function view(): GameView {
     const nicks = ctx.state.players.map((p) => p.nick);
     const theme = THEMES[pub.theme];
     const shown = info ?? pub.auction?.i ?? pub.seats.find((s) => s.id === pub.turn)!.pos;
-    title.textContent = `${theme.label} · okrążenie ${pub.lap}/${pub.laps}`;
+    title.textContent = `${theme.label} · kolejka ${pub.lap}/${pub.laps}`;
     el.dataset.theme = pub.theme;
 
     tiles.forEach((t, i) => {
@@ -631,7 +632,7 @@ function view(): GameView {
       const g = groupOf(shown);
       const price = priceOf(shown);
       const owner = pub.owners[shown];
-      const base = Math.round(price / 8);
+      const base = baseRent(price);
       const lines = STATIONS.includes(shown) ? [`Cena ${price}`, 'Czynsz 50, a z drugim węzłem 150']
         : price ? [`Cena ${price} · dom ${houseCost(shown)}`, `Czynsz ${base}, komplet ${base * 2}`, `Domy: ${base * 4} / ${base * 9} / ${base * 16}`]
         : CHANCE.includes(shown) ? ['Karta losu'] : shown === 0 ? [`Przejście: +${PASS}`] : shown === PARKING ? [`Zgarniasz pulę: ${pub.pot}`] : shown === JAIL ? ['Tylko odwiedzasz'] : ['Idziesz do aresztu'];
@@ -704,7 +705,7 @@ export const fortuna: GameDef = {
     'W swojej turze przed rzutem możesz handlować polami i gotówką (do 3 ofert).',
     'Komplet koloru podwaja czynsz i pozwala budować do 3 domów.',
     'Mandaty i kary trafiają do puli; zgarnia ją ten, kto stanie na Parkingu. Start daje +200, dublet kolejny rzut.',
-    'Gdy brakuje pieniędzy, domy i pola sprzedają się za pół ceny. Po ostatnim okrążeniu wygrywa najbogatszy.'
+    'Gdy brakuje pieniędzy, domy i pola sprzedają się za pół ceny. Po ostatniej kolejce wygrywa najbogatszy.'
   ],
   minPlayers: 2,
   defaultRounds: 10,

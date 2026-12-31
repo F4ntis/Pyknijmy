@@ -41,6 +41,8 @@ export interface Ball extends Body {
   spin?: number;
   /** Kto ostatni dotknął piłki. */
   by?: string;
+  /** Na zmianę odwraca kolejność zawodników w kroku. */
+  flip?: boolean;
 }
 
 export const mover = (id: string): Mover => ({
@@ -74,8 +76,11 @@ export function movePlayer(p: Mover, input: Input): void {
 /** Bramka strzelona przez drużynę 0 (w prawo) lub 1 (w lewo), inaczej null. */
 export function step(players: Mover[], ball: Ball): 0 | 1 | null {
   for (const p of players) movePlayer(p, p.input);
-  for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) push(players[i], players[j], PR * 2, 0.5);
-  for (const p of players) {
+  for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) push(players[i], players[j], PR * 2, 0.5, 1);
+  // Strzały z tego samego kroku się sumują: kolejność na liście nie daje nikomu przewagi.
+  const kicks: { vx: number; vy: number; spin: number; by: string }[] = [];
+  ball.flip = !ball.flip;
+  for (const p of ball.flip ? players : [...players].reverse()) {
     const d = push(p, ball, PR + BR, 0.05);
     if (d < PR + BR) ball.by = p.id;
     if (p.input.kick && !p.cooldown && !p.ice && d < PR + BR + 1.2) {
@@ -83,13 +88,15 @@ export function step(players: Mover[], ball: Ball): 0 | 1 | null {
       const dy = ball.y - p.y;
       const len = Math.hypot(dx, dy) || 1;
       const force = KICK * (p.power ? 1.5 : 1);
-      ball.vx = (dx / len) * force;
-      ball.vy = (dy / len) * force;
       // Bieg w bok względem strzału podkręca piłkę w tę stronę.
-      ball.spin = Math.max(-SPIN, Math.min(SPIN, ((dx * p.vy - dy * p.vx) / len / MAX_V) * SPIN));
-      ball.by = p.id;
+      const spin = Math.max(-SPIN, Math.min(SPIN, ((dx * p.vy - dy * p.vx) / len / MAX_V) * SPIN));
+      kicks.push({ vx: (dx / len) * force, vy: (dy / len) * force, spin, by: p.id });
       p.cooldown = 0.35;
     }
+  }
+  if (kicks.length) {
+    const mean = (k: 'vx' | 'vy' | 'spin') => kicks.reduce((sum, x) => sum + x[k], 0) / kicks.length;
+    Object.assign(ball, { vx: mean('vx'), vy: mean('vy'), spin: mean('spin'), by: kicks.at(-1)!.by });
   }
   const turn = (ball.spin ?? 0) * DT;
   [ball.vx, ball.vy] = [ball.vx - ball.vy * turn, ball.vy + ball.vx * turn];
@@ -133,7 +140,7 @@ function bounce(ball: Ball, post: { x: number; y: number }): void {
 }
 
 /** Rozsuwa dwa koła; `share` to część ruchu przypadająca pierwszemu. Zwraca odległość przed rozsunięciem. */
-function push(a: Body, b: Body, min: number, share: number): number {
+function push(a: Body, b: Body, min: number, share: number, bounce = 1.4): number {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const d = Math.hypot(dx, dy) || 0.001;
@@ -149,8 +156,8 @@ function push(a: Body, b: Body, min: number, share: number): number {
   if (rel < 0) {
     a.vx += nx * rel * share;
     a.vy += ny * rel * share;
-    b.vx -= nx * rel * (1 - share) * 1.4;
-    b.vy -= ny * rel * (1 - share) * 1.4;
+    b.vx -= nx * rel * (1 - share) * bounce;
+    b.vy -= ny * rel * (1 - share) * bounce;
   }
   return d;
 }
