@@ -11,6 +11,8 @@ const AUCTION_OPEN = 15_000;
 const AUCTION_BID = 9_000;
 const TRADE = 30_000;
 const AWAY = 1200;
+/** Czas jednego skoku pionka w ms. */
+const STEP = 190;
 const START_CASH = 1200;
 const PASS = 200;
 const FINE = 60;
@@ -520,7 +522,11 @@ function view(): GameView {
     for (const [id, p] of pawns) {
       const seat = pub.seats.find((s) => s.id === id)!;
       if (seat.out) p.el.remove();
-      else if (p.el.parentElement !== tiles[p.at].here) tiles[p.at].here.append(p.el);
+      else if (p.el.parentElement !== tiles[p.at].here) {
+        const from = p.el.isConnected ? p.el.getBoundingClientRect() : null;
+        tiles[p.at].here.append(p.el);
+        if (from && !reduced()) hop(p.el, from, p.path.length ? STEP : 320);
+      }
       p.el.classList.toggle('now', id === pub.turn);
     }
     tiles.forEach((t, i) => {
@@ -529,6 +535,13 @@ function view(): GameView {
       t.dot.classList.toggle('pawn', Boolean(here));
     });
   }
+  /* Pionek przeskakuje łukiem z poprzedniego pola zamiast się teleportować. */
+  function hop(el: HTMLElement, from: DOMRect, duration: number): void {
+    const to = el.getBoundingClientRect();
+    const dx = from.left - to.left;
+    const dy = from.top - to.top;
+    el.animate?.([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: `translate(${dx / 2}px, ${dy / 2 - 18}px)` }, { transform: 'none' }], { duration, easing: 'ease-in-out' });
+  }
   function walkPawns(): void {
     clearTimeout(timer);
     const moving = [...pawns.values()].find((p) => p.path.length);
@@ -536,7 +549,7 @@ function view(): GameView {
     moving.at = moving.path.shift()!;
     placePawns();
     follow(moving.at);
-    timer = window.setTimeout(walkPawns, 170);
+    timer = window.setTimeout(walkPawns, STEP);
   }
 
   const fill = (text: string) => text.replace(/\{([^}]+)\}/g, (_, id: string) => nameOf(ctx.state, id));

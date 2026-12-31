@@ -187,3 +187,8 @@ mark { background: #fde047; color: inherit; border-radius: 4px; }
 @media (min-width: 1024px) {
   .topbar { grid-column: 1 / -1; }
 }
+
+/* Wysłane do Hosta, czeka na odpowiedź. Pojawia się po chwili, więc przy szybkim łączu nie miga. */
+button.sending { pointer-events: none; animation: sending .6s ease-in-out .12s infinite alternate; }
+@keyframes sending { to { filter: brightness(.82) saturate(.7); } }
+@media (prefers-reduced-motion: reduce) { button.sending { animation: none; opacity: .6; } }

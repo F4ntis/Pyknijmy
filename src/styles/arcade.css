@@ -156,3 +156,6 @@ button.ko-btn:active { translate: 0 3px; box-shadow: 0 2px 0 var(--ink); }
   .ko-help { display: none; }
   button.ko-end:not([hidden]) { display: block; grid-column: 3; grid-row: 1; justify-self: end; min-height: 0; white-space: nowrap; }
 }
+
+/* Pionek w locie wychodzi poza swoje pole. */
+@media (min-width: 800px) { button.fo-tile { overflow: visible; } .fo-band { border-radius: 10px 10px 0 0; } .owned .fo-price { border-radius: 0 0 10px 10px; } .fo-pawn { position: relative; z-index: 3; } }

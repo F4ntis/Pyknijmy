@@ -296,11 +296,36 @@ export function startApp(root: HTMLElement): void {
       state,
       priv: s.privateState.gamePrivate,
       remainingMs: () => s.remainingMs(),
-      action: (a, p) => s.action(a, p),
+      action: (a, p) => {
+        s.action(a, p);
+        if (!s.isHost) markSent(state.stateVersion);
+      },
       imageReady: (roundId) => s.send({ type: 'IMAGE_READY', roundId }),
       draw: { send: (op) => s.sendDraw(op), subscribe: (listener) => s.onDraw(listener) }
     };
+    if (sent && state.stateVersion !== sent.version) clearSent();
     g.view.update(ctx);
+  }
+
+  /* Gość czeka na odpowiedź Hosta: kliknięty przycisk od razu pokazuje, że akcja poszła. */
+  let clicked: { button: Element; at: number } | null = null;
+  let sent: { button: Element; version: number; timer: number } | null = null;
+  document.addEventListener('click', (e) => {
+    const button = (e.target as Element).closest?.('button');
+    if (button) clicked = { button, at: performance.now() };
+  }, true);
+  function clearSent(): void {
+    if (!sent) return;
+    clearTimeout(sent.timer);
+    sent.button.classList.remove('sending');
+    sent = null;
+  }
+  function markSent(version: number): void {
+    if (!clicked || performance.now() - clicked.at > 50) return;
+    clearSent();
+    clicked.button.classList.add('sending');
+    // Odrzucona akcja nie zmienia stanu, więc znacznik schodzi też po czasie.
+    sent = { button: clicked.button, version, timer: window.setTimeout(clearSent, 1500) };
   }
 
   let wakeHooked = false;
