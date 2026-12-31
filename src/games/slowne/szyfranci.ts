@@ -255,7 +255,6 @@ export const szyfranci: GameDef = {
   name: 'Szyfranci',
   blurb: 'Dwie drużyny, jedno słowo podpowiedzi i jeden zabójca.',
   score: { value: (s) => s.wins ?? 0, format: (s) => `${s.wins ?? 0} wygr.` },
-  icon: '🔐',
   theme: 'g-szyfranci',
   rules: ['Tylko szefowie (🔑) widzą, które słowa należą do kogo.', 'Szef podaje jedno słowo i liczbę; drużyna odkrywa od 1 do liczba + 1 kart.', 'Własne słowo — dalej; neutralne lub cudze — koniec tury; zabójca ✖ — przegrana.', 'Wygrywa drużyna, która pierwsza odkryje wszystkie swoje słowa.'],
   minPlayers: 4,

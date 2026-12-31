@@ -1,3 +1,4 @@
+import { gameIcon } from './gameIcons';
 import { inviteCode } from '../core/invite';
 import { createHostPeer, connectToRoom, type HostPeer, type Link } from '../core/network';
 import { RoomHost, type RoomSnapshot } from '../core/roomState';
@@ -127,7 +128,7 @@ export function startApp(root: HTMLElement): void {
             getLang() === 'pl' ? 'English' : 'Polski'))),
       h('ul', { class: 'catalog', 'aria-label': t('Gry') }, Object.values(GAMES).map((g) =>
         h('li', { class: g.theme },
-          h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, g.icon),
+          h('span', { class: 'game-icon' }, gameIcon(g.id)),
           h('strong', {}, g.name), h('span', {}, g.blurb), h('small', {}, t('od {n} graczy', g.minPlayers))))),
       h('footer', { class: 'muted center' }, 'Słownik: ',
         h('a', { href: 'https://sjp.pl/sl/growy/', target: '_blank', rel: 'noopener' }, 'SJP.PL'),
@@ -283,7 +284,7 @@ export function startApp(root: HTMLElement): void {
     const g = game!;
     g.view.el.classList.toggle('spectating', !!state.spectators?.includes(s.playerId));
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
-      h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
+      h('strong', {}, gameIcon(id), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       h('div', { class: 'top-actions' }, settingsButton(),
         s.isHost && h('button', { class: 'small end-game', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ', h('span', { class: 'wide' }, ' grę')))
     ]);

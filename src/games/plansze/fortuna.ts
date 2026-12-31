@@ -731,7 +731,6 @@ export const fortuna: GameDef = {
   id: 'fortuna',
   name: 'Fortuna',
   blurb: 'Kupuj, licytuj, handluj i nie zbankrutuj.',
-  icon: '🏘️',
   theme: 'g-fo',
   score: { value: (s) => s.wins ?? 0, format: (s) => `${s.wins ?? 0} wygr.` },
   rules: [

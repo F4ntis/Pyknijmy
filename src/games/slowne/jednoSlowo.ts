@@ -213,7 +213,6 @@ export const jednoSlowo: GameDef = {
   id: 'jedno-slowo',
   name: 'Jedno słowo',
   blurb: 'Podpowiadacie po jednym słowie — powtórki znikają.',
-  icon: '💡',
   theme: 'g-slowo',
   score: points,
   rules: ['Jedna osoba zgaduje, reszta widzi hasło i pisze po jednym słowie.', 'Takie same podpowiedzi są ukrywane.', 'Trafienie: punkt dla zgadującego i autorów widocznych podpowiedzi.'],

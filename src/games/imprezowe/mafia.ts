@@ -308,7 +308,6 @@ export const mafia: GameDef = {
   id: 'mafia',
   name: 'Mafia',
   blurb: 'Nocą giną mieszkańcy, w dzień szukacie winnych.',
-  icon: '🔪',
   theme: 'g-mafia',
   score: points,
   rules: ['Noc: mafia wybiera ofiarę, lekarz ratuje, detektyw sprawdza.', 'Dzień: rozmawiacie na żywo, potem głosujecie na telefonach. Remis = nikt nie odpada.', 'Miasto wygrywa, gdy wyłapie mafię; mafia, gdy jest ich tylu co reszty.'],

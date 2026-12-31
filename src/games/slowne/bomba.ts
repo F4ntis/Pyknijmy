@@ -321,7 +321,6 @@ export const bomba: GameDef = {
     format: (s) => `${s.wins ?? 0} wygr. · ${s.words ?? 0} słów`
   },
   loadingText: 'Wczytuję słownik…',
-  icon: '💣',
   theme: 'g-bomba',
   rules: ['Wpisz słowo zawierające podane litery.', NOTICE, 'Nie zdążysz — tracisz serce. Wygrywa ostatni.'],
   minPlayers: 2,

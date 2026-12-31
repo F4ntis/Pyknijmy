@@ -271,7 +271,6 @@ export const impostor: GameDef = {
   id: 'impostor',
   name: 'Impostor',
   blurb: 'Gra na żywo: wszyscy znają hasło poza impostorem.',
-  icon: '🕵️',
   theme: 'g-impostor',
   rules: ['Załoga zna hasło, impostor go nie zna.', 'Podpowiedzi robicie na żywo; głosowanie przy stole albo na telefonach.', 'Złapany impostor: załoga +1, a on może jeszcze zgadnąć hasło (+1).', 'Impostor, który się wywinął: +2.'],
   score: points,

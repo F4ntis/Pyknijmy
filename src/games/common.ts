@@ -128,7 +128,6 @@ export interface GameDef {
   /** Wynik tej gry; brak = gra bez tabeli. */
   score?: { value(stat: GameStat): number; format(stat: GameStat): string };
   loadingText?: string;
-  icon: string;
   /** Kolor przewodni (klasa .g-*). */
   theme: string;
   rules: string[];

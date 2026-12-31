@@ -1,3 +1,4 @@
+import { gameIcon } from './gameIcons';
 import { inviteHash } from '../core/invite';
 import type { GameId, PublicRoomState } from '../core/contracts';
 import type { Session } from '../core/session';
@@ -157,20 +158,20 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           openDrawer();
         }
       },
-        h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, def.icon),
+        h('span', { class: 'game-icon' }, gameIcon(id)),
         h('span', { class: 'game-text' }, h('strong', {}, def.name), missing ? h('small', {}, t('od {n} graczy', def.minPlayers)) : null));
     }));
     const def = GAMES[s.gameId];
     el.className = `page lobby ${def.theme}`;
-    drawerTitle.textContent = `${def.icon} ${def.name}`;
+    drawerTitle.replaceChildren(gameIcon(s.gameId), def.name);
     keyed(rules, s.gameId, () => [h('p', { class: 'blurb' }, def.blurb), h('details', {}, h('summary', {}, 'Zasady'), h('ul', {}, def.rules.map((r) => h('li', {}, r))))]);
     keyed(options, [s, catalog, ['szyfranci', 'kto-to', 'kopanka'].includes(s.gameId) ? state.players.map((p) => [p.id, p.nick]) : null], () => controls(state, catalog));
     const blocked = count < def.minPlayers ? t('Potrzeba min. {n} graczy', def.minPlayers) : (def.canStart?.(connected.map((p) => p.id), s) ?? null);
     const startButton = () => isHost
-      ? h('button', { type: 'button', class: 'primary go', disabled: Boolean(blocked), onClick: () => session.send({ type: 'START_GAME' }) }, blocked ?? `Start! ${def.icon}`)
+      ? h('button', { type: 'button', class: 'primary go', disabled: Boolean(blocked), onClick: () => session.send({ type: 'START_GAME' }) }, blocked ?? 'Start!')
       : h('p', { class: 'center muted' }, t('Czekamy, aż Host wystartuje grę…'));
     keyed(start, [s.gameId, count, blocked], () => [
-      h('div', { class: 'chosen' }, h('strong', {}, `${def.icon} ${def.name}`), h('span', { class: 'muted' }, def.blurb)),
+      h('div', { class: 'chosen' }, h('strong', {}, gameIcon(s.gameId), def.name), h('span', { class: 'muted' }, def.blurb)),
       h('button', { type: 'button', class: 'open-settings', onClick: openDrawer }, isHost ? '⚙️ Ustawienia' : '⚙️ Zasady i ustawienia'),
       startButton()
     ]);

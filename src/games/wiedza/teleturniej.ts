@@ -451,7 +451,6 @@ export const teleturniej: GameDef = {
   name: 'Teleturniej',
   blurb: 'ABCD, odsłaniane pytania, „bliżej wygrywa” i finał na stawkę.',
   score: points,
-  icon: '📺',
   theme: 'g-teleturniej',
   rules: ROUNDS.map((r) => `${r.name} — ${r.rule}`),
   minPlayers: 2,

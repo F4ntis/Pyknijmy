@@ -397,7 +397,6 @@ export const popsauce: GameDef = {
   name: 'PopSauce',
   blurb: 'Obrazki, rebusy i cytaty — kto pierwszy zgadnie?',
   score: points,
-  icon: '⚡',
   theme: 'g-popsauce',
   rules: ['Zgadnij, co jest na obrazku, rozwiąż rebus lub dokończ cytat.', 'Im szybciej odpowiesz, tym więcej punktów (od 15 do 6) — albo punktuje tylko pierwszy (+15).', 'Podpowiedź w połowie czasu (Host może ją wyłączyć). Gdy wszyscy klikną „Pomiń”, leci następne.', 'Wygrywa się po dojściu do ustalonej liczby punktów.'],
   minPlayers: 1,
