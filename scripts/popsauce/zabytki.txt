@@ -335,3 +335,43 @@
 1|Villa d'Este|🏛️|wp:Villa d'Este
 1|Państwo przylądkowe|🏛️|wp:Cape Floristic Region
 1|Rezerwat Biosfery Río Plátano|🏛️|wp:Río Plátano Biosphere Reserve
+1|Arg-e Bam|🏛️|wp:Arg-e Bam
+1|Hypogeum Ħal Saflieni|🏛️|wp:Ħal Saflieni Hypogeum
+1|Park Narodowy Sangay|🏛️|wp:Sangay National Park
+1|Richtersveld|🏛️|wp:Richtersveld
+1|Sidi Bu Sajd|🏛️|wp:Sidi Bou Said
+1|Burkan Kałdun|🏛️|wp:Burkhan Khaldun
+1|Zhoukoudian|🏛️|wp:Zhoukoudian Peking Man Site
+1|Tasmanian Wilderness|🏛️|wp:Tasmanian Wilderness World Heritage Area
+1|Opactwo Sankt Gallen|🏛️|wp:Abbey of Saint Gall
+1|Rezerwat leśny Sinharaja|🏛️|wp:Sinharaja Forest Reserve
+1|Uskok Bandiagara|🏛️|wp:Bandiagara Escarpment
+1|Joya de Cerén|🏛️|wp:Joya de Cerén
+1|Thugga|🏛️|wp:Dougga
+1|Santa Cruz de Mompox|🏛️|wp:Santa Cruz de Mompox
+1|Sułajman Too|🏛️|wp:Sulayman Mountain
+1|Megalityczne świątynie Malty|🏛️|wp:Megalithic Temples of Malta
+1|Park Narodowy Gros Morne|🏛️|wp:Gros Morne National Park
+1|Park historyczny Ajutthaja|🏛️|wp:Ayutthaya Historical Park
+1|Rani ki vav|🏛️|wp:Rani ki Vav
+1|Monaster Studenica|🏛️|wp:Studenica Monastery
+1|Kościół pielgrzymkowy w Wies|🏛️|wp:Wieskirche
+1|Park Mużakowski|🏛️|wp:Muskau Park
+1|Opactwo Maulbronn|🏛️|wp:Maulbronn Monastery
+1|Port Royal|🏛️|wp:Port Royal
+1|Rzeźby skalne w Dazu|🏛️|wp:Dazu Rock Carvings
+1|Ambohimanga|🏛️|wp:Ambohimanga
+1|Pałac Stocleta|🏛️|wp:Stoclet Palace
+1|Fort Bahla|🏛️|wp:Bahla Fort
+1|Tubbataha|🏛️|wp:Tubbataha Reef
+1|Prowincjonalny Park Dinozaurów|🏛️|wp:Dinosaur Provincial Park
+1|Skalne cerkwie w Iwanowie|🏛️|wp:Rock-hewn Churches of Ivanovo
+1|Jurassic Coast|🏛️|wp:Jurassic Coast
+1|Ban Chiang|🏛️|wp:Ban Chiang
+1|Lasy deszczowe Atsinanana|🏛️|wp:Rainforests of the Atsinanana
+1|Brú na Bóinne|🏛️|wp:Brú na Bóinne
+1|Żelazna kolumna z Delhi|🏛️|wp:Iron pillar of Delhi
+1|Crespi d'Adda|🏛️|wp:Crespi d'Adda
+1|Chavín de Huántar|🏛️|wp:Chavín de Huántar
+1|Skogskyrkogården|🏛️|wp:Skogskyrkogården
+1|Park Narodowy Coiba|🏛️|wp:Coiba
