@@ -1,17 +1,34 @@
-<p align="center"><img src="public/logo.webp" alt="Pyknijmy" width="480"></p>
+<div align="center">
 
-**Pyknijmy** to darmowe polskie gry imprezowe w przeglądarce dla znajomych — do 15 osób, bez kont i instalowania.
+<img src="public/logo.webp" alt="Pyknijmy" width="440">
 
-### ▶ [Zagraj](https://f4ntis.github.io/Pyknijmy/)
+### Polskie gry imprezowe w przeglądarce
 
-<p>
-<img src="docs/screenshots/czolko.webp" width="30%" alt="Czółko">
-<img src="docs/screenshots/popsauce.webp" width="30%" alt="PopSauce">
-<img src="docs/screenshots/szyfranci.webp" width="30%" alt="Szyfranci">
-<img src="docs/screenshots/bazgroly.webp" width="30%" alt="Bazgroły">
-<img src="docs/screenshots/teleturniej.webp" width="30%" alt="Teleturniej">
-<img src="docs/screenshots/poker.webp" width="30%" alt="Poker">
-</p>
+19 gier · do 15 osób · telefon i komputer · bez kont i instalowania
+
+[**▶ Zagraj teraz**](https://f4ntis.github.io/Pyknijmy/)
+
+[![Deploy](https://github.com/F4ntis/Pyknijmy/actions/workflows/deploy.yml/badge.svg)](https://github.com/F4ntis/Pyknijmy/actions/workflows/deploy.yml)
+[![Automatyczne treści](https://github.com/F4ntis/Pyknijmy/actions/workflows/auto.yml/badge.svg)](https://github.com/F4ntis/Pyknijmy/actions/workflows/auto.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC-PeerJS-333333?logo=webrtc&logoColor=white)
+
+<img src="docs/ikony.webp" alt="Ikony wszystkich 19 gier" width="100%">
+
+</div>
+
+## Spis treści
+[Jak zagrać](#jak-zagrać) · [Gry](#gry) · [Zrzuty ekranu](#zrzuty-ekranu) · [Jak to działa](#jak-to-działa) · [Rozwój projektu](#rozwój-projektu) · [Treści](#treści) · [Łączenie graczy](#łączenie-graczy-przekaźnik-turn) · [Prywatność](#prywatność) · [Ograniczenia](#ograniczenia) · [Licencje](#licencje-i-źródła)
+
+## Jak zagrać
+1. Wejdź na [stronę](https://f4ntis.github.io/Pyknijmy/), wpisz nick i kliknij **Załóż pokój**.
+2. Wyślij znajomym link z przycisku **Kopiuj link do pokoju** albo podaj kod (w lobby jest ukryty, dopóki go nie pokażesz).
+3. Wybierz grę i kliknij **Start**.
+
+Wszystko działa dotykiem i klawiaturą. Tryby i liczbę rund ustawia Host. Ekran startowy i lobby mają też wersję angielską; treści gier są po polsku.
+
+<p align="center"><img src="docs/screenshots/lobby.webp" alt="Lobby z wyborem gry" width="80%"></p>
 
 ## Gry
 
@@ -37,50 +54,52 @@
 | Fortuna | 2–8 | Planszówka z kupowaniem, licytacjami, handlem i budowaniem; 7 motywów. |
 | Kopanka | 1–8 | Piłka z góry: sprint, podkręcane strzały, bonusy, boty i tryb poziomy na telefonie. |
 
-## Jak zacząć
-1. Wejdź na stronę, wpisz nick i kliknij **Załóż pokój**.
-2. Podaj znajomym kod pokoju (w lobby jest ukryty, dopóki go nie pokażesz). 
-3. Wybierz grę i kliknij **Start**.
+## Zrzuty ekranu
 
-Zamiast kodu możesz wysłać link z przycisku **Kopiuj link do pokoju** — znajomy wpisuje tylko nick. Ekran startowy i lobby mają wersję angielską; treści gier są po polsku.
+<table>
+<tr><td width="50%"><img src="docs/screenshots/czolko.webp" alt="Czółko"><br><sub>Czółko</sub></td><td width="50%"><img src="docs/screenshots/teleturniej.webp" alt="Teleturniej"><br><sub>Teleturniej</sub></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/fortuna.webp" alt="Fortuna"><br><sub>Fortuna</sub></td><td width="50%"><img src="docs/screenshots/chinczyk.webp" alt="Chińczyk"><br><sub>Chińczyk</sub></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/zrzutka.webp" alt="Zrzutka"><br><sub>Zrzutka</sub></td><td width="50%"><img src="docs/screenshots/kopanka.webp" alt="Kopanka"><br><sub>Kopanka</sub></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/szyfranci.webp" alt="Szyfranci"><br><sub>Szyfranci</sub></td><td width="50%"><img src="docs/screenshots/poker.webp" alt="Poker Texas Hold'em"><br><sub>Poker Texas Hold'em</sub></td></tr>
+</table>
 
-Pokój prowadzi przeglądarka osoby, która go założyła (WebRTC przez PeerJS, bez własnego serwera).
+## Jak to działa
+Strona jest w całości statyczna (GitHub Pages) i nie ma własnego serwera. Pokój prowadzi przeglądarka osoby, która go założyła: gracze łączą się z nią bezpośrednio przez WebRTC, a serwer sygnałowy PeerJS tylko zestawia połączenie.
 
-## Sterowanie i tryby
-Wszystko działa dotykiem i klawiaturą (Enter wysyła odpowiedź). Tryby i liczbę rund ustawia Host w lobby.
+**Technologie:** TypeScript, Vite, czysty DOM (bez frameworka), PeerJS, Vitest, GitHub Actions. Ikony gier to własne SVG w `src/ui/gameIcons.ts`.
 
-## Struktura
 ```
 src/
   core/    pokój, sieć (PeerJS), stan, i18n — bez widoków
   games/   index.ts i części wspólne; dalej slowne/, wiedza/, imprezowe/, karty/, plansze/
-  ui/      ekrany i pomocniki DOM
+  ui/      ekrany, ikony i pomocniki DOM
   styles/  CSS; kolejność importów w main.ts ma znaczenie
 public/    dane gier i strony pod wyszukiwarki (adresy nie mogą się zmieniać)
 scripts/   generatory danych do public/data (npm run data:*)
 tests/     vitest
 ```
-Słownik pojęć: [CONTEXT.md](CONTEXT.md).
+Słownik pojęć projektu: [CONTEXT.md](CONTEXT.md).
 
-## Automatyczne treści
-Co 12 godzin GitHub Actions (`.github/workflows/auto.yml`) przenosi porcję pozycji z `scripts/auto/queue.json` do gier (a gdy kolejka zestawu jest pusta, bierze nowe z Wikidata: rasy, zabytki, kosmos, gry), zapisuje autorów zdjęć na stronę `/zrodla/`, sprawdza, czy zdjęcia działają, uruchamia testy i publikuje stronę. Nowe pozycje dopisuj do kolejki. Raport jest w zakładce **Actions** przy danym uruchomieniu; tam też przycisk **Run workflow**.
+## Rozwój projektu
+Potrzebny Node.js 22 (tej wersji używa CI).
 
-## Praca lokalna
-```
+```bash
 npm ci
-npm run dev
+npm run dev     # w trybie dev każda karta to osobny gracz
 npm test
 npm run build
 ```
-W trybie dev każda karta to osobny gracz, więc pokój sprawdzisz w dwóch kartach. Push na `main` publikuje stronę przez GitHub Actions.
 
-## Prywatność
-Brak kont, reklam i analityki w kodzie gry. Nick, wygląd i ustawienia zostają w przeglądarce. Gracze łączą się przez WebRTC, więc widzą wzajemnie swoje adresy IP na poziomie połączenia. Serwer sygnałowy PeerJS pośredniczy w zestawieniu, a obrazki i opisy słów pobierane są z zewnętrznych serwisów (m.in. Wikipedia). W repozytorium nie ma sekretów ani plików `.env`.
+Push na `main` uruchamia testy i publikuje stronę.
 
-## Plan rozwoju
-Gry z trzech zaplanowanych etapów są gotowe w pierwszej wersji. Dalej: testy z prawdziwymi graczami i poprawki po nich. Czego jeszcze nie ma: rozdzielania kart w Blackjacku.
+**Co dalej:** testy z prawdziwymi graczami i poprawki po nich. Czego jeszcze nie ma: rozdzielania kart w Blackjacku.
 
-## Dodawanie haseł
+## Treści
+
+### Automatyczne uzupełnianie
+Co 12 godzin GitHub Actions (`.github/workflows/auto.yml`) przenosi porcję pozycji z `scripts/auto/queue.json` do gier (a gdy kolejka zestawu jest pusta, bierze nowe z Wikidata: rasy, zabytki, kosmos, gry), zapisuje autorów zdjęć na stronę `/zrodla/`, sprawdza, czy zdjęcia działają, uruchamia testy i publikuje stronę. Nowe pozycje dopisuj do kolejki. Raport jest w zakładce **Actions** przy danym uruchomieniu; tam też przycisk **Run workflow**.
+
+### Dodawanie haseł
 | Co | Gdzie |
 |---|---|
 | Kategorie do Czółka i Impostora | `public/data/categories/*.json` + wpis w `public/data/index.json` |
@@ -96,7 +115,9 @@ Gry z trzech zaplanowanych etapów są gotowe w pierwszej wersji. Dalej: testy z
 | Wolne gry (screeny) | `scripts/popsauce/wolne_gry.config.json`, potem `npm run data:commons && npm run data:popsauce` |
 | Słownik Bomby | `slowa.txt` z sjp.pl do `raw/`, potem `npm run data:bomb` |
 
-### Screeny z gier (opcjonalnie)
+<details>
+<summary><b>Screeny z gier z RAWG (opcjonalnie)</b></summary>
+
 1. Weź darmowy klucz z https://rawg.io/apidocs.
 2. `RAWG_KEY=twój_klucz npm run data:rawg` i otwórz `rawg-podglad/index.html`.
 3. Zaznacz screeny, pobierz `screeny.json`, zapisz jako `scripts/popsauce/screeny.json`.
@@ -106,22 +127,7 @@ Klucza nie wpisuj do żadnego pliku w repo. Przed publikacją przeczytaj https:/
 
 Filmy animowane z obrazkami: klucz z themoviedb.org w `public/data/config.json` (będzie publicznie widoczny).
 
-## Ograniczenia
-- Przekaźniki TURN PeerJS są darmowe i bez gwarancji; część sieci (LTE, VPN, uczelniane) może blokować połączenia.
-- Odświeżenie lub uśpienie karty Hosta może zamknąć pokój.
-- Odpowiedzi (PopSauce, Teleturniej) leżą w publicznych plikach JSON; Host widzi w narzędziach przeglądarki cały stan gry.
-- Pytania i listy haseł nie przeszły niezależnej kontroli faktów — zgłaszaj błędy.
-- `robots.txt` w podkatalogu GitHub Pages nie jest czytany przez Google; sitemapę dodaj w Search Console.
-
-## Pozycjonowanie poza kodem
-Nikt nie zagwarantuje miejsca w TOP3. Pomaga: zgłoszenie `sitemap.xml` w Search Console i prośba o indeksację podstron, linki z profili i repozytorium, katalogi gier przeglądarkowych, krótkie filmy z rozgrywki, wpisy na forach i Discordach (bez spamu) oraz własna domena.
-
-## Licencje i źródła
-- Słownik Bomby i zestawy liter: [SJP.PL](https://sjp.pl/sl/growy/), CC BY 4.0.
-- Miasta w Państwach-Miastach: [GeoNames](https://www.geonames.org/) (CC BY 4.0) przez pakiet all-the-cities. Państwa: world-countries. Zwierzęta, rośliny i imiona: listy własne.
-- Zdjęcia i opisy z [Wikipedii / Wikimedia](https://pl.wikipedia.org/) na licencjach autorów. PopSauce: flag-icons (MIT), Simple Icons (CC0, znaki towarowe należą do właścicieli), Natural Earth (domena publiczna), GroceryStoreDataset (MIT, Marcus Klasson), akabab/superhero-api, jacebrowning/memegen, libretro-thumbnails, Steam, TVmaze (CC BY-SA), PokeAPI/sprites (© Nintendo / Game Freak), [Mammonopedia](https://mammonopedia.pl/) (CC BY-SA 4.0; kategoria „Mammonologia”). Obrazki postaci, gier, memów i Pokémonów należą do ich właścicieli i są wczytywane w trakcie gry.
-- Screeny z gier (jeśli dodane): [RAWG](https://rawg.io/), prawa mają wydawcy gier.
-- Font: Nunito (OFL).
+</details>
 
 ## Łączenie graczy (przekaźnik TURN)
 
@@ -132,3 +138,27 @@ Gdy dwa urządzenia nie mogą połączyć się bezpośrednio, ruch idzie przez p
 - `TURN_CREDENTIAL`
 
 Potem wystarczy uruchomić publikację („Deploy to GitHub Pages” → Run workflow). Te dane trafiają do kodu strony i każdy może je odczytać, więc używaj wyłącznie konta z darmowym limitem, bez podpiętej karty.
+
+## Prywatność
+Brak kont, reklam i analityki w kodzie gry. Nick, wygląd i ustawienia zostają w przeglądarce. Gracze łączą się przez WebRTC, więc widzą wzajemnie swoje adresy IP na poziomie połączenia. Serwer sygnałowy PeerJS pośredniczy w zestawieniu, a obrazki i opisy słów pobierane są z zewnętrznych serwisów (m.in. Wikipedia). W repozytorium nie ma sekretów ani plików `.env`.
+
+## Ograniczenia
+- Przekaźniki TURN PeerJS są darmowe i bez gwarancji; część sieci (LTE, VPN, uczelniane) może blokować połączenia.
+- Odświeżenie lub uśpienie karty Hosta może zamknąć pokój.
+- Odpowiedzi (PopSauce, Teleturniej) leżą w publicznych plikach JSON; Host widzi w narzędziach przeglądarki cały stan gry.
+- Pytania i listy haseł nie przeszły niezależnej kontroli faktów — zgłaszaj błędy.
+- `robots.txt` w podkatalogu GitHub Pages nie jest czytany przez Google; sitemapę dodaj w Search Console.
+
+<details>
+<summary><b>Pozycjonowanie poza kodem</b></summary>
+
+Nikt nie zagwarantuje miejsca w TOP3. Pomaga: zgłoszenie `sitemap.xml` w Search Console i prośba o indeksację podstron, linki z profili i repozytorium, katalogi gier przeglądarkowych, krótkie filmy z rozgrywki, wpisy na forach i Discordach (bez spamu) oraz własna domena.
+
+</details>
+
+## Licencje i źródła
+- Słownik Bomby i zestawy liter: [SJP.PL](https://sjp.pl/sl/growy/), CC BY 4.0.
+- Miasta w Państwach-Miastach: [GeoNames](https://www.geonames.org/) (CC BY 4.0) przez pakiet all-the-cities. Państwa: world-countries. Zwierzęta, rośliny i imiona: listy własne.
+- Zdjęcia i opisy z [Wikipedii / Wikimedia](https://pl.wikipedia.org/) na licencjach autorów. PopSauce: flag-icons (MIT), Simple Icons (CC0, znaki towarowe należą do właścicieli), Natural Earth (domena publiczna), GroceryStoreDataset (MIT, Marcus Klasson), akabab/superhero-api, jacebrowning/memegen, libretro-thumbnails, Steam, TVmaze (CC BY-SA), PokeAPI/sprites (© Nintendo / Game Freak), [Mammonopedia](https://mammonopedia.pl/) (CC BY-SA 4.0; kategoria „Mammonologia”). Obrazki postaci, gier, memów i Pokémonów należą do ich właścicieli i są wczytywane w trakcie gry.
+- Screeny z gier (jeśli dodane): [RAWG](https://rawg.io/), prawa mają wydawcy gier.
+- Font: Nunito (OFL).
