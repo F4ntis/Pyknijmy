@@ -75,3 +75,10 @@ button.lit { border: 0; box-shadow: none; }
 /* Blackjack na telefonie: żetony do obstawienia nie chowają się pod paskiem wyników (stany są w liście graczy). */
 @media (max-width: 700px) { .play-blackjack .score-bar { display: none; } }
 :root .turn { border-color: var(--edge); }
+
+/* Ikony gier mają własny kafel, więc bez białego kółka i ramki pod spodem. */
+:root .catalog .game-icon, :root .games .game .game-icon { width: 4.2rem; height: 4.2rem; background: none; border: 0; border-radius: 0; box-shadow: none; }
+:root .catalog .gicon, :root .games .game .gicon { width: 100%; height: 100%; }
+:root .topbar .gicon { width: 2.4rem; height: 2.4rem; padding: 0; background: none; border-radius: 0; vertical-align: middle; }
+:root .drawer .gicon, :root .chosen .gicon { width: 2.4rem; height: 2.4rem; }
+@media (max-width: 480px) { :root .catalog .game-icon, :root .games .game .game-icon { width: 3.4rem; height: 3.4rem; } }
