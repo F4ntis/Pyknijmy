@@ -1,8 +1,8 @@
-Wikidata rasy: nowych kandydatów 97, ze zdjęciem 50
-Wikidata zabytki: nowych kandydatów 156, ze zdjęciem 50
+Wikidata rasy: nowych kandydatów 47, ze zdjęciem 44
+Wikidata zabytki: nowych kandydatów 106, ze zdjęciem 50
 Wikidata kosmos: nowych kandydatów 93, ze zdjęciem 0
 Wikidata gry: nowych kandydatów 4, ze zdjęciem 0
-+ rasy: 50
++ rasy: 44
 + zabytki: 50
-+ PopSauce zabytki: 50
++ PopSauce zabytki: 49
 Nie znaleziono martwych zdjęć.

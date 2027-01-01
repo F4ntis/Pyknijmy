@@ -286,3 +286,52 @@
 1|Mauzoleum Ahmeda Chodży Jesewi|🏛️|wp:Mausoleum of Khoja Ahmed Yasawi
 1|Nisa|🏛️|wp:Nisa, Turkmenistan
 1|Putorana|🏛️|wp:Putorana Plateau
+1|Xanadu|🏛️|wp:Shangdu
+1|Jeździec z Madary|🏛️|wp:Madara Rider
+1|Park Narodowy Tongariro|🏛️|wp:Tongariro National Park
+1|Fort Rohtas|🏛️|wp:Rohtas Fort
+1|Chirokitia|🏛️|wp:Khirokitia
+1|Zamek w Mirze|🏛️|wp:Mir Castle Complex
+1|Katedra w Roskilde|🏛️|wp:Roskilde Cathedral
+1|Urnes stavkirke|🏛️|wp:Urnes Stave Church
+1|Kreml kazański|🏛️|wp:Kazan Kremlin
+1|Ławra Troicko-Siergijewska|🏛️|wp:Trinity Lavra of St. Sergius
+1|Park Narodowy Purnululu|🏛️|wp:Purnululu National Park
+1|Fasil Ghebbi|🏛️|wp:Fasil Ghebbi
+1|Pattadakal|🏛️|wp:Pattadakal
+1|Ogrody botaniczne w Singapurze|🏛️|wp:Singapore Botanic Gardens
+1|Jaskinie Szkocjańskie|🏛️|wp:Škocjan Caves
+1|Wadi al-Hitan|🏛️|wp:Wadi al Hitan
+1|Villa Romana del Casale|🏛️|wp:Villa Romana del Casale
+1|Dźantar Mantar|🏛️|wp:Jantar Mantar, Jaipur
+1|Park Narodowy Manu|🏛️|wp:Manu National Park
+1|Klasztor w Poblet|🏛️|wp:Poblet Abbey
+1|Independence Hall|🏛️|wp:Independence Hall
+1|Park Narodowy Nahanni|🏛️|wp:Nahanni National Park Reserve
+1|Fort Jesus|🏛️|wp:Fort Jesus
+1|Park Narodowy Doliny Kwiatów|🏛️|wp:Valley of Flowers National Park
+1|Dholawira|🏛️|wp:Dholavira
+1|Martwe miasta|🏛️|wp:Dead Cities
+1|Yinxu|🏛️|wp:Yinxu
+1|Park Narodowy Kilimandżaro|🏛️|wp:Kilimanjaro National Park
+1|Holaszowice|🏛️|wp:Holašovice
+1|Zamek Królewski w Budapeszcie|🏛️|wp:Buda Castle
+1|Równina Dzbanów|🏛️|wp:Plain of Jars
+1|Dengfeng|🏛️|wp:Dengfeng
+1|Tsingy de Bemaraha|🏛️|wp:Tsingy de Bemaraha Strict Nature Reserve
+1|Park Narodowy Vatnajökull|🏛️|wp:Vatnajökull National Park
+1|Jongmyo|🏛️|wp:Jongmyo
+1|Kasr Amra|🏛️|wp:Qusayr 'Amra
+1|Słupy Leńskie|🏛️|wp:Lena Pillars
+1|Srebyrna|🏛️|wp:Srebarna Nature Reserve
+1|Most Biskajski|🏛️|wp:Vizcaya Bridge
+1|Bryggen|🏛️|wp:Bryggen
+1|Monte San Giorgio|🏛️|wp:Monte San Giorgio
+1|Zamek w Nieświeżu|🏛️|wp:Nesvizh Castle
+1|Mzab|🏛️|wp:M'zab
+1|Willa Tugendhatów|🏛️|wp:Villa Tugendhat
+1|Val d’Orcia|🏛️|wp:Val d'Orcia
+1|Rafa Koralowa Belize|🏛️|wp:Belize Barrier Reef
+1|Villa d'Este|🏛️|wp:Villa d'Este
+1|Państwo przylądkowe|🏛️|wp:Cape Floristic Region
+1|Rezerwat Biosfery Río Plátano|🏛️|wp:Río Plátano Biosphere Reserve
