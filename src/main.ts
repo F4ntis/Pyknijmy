@@ -12,6 +12,7 @@ import '@fontsource/nunito/latin-800.css';
 import '@fontsource/nunito/latin-ext-500.css';
 import '@fontsource/nunito/latin-ext-700.css';
 import '@fontsource/nunito/latin-ext-800.css';
+import './styles/motyw.css';
 import { applyPrefs } from './core/profile';
 import { startApp } from './ui/appShell';
 

@@ -1,0 +1,77 @@
+/* Jeden styl dla całej strony: granatowy kontur, płaskie kolory, twardy cień (jak ikony gier).
+   Plik musi być ostatni w main.ts. --edge to kontur; --ink zostaje kolorem tekstu w nowych grach. */
+:root { --ink: #1f2147; --edge: var(--ink); --line: #cfcde6; }
+:root[data-theme='dark'] { --edge: #8f8ac4; --line: #3b3660; }
+:root[data-bg='plain'][data-theme='light'] body::before { opacity: .4; }
+
+.card, .rules, .sheet, .startbar, .step, .turn, .own-cat { border: 2px solid var(--edge); box-shadow: 0 4px 0 var(--edge); }
+.rules { background: var(--card); }
+.answer { border: 0; }
+.own-cat { border-style: dashed; }
+.turn.mine { border-color: var(--edge); background: #fff1a8; color: var(--ink); }
+.card.guesser, .card.secret, .secret { border: 3px dashed var(--accent); }
+@media (min-width: 1024px) { .sheet { border: 2px solid var(--edge); } }
+
+button, input, select, textarea { border: 2px solid var(--edge); }
+button { box-shadow: 0 3px 0 var(--edge); }
+button:active:not(:disabled) { box-shadow: 0 0 0 var(--edge); }
+button:disabled { box-shadow: none; }
+button.primary { border-color: var(--edge); box-shadow: 0 4px 0 var(--edge); }
+button.primary:active:not(:disabled) { box-shadow: 0 0 0 var(--edge); }
+button.selected, .card.selected { border: 2px solid var(--primary); box-shadow: 0 3px 0 var(--primary); }
+input[type='range'] { border: 0; }
+.topbar { border-bottom: 3px solid var(--edge); box-shadow: none; }
+.topbar button { border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+
+/* Kafle gier */
+.catalog li, .games .game { border: 3px solid var(--edge); box-shadow: 0 5px 0 var(--edge); }
+.games .game.selected { border-color: var(--edge); box-shadow: 0 0 0 4px #ffc928, 0 6px 0 4px var(--edge); }
+.catalog .game-icon, .games .game .game-icon { border: 2px solid var(--ink); box-shadow: 0 3px 0 rgb(31 33 71 / .45); }
+
+/* Karty, pola i plansze w grach */
+.kto-board .kto-card, .szcard, .pcard, .phand .pcard, .pcards .pcard, .pseat, .board, .lit-board { border: 2px solid var(--ink); }
+.szcard { box-shadow: 0 3px 0 var(--edge); }
+.szcard.secretkey.k0 { border: 3px solid #c2410c; }
+.szcard.secretkey.k1 { border: 3px solid #1d4ed8; }
+.szcard.secretkey.k3 { border: 3px dashed #111827; }
+.pcard.empty { border-color: var(--line); }
+.ptable .pcard.empty { border-color: rgb(255 255 255 / .6); }
+.pcard { box-shadow: 0 2px 0 var(--ink); }
+.pcard.empty { box-shadow: none; }
+.pseat { box-shadow: 0 3px 0 var(--ink); }
+.board { box-shadow: 0 5px 0 var(--edge); border-width: 3px; }
+.board.drawing { border-color: var(--accent); }
+.lit-board { background: var(--ink); box-shadow: 0 5px 0 var(--ink); }
+button.lit { border: 0; box-shadow: none; }
+.felt { border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+.ptable.green .felt { background: #1f9d55; }
+.ptable.blue .felt { background: #3b5bdb; border-color: var(--ink); }
+.ptable.red .felt { background: #c92a3e; border-color: var(--ink); }
+
+/* Kości, Chińczyk i Teleturniej: plansze.css wczytuje się później, stąd :root przed selektorami. */
+:root .die-face { background: #fff; border: 2px solid var(--ink); }
+:root .die-face i, :root .die-face.f1 i { box-shadow: none; }
+
+/* Chińczyk: ta sama jasna plansza co Fortuna, zamiast drewna. */
+:root .ch-wrap { background: #fff7e8; border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+:root .ch-base { border: 3px solid var(--ink); opacity: 1; }
+:root .ch-base.s0 { background: #ff6b6b; } :root .ch-base.s1 { background: #5c8dff; } :root .ch-base.s2 { background: #5fc46f; } :root .ch-base.s3 { background: #ffc928; }
+:root .ch-cell { background: #fff; border: 2px solid var(--ink); box-shadow: none; }
+:root .ch-cell.s0 { background: #ff9b9b; } :root .ch-cell.s1 { background: #97b6ff; } :root .ch-cell.s2 { background: #99daa4; } :root .ch-cell.s3 { background: #ffdb70; }
+:root .ch-cell.base { background: #fff; }
+:root .ch-center { border: 2px solid var(--ink); background: conic-gradient(from -45deg, #5c8dff 25%, #5fc46f 0 50%, #ffc928 0 75%, #ff6b6b 0); }
+:root .pawns .pawn { border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+
+/* Teleturniej: płaska plansza i przyciski. */
+:root .tt-board { background: var(--ink); border: 3px solid var(--edge); box-shadow: 0 6px 0 rgb(31 33 71 / .35); }
+:root .tt-board::before, :root .tt-board::after { filter: none; }
+:root .studio .quizopts button { border: 2px solid var(--ink); box-shadow: 0 5px 0 var(--ink); }
+:root .studio .quizopts button:active:not(:disabled), :root .studio .quizopts button.selected { box-shadow: 0 1px 0 var(--ink); }
+:root .studio .quizopts button:disabled:not(.right, .wrong, .selected) { box-shadow: none; }
+:root .letter-badge { border-right: 2px solid var(--ink); }
+:root .studio button.buzz { border: 5px solid var(--ink); background: #e5383b; box-shadow: 0 10px 0 var(--ink); }
+:root .studio button.buzz:active:not(:disabled) { box-shadow: 0 2px 0 var(--ink); }
+
+/* Blackjack na telefonie: żetony do obstawienia nie chowają się pod paskiem wyników (stany są w liście graczy). */
+@media (max-width: 700px) { .play-blackjack .score-bar { display: none; } }
+:root .turn { border-color: var(--edge); }

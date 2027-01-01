@@ -3,7 +3,7 @@
 .hero p { margin-top: 8px; font-weight: 700; text-wrap: balance; }
 .catalog { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .catalog li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: 4px 8px; padding: 12px; border-radius: var(--radius); background: var(--accent); color: #fff; line-height: 1.25; }
-.catalog li > span:not(.emoji), .catalog small { grid-column: 1 / -1; font-size: .82rem; }
+.catalog li > span:not(.emoji, .game-icon), .catalog small { grid-column: 1 / -1; font-size: .82rem; }
 .catalog small { font-weight: 800; }
 .catalog li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 #about summary h2 { display: inline; font-size: 1rem; }
