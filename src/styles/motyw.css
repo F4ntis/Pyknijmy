@@ -23,10 +23,27 @@ input[type='range'] { border: 0; }
 .topbar { border-bottom: 3px solid var(--edge); box-shadow: none; }
 .topbar button { border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
 
-/* Kafle gier */
-.catalog li, .games .game { border: 3px solid var(--edge); box-shadow: 0 5px 0 var(--edge); }
-.games .game.selected { border-color: var(--edge); box-shadow: 0 0 0 4px #ffc928, 0 6px 0 4px var(--edge); }
-.catalog .game-icon, .games .game .game-icon { border: 2px solid var(--ink); box-shadow: 0 3px 0 rgb(31 33 71 / .45); }
+/* Kafle gier: biała karta do gry, u góry kolorowe pole z emotką. */
+:root .catalog li, :root .games .game { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; overflow: hidden; padding: 0 0 10px; text-align: center; background: var(--card); color: var(--text); border: 3px solid var(--edge); border-radius: 18px; box-shadow: 0 5px 0 var(--edge); transform: none; }
+:root .catalog .game-icon, :root .games .game .game-icon { display: grid; place-items: center; align-self: stretch; width: auto; height: 5.2rem; flex: none; margin-bottom: 4px; padding: 0; background: var(--accent); border: 0; border-bottom: 3px solid var(--edge); border-radius: 0; box-shadow: none; font-size: 2.8rem; line-height: 1; transform: none; }
+:root .catalog li > strong, :root .games .game strong { padding: 0 8px; font-size: 1rem; line-height: 1.2; }
+:root .catalog li > span:not(.game-icon) { padding: 0 10px; font-size: .8rem; line-height: 1.35; color: var(--muted); }
+:root .catalog small { margin-top: auto; padding-top: 4px; font-size: .75rem; font-weight: 800; color: var(--muted); }
+:root .games .game.selected { background: #fff1a8; color: var(--ink); box-shadow: 0 0 0 4px #ffc928, 0 6px 0 4px var(--edge); }
+:root .games .game.selected::after { content: '✔'; position: absolute; top: 6px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-size: .85rem; }
+@media (hover: hover) { :root .catalog li:hover, :root .games .game:hover:not(:disabled) { translate: 0 -4px; transform: none; } :root .catalog li:hover .game-icon, :root .games .game:hover:not(:disabled) .game-icon { transform: none; } }
+:root .home .shelf { grid-area: catalog; display: grid; gap: 22px; min-width: 0; }
+:root .home .shelf h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--text); }
+@media (min-width: 900px) { :root .home .catalog li:last-child:nth-child(odd) { grid-column: auto; } }
+@media (min-width: 1200px) { :root .page.home { width: min(100%, 1220px); } :root .home .catalog { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* Jasna poświata, żeby ciemne emotki (pik, nóż, waga) nie ginęły na kolorze kafla. */
+:root .catalog .game-icon, :root .games .game .game-icon { text-shadow: 0 0 10px rgb(255 255 255 / .85), 0 0 3px rgb(255 255 255 / .9); }
+@media (max-width: 599px) {
+  :root .games .game { padding-bottom: 6px; }
+  :root .games .game .game-icon { height: 3.6rem; font-size: 2rem; }
+  :root .games .game strong { padding: 0 3px; font-size: .8rem; }
+  :root .catalog .game-icon { height: 4.2rem; font-size: 2.3rem; }
+}
 
 /* Karty, pola i plansze w grach */
 .kto-board .kto-card, .szcard, .pcard, .phand .pcard, .pcards .pcard, .pseat, .board, .lit-board { border: 2px solid var(--ink); }
@@ -76,19 +93,16 @@ button.lit { border: 0; box-shadow: none; }
 @media (max-width: 700px) { .play-blackjack .score-bar { display: none; } }
 :root .turn { border-color: var(--edge); }
 
-/* Ikony gier mają własny kafel, więc bez białego kółka i ramki pod spodem. */
-:root .catalog .game-icon, :root .games .game .game-icon { width: 4.2rem; height: 4.2rem; background: none; border: 0; border-radius: 0; box-shadow: none; }
-:root .catalog .gicon, :root .games .game .gicon { width: 100%; height: 100%; }
-:root .topbar .gicon { width: 2.4rem; height: 2.4rem; padding: 0; background: none; border-radius: 0; vertical-align: middle; }
-:root .drawer .gicon, :root .chosen .gicon { width: 2.4rem; height: 2.4rem; }
-@media (max-width: 480px) { :root .catalog .game-icon, :root .games .game .game-icon { width: 3.4rem; height: 3.4rem; } }
+/* Emotka przed nazwą gry w pasku, panelu i na dole lobby. */
+:root .topbar strong .emoji { margin-right: 6px; }
 
-/* Proste kwadraty: bez przechyłów i nierównych rogów. */
-.catalog li, .catalog li:nth-child(even), .games .game, .games .game:nth-child(even) { border-radius: 16px; transform: none !important; }
-.catalog .game-icon, .games .game .game-icon { transform: none !important; }
-@media (hover: hover) { .catalog li:hover, .games .game:hover:not(:disabled) { translate: 0 -4px; } }
-.grid.games .game { aspect-ratio: 1; min-height: 0; }
-@media (max-width: 599px) {
-  .grid.games .game { gap: 4px; padding: 4px; }
-  :root .games .game .game-icon { width: 3rem; height: 3rem; }
-}
+/* Kółka graczy: większe, z cyfrą i emotką dokładnie na środku (przesunięcia zmierzone na renderze). */
+:root .dot { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; font-size: .95rem; }
+:root .chip { align-items: center; }
+:root .chip .dot { width: 36px; height: 36px; font-size: 1.1rem; }
+:root .chip .dot.avatar { font-size: 1.35rem; }
+:root .dot.avatar { font-size: 1.1rem; }
+:root .pseat .dot { width: 24px; height: 24px; font-size: .8rem; }
+:root .dot:not(.avatar) b { transform: translateY(.07em); font-variant-numeric: lining-nums proportional-nums; }
+:root .dot.avatar b { transform: translateY(.03em); }
+:root u.token { display: inline-grid; place-items: center; width: 22px; height: 22px; line-height: 1; font-size: 12px; }

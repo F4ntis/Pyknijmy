@@ -1,4 +1,3 @@
-import { gameIcon } from './gameIcons';
 import { inviteCode } from '../core/invite';
 import { createHostPeer, connectToRoom, type HostPeer, type Link } from '../core/network';
 import { RoomHost, type RoomSnapshot } from '../core/roomState';
@@ -7,7 +6,7 @@ import { Session } from '../core/session';
 import { load, save } from '../core/storage';
 import { getLang, setLang, t } from '../core/i18n';
 import type { GameView, ViewContext } from '../games/common';
-import { GAMES } from '../games/index';
+import { GAMES, GROUPS } from '../games/index';
 import { h, keyed, textInput } from './dom';
 import { errorScreen } from './errors';
 import { getLook, saveLook } from '../core/profile';
@@ -126,10 +125,12 @@ export function startApp(root: HTMLElement): void {
         h('div', { class: 'row middle' }, settingsButton(),
           h('button', { type: 'button', class: 'small', lang: getLang() === 'pl' ? 'en' : 'pl', onClick: () => { setLang(getLang() === 'pl' ? 'en' : 'pl'); screen = ''; home(); } },
             getLang() === 'pl' ? 'English' : 'Polski'))),
-      h('ul', { class: 'catalog', 'aria-label': t('Gry') }, Object.values(GAMES).map((g) =>
-        h('li', { class: g.theme },
-          h('span', { class: 'game-icon' }, gameIcon(g.id)),
-          h('strong', {}, g.name), h('span', {}, g.blurb), h('small', {}, t('od {n} graczy', g.minPlayers))))),
+      h('div', { class: 'shelf' }, GROUPS.map((group) => h('section', {},
+        h('h2', {}, t(group.name)),
+        h('ul', { class: 'catalog' }, group.games.map((id) => GAMES[id]).map((g) =>
+          h('li', { class: g.theme },
+            h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, g.icon),
+            h('strong', {}, g.name), h('span', {}, g.blurb), h('small', {}, t('od {n} graczy', g.minPlayers)))))))),
       h('footer', { class: 'muted center' }, 'Słownik: ',
         h('a', { href: 'https://sjp.pl/sl/growy/', target: '_blank', rel: 'noopener' }, 'SJP.PL'),
         ' (CC BY 4.0) · Font: Nunito (OFL) · ',
@@ -284,7 +285,7 @@ export function startApp(root: HTMLElement): void {
     const g = game!;
     g.view.el.classList.toggle('spectating', !!state.spectators?.includes(s.playerId));
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
-      h('strong', {}, gameIcon(id), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
+      h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       h('div', { class: 'top-actions' }, settingsButton(),
         s.isHost && h('button', { class: 'small end-game', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ', h('span', { class: 'wide' }, ' grę')))
     ]);

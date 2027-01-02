@@ -240,6 +240,7 @@ export const czolko: GameDef = {
   name: 'Czółko',
   blurb: 'Każdy ma hasło na czole i widzi wszystkie oprócz swojego.',
   score: { value: (s) => s.guessed ?? 0, format: (s) => `${s.guessed ?? 0} zgadnięte` },
+  icon: '🙈',
   theme: 'g-czolko',
   rules: ['Każdy dostaje hasło i widzi hasła innych, a swojego nie.', 'Zadawaj pytania na tak/nie i zgadnij, kim jesteś.', 'Trafienie zatwierdza Host albo większość; „Zmień” daje graczowi nowe hasło.', 'Na żywo runda trwa 3 minuty, online 4. Za każde odgadnięte hasło jest punkt.'],
   minPlayers: 2,

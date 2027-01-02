@@ -380,6 +380,7 @@ export const bazgroly: GameDef = {
   name: 'Bazgroły',
   blurb: 'Jeden rysuje, reszta zgaduje na czas.',
   score: points,
+  icon: '🎨',
   theme: 'g-bazgroly',
   rules: ['Rysujący wybiera 1 z 3 haseł i ma 45–80 s. Bez liter i cyfr na rysunku.', 'Zgadujcie w polu pod tablicą; z czasem odsłaniają się litery.', 'Im szybciej, tym więcej punktów. Rysujący dostaje 30 pkt za każdego, kto zgadł.'],
   minPlayers: 2,

@@ -436,6 +436,7 @@ export const zrzutka: GameDef = {
   id: 'zrzutka',
   name: 'Zrzutka',
   blurb: 'Owocowe karty: przebijaj, zamieniaj ręce i pozbądź się swoich.',
+  icon: '🍓',
   theme: 'g-zr',
   score: { value: (s) => s.wins ?? 0, format: (s) => `${s.wins ?? 0} wygr.` },
   rules: [

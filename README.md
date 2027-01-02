@@ -14,7 +14,6 @@
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![WebRTC](https://img.shields.io/badge/WebRTC-PeerJS-333333?logo=webrtc&logoColor=white)
 
-<img src="docs/ikony.webp" alt="Ikony wszystkich 19 gier" width="100%">
 
 </div>
 
@@ -66,13 +65,13 @@ Wszystko działa dotykiem i klawiaturą. Tryby i liczbę rund ustawia Host. Ekra
 ## Jak to działa
 Strona jest w całości statyczna (GitHub Pages) i nie ma własnego serwera. Pokój prowadzi przeglądarka osoby, która go założyła: gracze łączą się z nią bezpośrednio przez WebRTC, a serwer sygnałowy PeerJS tylko zestawia połączenie.
 
-**Technologie:** TypeScript, Vite, czysty DOM (bez frameworka), PeerJS, Vitest, GitHub Actions. Ikony gier to własne SVG w `src/ui/gameIcons.ts`.
+**Technologie:** TypeScript, Vite, czysty DOM (bez frameworka), PeerJS, Vitest, GitHub Actions.
 
 ```
 src/
   core/    pokój, sieć (PeerJS), stan, i18n — bez widoków
   games/   index.ts i części wspólne; dalej slowne/, wiedza/, imprezowe/, karty/, plansze/
-  ui/      ekrany, ikony i pomocniki DOM
+  ui/      ekrany i pomocniki DOM
   styles/  CSS; kolejność importów w main.ts ma znaczenie
 public/    dane gier i strony pod wyszukiwarki (adresy nie mogą się zmieniać)
 scripts/   generatory danych do public/data (npm run data:*)

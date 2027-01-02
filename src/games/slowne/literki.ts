@@ -294,6 +294,7 @@ export const literki: GameDef = {
   id: 'literki',
   name: 'Literki',
   blurb: 'Układaj słowa na planszy i zbieraj premie.',
+  icon: '🔤',
   theme: 'g-lit',
   score: points,
   loadingText: 'Wczytuję słownik…',

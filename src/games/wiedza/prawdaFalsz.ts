@@ -186,6 +186,7 @@ export const prawdaFalsz: GameDef = {
   id: 'prawda-falsz',
   name: 'Prawda czy fałsz',
   blurb: 'Jedno pisze zdanie, reszta zgaduje: prawda czy blef?',
+  icon: '⚖️',
   theme: 'g-pf',
   score: points,
   rules: ['Piszecie sami: autor ma minutę na zdanie i zaznacza, czy jest prawdziwe. Reszta ma 30 sekund na odpowiedź.', 'Dobra odpowiedź to 15–6 punktów, zależnie od tempa. Autor dostaje 5 za każdą zmyloną osobę.', 'Gotowe zdania: 15 sekund na odpowiedź, a po rundzie wyjaśnienie i link do źródła.'],

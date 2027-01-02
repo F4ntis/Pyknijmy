@@ -430,6 +430,7 @@ export const kopanka: GameDef = {
   id: 'kopanka',
   name: 'Kopanka',
   blurb: 'Piłka z góry: sprint, podkręcane strzały i bonusy.',
+  icon: '⚽',
   theme: 'g-ko',
   score: { value: (s) => s.wins ?? 0, format: (s) => `${s.wins ?? 0} wygr.` },
   rules: [

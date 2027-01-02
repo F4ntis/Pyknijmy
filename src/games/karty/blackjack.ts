@@ -221,6 +221,7 @@ export const blackjack: GameDef = {
   id: 'blackjack',
   name: 'Blackjack',
   blurb: 'Oczko przeciw krupierowi na żetony do zabawy.',
+  icon: '♠️',
   theme: 'g-bj',
   score: { value: (s) => s.chips ?? 0, format: (s) => (s.chips ?? 0).toLocaleString('pl-PL') },
   rules: ['Zbierz bliżej 21 niż krupier, ale nie więcej.', 'Figury to 10, as to 1 albo 11. Blackjack płaci 3:2.', 'Krupier dobiera do 17. Możesz podwoić stawkę na dwóch pierwszych kartach.', 'Żetony są tylko do zabawy.'],

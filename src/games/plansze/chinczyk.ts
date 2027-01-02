@@ -230,6 +230,7 @@ export const chinczyk: GameDef = {
   id: 'chinczyk',
   name: 'Chińczyk',
   blurb: 'Rzucaj, zbijaj i doprowadź pionki do domku.',
+  icon: '🎲',
   theme: 'g-ch',
   score: { value: (s) => s.wins ?? 0, format: (s) => `${s.wins ?? 0} wygr.` },
   rules: ['Szóstka wyprowadza pionek i daje kolejny rzut.', 'Gdy nie możesz się ruszyć bez szóstki, masz trzy rzuty.', 'Staniesz na cudzym pionku — wraca do bazy.', 'Do domku trzeba wejść bez przeskoczenia końca. Wygrywa pierwszy z czterema pionkami.'],

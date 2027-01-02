@@ -276,6 +276,7 @@ export const ktoTo: GameDef = {
   id: 'kto-to',
   name: 'Zgadnij kto to?',
   blurb: 'Dwie drużyny, 24 karty i pytania na tak/nie.',
+  icon: '❓',
   theme: 'g-ktoto',
   score: points,
   rules: ['Każda drużyna dostaje tajną kartę.', 'W swojej turze zadajecie pytanie na tak/nie (na głos albo w polu) i skreślacie karty.', 'Zgadnięcie karty przeciwnika wygrywa, pudło przegrywa.'],
